@@ -1,0 +1,7 @@
+name: CI ping
+on: [push, workflow_dispatch]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Sabr CI is alive" && java -version && ls $ANDROID_HOME
