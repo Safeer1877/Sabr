@@ -51,11 +51,14 @@ class HardenedModeController(private val context: Context, private val bypassApp
         return apps.map(BypassApp::packageName).toTypedArray()
     }
 
+    @Suppress("DEPRECATION")
+    private fun workProfileRestriction(): String = UserManager.DISALLOW_ADD_MANAGED_PROFILE
+
     private fun restrictions(): List<String> = buildList {
         add(UserManager.DISALLOW_FACTORY_RESET)
         add(UserManager.DISALLOW_SAFE_BOOT)
         add(UserManager.DISALLOW_ADD_USER)
-        add(UserManager.DISALLOW_ADD_MANAGED_PROFILE)
+        add(workProfileRestriction())
         add(UserManager.DISALLOW_CONFIG_VPN)
         add(UserManager.DISALLOW_DEBUGGING_FEATURES)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) add(UserManager.DISALLOW_CONFIG_PRIVATE_DNS)
