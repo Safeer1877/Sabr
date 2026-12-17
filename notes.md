@@ -1,21 +1,27 @@
-# Sabr 0.1.1: easier setup and self-healing
+# Sabr 0.1.2: fixes "no internet" with Block connections without VPN
 
-Thanks to the first real-phone test on a Galaxy S23 Ultra.
+**Please update.** Earlier versions asked you to turn on *Block connections without VPN*. With Sabr that setting blocks every website, because Sabr only filters website names and Android then refuses all other connections. This caused the "Your internet access is blocked" problem.
 
-## What's new
-- **Guided setup in plain language.** A "Finish setup" card walks you through each step with one button that opens the right screen. Technical warnings only appear when something actually needs your attention.
-- **Self-healing filter.** If the filter hits an error, it rebuilds itself within seconds instead of leaving your internet blocked.
-- **Restart protection button** on the home screen whenever the filter isn't running.
-- **Notification when Sabr turns itself back on** after being switched off in system settings, so you can set it to stay on again.
-- **Diagnostics** (in About): a private log of when protection starts and stops. It never includes websites. Copy it to report a problem.
+## What changed
+- Setup now asks for **Always-on VPN only** and tells you to leave *Block connections without VPN* off.
+- If that setting is on, Sabr shows a warning and a button that takes you straight to it.
+- The message after turning Sabr off now matches your actual settings.
+- Lock Sabr (advanced) keeps Sabr always on without that setting.
 
-## Update
-Download **Sabr-0.1.1.apk** below and open it. It installs over 0.1.0 and keeps your settings and streak.
+## After updating
+Open Sabr. If you see "A VPN setting is stopping websites from loading", tap **Open settings**, tap the gear next to Sabr, and turn off *Block connections without VPN*. Keep *Always-on VPN* on.
+
+## How this was proven
+CI reboots an Android 14 emulator with Always-on set, with and without that setting:
+- Always-on only: Sabr starts by itself, websites load, blocked sites stay blocked.
+- With *Block connections without VPN*: DNS still goes through Sabr, but Android refuses every website connection (permission denied), which is exactly the reported outage.
+
+Run: https://github.com/Safeer1877/Sabr/actions/runs/49997986101
 
 ## Verify
-Signing certificate SHA-256 (same as 0.1.0):
+Signing certificate SHA-256 (unchanged):
 `E0:7F:02:C3:72:17:CB:80:69:5D:7A:A7:D1:81:1F:89:6A:38:E0:64:5E:60:B6:6F:E5:8C:BE:40:09:73:91:8C`
 
-APK SHA-256: `0b01b931db696f8dbae720d3b7832dfa7d79d31f9149d733c55839e9a4867cdc`
+APK SHA-256: `b96b400beac89b5f1a0ac0c89eac57a0ba001f779413955840af9a8159a4de22`
 
-Built by CI from commit 498157e, where the build, lint, 68 unit tests, 26 emulator tests, the reboot test and the iOS build all passed.
+Built by CI from commit 4e0ce45, where the build, lint, 68 unit tests, 26 emulator tests, the reboot test, the Always-on and lockdown test, and the iOS build all passed.
