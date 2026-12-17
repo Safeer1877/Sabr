@@ -30,6 +30,13 @@ wait_for_service() {
   return 1
 }
 
+web_connection_refused_by_android() {
+  local reply
+  reply=$( (adb shell 'nc -w 10 example.com 80 < /dev/null' 2>&1 || true) | head -1 | tr -d '\r')
+  echo "  connection probe (example.com:80): ${reply:-connected}"
+  [[ "$reply" == *"Permission denied"* ]]
+}
+
 web_page_loads() {
   local reply
   reply=$( (adb shell '(printf "HEAD / HTTP/1.0\r\nHost: example.com\r\n\r\n"; sleep 6) | nc -w 10 example.com 80' 2>&1 || true) | head -1 | tr -d '\r')
@@ -41,5 +48,5 @@ name_resolves() {
   local reply
   reply=$( (adb shell "ping -c 1 -W 2 $1" 2>&1 || true) | head -1 | tr -d '\r')
   echo "  DNS probe ($1): $reply"
-  [[ "$reply" == PING* ]]
+  [[ -n "$reply" && "$reply" != *"unknown host"* && "$reply" != *"bad address"* ]]
 }

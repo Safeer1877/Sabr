@@ -44,13 +44,15 @@ dns_alive=no
 name_resolves example.com && dns_alive=yes
 web_loads=no
 web_page_loads && web_loads=yes
-echo "RESULT B: DNS through Sabr works: $dns_alive; ordinary website loads: $web_loads"
+refused=no
+web_connection_refused_by_android && refused=yes
+echo "RESULT B: DNS through Sabr works: $dns_alive; ordinary website loads: $web_loads; Android refuses the connection (EACCES): $refused"
 
 set_always_on 0
 adb shell settings delete secure always_on_vpn_app >/dev/null
 
-if [ "$dns_alive" = yes ] && [ "$web_loads" = no ]; then
-  echo "PROVEN: with lockdown on, DNS still goes through Sabr but every website connection is refused."
+if [ "$dns_alive" = yes ] && [ "$web_loads" = no ] && [ "$refused" = yes ]; then
+  echo "PROVEN: with lockdown on, DNS still goes through Sabr but Android refuses every website connection (EACCES)."
   echo "This is the Galaxy S23 Ultra outage. Sabr must not recommend lockdown while it filters DNS only."
 else
   echo "NOT REPRODUCED: lockdown did not behave as the outage diagnosis predicts. Investigate before relying on it."
