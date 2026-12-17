@@ -16,6 +16,12 @@ show_android_view() {
   adb shell dumpsys connectivity | grep -i -E "lockdown|always.?on" | head -5 | sed 's/^/    /' || true
 }
 
+echo "== Control: Sabr running normally, no Always-on settings, to check the probes themselves work"
+wait_for_service
+name_resolves example.com || { echo "PROBE INVALID: DNS probe fails without Always-on"; exit 1; }
+web_page_loads || { echo "PROBE INVALID: web probe fails without Always-on, so it cannot judge lockdown"; exit 1; }
+echo "CONTROL: probes work"
+
 echo "== Scenario A: Always-on VPN on, Block connections without VPN off (what Sabr now recommends)"
 set_always_on 0
 reboot_and_wait
