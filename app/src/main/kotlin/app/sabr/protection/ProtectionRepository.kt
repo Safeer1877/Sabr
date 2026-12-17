@@ -9,11 +9,14 @@ import app.sabr.core.protection.StoredState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.concurrent.Executor
 
 class ProtectionRepository(
     private val store: StateStore,
     private val machine: ProtectionStateMachine,
     private val wallClock: () -> Long,
+    private val writer: Executor,
+    private val onSaveFailed: (Throwable) -> Unit,
 ) {
     private val mutableState = MutableStateFlow(store.load())
     val state: StateFlow<StoredState> = mutableState.asStateFlow()
@@ -61,7 +64,7 @@ class ProtectionRepository(
     }
 
     private fun persist(state: ProtectionState) {
-        store.save(state)
         mutableState.value = StoredState.Valid(state)
+        writer.execute { runCatching { store.save(state) }.onFailure(onSaveFailed) }
     }
 }

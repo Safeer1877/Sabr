@@ -2,6 +2,8 @@ package app.sabr
 
 import android.content.Context
 import app.sabr.content.ReflectionLibrary
+import app.sabr.core.filter.FilterRules
+import app.sabr.core.network.IpRoute
 import app.sabr.core.protection.ProtectionStateMachine
 import app.sabr.core.protection.SignedStateCodec
 import app.sabr.filter.AndroidBlocklistAssets
@@ -21,27 +23,38 @@ import app.sabr.system.ProtectionTileService
 import app.sabr.system.ServiceEvent
 import app.sabr.system.summary
 import app.sabr.vpn.VpnStatusRegistry
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import java.util.concurrent.Executor
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 class AppContainer(private val context: Context) {
 
     val applicationScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val vpnSessionDispatcher: CoroutineDispatcher = singleThread(VPN_SESSION_THREAD).asCoroutineDispatcher()
+    private val diskWriter: Executor = singleThread(DISK_WRITER_THREAD)
     val clock = AndroidMonotonicClock(context.contentResolver)
+    val events = EventLog(context, System::currentTimeMillis, diskWriter)
     val protection = ProtectionRepository(
         store = SharedPreferencesStateStore(context, SignedStateCodec(KeystoreStateSigner())),
         machine = ProtectionStateMachine(clock),
         wallClock = System::currentTimeMillis,
+        writer = diskWriter,
+        onSaveFailed = { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) },
     )
-    val filterRules = FilterRulesLoader(AndroidBlocklistAssets(context.assets))
+    private val filterRulesLoader = FilterRulesLoader(AndroidBlocklistAssets(context.assets))
+    val filterRules: FilterRules by lazy { filterRulesLoader.load() }
+    val resolverRoutes: List<IpRoute> by lazy { filterRulesLoader.resolverRoutes() }
     val vpnStatus = VpnStatusRegistry()
-    val blockCounter = BlockCounter(context, System::currentTimeMillis)
-    val events = EventLog(context, System::currentTimeMillis)
+    val blockCounter = BlockCounter(context, System::currentTimeMillis, diskWriter)
     val notifier = ProtectionNotifier(context)
     val starter = ProtectionStarter(context)
     val bypassApps = BypassAppDetector(context.packageManager)
@@ -63,11 +76,18 @@ class AppContainer(private val context: Context) {
             .launchIn(applicationScope)
     }
 
+    private fun singleThread(name: String): ExecutorService = Executors.newSingleThreadExecutor { Thread(it, name) }
+
     private fun recordCrashes() {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            runCatching { events.record(ServiceEvent.CRASHED, "${thread.name}: ${error.summary()}") }
+            runCatching { events.recordBeforeProcessDies(ServiceEvent.CRASHED, "${thread.name}: ${error.summary()}") }
             previous?.uncaughtException(thread, error)
         }
+    }
+
+    private companion object {
+        const val VPN_SESSION_THREAD = "sabr-vpn-session"
+        const val DISK_WRITER_THREAD = "sabr-disk-writer"
     }
 }

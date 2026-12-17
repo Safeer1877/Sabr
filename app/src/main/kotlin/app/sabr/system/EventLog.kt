@@ -5,6 +5,7 @@ import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.concurrent.Executor
 
 enum class ServiceEvent {
     APP_STARTED,
@@ -19,30 +20,43 @@ enum class ServiceEvent {
     REARMED,
     NETWORK_CHANGED,
     QUERY_FAILED,
+    ROUTES_UNCONFIRMED,
+    STATE_SAVE_FAILED,
     CRASHED,
 }
 
 data class LoggedEvent(val atEpochMillis: Long, val event: ServiceEvent, val detail: String)
 
-class EventLog(context: Context, private val wallClock: () -> Long) {
+class EventLog(context: Context, private val wallClock: () -> Long, private val writer: Executor) {
 
     private val preferences = context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
     private val mutableEvents = MutableStateFlow(read())
     val events: StateFlow<List<LoggedEvent>> = mutableEvents.asStateFlow()
 
-    @Synchronized
     fun record(event: ServiceEvent, detail: String = "") {
-        val entry = LoggedEvent(wallClock(), event, sanitize(detail))
-        val updated = (mutableEvents.value + entry).takeLast(MAX_EVENTS)
-        preferences.edit(
-            commit = true,
-        ) { putString(KEY_EVENTS, updated.joinToString(LINE_SEPARATOR, transform = ::encode)) }
-        mutableEvents.value = updated
+        val updated = append(event, detail)
+        writer.execute { write(updated) }
+    }
+
+    fun recordBeforeProcessDies(event: ServiceEvent, detail: String) {
+        write(append(event, detail))
+    }
+
+    fun markServiceRunning(isRunning: Boolean) {
+        writer.execute { preferences.edit(commit = true) { putBoolean(KEY_SERVICE_RUNNING, isRunning) } }
     }
 
     @Synchronized
-    fun markServiceRunning(isRunning: Boolean) {
-        preferences.edit(commit = true) { putBoolean(KEY_SERVICE_RUNNING, isRunning) }
+    private fun append(event: ServiceEvent, detail: String): List<LoggedEvent> {
+        val updated = (mutableEvents.value + LoggedEvent(wallClock(), event, sanitize(detail))).takeLast(MAX_EVENTS)
+        mutableEvents.value = updated
+        return updated
+    }
+
+    private fun write(events: List<LoggedEvent>) {
+        preferences.edit(
+            commit = true,
+        ) { putString(KEY_EVENTS, events.joinToString(LINE_SEPARATOR, transform = ::encode)) }
     }
 
     fun wasServiceRunning(): Boolean = preferences.getBoolean(KEY_SERVICE_RUNNING, false)

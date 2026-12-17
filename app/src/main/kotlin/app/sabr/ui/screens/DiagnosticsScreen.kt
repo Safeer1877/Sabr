@@ -100,6 +100,8 @@ private fun ServiceEvent.label(): Int = when (this) {
     ServiceEvent.REARMED -> R.string.event_rearmed
     ServiceEvent.NETWORK_CHANGED -> R.string.event_network_changed
     ServiceEvent.QUERY_FAILED -> R.string.event_query_failed
+    ServiceEvent.ROUTES_UNCONFIRMED -> R.string.event_routes_unconfirmed
+    ServiceEvent.STATE_SAVE_FAILED -> R.string.event_state_save_failed
     ServiceEvent.CRASHED -> R.string.event_crashed
 }
 

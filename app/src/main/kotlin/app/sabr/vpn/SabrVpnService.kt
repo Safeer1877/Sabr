@@ -15,6 +15,8 @@ import app.sabr.appContainer
 import app.sabr.core.filter.DnsQueryDecider
 import app.sabr.core.filter.DnsResponder
 import app.sabr.core.filter.FilterRules
+import app.sabr.core.network.Upstream
+import app.sabr.core.network.UpstreamChoice
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.protection.Streak
 import app.sabr.system.ProtectionNotifier
@@ -38,23 +40,26 @@ import java.util.concurrent.atomic.AtomicReference
 class SabrVpnService : VpnService() {
 
     private val container by lazy { appContainer }
-    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val sessionScope by lazy { CoroutineScope(SupervisorJob() + container.vpnSessionDispatcher) }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val workers = CoroutineScope(
-        SupervisorJob() +
-            Dispatchers.IO.limitedParallelism(MAX_CONCURRENT_QUERIES) +
-            CoroutineExceptionHandler { _, error -> container.events.record(ServiceEvent.QUERY_FAILED, error.summary()) },
-    )
+    private val workers by lazy {
+        CoroutineScope(
+            SupervisorJob() +
+                Dispatchers.IO.limitedParallelism(MAX_CONCURRENT_QUERIES) +
+                CoroutineExceptionHandler { _, error -> container.events.record(ServiceEvent.QUERY_FAILED, error.summary()) },
+        )
+    }
     private val settings = AtomicReference<ProtectionSettings>()
-    private val rules = AtomicReference<FilterRules>(FilterRules.Unavailable)
     private val lastTransport = AtomicReference<String>()
+
     private var session: TunnelSession? = null
     private var generation = 0
-    private var dayRefresh: Job? = null
     private var recovery: Job? = null
     private var recentFailures = 0
     private var startedAtElapsed = 0L
+    private var dayRefresh: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -62,7 +67,7 @@ class SabrVpnService : VpnService() {
         settings.set(container.protection.currentProtection().settings)
         container.protection.state
             .onEach { onProtectionChanged() }
-            .launchIn(serviceScope)
+            .launchIn(mainScope)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -71,19 +76,21 @@ class SabrVpnService : VpnService() {
             shutDown()
             return START_NOT_STICKY
         }
-        ensureTunnel()
-        refreshStatus()
+        sessionScope.launch {
+            ensureTunnel()
+            refreshStatus()
+        }
         return START_STICKY
     }
 
     override fun onRevoke() {
         container.events.record(ServiceEvent.REVOKED_IN_SETTINGS)
-        closeSession()
-        if (!container.protection.shouldProtect()) {
-            shutDown()
-            return
-        }
-        serviceScope.launch {
+        sessionScope.launch {
+            closeSession()
+            if (!container.protection.shouldProtect()) {
+                shutDown()
+                return@launch
+            }
             delay(REARM_DELAY_MILLIS)
             if (prepare(this@SabrVpnService) == null) {
                 container.events.record(ServiceEvent.REARMED)
@@ -98,9 +105,10 @@ class SabrVpnService : VpnService() {
     }
 
     override fun onDestroy() {
-        recovery?.cancel()
-        closeSession()
-        serviceScope.cancel()
+        dayRefresh?.cancel()
+        mainScope.cancel()
+        sessionScope.cancel()
+        container.applicationScope.launch(container.vpnSessionDispatcher) { closeSession() }
         workers.cancel()
         super.onDestroy()
     }
@@ -108,10 +116,12 @@ class SabrVpnService : VpnService() {
     private fun onProtectionChanged() {
         val current = container.protection.currentProtection().settings
         settings.set(current)
-        when {
-            session == null -> Unit
-            !current.isOn -> shutDown()
-            else -> showForegroundNotification()
+        sessionScope.launch {
+            when {
+                session == null -> Unit
+                !current.isOn -> shutDown()
+                else -> mainScope.launch { showForegroundNotification() }
+            }
         }
     }
 
@@ -122,35 +132,57 @@ class SabrVpnService : VpnService() {
             shutDown()
             return
         }
-        val loadedRules = container.filterRules.load()
-        rules.set(loadedRules)
-        val monitor =
-            UnderlyingNetworkMonitor(requireNotNull(getSystemService<ConnectivityManager>()), ::onNetworkChanged)
+        val rules = container.filterRules
+        val connectivity = requireNotNull(getSystemService<ConnectivityManager>())
+        val monitor = UnderlyingNetworkMonitor(connectivity, ::onNetworkChanged)
+        val routeWatcher = VpnRouteWatcher(connectivity) { onRoutesActive(rules) }
+        routeWatcher.start()
         val descriptor = runCatching { buildInterface().establish() }
             .onFailure { container.events.record(ServiceEvent.ESTABLISH_FAILED, it.summary()) }
             .getOrNull()
         if (descriptor == null) {
+            routeWatcher.stop()
             scheduleRecovery()
             return
         }
         monitor.start()
         generation += 1
-        session = TunnelSession(descriptor, createTunnel(descriptor, monitor, generation), monitor).also(TunnelSession::start)
+        session = TunnelSession(descriptor, createTunnel(descriptor, monitor, rules, generation), monitor, routeWatcher)
+            .also(TunnelSession::start)
         startedAtElapsed = SystemClock.elapsedRealtime()
         container.events.markServiceRunning(true)
         container.events.record(
             ServiceEvent.PROTECTION_STARTED,
-            if (loadedRules is FilterRules.Ready) "" else "filter unavailable",
+            if (rules is FilterRules.Ready) "" else "filter unavailable",
         )
-        container.vpnStatus.update { it.copy(isRunning = true, isFilterReady = loadedRules is FilterRules.Ready) }
-        scheduleDayRefresh()
+        confirmRoutesEventually(rules, generation)
+        mainScope.launch { scheduleDayRefresh() }
     }
 
-    private fun createTunnel(descriptor: ParcelFileDescriptor, monitor: UnderlyingNetworkMonitor, tunnelGeneration: Int): DnsTunnel {
-        val decider = DnsQueryDecider(rules::get) { settings.get().enabledCategories }
+    private fun onRoutesActive(rules: FilterRules) {
+        container.vpnStatus.update { it.copy(isRunning = true, isFilterReady = rules is FilterRules.Ready) }
+    }
+
+    private fun confirmRoutesEventually(rules: FilterRules, sessionGeneration: Int) {
+        sessionScope.launch {
+            delay(ROUTE_CONFIRMATION_TIMEOUT_MILLIS)
+            if (sessionGeneration == generation && session != null && !container.vpnStatus.status.value.isRunning) {
+                container.events.record(ServiceEvent.ROUTES_UNCONFIRMED)
+                onRoutesActive(rules)
+            }
+        }
+    }
+
+    private fun createTunnel(
+        descriptor: ParcelFileDescriptor,
+        monitor: UnderlyingNetworkMonitor,
+        rules: FilterRules,
+        tunnelGeneration: Int,
+    ): DnsTunnel {
+        val decider = DnsQueryDecider({ rules }) { settings.get().enabledCategories }
         val upstream = UpstreamDnsResolver(servers = { upstreamServers(monitor) }, protect = ::protect)
         return DnsTunnel(descriptor, DnsResponder(decider, upstream, container.blockCounter), workers) { failure ->
-            serviceScope.launch { if (tunnelGeneration == generation) recoverFrom(failure) }
+            sessionScope.launch { if (tunnelGeneration == generation) recoverFrom(failure) }
         }
     }
 
@@ -166,7 +198,7 @@ class SabrVpnService : VpnService() {
         val wait = (RECOVERY_BASE_DELAY_MILLIS shl (recentFailures - 1).coerceAtMost(MAX_BACKOFF_STEPS))
             .coerceAtMost(MAX_RECOVERY_DELAY_MILLIS)
         recovery?.cancel()
-        recovery = serviceScope.launch {
+        recovery = sessionScope.launch {
             delay(wait)
             if (!container.protection.shouldProtect()) return@launch
             ensureTunnel()
@@ -185,9 +217,12 @@ class SabrVpnService : VpnService() {
 
     private fun upstreamServers(monitor: UnderlyingNetworkMonitor): UpstreamServers {
         val snapshot = monitor.preferred()
-        val networkServers = snapshot?.linkProperties?.dnsServers.orEmpty()
-        val useFamily = settings.get().useFamilyResolver || networkServers.isEmpty()
-        return UpstreamServers(snapshot?.network, if (useFamily) FamilyResolvers.addresses else networkServers)
+        val upstream = UpstreamChoice.choose(settings.get().useFamilyResolver, snapshot?.conditions())
+        val addresses = when (upstream) {
+            Upstream.FAMILY -> FamilyResolvers.addresses
+            Upstream.NETWORK -> snapshot?.linkProperties?.dnsServers.orEmpty()
+        }
+        return UpstreamServers(snapshot?.network, addresses)
     }
 
     private fun buildInterface(): Builder = Builder()
@@ -199,7 +234,7 @@ class SabrVpnService : VpnService() {
         .addRoute(TunnelAddresses.RESOLVER_IPV4, TunnelAddresses.IPV4_HOST_PREFIX)
         .setConfigureIntent(openAppIntent())
         .apply {
-            container.filterRules.resolverRoutes().forEach { route -> addRoute(route.address, route.prefixLength) }
+            container.resolverRoutes.forEach { route -> addRoute(route.address, route.prefixLength) }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) setMetered(false)
         }
 
@@ -222,7 +257,7 @@ class SabrVpnService : VpnService() {
 
     private fun scheduleDayRefresh() {
         dayRefresh?.cancel()
-        dayRefresh = serviceScope.launch {
+        dayRefresh = mainScope.launch {
             while (isActive) {
                 val since = settings.get().protectedSinceEpochMillis
                 val elapsed = (System.currentTimeMillis() - since).coerceAtLeast(0)
@@ -254,7 +289,6 @@ class SabrVpnService : VpnService() {
     )
 
     private fun closeSession() {
-        dayRefresh?.cancel()
         session?.close()
         session = null
         container.vpnStatus.stopped()
@@ -262,23 +296,30 @@ class SabrVpnService : VpnService() {
 
     private fun shutDown() {
         recovery?.cancel()
-        closeSession()
-        container.events.markServiceRunning(false)
-        container.events.record(ServiceEvent.PROTECTION_STOPPED)
-        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        stopSelf()
+        sessionScope.launch {
+            closeSession()
+            container.events.markServiceRunning(false)
+            container.events.record(ServiceEvent.PROTECTION_STOPPED)
+            mainScope.launch {
+                dayRefresh?.cancel()
+                ServiceCompat.stopForeground(this@SabrVpnService, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
+        }
     }
 
     private class TunnelSession(
         private val descriptor: ParcelFileDescriptor,
         private val tunnel: DnsTunnel,
         val monitor: UnderlyingNetworkMonitor,
+        private val routeWatcher: VpnRouteWatcher,
     ) {
         private val thread = Thread(tunnel::run, THREAD_NAME)
 
         fun start() = thread.start()
 
         fun close() {
+            routeWatcher.stop()
             monitor.stop()
             tunnel.stop()
             thread.join(JOIN_TIMEOUT_MILLIS)
@@ -301,6 +342,7 @@ class SabrVpnService : VpnService() {
         private const val MAX_RECOVERY_DELAY_MILLIS = 30_000L
         private const val MAX_BACKOFF_STEPS = 5
         private const val MILLIS_PER_SECOND = 1_000L
+        private const val ROUTE_CONFIRMATION_TIMEOUT_MILLIS = 10_000L
     }
 }
 

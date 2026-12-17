@@ -9,25 +9,32 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.time.Instant
 import java.time.ZoneId
+import java.util.concurrent.Executor
 
-class BlockCounter(context: Context, private val wallClock: () -> Long) : BlockListener {
+class BlockCounter(context: Context, private val wallClock: () -> Long, private val writer: Executor) : BlockListener {
 
     private val preferences = context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
     private val mutableToday = MutableStateFlow(readToday())
     val blockedToday: StateFlow<Int> = mutableToday.asStateFlow()
+    private var countedDay = preferences.getLong(KEY_DAY, NO_DAY)
 
     @Synchronized
     override fun onBlocked(reason: BlockReason) {
-        val count = readToday() + 1
-        preferences.edit {
-            putLong(KEY_DAY, today())
-            putInt(KEY_COUNT, count)
-        }
+        val day = today()
+        val count = if (countedDay == day) mutableToday.value + 1 else 1
+        countedDay = day
         mutableToday.value = count
+        writer.execute {
+            preferences.edit(commit = true) {
+                putLong(KEY_DAY, day)
+                putInt(KEY_COUNT, count)
+            }
+        }
     }
 
+    @Synchronized
     fun refresh() {
-        mutableToday.value = readToday()
+        if (countedDay != today()) mutableToday.value = 0
     }
 
     private fun readToday(): Int {

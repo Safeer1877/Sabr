@@ -37,8 +37,23 @@ class DnsMessageTest {
         assertEquals(DnsResponseCode.NAME_ERROR, flags and 0xF)
         assertTrue(flags and 0x8000 != 0)
         assertTrue(flags and 0x0100 != 0)
-        assertArrayEquals(query.copyOfRange(12, query.size), answer.copyOfRange(12, answer.size))
+        assertArrayEquals(query.copyOfRange(12, query.size), answer.copyOfRange(12, query.size))
         assertTrue(DnsMessageReader.isResponseTo(answer, parsed))
+    }
+
+    @Test
+    fun `blocked and empty answers carry a 60 second negative caching SOA`() {
+        val parsed = DnsMessageReader.readQuery(query)!!
+        listOf(DnsMessageWriter.nameError(parsed), DnsMessageWriter.emptyAnswer(parsed)).forEach { answer ->
+            assertEquals(1, DnsWire.readUnsignedShort(answer, 8))
+            val authority = query.size
+            assertEquals(0xC00C, DnsWire.readUnsignedShort(answer, authority))
+            assertEquals(DnsRecordType.SOA, DnsWire.readUnsignedShort(answer, authority + 2))
+            assertEquals(60L, DnsWire.readUnsignedInt(answer, authority + 6))
+            assertEquals(60L, DnsWire.readUnsignedInt(answer, answer.size - 4))
+            assertEquals(answer.size - authority - 12, DnsWire.readUnsignedShort(answer, authority + 10))
+        }
+        assertEquals(0, DnsWire.readUnsignedShort(DnsMessageWriter.serverFailure(parsed), 8))
     }
 
     @Test

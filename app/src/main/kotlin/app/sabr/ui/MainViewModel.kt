@@ -11,12 +11,19 @@ import app.sabr.core.protection.StoredState
 import app.sabr.core.protection.Streak
 import app.sabr.system.DeviceHealth
 import app.sabr.system.OemBackgroundGuide
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
 enum class Destination { HOME, COOLDOWN, CALM, HARDENED, DIAGNOSTICS }
@@ -43,7 +50,8 @@ data class SabrUiState(
 
 private data class LocalUiState(
     val destination: Destination = Destination.HOME,
-    val bypassApps: List<String> = emptyList(),
+    val health: DeviceHealth = DeviceHealth(),
+    val resumedAt: Long = 0L,
     val showAlwaysOnReminder: Boolean = false,
     val reminderMentionsLockdown: Boolean = false,
     val activationRequested: Boolean = false,
@@ -56,11 +64,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val reflections = container.reflections
     val events = container.events.events
     private val local = MutableStateFlow(LocalUiState(isDeviceOwner = container.hardenedMode.isDeviceOwner))
-    private val ticker = flow {
-        while (true) {
-            emit(System.currentTimeMillis())
-            delay(TICK_MILLIS)
-        }
+    private var installedBypassApps: List<String> = emptyList()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val ticker = container.protection.state
+        .map { container.protection.currentProtection().pendingChange != null }
+        .distinctUntilChanged()
+        .flatMapLatest { isCountingDown -> if (isCountingDown) everySecond() else flowOf(Unit) }
+
+    init {
+        container.vpnStatus.status
+            .onEach { refreshHealth() }
+            .launchIn(viewModelScope)
     }
 
     val uiState: StateFlow<SabrUiState> = combine(
@@ -69,7 +84,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         container.blockCounter.blockedToday,
         local,
         ticker,
-    ) { stored, vpn, blocked, localState, now ->
+    ) { stored, vpn, blocked, localState, _ ->
+        val now = System.currentTimeMillis()
         val protection = container.protection.currentProtection()
         val cooldown = cooldownUi(protection.settings, protection.pendingChange?.target)
         SabrUiState(
@@ -80,7 +96,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             blockedToday = blocked,
             isFilterReady = vpn.isFilterReady,
             isProtectionRunning = vpn.isRunning,
-            health = container.health.inspect(vpn, localState.bypassApps),
+            health = localState.health,
             oemGuide = OemBackgroundGuide.forThisDevice(),
             isDeviceOwner = localState.isDeviceOwner,
             destination = visibleDestination(localState.destination, cooldown),
@@ -91,11 +107,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), initialState())
 
+    private fun everySecond() = flow {
+        while (true) {
+            emit(Unit)
+            delay(TICK_MILLIS)
+        }
+    }
+
+    private fun refreshHealth() {
+        local.value = local.value.copy(health = container.health.inspect(container.vpnStatus.status.value, installedBypassApps))
+    }
+
     fun onResumed() {
+        installedBypassApps = container.health.installedBypassApps()
+        refreshHealth()
         container.blockCounter.refresh()
         if (container.protection.shouldProtect() && container.starter.hasVpnConsent()) container.starter.refreshStatus()
         local.value = local.value.copy(
-            bypassApps = container.health.installedBypassApps(),
+            resumedAt = System.currentTimeMillis(),
             isDeviceOwner = container.hardenedMode.isDeviceOwner,
             destination = if (container.protection.progress() != null) Destination.COOLDOWN else local.value.destination,
         )

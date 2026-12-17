@@ -3,6 +3,7 @@ package app.sabr.core.dns
 object DnsRecordType {
     const val A = 1
     const val CNAME = 5
+    const val SOA = 6
     const val AAAA = 28
     const val SVCB = 64
     const val HTTPS = 65

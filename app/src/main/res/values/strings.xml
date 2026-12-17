@@ -175,5 +175,7 @@
     <string name="event_rearmed">Turned itself back on</string>
     <string name="event_network_changed">Network changed</string>
     <string name="event_query_failed">A lookup failed</string>
+    <string name="event_routes_unconfirmed">Android did not confirm the filter\'s routes in time</string>
+    <string name="event_state_save_failed">Could not save settings</string>
     <string name="event_crashed">App stopped unexpectedly</string>
 </resources>

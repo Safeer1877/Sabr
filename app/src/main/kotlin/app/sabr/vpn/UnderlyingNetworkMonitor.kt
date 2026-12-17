@@ -5,6 +5,9 @@ import android.net.LinkProperties
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.os.Build
+import app.sabr.core.network.NetworkConditions
+import java.net.Inet4Address
 import java.util.concurrent.ConcurrentHashMap
 
 data class NetworkSnapshot(
@@ -74,4 +77,20 @@ fun NetworkSnapshot?.transportName(): String {
         capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "ethernet"
         else -> "other"
     }
+}
+
+fun NetworkSnapshot.conditions(): NetworkConditions {
+    val properties = linkProperties
+    val caps = capabilities
+    return NetworkConditions(
+        hasNetworkDns = properties?.dnsServers?.isNotEmpty() == true,
+        isValidated = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true,
+        isCaptivePortal = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL) == true,
+        isIpv6Only = properties?.isIpv6Only() == true,
+    )
+}
+
+private fun LinkProperties.isIpv6Only(): Boolean {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && nat64Prefix != null) return true
+    return linkAddresses.isNotEmpty() && linkAddresses.none { it.address is Inet4Address }
 }
