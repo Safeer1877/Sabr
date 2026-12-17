@@ -19,15 +19,15 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
     private val appearance by lazy { AppearanceStore(this) }
-    private var themeMode by mutableStateOf(ThemeMode.SYSTEM)
+    private var currentThemeMode by mutableStateOf(ThemeMode.SYSTEM)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) handleShortcut(intent)
-        themeMode = appearance.load()
+        currentThemeMode = appearance.load()
         setContent {
-            val dark = themeMode.isDark(isSystemInDarkTheme())
+            val dark = currentThemeMode.isDark(isSystemInDarkTheme())
             DisposableEffect(dark) {
                 val bars = if (dark) {
                     SystemBarStyle.dark(Color.TRANSPARENT)
@@ -37,15 +37,15 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
                 onDispose { }
             }
-            SabrTheme(themeMode) {
-                SabrApp(viewModel, themeMode = themeMode, onThemeMode = ::setThemeMode)
+            SabrTheme(currentThemeMode) {
+                SabrApp(viewModel, themeMode = currentThemeMode, onThemeMode = ::setThemeMode)
             }
         }
     }
 
     /** Switches between light, dark and the phone's own setting, and remembers the choice. */
     fun setThemeMode(mode: ThemeMode) {
-        themeMode = mode
+        currentThemeMode = mode
         appearance.save(mode)
     }
 
