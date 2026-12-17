@@ -5,6 +5,10 @@ status=0
 adb logcat -c || true
 ./gradlew --stacktrace :app:connectedDebugAndroidTest 2>&1 | tee build-logs/connected.txt || status=1
 adb logcat -d > build-logs/logcat-tests.txt 2>&1 || true
+# On-device benchmarks (release, non-debuggable). Results land in build-logs/benchmark.txt and as JSON in
+# benchmark/build/outputs/connected_android_test_additional_output.
+./gradlew --stacktrace :benchmark:connectedReleaseAndroidTest 2>&1 | tee build-logs/benchmark.txt || status=1
+adb logcat -d -s Benchmark:I > build-logs/benchmark-logcat.txt 2>&1 || true
 bash scripts/reboot-test.sh 2>&1 | tee build-logs/reboot.txt || status=1
 adb logcat -d > build-logs/logcat-reboot.txt 2>&1 || true
 bash scripts/always-on-test.sh 2>&1 | tee build-logs/always-on.txt || status=1

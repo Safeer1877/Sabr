@@ -183,7 +183,11 @@ class SabrVpnService : VpnService() {
         filterReady: Job,
         tunnelGeneration: Int,
     ): DnsTunnel {
-        val decider = DnsQueryDecider(container.filterRules::get) { settings.get().enabledCategories }
+        val decider = DnsQueryDecider(
+            rules = container.filterRules::get,
+            enabledCategories = { settings.get().enabledCategories },
+            allowedHosts = { settings.get().allowedHosts },
+        )
         val upstream = UpstreamDnsResolver(servers = { upstreamServers(monitor) }, protect = ::protect)
         val responder = DnsResponder(decider, upstream, container.blockCounter)
         val gate = QueryGate(elapsedMillis = SystemClock::elapsedRealtime)

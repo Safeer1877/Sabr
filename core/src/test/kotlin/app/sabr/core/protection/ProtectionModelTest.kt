@@ -131,6 +131,7 @@ class ProtectionModelTest {
         blockSocialApps = random.nextBoolean(),
         useFamilyResolver = random.nextBoolean(),
         hardenedMode = random.nextBoolean(),
+        allowedHosts = HOST_POOL.filter { random.nextInt(HOST_ODDS) == 0 }.toSet(),
     )
 
     private fun randomState(random: Random) = ProtectionState(
@@ -158,6 +159,8 @@ class ProtectionModelTest {
         const val KEY_BYTES = 32
         const val STORED_STATES = 200
         const val STORED_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.|="
+        const val HOST_ODDS = 3
+        val HOST_POOL = listOf("web.archive.org", "example.com", "news.example.org")
         val COOLDOWN_CHOICES = listOf(-5, 0, 1, 6, 7, 15, 30, 60, 61, Int.MAX_VALUE / 120_000)
     }
 }

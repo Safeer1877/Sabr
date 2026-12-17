@@ -5,6 +5,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.sabr.appContainer
 import app.sabr.core.cooldown.CooldownProgress
+import app.sabr.core.filter.Allowlist
+import app.sabr.core.filter.FilterRules
 import app.sabr.core.protection.ChangeOutcome
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.protection.StoredState
@@ -26,7 +28,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
-enum class Destination { HOME, COOLDOWN, CALM, HARDENED, DIAGNOSTICS }
+enum class Destination { HOME, COOLDOWN, CALM, HARDENED, DIAGNOSTICS, ALLOWLIST }
 
 data class CooldownUi(val remainingMillis: Long, val completedFraction: Float, val isComplete: Boolean, val turnsOff: Boolean)
 
@@ -145,6 +147,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun restartProtection() {
         container.starter.restart()
+    }
+
+    /**
+     * Asks to unlock one site. Refused entries are reported back to the screen; an accepted one
+     * goes through the same countdown as every other weakening.
+     */
+    fun requestAllowSite(input: String): Allowlist.Check {
+        if (!container.filterRules.isReady) return Allowlist.Check.FilterNotReady
+        val rules = container.filterRules.get() as? FilterRules.Ready ?: return Allowlist.Check.FilterNotReady
+        val settings = container.protection.currentProtection().settings
+        val check = Allowlist.check(input, settings.allowedHosts, rules)
+        if (check is Allowlist.Check.Allowed) {
+            requestChange(settings.copy(allowedHosts = settings.allowedHosts + check.host))
+        }
+        return check
+    }
+
+    fun removeAllowedSite(host: String) {
+        val settings = container.protection.currentProtection().settings
+        requestChange(settings.copy(allowedHosts = settings.allowedHosts - host))
     }
 
     fun requestTurnOff() = requestChange(container.protection.currentProtection().settings.copy(isOn = false))

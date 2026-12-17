@@ -17,6 +17,6 @@ java -jar "$TOOLS_DIR/detekt-cli.jar" \
   --config "$ROOT/config/detekt/detekt.yml" \
   --build-upon-default-config \
   --plugins "$TOOLS_DIR/detekt-formatting.jar" \
-  --input "${DETEKT_INPUT:-$ROOT/core/src,$ROOT/blocklist-compiler/src,$ROOT/app/src}" \
+  --input "${DETEKT_INPUT:-$ROOT/core/src,$ROOT/blocklist-compiler/src,$ROOT/app/src,$ROOT/benchmark/src}" \
   --report "txt:$ROOT/build/reports/detekt.txt" \
   "$@"

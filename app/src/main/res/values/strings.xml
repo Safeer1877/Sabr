@@ -94,6 +94,27 @@
     <string name="strength_hardened">Lock Sabr (advanced)</string>
     <string name="strength_hardened_on">On. Sabr cannot be uninstalled or bypassed without the countdown.</string>
     <string name="strength_hardened_off">Stops Sabr from being uninstalled. Needs a computer to set up.</string>
+    <string name="strength_allowlist">Sites you unlocked</string>
+    <string name="strength_allowlist_detail">Unlock one site that Sabr blocks by mistake. Waits through the countdown.</string>
+    <plurals name="strength_allowlist_count">
+        <item quantity="one">%d site unlocked. Unlocking another waits through the countdown.</item>
+        <item quantity="other">%d sites unlocked. Unlocking another waits through the countdown.</item>
+    </plurals>
+    <string name="allowlist_title">Sites you unlocked</string>
+    <string name="allowlist_intro">If Sabr blocks a site you need, type its address here. Unlocking waits through the countdown, like every change that makes Sabr weaker. Removing a site happens at once.</string>
+    <string name="allowlist_field">Website address, for example web.archive.org</string>
+    <string name="allowlist_add">Unlock this site</string>
+    <string name="allowlist_current">Unlocked</string>
+    <string name="allowlist_empty">Nothing is unlocked.</string>
+    <string name="allowlist_entry_detail">This exact site, and its www version</string>
+    <string name="allowlist_remove">Remove</string>
+    <string name="allowlist_limits">Each entry unlocks one site only, not the sites under it. Search engines always stay on SafeSearch, and tools that get around Sabr, such as VPNs and proxies, cannot be unlocked. Sabr never keeps a list of the sites you tried to visit.</string>
+    <string name="allowlist_refused_invalid">That doesn\'t look like a website address. Try something like example.com.</string>
+    <string name="allowlist_refused_duplicate">This site is already unlocked.</string>
+    <string name="allowlist_refused_full">You can unlock up to 25 sites. Remove one first.</string>
+    <string name="allowlist_refused_safesearch">Search engines and YouTube always stay on SafeSearch, so they can\'t be unlocked.</string>
+    <string name="allowlist_refused_bypass">This site can be used to get around Sabr, so it can\'t be unlocked.</string>
+    <string name="allowlist_refused_not_ready">Sabr\'s blocklist isn\'t loaded yet. Try again in a moment.</string>
     <string name="strength_weakening_note">Changes that make Sabr stronger happen at once. Changes that weaken it go through the countdown.</string>
 
     <string name="device_guide">%s phones: one more battery setting</string>

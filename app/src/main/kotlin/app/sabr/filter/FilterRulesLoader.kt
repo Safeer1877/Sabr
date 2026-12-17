@@ -3,6 +3,7 @@ package app.sabr.filter
 import android.content.res.AssetManager
 import app.sabr.core.blocklist.GolombCodedSet
 import app.sabr.core.blocklist.GolombDomainMatcher
+import app.sabr.core.filter.Allowlist
 import app.sabr.core.filter.BlockCategory
 import app.sabr.core.filter.FilterRules
 import app.sabr.core.filter.SafeSearchRules
@@ -36,6 +37,8 @@ class FilterRulesLoader(private val assets: BlocklistAssets) {
                 GolombDomainMatcher(GolombCodedSet.read(assets.map(setPath(category))))
             },
             safeSearch = SafeSearchRules.parse(assets.text(SAFE_SEARCH_PATH)),
+            unlockableBypassHosts = runCatching { Allowlist.parseUnlockable(assets.text(UNLOCKABLE_PATH)) }
+                .getOrDefault(emptySet()),
         )
     }.getOrElse { FilterRules.Unavailable }
 
@@ -51,5 +54,6 @@ class FilterRulesLoader(private val assets: BlocklistAssets) {
         const val FOLDER = "blocklists"
         const val SAFE_SEARCH_PATH = "$FOLDER/safesearch.txt"
         const val RESOLVER_ROUTES_PATH = "$FOLDER/resolver-routes.txt"
+        const val UNLOCKABLE_PATH = "$FOLDER/unlockable.txt"
     }
 }

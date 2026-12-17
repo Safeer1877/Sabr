@@ -41,7 +41,7 @@ class BlocklistCompilerTest {
     ): Pair<BlocklistCompiler, File> {
         val root = temporary.newFolder()
         val curated = File(root, "curated").apply { mkdirs() }
-        listOf("safesearch.txt", "resolver-routes.txt").forEach { File(curated, it).writeText("") }
+        listOf("safesearch.txt", "resolver-routes.txt", "unlockable.txt").forEach { File(curated, it).writeText("") }
         File(curated, "social.txt").writeText("social.example\n")
         decisions?.let { File(curated, PublicSuffixGuard.DECISIONS_FILE).writeText(it) }
         mustNeverBlock?.let { File(curated, BlocklistCompiler.NEVER_BLOCK_FILE).writeText(it) }

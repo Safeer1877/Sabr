@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AlwaysOnReminderDialog
 import app.sabr.ui.screens.CalmScreen
 import app.sabr.ui.screens.CooldownScreen
@@ -88,6 +89,12 @@ private fun CurrentScreen(
         )
         state.destination == Destination.DIAGNOSTICS -> DiagnosticsScreen(
             events = viewModel.events,
+            onBack = { viewModel.navigate(Destination.HOME) },
+        )
+        state.destination == Destination.ALLOWLIST -> AllowlistScreen(
+            allowedHosts = state.settings.allowedHosts,
+            onAllow = viewModel::requestAllowSite,
+            onRemove = viewModel::removeAllowedSite,
             onBack = { viewModel.navigate(Destination.HOME) },
         )
         state.destination == Destination.HARDENED -> HardenedScreen(

@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "sabr"
 
-include(":core", ":blocklist-compiler", ":app")
+include(":core", ":blocklist-compiler", ":app", ":benchmark")

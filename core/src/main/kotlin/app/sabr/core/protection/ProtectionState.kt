@@ -2,6 +2,7 @@ package app.sabr.core.protection
 
 import app.sabr.core.cooldown.Cooldown
 import app.sabr.core.cooldown.CooldownSession
+import app.sabr.core.dns.DomainName
 import app.sabr.core.filter.BlockCategory
 
 data class ProtectionSettings(
@@ -11,6 +12,8 @@ data class ProtectionSettings(
     val blockSocialApps: Boolean,
     val useFamilyResolver: Boolean,
     val hardenedMode: Boolean,
+    /** Sites the user unlocked through the countdown; see [app.sabr.core.filter.Allowlist]. */
+    val allowedHosts: Set<String> = emptySet(),
 ) {
     val enabledCategories: Set<BlockCategory>
         get() = buildSet {
@@ -59,8 +62,11 @@ object ProtectionPolicy {
             (from.blockSocialApps && !to.blockSocialApps) ||
             (from.useFamilyResolver && !to.useFamilyResolver) ||
             (from.hardenedMode && !to.hardenedMode) ||
-            to.cooldownMinutes < from.cooldownMinutes
+            to.cooldownMinutes < from.cooldownMinutes ||
+            !from.allowedHosts.containsAll(to.allowedHosts)
 
-    fun sanitize(settings: ProtectionSettings): ProtectionSettings =
-        settings.copy(cooldownMinutes = settings.cooldownMinutes.coerceAtLeast(Cooldown.MINIMUM_MINUTES))
+    fun sanitize(settings: ProtectionSettings): ProtectionSettings = settings.copy(
+        cooldownMinutes = settings.cooldownMinutes.coerceAtLeast(Cooldown.MINIMUM_MINUTES),
+        allowedHosts = settings.allowedHosts.filterTo(HashSet()) { DomainName.parse(it)?.value == it },
+    )
 }

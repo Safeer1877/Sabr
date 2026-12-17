@@ -1,0 +1,10 @@
+# Bypass-list hosts that a person may unlock for themselves, through the countdown, in the
+# personal allowlist. Everything else on the bypass list can never be unlocked, because it is a
+# tunnel around Sabr.
+#
+# Only add a host here when it has real value on its own and the owner has agreed. Each one is
+# exact: subdomains are not included.
+
+# The Internet Archive's Wayback Machine: a real library, but it can also show old copies of
+# blocked sites, so it stays blocked until a person chooses to unlock it.
+web.archive.org
