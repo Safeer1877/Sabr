@@ -1,5 +1,15 @@
 # Progress log
 
+## v0.1.3: threading and DNS reliability (commit eeaecb7)
+Run: https://github.com/Safeer1877/Sabr/actions/runs/50004599037
+- One session thread owns the tunnel; disk writes use commit() on one background writer; health checks are event-driven; the 1 s ticker only runs during a countdown.
+- The tunnel is established first and the packet loop holds queries until the blocklist is loaded. The first attempt (load before establish) widened the boot window and the reboot test caught a blocked domain resolving; fixed in eeaecb7.
+- 'Running' now requires Android to report Sabr's VPN network (VpnRouteWatcher), with a logged 10 s fallback.
+- NXDOMAIN and NODATA carry an RFC 2308 SOA (TTL and MINIMUM 60 s).
+- Extra filtering falls back to the network resolver on captive, unvalidated and IPv6-only/NAT64 networks (`UpstreamChoice`, unit-tested).
+- Private DNS Strict (dns.google) measured in CI: Android applies it to the VPN network as well and marks it PrivateDnsBroken. Nothing resolves, including blocked domains. Safe, but websites break, so the warning card is correct guidance.
+- Watch: the on-device lookup measurement varied from 73 to 202 µs per query in the debug build on CI, against a 250 µs threshold. Measure the release build before tightening or relying on it.
+
 ## v0.1.2: lockdown outage fixed and proven (commit 4e0ce45)
 - Root cause of the Galaxy S23 Ultra outage: "Block connections without VPN" (lockdown) refuses all traffic not routed into the VPN. Sabr routes only DNS, so every website connection failed with EACCES while DNS kept working.
 - Fix: setup recommends Always-on only; lockdown is detected (API 29+) and flagged; hardened mode no longer sets lockdown.
