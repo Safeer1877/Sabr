@@ -3,7 +3,8 @@ set -euo pipefail
 JOB="$1"
 OUT="$(mktemp -d)"
 for path in build-logs build/reports core/build/reports core/build/test-results blocklist-compiler/build/reports \
-  app/build/reports app/build/outputs/androidTest-results app/build/outputs/connected_android_test_additional_output; do
+  app/build/reports app/build/outputs/androidTest-results app/build/outputs/connected_android_test_additional_output \
+  benchmark/build/outputs/connected_android_test_additional_output benchmark/build/outputs/androidTest-results; do
   if [ -d "$path" ]; then
     mkdir -p "$OUT/$path"
     cp -r "$path/." "$OUT/$path/"
