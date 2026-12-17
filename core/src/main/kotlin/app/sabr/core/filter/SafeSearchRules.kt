@@ -8,6 +8,8 @@ class SafeSearchRules private constructor(private val targets: Map<String, Domai
 
     fun safeTargetFor(domain: DomainName): DomainName? = targets[domain.value]
 
+    fun targets(): Set<String> = targets.values.mapTo(HashSet()) { it.value }
+
     companion object {
         private const val TARGET_SEPARATOR = ':'
 

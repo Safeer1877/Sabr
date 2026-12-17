@@ -21,12 +21,15 @@ sealed interface FilterRules {
     class Ready(
         val matchers: Map<BlockCategory, DomainMatcher>,
         val safeSearch: SafeSearchRules,
+        /** Bypass-list hosts the user may unlock through the countdown (for example web.archive.org). */
+        val unlockableBypassHosts: Set<String> = emptySet(),
     ) : FilterRules
 }
 
 class DnsQueryDecider(
     private val rules: () -> FilterRules,
     private val enabledCategories: () -> Set<BlockCategory>,
+    private val allowedHosts: () -> Set<String> = { emptySet() },
 ) {
 
     fun decide(name: String, type: Int): DnsDecision {
@@ -51,8 +54,9 @@ class DnsQueryDecider(
 
     private fun blockedCategory(rules: FilterRules.Ready, domain: DomainName): BlockCategory? {
         val active = enabledCategories() + ALWAYS_ENFORCED
+        val unlocked = Allowlist.unlockedCategories(domain, allowedHosts(), rules)
         return BlockCategory.entries.firstOrNull { category ->
-            category in active && rules.matchers[category]?.matches(domain) ?: true
+            category in active && category !in unlocked && rules.matchers[category]?.matches(domain) ?: true
         }
     }
 

@@ -104,7 +104,7 @@ class BlocklistCompiler(
         const val NEVER_BLOCK_FILE = "must-never-block.txt"
         private const val LIST_EXTENSION = ".txt"
         val CATEGORIES = listOf("adult", "bypass", "social")
-        val PASS_THROUGH_FILES = listOf("safesearch.txt", "resolver-routes.txt")
+        val PASS_THROUGH_FILES = listOf("safesearch.txt", "resolver-routes.txt", "unlockable.txt")
     }
 }
 

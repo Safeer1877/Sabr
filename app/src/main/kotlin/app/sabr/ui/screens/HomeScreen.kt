@@ -206,7 +206,22 @@ private fun StrengthSettings(
         leading = { Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
     )
+    AllowlistRow(settings.allowedHosts.size, onNavigate)
     Paragraph(stringResource(R.string.strength_weakening_note))
+}
+
+@Composable
+private fun AllowlistRow(unlocked: Int, onNavigate: (Destination) -> Unit) {
+    SettingRow(
+        title = stringResource(R.string.strength_allowlist),
+        detail = if (unlocked == 0) {
+            stringResource(R.string.strength_allowlist_detail)
+        } else {
+            stringResource(R.string.strength_allowlist_count, unlocked)
+        },
+        onClick = { onNavigate(Destination.ALLOWLIST) },
+        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
+    )
 }
 
 @Composable

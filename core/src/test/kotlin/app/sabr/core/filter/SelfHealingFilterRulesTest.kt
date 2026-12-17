@@ -25,7 +25,7 @@ class SelfHealingFilterRulesTest {
     fun `a failed load blocks everything and heals after the backoff`() {
         failuresLeft = 1
         assertEquals(FilterRules.Unavailable, rules.get())
-        val decider = DnsQueryDecider(rules::get) { emptySet() }
+        val decider = DnsQueryDecider(rules::get, { emptySet() })
         assertEquals(DnsDecision.Block(BlockReason.FILTER_UNAVAILABLE), decider.decide("wikipedia.org", 1))
         now = 999
         assertEquals(FilterRules.Unavailable, rules.get())
