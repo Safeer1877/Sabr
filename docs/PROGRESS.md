@@ -2,18 +2,31 @@
 
 Updated as work happens, so anyone, including a later work session, can see exactly where things stand.
 
-## Done
-- Plan, threat model and decisions: docs/PLAN.md
-- `core` module: DNS packet and message codec, Golomb-coded blocklist, SafeSearch, query decider (fail-closed), countdown on a monotonic clock, signed state, strengthen/weaken policy. 68 unit tests pass locally.
-- Blocklist compiler with pinned, hash-verified sources. Compiled result: 962,705 adult domains in 3.4 MB, 15,253 bypass domains.
-- Detekt (with ktlint rules) passes with zero issues on all modules.
-- Android app: VPN service, packet loop, upstream forwarding, Quick Settings tile, boot and update restart, notification, health checks, phone-maker guidance, hardened mode, onboarding, home, countdown, calm and hardened screens.
-- Instrumented tests: end-to-end filtering, bypass vectors, countdown flow, screenshots, reboot resume.
-- GitHub Actions CI publishing logs, reports and screenshots to `ci/build` and `ci/emulator` branches.
+## v0.1.0: done and proven in CI
 
-## In progress
-- First CI run on GitHub: compile, Android Lint and emulator tests.
+Run: https://github.com/Safeer1877/Sabr/actions/runs/49972773499 (commit e4433bd)
+
+| Check | Result |
+|---|---|
+| Detekt with ktlint formatting rules, zero issues allowed | Pass |
+| Android Lint, warnings as errors | Pass |
+| `core` unit tests | 68 / 68 pass |
+| Instrumented tests on an Android 14 emulator | 24 / 24 pass |
+| Reboot test: protection resumes by itself after a real reboot | Pass (the system shell then gets `unknown host pornhub.com`) |
+| iOS: build, unit tests in the simulator, device build | Pass |
+| Release APK: R8-shrunk, signed (v2 + v3) | 4.6 MB |
+
+Measured:
+- Blocklist: 962,705 adult and 15,253 bypass domains, 3.4 MB, memory-mapped (near-zero heap)
+- Lookup: about 4 µs per query on a desktop JVM; 73–89 µs on the emulator's debug build (unoptimised, so a ceiling rather than a typical figure)
+
+## CI results branches
+- `ci/build`, `ci/emulator` and `ci/ios` hold the latest logs, test reports and screenshots for each job.
+- `release-assets` holds the signed APK and its checksum. The Release workflow verifies the checksum, then publishes it when a `v*` tag is pushed.
 
 ## Next
-- Signed v0.1.0 release
-- iOS app (Screen Time APIs)
+1. Test on real phones, especially Xiaomi, Samsung and Oppo, for background survival.
+2. Arabic and Urdu translations of the interface.
+3. iOS: sign with the owner's Apple Developer account and request the Family Controls distribution entitlement (docs/IOS.md).
+4. Optional full-tunnel mode to block sites visited by bare IP address.
+5. On-device image classifier for browsers (research item; heavy on battery).

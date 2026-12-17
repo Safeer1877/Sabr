@@ -37,7 +37,7 @@ core/                Pure Kotlin: DNS parsing, the compact blocklist, SafeSearch
 blocklist-compiler/  Build-time tool: downloads pinned lists, verifies SHA-256, compiles them
 app/                 Android app: VPN service, UI, Quick Settings tile, boot restart, hardened mode
 blocklists/          Pinned upstream sources and Sabr's own curated lists
-ios/                 iPhone and iPad app (Screen Time)
+ios/                 iPhone and iPad app (Screen Time), see docs/IOS.md
 ```
 
 ## Build

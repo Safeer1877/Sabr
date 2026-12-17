@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish the signed APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: release-assets
+          path: assets
+      - name: Verify the signed APK against its pinned checksum
+        working-directory: assets
+        run: sha256sum --check SHA256SUMS
+      - name: Create the GitHub release
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Sabr-*.apk SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Sabr ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md
