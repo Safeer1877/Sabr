@@ -208,3 +208,4 @@ Leaving hardened mode goes through the countdown, then Sabr clears every restric
 | "Run every test locally before pushing" | `core` tests locally; Android tests in CI | The Android SDK is not reachable from this workspace. |
 | ktlint and detekt | detekt with its bundled ktlint formatting rule set | One tool, one config, same rules. |
 | Android only | Android + iOS | The project owner asked for all devices. |
+| Lint with no exceptions | Four lint checks off: `GradleDependency`, `NewerVersionAvailable`, `AndroidGradlePluginVersion`, `OldTargetApi` (they depend on the date and network, so builds would not be reproducible), plus `BatteryLife` | A filter that must run all day legitimately asks to be exempt from battery optimisation, which is what `BatteryLife` warns about. |

@@ -103,3 +103,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           JOB_STATUS: ${{ job.status }}
         run: bash scripts/publish-ci-results.sh emulator
+
+  ios:
+    name: iOS build, unit tests and screenshot
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Unit tests, simulator screenshot and device build
+        run: bash scripts/ios-ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-results
+          path: build-logs
+      - name: Publish results to the ci/ios branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOB_STATUS: ${{ job.status }}
+        run: bash scripts/publish-ci-results.sh ios

@@ -1,0 +1,70 @@
+name: Sabr
+options:
+  bundleIdPrefix: app.sabr
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+targets:
+  Sabr:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sabr
+      - path: ../app/src/main/assets/reflections.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/remembrances.tsv
+        buildPhase: resources
+    info:
+      path: Sabr/Info.plist
+      properties:
+        CFBundleDisplayName: Sabr
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: Sabr/Sabr.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.developer.networking.networkextension:
+          - dns-settings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sabr.ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+  SabrTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SabrTests
+    dependencies:
+      - target: Sabr
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sabr.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Sabr:
+    build:
+      targets:
+        Sabr: all
+        SabrTests: [test]
+    test:
+      targets:
+        - SabrTests

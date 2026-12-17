@@ -1,6 +1,7 @@
 package app.sabr.protection
 
 import android.content.Context
+import androidx.core.content.edit
 import app.sabr.core.protection.ProtectionState
 import app.sabr.core.protection.SignedStateCodec
 import app.sabr.core.protection.StoredState

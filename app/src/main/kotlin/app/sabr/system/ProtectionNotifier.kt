@@ -1,13 +1,17 @@
 package app.sabr.system
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import app.sabr.R
 import app.sabr.ui.MainActivity
@@ -43,8 +47,9 @@ class ProtectionNotifier(private val context: Context) {
         .build()
 
     fun showRevoked() {
-        val manager = NotificationManagerCompat.from(context)
-        if (!manager.areNotificationsEnabled()) return
+        val canNotify = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        if (!canNotify) return
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_focus)
             .setContentTitle(context.getString(R.string.notification_revoked_title))
@@ -52,7 +57,7 @@ class ProtectionNotifier(private val context: Context) {
             .setContentIntent(openApp())
             .setAutoCancel(true)
             .build()
-        runCatching { manager.notify(REVOKED_NOTIFICATION_ID, notification) }
+        NotificationManagerCompat.from(context).notify(REVOKED_NOTIFICATION_ID, notification)
     }
 
     private fun openApp(): PendingIntent = PendingIntent.getActivity(

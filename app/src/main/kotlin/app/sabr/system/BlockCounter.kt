@@ -1,6 +1,7 @@
 package app.sabr.system
 
 import android.content.Context
+import androidx.core.content.edit
 import app.sabr.core.filter.BlockListener
 import app.sabr.core.filter.BlockReason
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +19,10 @@ class BlockCounter(context: Context, private val wallClock: () -> Long) : BlockL
     @Synchronized
     override fun onBlocked(reason: BlockReason) {
         val count = readToday() + 1
-        preferences.edit().putLong(KEY_DAY, today()).putInt(KEY_COUNT, count).apply()
+        preferences.edit {
+            putLong(KEY_DAY, today())
+            putInt(KEY_COUNT, count)
+        }
         mutableToday.value = count
     }
 

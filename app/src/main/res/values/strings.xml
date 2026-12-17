@@ -104,7 +104,7 @@
     <string name="cooldown_title">Take a breath</string>
     <string name="cooldown_subtitle">Stay on this screen. Leaving it starts the countdown again.</string>
     <string name="cooldown_remaining">%1$d:%2$02d</string>
-    <string name="cooldown_remaining_description">%1$d minutes %2$d seconds left</string>
+    <string name="cooldown_remaining_description">Time left: %1$d:%2$02d</string>
     <string name="cooldown_ready">The countdown is complete.</string>
     <string name="cooldown_confirm">Apply change</string>
     <string name="cooldown_stay">Stay protected</string>

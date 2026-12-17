@@ -1,5 +1,6 @@
 package app.sabr.system
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
@@ -33,6 +34,7 @@ class ProtectionTileService : TileService() {
         }
     }
 
+    @SuppressLint("StartActivityAndCollapseDeprecated")
     @Suppress("DEPRECATION")
     private fun collapseAndStartLegacy(intent: Intent) = startActivityAndCollapse(intent)
 
