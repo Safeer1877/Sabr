@@ -1,5 +1,6 @@
 package app.sabr
 
+import android.util.Log
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.sabr.core.dns.DnsMessageReader
@@ -63,13 +64,30 @@ class VpnFilteringTest {
             "www.bing.com" to "strict.bing.com",
             "duckduckgo.com" to "safe.duckduckgo.com",
         ).forEach { (host, safeHost) ->
-            val safe = TestEnvironment.addresses(safeHost)
             val answered = TestEnvironment.addresses(host)
-            assertTrue("$host answered $answered, safe is $safe", answered.isNotEmpty() && safe.containsAll(answered))
+            // Sabr answers each rewritten query with a fresh upstream lookup of the safe host, and some safe hosts
+            // appear to rotate between address pools: in CI, www.bing.com (rewritten to strict.bing.com) and a separate
+            // strict.bing.com lookup returned different Microsoft IPv4 pairs with the same IPv6 addresses. So look the
+            // safe host up until its pool covers the answer, and log every lookup so a real SafeSearch bypass can be
+            // told apart from rotation.
+            val safeLookups = mutableListOf<Set<String>>()
+            while (safeLookups.size < SAFE_HOST_LOOKUPS && !safeLookups.flatten().containsAll(answered)) {
+                safeLookups += TestEnvironment.freshAddresses(safeHost)
+            }
+            val covered = answered.isNotEmpty() && safeLookups.flatten().containsAll(answered)
+            Log.i(LOG_TAG, "SafeSearch $host answered $answered; $safeHost answered $safeLookups")
+            assertTrue(
+                "$host answered $answered and then ${if (covered) "-" else TestEnvironment.freshAddresses(host)}; " +
+                    "$safeHost answered $safeLookups",
+                covered,
+            )
         }
     }
 
     companion object {
+        private const val SAFE_HOST_LOOKUPS = 20
+        private const val LOG_TAG = "SabrSafeSearchTest"
+
         fun sendRawDns(resolver: String, host: String): ByteArray? = runCatching {
             DatagramSocket().use { socket ->
                 socket.soTimeout = SOCKET_TIMEOUT_MILLIS

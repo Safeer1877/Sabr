@@ -18,4 +18,12 @@ kotlin {
 
 dependencies {
     implementation(project(":core"))
+    testImplementation(libs.junit)
+}
+
+tasks.test {
+    testLogging {
+        events("passed", "failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }

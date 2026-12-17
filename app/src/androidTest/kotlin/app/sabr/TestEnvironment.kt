@@ -49,6 +49,33 @@ object TestEnvironment {
 
     fun addresses(host: String): Set<String> = InetAddress.getAllByName(host).mapNotNull { it.hostAddress }.toSet()
 
+    /** A and AAAA addresses from a lookup that skips Android's DNS cache, so it reaches Sabr every time. */
+    fun freshAddresses(host: String): Set<String> {
+        val future = CompletableFuture<List<InetAddress>>()
+        val executor = Executors.newSingleThreadExecutor()
+        DnsResolver.getInstance().query(
+            null,
+            host,
+            DnsResolver.FLAG_NO_CACHE_LOOKUP,
+            executor,
+            CancellationSignal(),
+            object : DnsResolver.Callback<List<InetAddress>> {
+                override fun onAnswer(answer: List<InetAddress>, rcode: Int) {
+                    future.complete(answer)
+                }
+
+                override fun onError(error: DnsResolver.DnsException) {
+                    future.completeExceptionally(error)
+                }
+            },
+        )
+        return try {
+            future.get(QUERY_TIMEOUT_SECONDS, TimeUnit.SECONDS).mapNotNull { it.hostAddress }.toSet()
+        } finally {
+            executor.shutdown()
+        }
+    }
+
     fun responseCode(host: String, type: Int = DnsRecordType.A): Int {
         val future = CompletableFuture<ByteArray>()
         val executor = Executors.newSingleThreadExecutor()

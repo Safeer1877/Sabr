@@ -26,14 +26,18 @@ data class PinnedSource(val category: String, val sha256: String, val url: Strin
 
 class IntegrityException(message: String) : Exception(message)
 
-class PinnedSourceFetcher(private val cacheDirectory: File) {
+fun interface SourceFetcher {
+    fun fetch(source: PinnedSource): String
+}
+
+class PinnedSourceFetcher(private val cacheDirectory: File) : SourceFetcher {
 
     private val client: HttpClient = HttpClient.newBuilder()
         .followRedirects(HttpClient.Redirect.NORMAL)
         .connectTimeout(Duration.ofSeconds(TIMEOUT_SECONDS))
         .build()
 
-    fun fetch(source: PinnedSource): String {
+    override fun fetch(source: PinnedSource): String {
         val cached = File(cacheDirectory.apply { mkdirs() }, "${source.sha256}.txt")
         if (cached.exists() && sha256(cached.readBytes()) == source.sha256) return cached.readText()
         val bytes = download(source.url)

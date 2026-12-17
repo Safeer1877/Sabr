@@ -1,0 +1,56 @@
+# Sabr public-suffix decisions.
+#
+# A public suffix is a name under which anyone can register their own site, such as co.uk, co.cz or github.io
+# (see https://publicsuffix.org, pinned in ../sources.txt). Sabr blocks a listed name together with every name
+# under it, so one public suffix in a blocklist would block thousands of unrelated sites and break invariant L1
+# (never break the internet).
+#
+# The compiler refuses to build while any list contains a public suffix that has no line here. Each line is:
+#   keep <category> <name>   block the whole namespace: only when everything under it serves one purpose
+#   drop <category> <name>   leave the namespace out; individual sites under it that the lists name stay blocked
+#
+# When an upstream update adds a new public suffix, the build names it. Decide, add a line with the reason, and
+# prefer drop when in doubt.
+
+# --- adult ------------------------------------------------------------------------------------------------------
+
+# Open registries and hosting namespaces with ordinary sites of every kind. Blocking them broke real websites.
+drop adult co.cz           # Czech second-level registry; every .co.cz site was blocked
+drop adult tochigi.jp      # Tochigi prefecture namespace in Japan, including city and school sites
+drop adult in.net          # CentralNic open registry
+drop adult eu.cc           # open registry
+drop adult sa.com          # CentralNic open registry
+drop adult mex.com         # CentralNic open registry
+drop adult dynu.net        # free dynamic DNS: home servers, small businesses, cameras
+drop adult cpanel.site     # cPanel's free hosting namespace
+drop adult pussycat.jp     # Lolipop (GMO Pepabo) free hosting: one of many cute-sounding names for ordinary blogs
+drop adult cutegirl.jp     # Lolipop (GMO Pepabo) free hosting, as above
+
+# Registry-designated adult namespaces. The Hungarian and Polish registries created these for adult sites, so
+# blocking the whole namespace does not hit ordinary websites.
+keep adult sex.hu          # Hungarian registry functional domain for adult sites
+keep adult szex.hu         # Hungarian registry functional domain for adult sites
+keep adult sex.pl          # Polish registry functional domain for adult sites (dns.pl)
+
+# Single Amazon EC2 machine names. Each is a public suffix only because of the PSL's *.compute-1.amazonaws.com
+# rule; blocking one blocks that one server and nothing else.
+keep adult ec2-44-195-46-161.compute-1.amazonaws.com
+keep adult ec2-52-5-207-160.compute-1.amazonaws.com
+
+# --- bypass -----------------------------------------------------------------------------------------------------
+
+# Tunnel and proxy services. Every name under them is a tunnel someone opened to reach the open internet, which
+# is exactly how protection gets bypassed, so the whole namespace stays blocked. The cost: a developer's own
+# ngrok tunnel to their own work server is blocked too.
+keep bypass ngrok.io
+keep bypass ngrok.app
+keep bypass ngrok.dev
+keep bypass ngrok-free.app
+keep bypass ngrok-free.dev
+keep bypass ngrok.pizza
+keep bypass ngrok.pro
+keep bypass localtonet.com
+keep bypass tunnelmole.net
+keep bypass torproject.net     # Tor Project infrastructure (bridges, mirrors); the main site torproject.org is separate
+keep bypass translate.goog     # Google Translate's website proxy: any-site.translate.goog shows any blocked site
+keep bypass ec2-34-194-122-51.compute-1.amazonaws.com

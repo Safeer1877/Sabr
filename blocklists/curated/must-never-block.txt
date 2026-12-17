@@ -1,0 +1,65 @@
+# Sabr "must never block" list.
+#
+# Every build reads the compiled blocklists back exactly as the app does and fails if any name here would be
+# blocked in any category. This guards invariant L1 (never break the internet) against bad upstream entries,
+# public suffixes and hash collisions alike.
+#
+# Add a site here when blocking it would hurt people: essential services, faith and learning, health. Never add
+# anything that records what a particular user visited.
+
+# Namespaces that were blocked by mistake before the public-suffix guard. These probe names exist only to test
+# that nothing blocks the namespace as a whole.
+sabr-probe.co.cz
+sabr-probe.city.tochigi.jp
+sabr-probe.in.net
+sabr-probe.eu.cc
+sabr-probe.sa.com
+sabr-probe.mex.com
+sabr-probe.dynu.net
+sabr-probe.cpanel.site
+sabr-probe.pussycat.jp
+sabr-probe.cutegirl.jp
+sabr-probe.github.io
+sabr-probe.blogspot.com
+sabr-probe.co.uk
+sabr-probe.com.pk
+
+# Phone and internet basics
+google.com
+www.google.com
+gstatic.com
+connectivitycheck.gstatic.com
+googleapis.com
+android.com
+play.google.com
+apple.com
+microsoft.com
+cloudflare.com
+akamaihd.net
+whatsapp.com
+github.com
+
+# Knowledge and learning
+wikipedia.org
+en.wikipedia.org
+ar.wikipedia.org
+ur.wikipedia.org
+khanacademy.org
+
+# Faith
+quran.com
+sunnah.com
+islamqa.info
+yaqeeninstitute.org
+
+# Health and government
+who.int
+nhs.uk
+medlineplus.gov
+gov.uk
+nadra.gov.pk
+
+# News
+bbc.com
+bbc.co.uk
+aljazeera.com
