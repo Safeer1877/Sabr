@@ -1,5 +1,9 @@
-# category  sha256  url
+# category  sha256  url   (category is adult, bypass, social or public-suffix-list)
 # Every upstream list is pinned to an exact commit and verified by SHA-256 before it is compiled.
 adult e5c081026cd8fc67f4e5e632059375a28d6023bc9c3a5b68d05865a41c2d1c22 https://raw.githubusercontent.com/hagezi/dns-blocklists/36991aaafafda12193484ecb94bd3c4bdc607ce8/wildcard/nsfw-onlydomains.txt
 adult 5e876678921406025032ac6fa9908cfce98216f6af0f7c0cd8e74a334b232dd4 https://raw.githubusercontent.com/blocklistproject/Lists/ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6/alt-version/porn-nl.txt
 bypass 4e29b5482461d464646ffa487d1f321769aec0d3a578c20d05bcae2763d250a4 https://raw.githubusercontent.com/hagezi/dns-blocklists/36991aaafafda12193484ecb94bd3c4bdc607ce8/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
+
+# The Public Suffix List is not blocked. The compiler uses it to refuse entries such as co.cz that would block
+# every site registered under them (see curated/public-suffix-decisions.txt).
+public-suffix-list 8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2 https://raw.githubusercontent.com/publicsuffix/list/d55ac0cfb7319178f9a0fa26a12a5d259a553226/public_suffix_list.dat

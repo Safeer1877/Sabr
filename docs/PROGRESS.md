@@ -1,5 +1,14 @@
 # Progress log
 
+## Unreleased: public-suffix guard and "must never block" check
+- Bug fixed (invariant L1): the adult list contained public suffixes such as `co.cz`, `tochigi.jp`, `in.net` and `dynu.net`. Because Sabr also blocks every name under a listed one, whole namespaces of ordinary sites were blocked.
+- The compiler now pins the Public Suffix List by commit and SHA-256 in `blocklists/sources.txt` and refuses any entry that is a public suffix unless `blocklists/curated/public-suffix-decisions.txt` records `keep` or `drop` for that exact category and name. An undecided suffix fails the build and names it.
+- Decisions: 10 open namespaces dropped from adult; `sex.hu`, `szex.hu`, `sex.pl` (registry-designated adult namespaces) and 3 single EC2 machine names kept; 12 tunnel and proxy namespaces kept in bypass (`ngrok.*`, `localtonet.com`, `tunnelmole.net`, `torproject.net`, `translate.goog`, one EC2 name).
+- The guard runs before parent/child de-duplication, so the 79 individual sites the lists name under dropped suffixes are now blocked one by one (adult: 962,705 to 962,784 entries).
+- Every build reads the compiled `.gcs` sets back as the app does and fails if any name in `blocklists/curated/must-never-block.txt` would be blocked, which also catches hash collisions for those names.
+- Tests: 27 new `blocklist-compiler` unit tests (run by `:blocklist-compiler:build` in CI). Negative controls run locally against the real pinned lists: removing the `co.cz` decision fails the build; changing it to `keep` fails the must-never-block check.
+- Not done yet (Step 3): the collision check against a large top-sites corpus and the two-tier allowlist.
+
 ## v0.1.3: threading and DNS reliability (commit eeaecb7)
 Run: https://github.com/Safeer1877/Sabr/actions/runs/50004599037
 - One session thread owns the tunnel; disk writes use commit() on one background writer; health checks are event-driven; the 1 s ticker only runs during a countdown.
