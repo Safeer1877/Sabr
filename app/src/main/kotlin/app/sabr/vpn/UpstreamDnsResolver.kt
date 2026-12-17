@@ -38,7 +38,7 @@ class UpstreamDnsResolver(
 
     companion object {
         const val DNS_PORT = 53
-        private const val TIMEOUT_MILLIS = 4_000
+        private const val TIMEOUT_MILLIS = 2_000
         private const val MAX_RESPONSE_BYTES = 4_096
         private const val MAX_SERVERS_TRIED = 3
     }

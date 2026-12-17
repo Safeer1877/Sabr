@@ -28,6 +28,23 @@ data class ProtectionSettings(
             useFamilyResolver = false,
             hardenedMode = false,
         )
+
+        /**
+         * What Sabr uses when its stored settings cannot be verified (invariant S2: anything
+         * unverifiable is treated as fully protected). On, with the longest countdown, and
+         * hardened mode kept while Sabr is still Device Owner, so the countdown that releases
+         * it stays reachable (N1). Social blocking and the family resolver stay off: they
+         * change what the user sees and who receives their lookups (P1), which only the user
+         * may choose.
+         */
+        fun fullyProtected(sinceEpochMillis: Long, isDeviceOwner: Boolean): ProtectionSettings = ProtectionSettings(
+            isOn = true,
+            protectedSinceEpochMillis = sinceEpochMillis,
+            cooldownMinutes = Cooldown.MAXIMUM_MINUTES,
+            blockSocialApps = false,
+            useFamilyResolver = false,
+            hardenedMode = isDeviceOwner,
+        )
     }
 }
 

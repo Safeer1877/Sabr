@@ -6,19 +6,25 @@ import android.system.Os
 import android.system.OsConstants
 import android.system.StructPollfd
 import app.sabr.core.filter.DnsResponder
+import app.sabr.core.filter.QueryGate
 import app.sabr.core.packet.UdpPacketCodec
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.io.FileDescriptor
 
 class DnsTunnel(
     private val tunnel: ParcelFileDescriptor,
     private val responder: DnsResponder,
-    private val workers: CoroutineScope,
+    workers: CoroutineScope,
     private val filterReady: Job,
+    private val gate: QueryGate,
     private val onUnexpectedStop: (Throwable?) -> Unit,
 ) {
+    /** This session's queries only, so stopping the session cancels its backlog too. */
+    private val queries = CoroutineScope(workers.coroutineContext + SupervisorJob(workers.coroutineContext[Job]))
     private val wakePipe: Array<FileDescriptor> = Os.pipe()
     private val writeLock = Any()
 
@@ -41,6 +47,7 @@ class DnsTunnel(
 
     fun stop() {
         isRunning = false
+        queries.cancel()
         runCatching { Os.write(wakePipe[1], WAKE_SIGNAL, 0, WAKE_SIGNAL.size) }
     }
 
@@ -69,10 +76,12 @@ class DnsTunnel(
         }
         val datagram = UdpPacketCodec.readUdp(buffer, length) ?: return
         if (datagram.destinationPort != UpstreamDnsResolver.DNS_PORT) return
-        workers.launch {
+        val ticket = gate.tryAdmit() ?: return
+        queries.launch {
             filterReady.join()
+            if (gate.isStale(ticket)) return@launch
             responder.respond(datagram.payload)?.let { answer -> write(UdpPacketCodec.buildReply(datagram, answer)) }
-        }
+        }.invokeOnCompletion { gate.release(ticket) }
     }
 
     private fun write(packet: ByteArray) = synchronized(writeLock) {
