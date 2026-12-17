@@ -21,8 +21,17 @@ sleep 30
 echo "Rebooting the emulator gracefully"
 adb shell svc power reboot test || adb reboot
 sleep 10
-adb wait-for-device
-until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+booted=0
+for attempt in $(seq 1 120); do
+  adb wait-for-device 2>/dev/null || true
+  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+    booted=1
+    break
+  fi
+  sleep 2
+done
+[ "$booted" = 1 ] || { echo "Emulator did not finish booting"; exit 1; }
+echo "Emulator booted again"
 
 for attempt in $(seq 1 60); do
   if adb shell dumpsys activity services "$SERVICE" | grep -q "ServiceRecord"; then
