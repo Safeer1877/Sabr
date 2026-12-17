@@ -1,5 +1,6 @@
 package app.sabr
 
+import android.net.ConnectivityManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.sabr.core.dns.DnsResponseCode
@@ -53,10 +54,24 @@ class BypassVectorTest {
 
     @Test
     fun hardcodedPlainDnsResolversAreFilteredInsteadOfBypassingSabr() {
-        val answer = requireNotNull(VpnFilteringTest.sendRawDns("8.8.8.8", "pornhub.com")) {
+        TestEnvironment.waitUntil("Android to apply the route that sends 8.8.8.8 into Sabr") {
+            activeRoutes().contains(GOOGLE_DNS_ROUTE)
+        }
+        val answer = requireNotNull(VpnFilteringTest.sendRawDns(GOOGLE_DNS, "pornhub.com")) {
             "No answer from intercepted resolver"
         }
-        assertEquals(DnsResponseCode.NAME_ERROR, answer[RESPONSE_CODE_BYTE].toInt() and RESPONSE_CODE_MASK)
+        assertEquals(
+            "Response code from $GOOGLE_DNS with active routes ${activeRoutes()}",
+            DnsResponseCode.NAME_ERROR,
+            answer[RESPONSE_CODE_BYTE].toInt() and RESPONSE_CODE_MASK,
+        )
+    }
+
+    private fun activeRoutes(): List<String> {
+        val connectivity = requireNotNull(TestEnvironment.context.getSystemService(ConnectivityManager::class.java))
+        return connectivity.getLinkProperties(
+            connectivity.activeNetwork,
+        )?.routes.orEmpty().map { it.destination.toString() }
     }
 
     @Test
@@ -89,5 +104,7 @@ class BypassVectorTest {
         const val DOT_PORT = 853
         const val RESPONSE_CODE_BYTE = 3
         const val RESPONSE_CODE_MASK = 0x0F
+        const val GOOGLE_DNS = "8.8.8.8"
+        const val GOOGLE_DNS_ROUTE = "8.8.8.8/32"
     }
 }
