@@ -11,9 +11,6 @@ value class DomainName private constructor(val value: String) {
         if (separator < 0) null else current.substring(separator + 1)
     }
 
-    fun isSameOrSubdomainOf(parent: String): Boolean =
-        value == parent || value.endsWith(LABEL_SEPARATOR + parent)
-
     override fun toString(): String = value
 
     companion object {

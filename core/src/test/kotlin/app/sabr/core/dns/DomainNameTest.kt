@@ -1,9 +1,7 @@
 package app.sabr.core.dns
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DomainNameTest {
@@ -37,12 +35,5 @@ class DomainNameTest {
     fun `lists self and every parent for suffix matching`() {
         val parents = DomainName.parse("a.b.example.com")!!.selfAndParents().toList()
         assertEquals(listOf("a.b.example.com", "b.example.com", "example.com", "com"), parents)
-    }
-
-    @Test
-    fun `subdomain check does not match lookalike suffixes`() {
-        val domain = DomainName.parse("notexample.com")!!
-        assertFalse(domain.isSameOrSubdomainOf("example.com"))
-        assertTrue(DomainName.parse("cdn.example.com")!!.isSameOrSubdomainOf("example.com"))
     }
 }
