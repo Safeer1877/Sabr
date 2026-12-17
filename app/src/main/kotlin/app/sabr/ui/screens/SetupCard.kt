@@ -3,6 +3,7 @@ package app.sabr.ui.screens
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,23 @@ import app.sabr.ui.TestTags
 import app.sabr.ui.design.GlassButton
 import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
+
+/** The permission steps, shown once after the welcome and then only if one is still missing. */
+@Composable
+fun SetupScreen(health: DeviceHealth, onDone: () -> Unit) {
+    BackHandler(onBack = onDone)
+    ScreenColumn {
+        ScreenHeader(stringResource(R.string.setup_screen_title), onDone)
+        SetupCard(health)
+        PrimaryButton(
+            text = stringResource(if (health.pendingSteps.isEmpty()) R.string.setup_continue else R.string.setup_later),
+            onClick = onDone,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.md, vertical = Spacing.md),
+        )
+    }
+}
 
 @Composable
 fun SetupCard(health: DeviceHealth) {
@@ -98,7 +116,7 @@ private fun SetupStepRow(number: Int, step: SetupStep, isNext: Boolean) {
         Text(
             text = stringResource(R.string.setup_step_number, number),
             style = MaterialTheme.typography.labelLarge,
-            color = LocalGlass.current.accent,
+            color = if (isNext) LocalGlass.current.warning else MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(stringResource(copy.title), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(copy.detail), style = MaterialTheme.typography.bodyMedium)
@@ -111,11 +129,7 @@ private fun SetupStepRow(number: Int, step: SetupStep, isNext: Boolean) {
         val buttonModifier = Modifier
             .fillMaxWidth()
             .padding(top = Spacing.xs)
-        if (isNext) {
-            PrimaryButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
-        } else {
-            GlassButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
-        }
+        GlassButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
     }
 }
 
@@ -139,12 +153,12 @@ fun ProblemsSection(health: DeviceHealth) {
                 title = title,
                 detail = detail,
                 onClick = { context.openFirstAvailable(listOf(problem.intent(), appDetailsIntent(context))) },
-                leading = { IconTile(Icons.Filled.Warning, tint = MaterialTheme.colorScheme.error) },
+                leading = { IconTile(Icons.Filled.Warning, tint = LocalGlass.current.warning) },
                 trailing = {
                     Text(
                         stringResource(R.string.setup_open_settings),
                         style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 },
             )

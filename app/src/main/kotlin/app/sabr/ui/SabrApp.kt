@@ -32,7 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.sabr.ui.design.AuroraBackground
+import app.sabr.ui.design.StudioBackground
 import app.sabr.ui.design.TouchGlowLayer
 import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AlwaysOnReminderDialog
@@ -42,6 +42,8 @@ import app.sabr.ui.screens.DiagnosticsScreen
 import app.sabr.ui.screens.HardenedScreen
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.OnboardingScreen
+import app.sabr.ui.screens.SettingsScreen
+import app.sabr.ui.screens.SetupScreen
 
 @Composable
 fun SabrApp(viewModel: MainViewModel, themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit) {
@@ -54,6 +56,7 @@ fun SabrApp(viewModel: MainViewModel, themeMode: ThemeMode, onThemeMode: (ThemeM
     val vpnConsent = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         consentDeclined = result.resultCode != Activity.RESULT_OK
         if (!consentDeclined) {
+            if (!state.isOnboarded) viewModel.navigate(Destination.SETUP)
             viewModel.onVpnConsentGranted()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -65,6 +68,7 @@ fun SabrApp(viewModel: MainViewModel, themeMode: ThemeMode, onThemeMode: (ThemeM
         if (consentIntent != null) {
             vpnConsent.launch(consentIntent)
         } else {
+            if (!state.isOnboarded) viewModel.navigate(Destination.SETUP)
             viewModel.onVpnConsentGranted()
         }
     }
@@ -74,7 +78,7 @@ fun SabrApp(viewModel: MainViewModel, themeMode: ThemeMode, onThemeMode: (ThemeM
     }
 
     CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
-        AuroraBackground {
+        StudioBackground {
             TouchGlowLayer {
                 ScreenTransitions(state, viewModel, consentDeclined, beginActivation, themeMode, onThemeMode)
             }
@@ -91,10 +95,14 @@ private enum class Screen(val depth: Int, val isCalm: Boolean = false) {
     HOME(1),
     COOLDOWN(2, isCalm = true),
     CALM(2, isCalm = true),
-    HARDENED(2),
-    DIAGNOSTICS(2),
-    ALLOWLIST(2),
+    SETTINGS(2),
+    SETUP(2),
+    HARDENED(SUBPAGE),
+    DIAGNOSTICS(SUBPAGE),
+    ALLOWLIST(SUBPAGE),
 }
+
+private const val SUBPAGE = 3
 
 private fun SabrUiState.screen(): Screen = when {
     !isOnboarded -> Screen.ONBOARDING
@@ -103,6 +111,8 @@ private fun SabrUiState.screen(): Screen = when {
     destination == Destination.DIAGNOSTICS -> Screen.DIAGNOSTICS
     destination == Destination.ALLOWLIST -> Screen.ALLOWLIST
     destination == Destination.HARDENED -> Screen.HARDENED
+    destination == Destination.SETTINGS -> Screen.SETTINGS
+    destination == Destination.SETUP -> Screen.SETUP
     else -> Screen.HOME
 }
 
@@ -186,28 +196,33 @@ private fun CurrentScreen(
         )
         Screen.DIAGNOSTICS -> DiagnosticsScreen(
             events = viewModel.events,
-            onBack = { viewModel.navigate(Destination.HOME) },
+            onBack = { viewModel.navigate(Destination.SETTINGS) },
         )
         Screen.ALLOWLIST -> AllowlistScreen(
             allowedHosts = state.settings.allowedHosts,
             onAllow = viewModel::requestAllowSite,
             onRemove = viewModel::removeAllowedSite,
-            onBack = { viewModel.navigate(Destination.HOME) },
+            onBack = { viewModel.navigate(Destination.SETTINGS) },
         )
         Screen.HARDENED -> HardenedScreen(
             state = state,
             onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
-            onBack = { viewModel.navigate(Destination.HOME) },
+            onBack = { viewModel.navigate(Destination.SETTINGS) },
         )
-        Screen.HOME -> HomeScreen(
+        Screen.SETTINGS -> SettingsScreen(
             state = state,
             themeMode = themeMode,
             onThemeMode = onThemeMode,
+            onChange = viewModel::requestChange,
+            onNavigate = viewModel::navigate,
+        )
+        Screen.SETUP -> SetupScreen(health = state.health, onDone = { viewModel.navigate(Destination.HOME) })
+        Screen.HOME -> HomeScreen(
+            state = state,
             onTurnOn = beginActivation,
             onRestart = {
                 if (VpnService.prepare(context) == null) viewModel.restartProtection() else beginActivation()
             },
-            onChange = viewModel::requestChange,
             onTurnOff = viewModel::requestTurnOff,
             onNavigate = viewModel::navigate,
         )

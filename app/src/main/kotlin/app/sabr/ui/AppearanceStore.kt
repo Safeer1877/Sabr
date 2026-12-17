@@ -12,7 +12,7 @@ class AppearanceStore(context: Context) {
 
     fun load(): ThemeMode = prefs.getString(KEY_MODE, null)
         ?.let { saved -> ThemeMode.entries.firstOrNull { it.name == saved } }
-        ?: ThemeMode.SYSTEM
+        ?: ThemeMode.DARK
 
     fun save(mode: ThemeMode) = prefs.edit { putString(KEY_MODE, mode.name) }
 

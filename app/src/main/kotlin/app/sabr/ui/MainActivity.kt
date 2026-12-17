@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
     private val appearance by lazy { AppearanceStore(this) }
-    private var currentThemeMode by mutableStateOf(ThemeMode.SYSTEM)
+    private var currentThemeMode by mutableStateOf(ThemeMode.DARK)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

@@ -52,9 +52,9 @@ import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.QuietButton
+import app.sabr.ui.design.depthShadow
 import app.sabr.ui.design.pressDepth
-import app.sabr.ui.design.rememberPressScale
-import app.sabr.ui.design.softShadow
+import app.sabr.ui.design.rememberPress
 
 @Composable
 fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier) {
@@ -95,7 +95,7 @@ fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier) {
                         Text(
                             text = stringResource(R.string.reflection_reference, verse.reference),
                             style = MaterialTheme.typography.labelLarge,
-                            color = LocalGlass.current.accent,
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             text = stringResource(R.string.reflection_attribution),
@@ -159,17 +159,18 @@ fun TasbihCounter(library: ReflectionLibrary, modifier: Modifier = Modifier) {
  */
 @Composable
 private fun TasbihBead(count: Int, onCount: () -> Unit) {
-    val hue = LocalGlass.current.orbOn
+    val glass = LocalGlass.current
+    val hue = glass.machinedTop
     val view = LocalView.current
     val interaction = remember { MutableInteractionSource() }
-    val pressScale = rememberPressScale(interaction, pressedScale = 0.92f)
+    val press = rememberPress(interaction)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .padding(vertical = Spacing.sm)
             .size(TASBIH_SIZE.dp)
-            .pressDepth(pressScale)
-            .softShadow(CircleShape, hue.copy(alpha = 0.45f), 18.dp)
+            .pressDepth(press)
+            .depthShadow(CircleShape, glass, press)
             .clip(CircleShape)
             .clickable(
                 interactionSource = interaction,

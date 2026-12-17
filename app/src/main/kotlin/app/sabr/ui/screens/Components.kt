@@ -24,7 +24,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -41,8 +40,10 @@ import app.sabr.R
 import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.GlassSurface
+import app.sabr.ui.design.Led
+import app.sabr.ui.design.SabrSwitch
+import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberTapFeedback
-import app.sabr.ui.design.sabrSwitchColors
 
 /** The scrolling page every screen sits in, clear of the status bar, notch and gesture bar. */
 @Composable
@@ -56,6 +57,7 @@ fun ScreenColumn(
         modifier = modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing)
+            .edgeFade()
             .verticalScroll(rememberScrollState())
             .padding(bottom = Spacing.xl),
         horizontalAlignment = horizontalAlignment,
@@ -102,7 +104,7 @@ fun GroupDivider() {
 
 /** An icon on a small raised glass tile, to lead a row. */
 @Composable
-fun IconTile(icon: ImageVector, tint: Color = MaterialTheme.colorScheme.primary) {
+fun IconTile(icon: ImageVector, tint: Color = MaterialTheme.colorScheme.onSurface) {
     GlassSurface(modifier = Modifier.size(40.dp), shape = MaterialTheme.shapes.small, strong = true, shadow = false) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.align(Alignment.Center).size(22.dp))
     }
@@ -135,7 +137,7 @@ fun SettingRow(
         modifier = if (onClick != null) {
             modifier.clickable(
                 interactionSource = null,
-                indication = ripple(color = MaterialTheme.colorScheme.primary),
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 role = Role.Button,
             ) {
                 feedback()
@@ -162,15 +164,13 @@ fun SwitchRow(
         title = title,
         detail = detail,
         leading = null,
-        trailing = {
-            Switch(checked = checked, onCheckedChange = null, enabled = enabled, colors = sabrSwitchColors())
-        },
+        trailing = { SabrSwitch(checked = checked, enabled = enabled) },
         modifier = modifier.toggleable(
             value = checked,
             enabled = enabled,
             role = Role.Switch,
             interactionSource = null,
-            indication = ripple(color = MaterialTheme.colorScheme.primary),
+            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
         ) {
             feedback()
             onCheckedChange(it)
@@ -248,19 +248,37 @@ fun Paragraph(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** A glass card that warns: rose-tinted, for anything that needs the user right now. */
+/** A glass card with an amber light, for anything that needs the user's attention. */
 @Composable
-fun AlertCard(text: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
-    val scheme = MaterialTheme.colorScheme
+fun AlertCard(
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    action: (@Composable () -> Unit)? = null,
+) {
+    val glass = LocalGlass.current
     GlassSurface(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = Spacing.md),
         shape = MaterialTheme.shapes.medium,
-        tint = scheme.errorContainer.copy(alpha = if (LocalGlass.current.isDark) 0.55f else 0.75f),
+        tint = glass.warning.copy(alpha = if (glass.isDark) 0.08f else 0.12f),
+        onClick = onClick,
     ) {
         Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+            ) {
+                Led(glass.warning)
+                Text(
+                    text,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f),
+                )
+                if (onClick != null) Chevron()
+            }
             action?.invoke()
         }
     }

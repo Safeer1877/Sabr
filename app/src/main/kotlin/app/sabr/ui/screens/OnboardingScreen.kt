@@ -34,26 +34,30 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.sabr.R
-import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.GlassOrb
 import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.SculptedText
 import app.sabr.ui.design.rememberTapFeedback
 
 @Composable
 fun OnboardingScreen(consentDeclined: Boolean, onTurnOn: () -> Unit) {
     var consented by rememberSaveable { mutableStateOf(false) }
     ScreenColumn(horizontalAlignment = Alignment.CenterHorizontally) {
-        GlassOrb(
-            hue = LocalGlass.current.orbOn,
-            size = 180.dp,
+        SculptedText(
+            text = stringResource(R.string.onboarding_wordmark),
+            style = MaterialTheme.typography.displayLarge.copy(
+                fontFamily = FontFamily.Default,
+                fontSize = 112.sp,
+                lineHeight = 150.sp,
+            ),
             modifier = Modifier
-                .padding(top = Spacing.md)
+                .padding(top = Spacing.lg)
                 .clearAndSetSemantics { },
         )
         Text(
@@ -137,7 +141,7 @@ private fun ConsentRow(consented: Boolean, onChange: (Boolean) -> Unit) {
                     value = consented,
                     role = Role.Checkbox,
                     interactionSource = null,
-                    indication = ripple(color = MaterialTheme.colorScheme.primary),
+                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 ) {
                     feedback()
                     onChange(it)
@@ -151,8 +155,9 @@ private fun ConsentRow(consented: Boolean, onChange: (Boolean) -> Unit) {
                 checked = consented,
                 onCheckedChange = null,
                 colors = CheckboxDefaults.colors(
-                    checkedColor = MaterialTheme.colorScheme.primary,
-                    checkmarkColor = MaterialTheme.colorScheme.onPrimary,
+                    checkedColor = MaterialTheme.colorScheme.onSurface,
+                    checkmarkColor = MaterialTheme.colorScheme.surface,
+                    uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             )
             Text(text = stringResource(R.string.onboarding_consent), style = MaterialTheme.typography.bodyLarge)

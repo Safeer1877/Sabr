@@ -1,10 +1,12 @@
 package app.sabr
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.sabr.ui.MainActivity
@@ -25,12 +27,14 @@ class CooldownFlowTest {
 
     private val protection get() = TestEnvironment.container.protection
 
+    // Home's switch needs a long hold to turn off; TalkBack's double tap (the semantics click used
+    // here) starts the same countdown, which is the safeguard these tests check.
     @Before
     fun turnOnAndOpenCountdown() {
         protection.turnOn()
         compose.waitForIdle()
-        compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performClick()
-        compose.onNodeWithTag(TestTags.COOLDOWN_TIMER).assertIsDisplayed()
+        compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag(TestTags.COOLDOWN_TIMER).performScrollTo().assertIsDisplayed()
         assertNotNull(protection.currentProtection().pendingChange)
     }
 
@@ -45,7 +49,7 @@ class CooldownFlowTest {
 
     @Test
     fun stayingProtectedCancelsTheCountdown() {
-        compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performClick()
+        compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
         assertNull(protection.currentProtection().pendingChange)
         compose.onNodeWithTag(TestTags.HOME_STATUS).assertIsDisplayed()
     }
@@ -60,7 +64,7 @@ class CooldownFlowTest {
     @Test
     fun rotatingThePhoneKeepsTheCountdown() {
         compose.activityRule.scenario.recreate()
-        compose.onNodeWithTag(TestTags.COOLDOWN_TIMER).assertIsDisplayed()
+        compose.onNodeWithTag(TestTags.COOLDOWN_TIMER).performScrollTo().assertIsDisplayed()
         assertNotNull(protection.currentProtection().pendingChange)
     }
 }

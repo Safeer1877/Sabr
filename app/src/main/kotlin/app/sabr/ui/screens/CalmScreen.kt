@@ -10,16 +10,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
-import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
-import app.sabr.ui.design.GlassOrb
 import app.sabr.ui.design.PrimaryButton
 
 @Composable
@@ -30,19 +26,13 @@ fun CalmScreen(reflections: ReflectionLibrary, onDone: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
-        // Breathe with the orb: it swells and settles over about eight seconds.
-        GlassOrb(
-            hue = LocalGlass.current.orbOn,
-            size = 160.dp,
-            modifier = Modifier
-                .padding(top = Spacing.md)
-                .clearAndSetSemantics { },
-        )
         Text(
             text = stringResource(R.string.calm_title),
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier
+                .padding(top = Spacing.xl)
+                .semantics { heading() },
         )
         Text(
             text = stringResource(R.string.calm_subtitle),

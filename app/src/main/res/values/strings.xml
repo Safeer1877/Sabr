@@ -21,6 +21,7 @@
     <string name="tile_off_subtitle">Off</string>
 
     <string name="onboarding_title">Stay steadfast</string>
+    <string name="onboarding_wordmark" translatable="false">صبر</string>
     <string name="onboarding_intro">Sabr filters adult and explicit websites across your whole phone, in every browser and app, so you can protect your gaze, your time and your heart.</string>
     <string name="onboarding_how_title">How it works</string>
     <string name="onboarding_how_filter">Android will ask you to allow a VPN. Sabr uses it only on this phone to check website names against its blocklist. Nothing is sent to us, ever.</string>
@@ -48,6 +49,19 @@
         <item quantity="other">%d sites blocked today</item>
     </plurals>
     <string name="home_turn_on">Turn focus on</string>
+    <string name="home_tap_to_turn_on">Tap the switch to turn focus on</string>
+    <string name="home_hold_to_turn_off">Hold the switch to turn focus off</string>
+    <string name="switch_on">On</string>
+    <plurals name="home_streak_label">
+        <item quantity="one">day of steadfastness</item>
+        <item quantity="other">days of steadfastness</item>
+    </plurals>
+    <string name="settings_title">Settings</string>
+    <string name="section_today">Today</string>
+    <string name="setup_screen_title">Finish setup</string>
+    <string name="setup_later">I\'ll finish this later</string>
+    <string name="setup_continue">Continue</string>
+    <string name="cooldown_slide">Slide to apply the change</string>
     <string name="home_struggling">I\'m struggling right now</string>
     <string name="home_struggling_detail">Take a moment with a verse and remembrance</string>
 
