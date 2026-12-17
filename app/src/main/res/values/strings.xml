@@ -13,6 +13,8 @@
     </plurals>
     <string name="notification_revoked_title">Focus was switched off in system settings</string>
     <string name="notification_revoked_text">Tap to turn it back on.</string>
+    <string name="notification_rearmed_title">Sabr turned itself back on</string>
+    <string name="notification_rearmed_text">Tap to make sure it stays on.</string>
     <string name="vpn_session_name">Sabr focus</string>
 
     <string name="tile_on_subtitle">Day %d</string>
@@ -49,49 +51,51 @@
     <string name="home_struggling">I\'m struggling right now</string>
     <string name="home_struggling_detail">Take a moment with a verse and remembrance</string>
 
-    <string name="section_protection">Protection checks</string>
+    <string name="section_problems">Needs your attention</string>
     <string name="section_strength">Strength</string>
     <string name="section_device">Keep Sabr running</string>
     <string name="section_about">About</string>
 
-    <string name="check_always_on">Always-on VPN</string>
-    <string name="check_always_on_ok">On. Android restarts Sabr by itself.</string>
-    <string name="check_always_on_fix">Turn on so Android keeps Sabr running and other VPNs cannot replace it.</string>
-    <string name="check_lockdown">Block connections without VPN</string>
-    <string name="check_lockdown_ok">On. Nothing loads if Sabr is ever stopped.</string>
-    <string name="check_lockdown_fix">Turn on so nothing can load while Sabr is stopped.</string>
-    <string name="check_battery">Battery: unrestricted</string>
-    <string name="check_battery_ok">Android will not put Sabr to sleep.</string>
-    <string name="check_battery_fix">Allow Sabr to run in the background.</string>
-    <string name="check_notifications">Status notification</string>
-    <string name="check_notifications_ok">You can always see that focus is on.</string>
-    <string name="check_notifications_fix">Allow notifications so you can see that focus is on.</string>
-    <string name="check_private_dns">Private DNS</string>
-    <string name="check_private_dns_ok">Not set to a provider.</string>
-    <string name="check_private_dns_fix">A Private DNS provider is set. Set it to Off or Automatic, or nothing will load.</string>
-    <string name="check_proxy">Proxy</string>
-    <string name="check_proxy_ok">No proxy is set.</string>
-    <string name="check_proxy_fix">A Wi-Fi proxy is set. Remove it in your Wi-Fi settings.</string>
-    <string name="check_bypass_apps">Apps that can get around filters</string>
-    <string name="check_bypass_apps_ok">None found.</string>
-    <string name="check_bypass_apps_fix">Found: %s. Consider uninstalling them. Hardened mode can disable them.</string>
-    <string name="check_unknown">Checked while the filter is running.</string>
-    <string name="check_open">Fix</string>
+    <plurals name="setup_steps_left">
+        <item quantity="one">Finish setup: 1 step left</item>
+        <item quantity="other">Finish setup: %d steps left</item>
+    </plurals>
+    <string name="setup_intro">These steps make sure Sabr keeps protecting you, even if it is switched off by accident.</string>
+    <string name="setup_done_title">Fully protected</string>
+    <string name="setup_done_detail">Everything is set up. Sabr will keep running on its own.</string>
+    <string name="setup_step_number">Step %d</string>
+    <string name="setup_always_on_title">Keep Sabr always on</string>
+    <string name="setup_always_on_detail">So Sabr cannot be switched off by accident, and nothing loads without it.</string>
+    <string name="setup_always_on_how">Tap Open settings. Then tap the gear ⚙ next to Sabr and turn on both switches: Always-on VPN and Block connections without VPN.</string>
+    <string name="setup_battery_title">Let Sabr run in the background</string>
+    <string name="setup_battery_detail">So your phone does not close Sabr to save battery.</string>
+    <string name="setup_battery_how">Tap Allow, then choose Allow on the screen that opens.</string>
+    <string name="setup_notifications_title">Show that focus is on</string>
+    <string name="setup_notifications_detail">A quiet notification shows that you are protected and counts your days.</string>
+    <string name="setup_notifications_how">Tap Allow, then turn notifications on for Sabr.</string>
+    <string name="setup_open_settings">Open settings</string>
+    <string name="setup_allow">Allow</string>
+    <string name="problem_private_dns_title">A phone setting is stopping websites from loading</string>
+    <string name="problem_private_dns_detail">Private DNS is set to a provider. Tap Open settings, find Private DNS and set it to Off or Automatic.</string>
+    <string name="problem_proxy_title">A Wi-Fi setting can get around Sabr</string>
+    <string name="problem_proxy_detail">Your Wi-Fi has a proxy set. Tap Open settings, open your Wi-Fi network and set Proxy to None.</string>
+    <string name="problem_bypass_apps_title">Some apps can get around Sabr</string>
+    <string name="problem_bypass_apps_detail">%s can get around filters. Uninstalling them makes Sabr stronger.</string>
 
-    <string name="strength_family">Second shield</string>
-    <string name="strength_family_detail">Also ask Cloudflare\'s family-safe DNS, which catches new adult sites before lists do. Your lookups then go to Cloudflare instead of your network.</string>
+    <string name="strength_family">Extra filtering</string>
+    <string name="strength_family_detail">Also check every website with Cloudflare\'s family filter, which knows about brand-new adult sites. Website names are then looked up through Cloudflare.</string>
     <string name="strength_social">Block social apps too</string>
-    <string name="strength_social_detail">Reddit, X, Tumblr and Telegram, where explicit content is common and cannot be filtered by name.</string>
+    <string name="strength_social_detail">Blocks Reddit, X, Tumblr and Telegram completely, because explicit content inside them cannot be filtered.</string>
     <string name="strength_cooldown">Countdown length</string>
-    <string name="strength_cooldown_detail">Longer is stronger. Shortening it waits for the current countdown.</string>
+    <string name="strength_cooldown_detail">How long you wait before Sabr can be turned off. Longer is stronger.</string>
     <string name="strength_cooldown_minutes">%d min</string>
-    <string name="strength_hardened">Hardened mode</string>
+    <string name="strength_hardened">Lock Sabr (advanced)</string>
     <string name="strength_hardened_on">On. Sabr cannot be uninstalled or bypassed without the countdown.</string>
-    <string name="strength_hardened_off">Extra commitment for people who want it. Set up with a computer.</string>
+    <string name="strength_hardened_off">Stops Sabr from being uninstalled. Needs a computer to set up.</string>
     <string name="strength_weakening_note">Changes that make Sabr stronger happen at once. Changes that weaken it go through the countdown.</string>
 
-    <string name="device_guide">Stop %s from closing Sabr</string>
-    <string name="device_guide_detail">Some phones close background apps to save battery. Allow Sabr to start automatically and run in the background.</string>
+    <string name="device_guide">%s phones: one more battery setting</string>
+    <string name="device_guide_detail">Some phones close apps to save battery. Tap here and allow Sabr to run in the background and start by itself.</string>
 
     <string name="about_privacy">Private by design</string>
     <string name="about_privacy_detail">Works offline. No accounts, analytics or ads. Nothing you browse leaves your phone through Sabr.</string>

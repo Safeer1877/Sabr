@@ -17,11 +17,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -30,7 +27,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,7 +34,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -49,9 +44,6 @@ import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.core.cooldown.Cooldown
 import app.sabr.core.protection.ProtectionSettings
-import app.sabr.system.HealthCheck
-import app.sabr.system.HealthFinding
-import app.sabr.system.HealthState
 import app.sabr.system.OemBackgroundGuide
 import app.sabr.ui.Destination
 import app.sabr.ui.SabrUiState
@@ -76,6 +68,7 @@ fun HomeScreen(
             .padding(bottom = Spacing.xl),
     ) {
         StatusHeader(state, onTurnOn, onRestart)
+        if (state.settings.isOn) SetupCard(state.health)
         SettingRow(
             title = stringResource(R.string.home_struggling),
             detail = stringResource(R.string.home_struggling_detail),
@@ -89,8 +82,7 @@ fun HomeScreen(
             },
         )
         HorizontalDivider()
-        SectionTitle(stringResource(R.string.section_protection))
-        state.findings.forEach { HealthRow(it) }
+        ProblemsSection(state.health)
         SectionTitle(stringResource(R.string.section_strength))
         StrengthSettings(state, onChange, onNavigate)
         state.oemGuide?.let { DeviceGuide(it) }
@@ -158,41 +150,6 @@ private fun StatusHeader(state: SabrUiState, onTurnOn: () -> Unit, onRestart: ()
             Text(stringResource(R.string.home_status_tampered), color = MaterialTheme.colorScheme.error)
         }
     }
-}
-
-@Composable
-private fun HealthRow(finding: HealthFinding) {
-    val context = LocalContext.current
-    val copy = finding.check.copy()
-    val detail = when (finding.state) {
-        HealthState.OK -> stringResource(copy.ok)
-        HealthState.UNKNOWN -> stringResource(R.string.check_unknown)
-        HealthState.ATTENTION -> if (finding.check == HealthCheck.BYPASS_APPS) {
-            stringResource(copy.fix, finding.detail.joinToString())
-        } else {
-            stringResource(copy.fix)
-        }
-    }
-    val icon: ImageVector = when (finding.state) {
-        HealthState.OK -> Icons.Filled.CheckCircle
-        HealthState.ATTENTION -> Icons.Filled.Warning
-        HealthState.UNKNOWN -> Icons.Filled.Info
-    }
-    val tint = when (finding.state) {
-        HealthState.OK -> MaterialTheme.colorScheme.primary
-        HealthState.ATTENTION -> MaterialTheme.colorScheme.error
-        HealthState.UNKNOWN -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    SettingRow(
-        title = stringResource(copy.title),
-        detail = detail,
-        leading = { Icon(icon, contentDescription = null, tint = tint) },
-        trailing = if (finding.state == HealthState.ATTENTION) {
-            { TextButton(onClick = { context.openFix(finding.check) }) { Text(stringResource(R.string.check_open)) } }
-        } else {
-            null
-        },
-    )
 }
 
 @Composable
@@ -290,52 +247,7 @@ private fun AboutSection(onNavigate: (Destination) -> Unit) {
 
 private const val STALL_GRACE_MILLIS = 3_000L
 
-private data class CheckCopy(val title: Int, val ok: Int, val fix: Int)
-
-private fun HealthCheck.copy(): CheckCopy = when (this) {
-    HealthCheck.ALWAYS_ON -> CheckCopy(
-        R.string.check_always_on,
-        R.string.check_always_on_ok,
-        R.string.check_always_on_fix,
-    )
-    HealthCheck.LOCKDOWN -> CheckCopy(R.string.check_lockdown, R.string.check_lockdown_ok, R.string.check_lockdown_fix)
-    HealthCheck.BATTERY -> CheckCopy(R.string.check_battery, R.string.check_battery_ok, R.string.check_battery_fix)
-    HealthCheck.NOTIFICATIONS -> CheckCopy(
-        R.string.check_notifications,
-        R.string.check_notifications_ok,
-        R.string.check_notifications_fix,
-    )
-    HealthCheck.PRIVATE_DNS -> CheckCopy(
-        R.string.check_private_dns,
-        R.string.check_private_dns_ok,
-        R.string.check_private_dns_fix,
-    )
-    HealthCheck.PROXY -> CheckCopy(R.string.check_proxy, R.string.check_proxy_ok, R.string.check_proxy_fix)
-    HealthCheck.BYPASS_APPS -> CheckCopy(
-        R.string.check_bypass_apps,
-        R.string.check_bypass_apps_ok,
-        R.string.check_bypass_apps_fix,
-    )
-}
-
-private fun Context.openFix(check: HealthCheck) {
-    val intent = when (check) {
-        HealthCheck.ALWAYS_ON, HealthCheck.LOCKDOWN -> Intent(Settings.ACTION_VPN_SETTINGS)
-        HealthCheck.BATTERY -> Intent(
-            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-            "package:$packageName".toUri(),
-        )
-        HealthCheck.NOTIFICATIONS -> Intent(
-            Settings.ACTION_APP_NOTIFICATION_SETTINGS,
-        ).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-        HealthCheck.PRIVATE_DNS -> Intent(Settings.ACTION_WIRELESS_SETTINGS)
-        HealthCheck.PROXY -> Intent(Settings.ACTION_WIFI_SETTINGS)
-        HealthCheck.BYPASS_APPS -> Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)
-    }
-    openFirstAvailable(listOf(intent, appDetailsIntent(this)))
-}
-
-private fun appDetailsIntent(context: Context): Intent =
+internal fun appDetailsIntent(context: Context): Intent =
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
 
 fun Context.openFirstAvailable(intents: List<Intent>): Boolean =

@@ -46,14 +46,18 @@ class ProtectionNotifier(private val context: Context) {
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         .build()
 
-    fun showRevoked() {
+    fun showRevoked() = showAlert(R.string.notification_revoked_title, R.string.notification_revoked_text)
+
+    fun showRearmed() = showAlert(R.string.notification_rearmed_title, R.string.notification_rearmed_text)
+
+    private fun showAlert(title: Int, text: Int) {
         val canNotify = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         if (!canNotify) return
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_focus)
-            .setContentTitle(context.getString(R.string.notification_revoked_title))
-            .setContentText(context.getString(R.string.notification_revoked_text))
+            .setContentTitle(context.getString(title))
+            .setContentText(context.getString(text))
             .setContentIntent(openApp())
             .setAutoCancel(true)
             .build()

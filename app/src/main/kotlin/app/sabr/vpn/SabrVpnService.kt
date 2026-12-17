@@ -88,6 +88,7 @@ class SabrVpnService : VpnService() {
             if (prepare(this@SabrVpnService) == null) {
                 container.events.record(ServiceEvent.REARMED)
                 ensureTunnel()
+                container.notifier.showRearmed()
             } else {
                 container.events.record(ServiceEvent.CONSENT_MISSING)
                 container.notifier.showRevoked()

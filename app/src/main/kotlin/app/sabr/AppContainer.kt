@@ -46,7 +46,7 @@ class AppContainer(private val context: Context) {
     val starter = ProtectionStarter(context)
     val bypassApps = BypassAppDetector(context.packageManager)
     val hardenedMode = HardenedModeController(context, bypassApps)
-    val health = DeviceHealthInspector(context, vpnStatus, bypassApps)
+    val health = DeviceHealthInspector(context, bypassApps)
     val reflections = ReflectionLibrary(context.assets)
 
     fun onApplicationStarted() {

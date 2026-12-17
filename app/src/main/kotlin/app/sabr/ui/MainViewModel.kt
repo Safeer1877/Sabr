@@ -9,7 +9,7 @@ import app.sabr.core.protection.ChangeOutcome
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.protection.StoredState
 import app.sabr.core.protection.Streak
-import app.sabr.system.HealthFinding
+import app.sabr.system.DeviceHealth
 import app.sabr.system.OemBackgroundGuide
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +31,7 @@ data class SabrUiState(
     val blockedToday: Int,
     val isFilterReady: Boolean,
     val isProtectionRunning: Boolean,
-    val findings: List<HealthFinding>,
+    val health: DeviceHealth,
     val oemGuide: OemBackgroundGuide?,
     val isDeviceOwner: Boolean,
     val destination: Destination,
@@ -42,7 +42,7 @@ data class SabrUiState(
 
 private data class LocalUiState(
     val destination: Destination = Destination.HOME,
-    val findings: List<HealthFinding> = emptyList(),
+    val bypassApps: List<String> = emptyList(),
     val showAlwaysOnReminder: Boolean = false,
     val activationRequested: Boolean = false,
     val isDeviceOwner: Boolean = false,
@@ -78,7 +78,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             blockedToday = blocked,
             isFilterReady = vpn.isFilterReady,
             isProtectionRunning = vpn.isRunning,
-            findings = localState.findings,
+            health = container.health.inspect(vpn, localState.bypassApps),
             oemGuide = OemBackgroundGuide.forThisDevice(),
             isDeviceOwner = localState.isDeviceOwner,
             destination = visibleDestination(localState.destination, cooldown),
@@ -92,7 +92,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         container.blockCounter.refresh()
         if (container.protection.shouldProtect() && container.starter.hasVpnConsent()) container.starter.refreshStatus()
         local.value = local.value.copy(
-            findings = container.health.inspect(),
+            bypassApps = container.health.installedBypassApps(),
             isDeviceOwner = container.hardenedMode.isDeviceOwner,
             destination = if (container.protection.progress() != null) Destination.COOLDOWN else local.value.destination,
         )
@@ -109,7 +109,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun onVpnConsentGranted() {
         container.protection.turnOn()
         container.starter.start()
-        local.value = local.value.copy(findings = container.health.inspect())
     }
 
     fun restartProtection() {
@@ -190,7 +189,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             blockedToday = container.blockCounter.blockedToday.value,
             isFilterReady = container.vpnStatus.status.value.isFilterReady,
             isProtectionRunning = container.vpnStatus.status.value.isRunning,
-            findings = emptyList(),
+            health = DeviceHealth(),
             oemGuide = OemBackgroundGuide.forThisDevice(),
             isDeviceOwner = local.value.isDeviceOwner,
             destination = Destination.HOME,

@@ -10,4 +10,5 @@ object TestTags {
     const val COOLDOWN_CONFIRM = "cooldown_confirm"
     const val VERSE = "verse"
     const val TASBIH = "tasbih"
+    const val SETUP_CARD = "setup_card"
 }

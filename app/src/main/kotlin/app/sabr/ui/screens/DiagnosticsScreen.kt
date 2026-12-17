@@ -84,8 +84,8 @@ private fun diagnosticsReport(events: List<LoggedEvent>): String = buildString {
     events.forEach { appendLine("${formatTime(it.atEpochMillis)}  ${it.event.name}  ${it.detail}".trimEnd()) }
 }
 
-private fun formatTime(epochMillis: Long): String =
-    TIME_FORMAT.format(Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()))
+private fun formatTime(epochMillis: Long): String = DateTimeFormatter.ofPattern(TIME_PATTERN, Locale.getDefault())
+    .format(Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()))
 
 private fun ServiceEvent.label(): Int = when (this) {
     ServiceEvent.APP_STARTED -> R.string.event_app_started
@@ -104,4 +104,4 @@ private fun ServiceEvent.label(): Int = when (this) {
 }
 
 private const val REPORT_LABEL = "Sabr diagnostics"
-private val TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM HH:mm:ss", Locale.getDefault())
+private const val TIME_PATTERN = "d MMM HH:mm:ss"
