@@ -19,7 +19,7 @@ echo "Waiting for Android to save package state, as on a phone in normal use"
 sleep 30
 
 echo "Rebooting the emulator gracefully"
-adb shell svc power reboot test || adb reboot
+adb shell svc power reboot test 2>/dev/null || true
 sleep 10
 booted=0
 for attempt in $(seq 1 120); do
