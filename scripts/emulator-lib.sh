@@ -32,14 +32,14 @@ wait_for_service() {
 
 web_page_loads() {
   local reply
-  reply=$(adb shell 'printf "HEAD / HTTP/1.0\r\nHost: example.com\r\n\r\n" | nc -w 10 example.com 80' 2>&1 | head -1 | tr -d '\r')
+  reply=$( (adb shell 'printf "HEAD / HTTP/1.0\r\nHost: example.com\r\n\r\n" | nc -w 10 example.com 80' 2>&1 || true) | head -1 | tr -d '\r')
   echo "  web probe (example.com:80): ${reply:-no reply}"
   [[ "$reply" == HTTP/* ]]
 }
 
 name_resolves() {
   local reply
-  reply=$(adb shell "ping -c 1 -W 2 $1" 2>&1 | head -1 | tr -d '\r')
+  reply=$( (adb shell "ping -c 1 -W 2 $1" 2>&1 || true) | head -1 | tr -d '\r')
   echo "  DNS probe ($1): $reply"
   [[ "$reply" == PING* ]]
 }
