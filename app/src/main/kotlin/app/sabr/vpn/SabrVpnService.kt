@@ -14,7 +14,7 @@ import app.sabr.R
 import app.sabr.appContainer
 import app.sabr.core.filter.DnsQueryDecider
 import app.sabr.core.filter.DnsResponder
-import app.sabr.core.filter.FilterRules
+import app.sabr.core.filter.QueryGate
 import app.sabr.core.network.Upstream
 import app.sabr.core.network.UpstreamChoice
 import app.sabr.core.protection.ProtectionSettings
@@ -78,8 +78,10 @@ class SabrVpnService : VpnService() {
             shutDown()
             return START_NOT_STICKY
         }
+        if (intent?.action == ACTION_RESTART) container.filterRules.retrySoon()
         sessionScope.launch {
             ensureTunnel()
+            if (intent?.action == ACTION_RESTART) reloadFilterIfNeeded()
             refreshStatus()
         }
         return START_STICKY
@@ -134,7 +136,6 @@ class SabrVpnService : VpnService() {
             shutDown()
             return
         }
-        val loadedRules = AtomicReference<FilterRules>(FilterRules.Unavailable)
         val connectivity = requireNotNull(getSystemService<ConnectivityManager>())
         val monitor = UnderlyingNetworkMonitor(connectivity, ::onNetworkChanged)
         val routesActive = CompletableDeferred<Unit>()
@@ -148,26 +149,26 @@ class SabrVpnService : VpnService() {
             scheduleRecovery()
             return
         }
-        val filterReady = workers.launch(Dispatchers.IO) { loadedRules.set(container.filterRules) }
+        val filterReady = workers.launch(Dispatchers.IO) { container.filterRules.get() }
+        container.filterRules.onBecameReady = { container.vpnStatus.update { it.copy(isFilterReady = true) } }
         monitor.start()
         generation += 1
-        val tunnel = createTunnel(descriptor, monitor, loadedRules, filterReady, generation)
+        val tunnel = createTunnel(descriptor, monitor, filterReady, generation)
         session = TunnelSession(descriptor, tunnel, monitor, routeWatcher).also(TunnelSession::start)
         startedAtElapsed = SystemClock.elapsedRealtime()
         container.events.markServiceRunning(true)
-        reportRunningWhenReady(filterReady, routesActive, loadedRules, generation)
+        reportRunningWhenReady(filterReady, routesActive, generation)
         mainScope.launch { scheduleDayRefresh() }
     }
 
     private fun reportRunningWhenReady(
         filterReady: Job,
         routesActive: CompletableDeferred<Unit>,
-        loadedRules: AtomicReference<FilterRules>,
         sessionGeneration: Int,
     ) {
         sessionScope.launch {
             filterReady.join()
-            val isFilterReady = loadedRules.get() is FilterRules.Ready
+            val isFilterReady = container.filterRules.isReady
             container.events.record(ServiceEvent.PROTECTION_STARTED, if (isFilterReady) "" else "filter unavailable")
             val confirmed = withTimeoutOrNull(ROUTE_CONFIRMATION_TIMEOUT_MILLIS) { routesActive.await() } != null
             if (sessionGeneration != generation || session == null) return@launch
@@ -179,15 +180,24 @@ class SabrVpnService : VpnService() {
     private fun createTunnel(
         descriptor: ParcelFileDescriptor,
         monitor: UnderlyingNetworkMonitor,
-        loadedRules: AtomicReference<FilterRules>,
         filterReady: Job,
         tunnelGeneration: Int,
     ): DnsTunnel {
-        val decider = DnsQueryDecider(loadedRules::get) { settings.get().enabledCategories }
+        val decider = DnsQueryDecider(container.filterRules::get) { settings.get().enabledCategories }
         val upstream = UpstreamDnsResolver(servers = { upstreamServers(monitor) }, protect = ::protect)
         val responder = DnsResponder(decider, upstream, container.blockCounter)
-        return DnsTunnel(descriptor, responder, workers, filterReady) { failure ->
+        val gate = QueryGate(elapsedMillis = SystemClock::elapsedRealtime)
+        return DnsTunnel(descriptor, responder, workers, filterReady, gate) { failure ->
             sessionScope.launch { if (tunnelGeneration == generation) recoverFrom(failure) }
+        }
+    }
+
+    /** "Restart protection": load the blocklist now instead of waiting for the next retry. */
+    private fun reloadFilterIfNeeded() {
+        if (container.filterRules.isReady) return
+        workers.launch(Dispatchers.IO) {
+            container.filterRules.get()
+            container.vpnStatus.update { it.copy(isFilterReady = container.filterRules.isReady) }
         }
     }
 
@@ -336,6 +346,7 @@ class SabrVpnService : VpnService() {
     companion object {
         const val ACTION_START = "app.sabr.action.START"
         const val ACTION_REFRESH_STATUS = "app.sabr.action.REFRESH_STATUS"
+        const val ACTION_RESTART = "app.sabr.action.RESTART"
         private const val MAX_CONCURRENT_QUERIES = 32
         private const val TUNNEL_MTU = 1500
         private const val REARM_DELAY_MILLIS = 1_500L
