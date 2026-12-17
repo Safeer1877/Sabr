@@ -15,6 +15,7 @@ class DnsTunnel(
     private val tunnel: ParcelFileDescriptor,
     private val responder: DnsResponder,
     private val workers: CoroutineScope,
+    private val onUnexpectedStop: (Throwable?) -> Unit,
 ) {
     private val wakePipe: Array<FileDescriptor> = Os.pipe()
     private val writeLock = Any()
@@ -23,21 +24,26 @@ class DnsTunnel(
     private var isRunning = true
 
     fun run() {
+        val failure = runCatching { pumpPackets() }.exceptionOrNull()
+        if (isRunning) onUnexpectedStop(failure)
+    }
+
+    private fun pumpPackets() {
         val tunnelPoll = pollFor(tunnel.fileDescriptor)
         val wakePoll = pollFor(wakePipe[0])
         val buffer = ByteArray(MAX_PACKET_BYTES)
-        try {
-            while (isRunning && awaitPacket(tunnelPoll, wakePoll)) {
-                if (tunnelPoll.revents.toInt() and OsConstants.POLLIN != 0) readPacket(buffer)
-            }
-        } finally {
-            wakePipe.forEach { runCatching { Os.close(it) } }
+        while (isRunning && awaitPacket(tunnelPoll, wakePoll)) {
+            if (tunnelPoll.revents.toInt() and OsConstants.POLLIN != 0) readPacket(buffer)
         }
     }
 
     fun stop() {
         isRunning = false
         runCatching { Os.write(wakePipe[1], WAKE_SIGNAL, 0, WAKE_SIGNAL.size) }
+    }
+
+    fun release() {
+        wakePipe.forEach { runCatching { Os.close(it) } }
     }
 
     private fun awaitPacket(tunnelPoll: StructPollfd, wakePoll: StructPollfd): Boolean {

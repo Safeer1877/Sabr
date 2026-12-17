@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 
-enum class Destination { HOME, COOLDOWN, CALM, HARDENED }
+enum class Destination { HOME, COOLDOWN, CALM, HARDENED, DIAGNOSTICS }
 
 data class CooldownUi(val remainingMillis: Long, val completedFraction: Float, val isComplete: Boolean, val turnsOff: Boolean)
 
@@ -30,6 +30,7 @@ data class SabrUiState(
     val dayNumber: Int,
     val blockedToday: Int,
     val isFilterReady: Boolean,
+    val isProtectionRunning: Boolean,
     val findings: List<HealthFinding>,
     val oemGuide: OemBackgroundGuide?,
     val isDeviceOwner: Boolean,
@@ -51,6 +52,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val container = application.appContainer
     val reflections = container.reflections
+    val events = container.events.events
     private val local = MutableStateFlow(LocalUiState(isDeviceOwner = container.hardenedMode.isDeviceOwner))
     private val ticker = flow {
         while (true) {
@@ -75,6 +77,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             dayNumber = Streak.dayNumber(protection.settings.protectedSinceEpochMillis, now),
             blockedToday = blocked,
             isFilterReady = vpn.isFilterReady,
+            isProtectionRunning = vpn.isRunning,
             findings = localState.findings,
             oemGuide = OemBackgroundGuide.forThisDevice(),
             isDeviceOwner = localState.isDeviceOwner,
@@ -107,6 +110,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         container.protection.turnOn()
         container.starter.start()
         local.value = local.value.copy(findings = container.health.inspect())
+    }
+
+    fun restartProtection() {
+        container.starter.start()
     }
 
     fun requestTurnOff() = requestChange(container.protection.currentProtection().settings.copy(isOn = false))
@@ -182,6 +189,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             dayNumber = Streak.dayNumber(protection.settings.protectedSinceEpochMillis, System.currentTimeMillis()),
             blockedToday = container.blockCounter.blockedToday.value,
             isFilterReady = container.vpnStatus.status.value.isFilterReady,
+            isProtectionRunning = container.vpnStatus.status.value.isRunning,
             findings = emptyList(),
             oemGuide = OemBackgroundGuide.forThisDevice(),
             isDeviceOwner = local.value.isDeviceOwner,

@@ -65,3 +65,13 @@ class UnderlyingNetworkMonitor(
         onChanged(preferred())
     }
 }
+
+fun NetworkSnapshot?.transportName(): String {
+    val capabilities = this?.capabilities ?: return "none"
+    return when {
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "mobile"
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "ethernet"
+        else -> "other"
+    }
+}

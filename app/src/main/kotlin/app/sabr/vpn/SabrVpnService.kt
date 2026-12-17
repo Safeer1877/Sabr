@@ -7,6 +7,7 @@ import android.net.ConnectivityManager
 import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import androidx.core.content.getSystemService
 import app.sabr.R
@@ -17,7 +18,10 @@ import app.sabr.core.filter.FilterRules
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.protection.Streak
 import app.sabr.system.ProtectionNotifier
+import app.sabr.system.ServiceEvent
+import app.sabr.system.summary
 import app.sabr.ui.MainActivity
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -37,14 +41,24 @@ class SabrVpnService : VpnService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val workers = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(MAX_CONCURRENT_QUERIES))
+    private val workers = CoroutineScope(
+        SupervisorJob() +
+            Dispatchers.IO.limitedParallelism(MAX_CONCURRENT_QUERIES) +
+            CoroutineExceptionHandler { _, error -> container.events.record(ServiceEvent.QUERY_FAILED, error.summary()) },
+    )
     private val settings = AtomicReference<ProtectionSettings>()
     private val rules = AtomicReference<FilterRules>(FilterRules.Unavailable)
+    private val lastTransport = AtomicReference<String>()
     private var session: TunnelSession? = null
+    private var generation = 0
     private var dayRefresh: Job? = null
+    private var recovery: Job? = null
+    private var recentFailures = 0
+    private var startedAtElapsed = 0L
 
     override fun onCreate() {
         super.onCreate()
+        if (container.events.wasServiceRunning()) container.events.record(ServiceEvent.UNEXPECTED_RESTART)
         settings.set(container.protection.currentProtection().settings)
         container.protection.state
             .onEach { onProtectionChanged() }
@@ -63,6 +77,7 @@ class SabrVpnService : VpnService() {
     }
 
     override fun onRevoke() {
+        container.events.record(ServiceEvent.REVOKED_IN_SETTINGS)
         closeSession()
         if (!container.protection.shouldProtect()) {
             shutDown()
@@ -71,8 +86,10 @@ class SabrVpnService : VpnService() {
         serviceScope.launch {
             delay(REARM_DELAY_MILLIS)
             if (prepare(this@SabrVpnService) == null) {
+                container.events.record(ServiceEvent.REARMED)
                 ensureTunnel()
             } else {
+                container.events.record(ServiceEvent.CONSENT_MISSING)
                 container.notifier.showRevoked()
                 shutDown()
             }
@@ -80,6 +97,7 @@ class SabrVpnService : VpnService() {
     }
 
     override fun onDestroy() {
+        recovery?.cancel()
         closeSession()
         serviceScope.cancel()
         workers.cancel()
@@ -99,30 +117,69 @@ class SabrVpnService : VpnService() {
     private fun ensureTunnel() {
         if (session != null) return
         if (prepare(this) != null) {
+            container.events.record(ServiceEvent.CONSENT_MISSING)
             shutDown()
             return
         }
         val loadedRules = container.filterRules.load()
         rules.set(loadedRules)
-        val monitor = UnderlyingNetworkMonitor(requireNotNull(getSystemService<ConnectivityManager>())) { snapshot ->
-            setUnderlyingNetworks(snapshot?.let { arrayOf(it.network) })
-            reportNetwork(snapshot)
-        }
-        val descriptor = buildInterface().establish()
+        val monitor =
+            UnderlyingNetworkMonitor(requireNotNull(getSystemService<ConnectivityManager>()), ::onNetworkChanged)
+        val descriptor = runCatching { buildInterface().establish() }
+            .onFailure { container.events.record(ServiceEvent.ESTABLISH_FAILED, it.summary()) }
+            .getOrNull()
         if (descriptor == null) {
-            shutDown()
+            scheduleRecovery()
             return
         }
         monitor.start()
-        session = TunnelSession(descriptor, createTunnel(descriptor, monitor), monitor).also(TunnelSession::start)
+        generation += 1
+        session = TunnelSession(descriptor, createTunnel(descriptor, monitor, generation), monitor).also(TunnelSession::start)
+        startedAtElapsed = SystemClock.elapsedRealtime()
+        container.events.markServiceRunning(true)
+        container.events.record(
+            ServiceEvent.PROTECTION_STARTED,
+            if (loadedRules is FilterRules.Ready) "" else "filter unavailable",
+        )
         container.vpnStatus.update { it.copy(isRunning = true, isFilterReady = loadedRules is FilterRules.Ready) }
         scheduleDayRefresh()
     }
 
-    private fun createTunnel(descriptor: ParcelFileDescriptor, monitor: UnderlyingNetworkMonitor): DnsTunnel {
+    private fun createTunnel(descriptor: ParcelFileDescriptor, monitor: UnderlyingNetworkMonitor, tunnelGeneration: Int): DnsTunnel {
         val decider = DnsQueryDecider(rules::get) { settings.get().enabledCategories }
         val upstream = UpstreamDnsResolver(servers = { upstreamServers(monitor) }, protect = ::protect)
-        return DnsTunnel(descriptor, DnsResponder(decider, upstream, container.blockCounter), workers)
+        return DnsTunnel(descriptor, DnsResponder(decider, upstream, container.blockCounter), workers) { failure ->
+            serviceScope.launch { if (tunnelGeneration == generation) recoverFrom(failure) }
+        }
+    }
+
+    private fun recoverFrom(failure: Throwable?) {
+        container.events.record(ServiceEvent.TUNNEL_FAILED, failure.summary())
+        closeSession()
+        scheduleRecovery()
+    }
+
+    private fun scheduleRecovery() {
+        val ranLongEnough = SystemClock.elapsedRealtime() - startedAtElapsed > HEALTHY_RUN_MILLIS
+        recentFailures = if (ranLongEnough) 1 else recentFailures + 1
+        val wait = (RECOVERY_BASE_DELAY_MILLIS shl (recentFailures - 1).coerceAtMost(MAX_BACKOFF_STEPS))
+            .coerceAtMost(MAX_RECOVERY_DELAY_MILLIS)
+        recovery?.cancel()
+        recovery = serviceScope.launch {
+            delay(wait)
+            if (!container.protection.shouldProtect()) return@launch
+            ensureTunnel()
+            if (session != null) container.events.record(ServiceEvent.TUNNEL_RECOVERED, "after ${wait / MILLIS_PER_SECOND} s")
+        }
+    }
+
+    private fun onNetworkChanged(snapshot: NetworkSnapshot?) {
+        setUnderlyingNetworks(snapshot?.let { arrayOf(it.network) })
+        reportNetwork(snapshot)
+        val transport = snapshot.transportName()
+        if (lastTransport.getAndSet(transport) != transport) {
+            container.events.record(ServiceEvent.NETWORK_CHANGED, transport)
+        }
     }
 
     private fun upstreamServers(monitor: UnderlyingNetworkMonitor): UpstreamServers {
@@ -203,7 +260,10 @@ class SabrVpnService : VpnService() {
     }
 
     private fun shutDown() {
+        recovery?.cancel()
         closeSession()
+        container.events.markServiceRunning(false)
+        container.events.record(ServiceEvent.PROTECTION_STOPPED)
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -222,6 +282,7 @@ class SabrVpnService : VpnService() {
             tunnel.stop()
             thread.join(JOIN_TIMEOUT_MILLIS)
             runCatching { descriptor.close() }
+            if (!thread.isAlive) tunnel.release()
         }
     }
 
@@ -234,6 +295,11 @@ class SabrVpnService : VpnService() {
         private const val MILLIS_PER_DAY = 86_400_000L
         private const val THREAD_NAME = "sabr-dns-tunnel"
         private const val JOIN_TIMEOUT_MILLIS = 2_000L
+        private const val HEALTHY_RUN_MILLIS = 60_000L
+        private const val RECOVERY_BASE_DELAY_MILLIS = 1_000L
+        private const val MAX_RECOVERY_DELAY_MILLIS = 30_000L
+        private const val MAX_BACKOFF_STEPS = 5
+        private const val MILLIS_PER_SECOND = 1_000L
     }
 }
 

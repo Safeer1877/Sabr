@@ -32,6 +32,11 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -52,11 +57,13 @@ import app.sabr.ui.Destination
 import app.sabr.ui.SabrUiState
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import kotlinx.coroutines.delay
 
 @Composable
 fun HomeScreen(
     state: SabrUiState,
     onTurnOn: () -> Unit,
+    onRestart: () -> Unit,
     onChange: (ProtectionSettings) -> Unit,
     onTurnOff: () -> Unit,
     onNavigate: (Destination) -> Unit,
@@ -68,7 +75,7 @@ fun HomeScreen(
             .verticalScroll(rememberScrollState())
             .padding(bottom = Spacing.xl),
     ) {
-        StatusHeader(state, onTurnOn)
+        StatusHeader(state, onTurnOn, onRestart)
         SettingRow(
             title = stringResource(R.string.home_struggling),
             detail = stringResource(R.string.home_struggling_detail),
@@ -87,7 +94,7 @@ fun HomeScreen(
         SectionTitle(stringResource(R.string.section_strength))
         StrengthSettings(state, onChange, onNavigate)
         state.oemGuide?.let { DeviceGuide(it) }
-        AboutSection()
+        AboutSection(onNavigate)
         if (state.settings.isOn) {
             OutlinedButton(
                 onClick = onTurnOff,
@@ -103,7 +110,16 @@ fun HomeScreen(
 }
 
 @Composable
-private fun StatusHeader(state: SabrUiState, onTurnOn: () -> Unit) {
+private fun StatusHeader(state: SabrUiState, onTurnOn: () -> Unit, onRestart: () -> Unit) {
+    val isStalled = state.settings.isOn && !state.isProtectionRunning
+    var showStall by remember { mutableStateOf(false) }
+    LaunchedEffect(isStalled) {
+        showStall = false
+        if (isStalled) {
+            delay(STALL_GRACE_MILLIS)
+            showStall = true
+        }
+    }
     val title = when {
         !state.isFilterReady -> stringResource(R.string.home_status_error)
         state.settings.isOn -> stringResource(R.string.home_status_on)
@@ -130,6 +146,10 @@ private fun StatusHeader(state: SabrUiState, onTurnOn: () -> Unit) {
             )
         } else {
             Button(onClick = onTurnOn) { Text(stringResource(R.string.home_turn_on)) }
+        }
+        if (showStall) {
+            Text(stringResource(R.string.home_not_running), color = MaterialTheme.colorScheme.error)
+            Button(onClick = onRestart) { Text(stringResource(R.string.home_restart)) }
         }
         if (!state.isFilterReady) {
             Text(stringResource(R.string.home_status_error_detail), color = MaterialTheme.colorScheme.error)
@@ -249,11 +269,17 @@ private fun DeviceGuide(guide: OemBackgroundGuide) {
 }
 
 @Composable
-private fun AboutSection() {
+private fun AboutSection(onNavigate: (Destination) -> Unit) {
     val context = LocalContext.current
     val sourceUrl = stringResource(R.string.about_source_url)
     SectionTitle(stringResource(R.string.section_about))
     SettingRow(title = stringResource(R.string.about_privacy), detail = stringResource(R.string.about_privacy_detail))
+    SettingRow(
+        title = stringResource(R.string.about_diagnostics),
+        detail = stringResource(R.string.about_diagnostics_detail),
+        onClick = { onNavigate(Destination.DIAGNOSTICS) },
+        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
+    )
     SettingRow(
         title = stringResource(R.string.about_source),
         detail = stringResource(R.string.about_source_detail),
@@ -261,6 +287,8 @@ private fun AboutSection() {
         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
     )
 }
+
+private const val STALL_GRACE_MILLIS = 3_000L
 
 private data class CheckCopy(val title: Int, val ok: Int, val fix: Int)
 

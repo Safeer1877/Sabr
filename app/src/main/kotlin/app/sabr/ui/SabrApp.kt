@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.sabr.ui.screens.AlwaysOnReminderDialog
 import app.sabr.ui.screens.CalmScreen
 import app.sabr.ui.screens.CooldownScreen
+import app.sabr.ui.screens.DiagnosticsScreen
 import app.sabr.ui.screens.HardenedScreen
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.OnboardingScreen
@@ -55,34 +56,52 @@ fun SabrApp(viewModel: MainViewModel) {
         if (state.activationRequested) viewModel.onActivationHandled()
     }
 
-    val cooldown = state.cooldown
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        when {
-            !state.isOnboarded -> OnboardingScreen(consentDeclined = consentDeclined, onTurnOn = beginActivation)
-            state.destination == Destination.COOLDOWN && cooldown != null -> CooldownScreen(
-                cooldown = cooldown,
-                dayNumber = state.dayNumber,
-                reflections = viewModel.reflections,
-                onConfirm = viewModel::confirmCooldown,
-                onStay = viewModel::cancelCooldown,
-            )
-            state.destination == Destination.CALM -> CalmScreen(
-                reflections = viewModel.reflections,
-                onDone = { viewModel.navigate(Destination.HOME) },
-            )
-            state.destination == Destination.HARDENED -> HardenedScreen(
-                state = state,
-                onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
-                onBack = { viewModel.navigate(Destination.HOME) },
-            )
-            else -> HomeScreen(
-                state = state,
-                onTurnOn = beginActivation,
-                onChange = viewModel::requestChange,
-                onTurnOff = viewModel::requestTurnOff,
-                onNavigate = viewModel::navigate,
-            )
-        }
+        CurrentScreen(state, viewModel, consentDeclined, beginActivation)
         if (state.showAlwaysOnReminder) AlwaysOnReminderDialog(onDismiss = viewModel::dismissAlwaysOnReminder)
+    }
+}
+
+@Composable
+private fun CurrentScreen(
+    state: SabrUiState,
+    viewModel: MainViewModel,
+    consentDeclined: Boolean,
+    beginActivation: () -> Unit,
+) {
+    val context = LocalContext.current
+    val cooldown = state.cooldown
+    when {
+        !state.isOnboarded -> OnboardingScreen(consentDeclined = consentDeclined, onTurnOn = beginActivation)
+        state.destination == Destination.COOLDOWN && cooldown != null -> CooldownScreen(
+            cooldown = cooldown,
+            dayNumber = state.dayNumber,
+            reflections = viewModel.reflections,
+            onConfirm = viewModel::confirmCooldown,
+            onStay = viewModel::cancelCooldown,
+        )
+        state.destination == Destination.CALM -> CalmScreen(
+            reflections = viewModel.reflections,
+            onDone = { viewModel.navigate(Destination.HOME) },
+        )
+        state.destination == Destination.DIAGNOSTICS -> DiagnosticsScreen(
+            events = viewModel.events,
+            onBack = { viewModel.navigate(Destination.HOME) },
+        )
+        state.destination == Destination.HARDENED -> HardenedScreen(
+            state = state,
+            onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
+            onBack = { viewModel.navigate(Destination.HOME) },
+        )
+        else -> HomeScreen(
+            state = state,
+            onTurnOn = beginActivation,
+            onRestart = {
+                if (VpnService.prepare(context) == null) viewModel.restartProtection() else beginActivation()
+            },
+            onChange = viewModel::requestChange,
+            onTurnOff = viewModel::requestTurnOff,
+            onNavigate = viewModel::navigate,
+        )
     }
 }

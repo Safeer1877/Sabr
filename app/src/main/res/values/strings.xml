@@ -146,4 +146,27 @@
     <string name="hardened_not_ready">Sabr is not device owner yet. Follow the steps above.</string>
     <string name="hardened_switch">Hardened mode</string>
     <string name="back">Back</string>
+
+    <string name="home_not_running">Protection is not running right now, so websites may not load. Restart it here.</string>
+    <string name="home_restart">Restart protection</string>
+    <string name="about_diagnostics">Diagnostics</string>
+    <string name="about_diagnostics_detail">A private log of when protection started and stopped. It never includes websites.</string>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_intro">This log stays on your phone. It records when protection starts, stops or recovers, and never which websites you visit. Copy it to share when you report a problem.</string>
+    <string name="diagnostics_copy">Copy report</string>
+    <string name="diagnostics_copied">Report copied</string>
+    <string name="diagnostics_empty">Nothing recorded yet.</string>
+    <string name="event_app_started">App opened</string>
+    <string name="event_protection_started">Protection started</string>
+    <string name="event_protection_stopped">Protection stopped</string>
+    <string name="event_unexpected_restart">Restarted after a reboot, an update or the system closing Sabr</string>
+    <string name="event_tunnel_failed">Filter error, recovering</string>
+    <string name="event_tunnel_recovered">Filter recovered</string>
+    <string name="event_establish_failed">Could not start the filter</string>
+    <string name="event_consent_missing">VPN permission missing</string>
+    <string name="event_revoked">VPN switched off in system settings</string>
+    <string name="event_rearmed">Turned itself back on</string>
+    <string name="event_network_changed">Network changed</string>
+    <string name="event_query_failed">A lookup failed</string>
+    <string name="event_crashed">App stopped unexpectedly</string>
 </resources>
