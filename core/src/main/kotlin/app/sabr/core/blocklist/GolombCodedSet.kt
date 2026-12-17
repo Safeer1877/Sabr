@@ -62,7 +62,10 @@ class GolombCodedSet private constructor(
             val checked = buffer.duplicate()
             checked.position(format.indexStart)
             checked.limit(format.dataStart + format.dataLength)
-            val crc = CRC32().apply { update(checked) }
+            val crc = CRC32().apply {
+                update(format.checkedHeaderBytes())
+                update(checked)
+            }
             if (crc.value.toInt() != format.checksum) throw CorruptBlocklistException("Checksum mismatch")
         }
     }

@@ -23,7 +23,17 @@ object GolombCodedSetWriter {
             block.zipWithNext { previous, next -> bits.write(next - previous) }
         }
         val data = bits.toByteArray()
+        val unsigned = GolombFormat(
+            domains.size,
+            riceBits,
+            blockSize,
+            values.size,
+            blocks.size,
+            data.size,
+            checksum = 0,
+        )
         val checksum = CRC32().apply {
+            update(unsigned.checkedHeaderBytes())
             update(index.array())
             update(data)
         }.value.toInt()

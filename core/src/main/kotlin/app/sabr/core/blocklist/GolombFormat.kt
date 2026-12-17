@@ -29,8 +29,19 @@ internal class GolombFormat(
         buffer.putInt(checksum)
     }
 
+    /**
+     * The header bytes covered by the checksum: everything except the checksum field itself.
+     * Covering them matters because `domainCount` and `riceBits` change how every lookup is
+     * computed, so a corrupted header must be rejected instead of silently matching nothing.
+     */
+    fun checkedHeaderBytes(): ByteArray {
+        val header = ByteBuffer.allocate(HEADER_BYTES)
+        writeHeader(header)
+        return header.array().copyOf(HEADER_BYTES - Int.SIZE_BYTES)
+    }
+
     companion object {
-        val MAGIC: ByteArray = "SABRGCS1".toByteArray(Charsets.US_ASCII)
+        val MAGIC: ByteArray = "SABRGCS2".toByteArray(Charsets.US_ASCII)
         const val INDEX_ENTRY_BYTES = Long.SIZE_BYTES * 2
         const val DEFAULT_RICE_BITS = 26
         const val DEFAULT_BLOCK_SIZE = 64
