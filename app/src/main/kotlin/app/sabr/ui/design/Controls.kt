@@ -279,7 +279,7 @@ fun SabrSwitch(checked: Boolean, modifier: Modifier = Modifier, enabled: Boolean
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .padding(start = SWITCH_INSET.dp)
-                .offset(x = travel * position)
+                .offset { IntOffset((travel * position).roundToPx(), 0) }
                 .size(knob)
                 .machined(CircleShape, glass),
         ) {
@@ -344,7 +344,7 @@ fun ProtectionSwitch(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .padding(start = BIG_INSET.dp)
-                .offset(x = travel * shown)
+                .offset { IntOffset((travel * shown).roundToPx(), 0) }
                 .size(knob)
                 .machined(CircleShape, glass),
         ) {
