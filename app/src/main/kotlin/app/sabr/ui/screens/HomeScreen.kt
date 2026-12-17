@@ -217,7 +217,7 @@ private fun AllowlistRow(unlocked: Int, onNavigate: (Destination) -> Unit) {
         detail = if (unlocked == 0) {
             stringResource(R.string.strength_allowlist_detail)
         } else {
-            stringResource(R.string.strength_allowlist_count, unlocked)
+            pluralStringResource(R.plurals.strength_allowlist_count, unlocked, unlocked)
         },
         onClick = { onNavigate(Destination.ALLOWLIST) },
         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },

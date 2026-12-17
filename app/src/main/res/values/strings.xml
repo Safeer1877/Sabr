@@ -96,7 +96,10 @@
     <string name="strength_hardened_off">Stops Sabr from being uninstalled. Needs a computer to set up.</string>
     <string name="strength_allowlist">Sites you unlocked</string>
     <string name="strength_allowlist_detail">Unlock one site that Sabr blocks by mistake. Waits through the countdown.</string>
-    <string name="strength_allowlist_count">%d unlocked. Unlocking another waits through the countdown.</string>
+    <plurals name="strength_allowlist_count">
+        <item quantity="one">%d site unlocked. Unlocking another waits through the countdown.</item>
+        <item quantity="other">%d sites unlocked. Unlocking another waits through the countdown.</item>
+    </plurals>
     <string name="allowlist_title">Sites you unlocked</string>
     <string name="allowlist_intro">If Sabr blocks a site you need, type its address here. Unlocking waits through the countdown, like every change that makes Sabr weaker. Removing a site happens at once.</string>
     <string name="allowlist_field">Website address, for example web.archive.org</string>
