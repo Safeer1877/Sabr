@@ -18,9 +18,9 @@ class SharedPreferencesStateStore(context: Context, private val codec: SignedSta
     override fun load(): StoredState = codec.decode(preferences.getString(KEY_STATE, null))
 
     override fun save(state: ProtectionState) {
-        check(
-            preferences.edit().putString(KEY_STATE, codec.encode(state)).commit(),
-        ) { "Could not save protection state" }
+        val encoded = codec.encode(state)
+        preferences.edit(commit = true) { putString(KEY_STATE, encoded) }
+        check(preferences.getString(KEY_STATE, null) == encoded) { "Could not save protection state" }
     }
 
     private companion object {
