@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.network.UpstreamChoiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:33.956Z" hostname="runnervm5g69j" time="0.001">
+  <properties/>
+  <testcase name="captive portals and unvalidated networks use the network resolver so login pages load" classname="app.sabr.core.network.UpstreamChoiceTest" time="0.001"/>
+  <testcase name="extra filtering returns by itself once the network is validated" classname="app.sabr.core.network.UpstreamChoiceTest" time="0.0"/>
+  <testcase name="the network resolver is used unless extra filtering is chosen" classname="app.sabr.core.network.UpstreamChoiceTest" time="0.0"/>
+  <testcase name="ipv6 only networks keep the carrier resolver for DNS64" classname="app.sabr.core.network.UpstreamChoiceTest" time="0.0"/>
+  <testcase name="without any network resolver the family resolver is the fallback" classname="app.sabr.core.network.UpstreamChoiceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

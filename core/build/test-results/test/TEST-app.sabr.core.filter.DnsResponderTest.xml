@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.filter.DnsResponderTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:33.891Z" hostname="runnervm5g69j" time="0.007">
+  <properties/>
+  <testcase name="safe search answers the original name with the safe addresses" classname="app.sabr.core.filter.DnsResponderTest" time="0.005"/>
+  <testcase name="allowed names are forwarded unchanged" classname="app.sabr.core.filter.DnsResponderTest" time="0.001"/>
+  <testcase name="answers with a mismatched id are rejected" classname="app.sabr.core.filter.DnsResponderTest" time="0.0"/>
+  <testcase name="allowed names that alias a blocked name are blocked" classname="app.sabr.core.filter.DnsResponderTest" time="0.0"/>
+  <testcase name="blocked names get name error without asking upstream" classname="app.sabr.core.filter.DnsResponderTest" time="0.001"/>
+  <testcase name="unparseable packets are dropped" classname="app.sabr.core.filter.DnsResponderTest" time="0.0"/>
+  <testcase name="upstream failure becomes server failure, never an unfiltered answer" classname="app.sabr.core.filter.DnsResponderTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

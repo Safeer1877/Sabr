@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.dns.DnsWireAdversarialTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:30.523Z" hostname="runnervm5g69j" time="0.661">
+  <properties/>
+  <testcase name="compression loops and pointers into the header are rejected" classname="app.sabr.core.dns.DnsWireAdversarialTest" time="0.003"/>
+  <testcase name="responses truncated at any offset never throw and never return a partial answer list" classname="app.sabr.core.dns.DnsWireAdversarialTest" time="0.002"/>
+  <testcase name="random mutation never throws from any parser entry point" classname="app.sabr.core.dns.DnsWireAdversarialTest" time="0.648"/>
+  <testcase name="a query truncated at any offset is rejected until the question is complete" classname="app.sabr.core.dns.DnsWireAdversarialTest" time="0.001"/>
+  <testcase name="labels of 64 bytes or more and names past 255 bytes are rejected" classname="app.sabr.core.dns.DnsWireAdversarialTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

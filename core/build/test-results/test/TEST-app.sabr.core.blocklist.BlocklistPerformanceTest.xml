@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.blocklist.BlocklistPerformanceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:23.941Z" hostname="runnervm5g69j" time="5.101">
+  <properties/>
+  <testcase name="a million entry list answers lookups in microseconds from a memory map" classname="app.sabr.core.blocklist.BlocklistPerformanceTest" time="5.101"/>
+  <system-out><![CDATA[lookup: 8.37 µs per query, file: 3558 KB, heap delta: 0 KB
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.filter.QueryGateTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:33.899Z" hostname="runnervm5g69j" time="0.044">
+  <properties/>
+  <testcase name="admits up to capacity and then drops new queries" classname="app.sabr.core.filter.QueryGateTest" time="0.003"/>
+  <testcase name="concurrent admits never exceed capacity and every release is counted" classname="app.sabr.core.filter.QueryGateTest" time="0.041"/>
+  <testcase name="releasing twice frees only one slot" classname="app.sabr.core.filter.QueryGateTest" time="0.0"/>
+  <testcase name="a query becomes stale after the maximum age" classname="app.sabr.core.filter.QueryGateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

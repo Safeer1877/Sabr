@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.AllowlistStateTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:34.145Z" hostname="runnervm5g69j" time="0.026">
+  <properties/>
+  <testcase name="unverified settings start with an empty allowlist" classname="app.sabr.core.protection.AllowlistStateTest" time="0.001"/>
+  <testcase name="invalid host strings are dropped by sanitize and never written" classname="app.sabr.core.protection.AllowlistStateTest" time="0.02"/>
+  <testcase name="adding an entry waits through the countdown and removing one is instant" classname="app.sabr.core.protection.AllowlistStateTest" time="0.0"/>
+  <testcase name="states saved by 0_1_x still decode, with an empty allowlist" classname="app.sabr.core.protection.AllowlistStateTest" time="0.002"/>
+  <testcase name="the allowlist round trips through the signed store, with and without a pending change" classname="app.sabr.core.protection.AllowlistStateTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

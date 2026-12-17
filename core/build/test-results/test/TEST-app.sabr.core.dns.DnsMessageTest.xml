@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.dns.DnsMessageTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:30.512Z" hostname="runnervm5g69j" time="0.008">
+  <properties/>
+  <testcase name="parses a standard query" classname="app.sabr.core.dns.DnsMessageTest" time="0.002"/>
+  <testcase name="malformed and self-referencing upstream answers are rejected" classname="app.sabr.core.dns.DnsMessageTest" time="0.0"/>
+  <testcase name="name error keeps id and question and sets response flags" classname="app.sabr.core.dns.DnsMessageTest" time="0.002"/>
+  <testcase name="server failure and empty answer carry the right codes" classname="app.sabr.core.dns.DnsMessageTest" time="0.0"/>
+  <testcase name="rejects truncated, response and compressed queries" classname="app.sabr.core.dns.DnsMessageTest" time="0.0"/>
+  <testcase name="reads compressed canonical names from upstream answers" classname="app.sabr.core.dns.DnsMessageTest" time="0.002"/>
+  <testcase name="address answer is readable and capped" classname="app.sabr.core.dns.DnsMessageTest" time="0.0"/>
+  <testcase name="blocked and empty answers carry a 60 second negative caching SOA" classname="app.sabr.core.dns.DnsMessageTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

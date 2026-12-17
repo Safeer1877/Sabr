@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.ProtectionModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:34.183Z" hostname="runnervm5g69j" time="1.323">
+  <properties/>
+  <testcase name="an unknown boot count of minus one still cannot shorten the countdown" classname="app.sabr.core.protection.ProtectionModelTest" time="0.818"/>
+  <testcase name="any single character change to a stored state is rejected or decodes to the same state" classname="app.sabr.core.protection.ProtectionModelTest" time="0.158"/>
+  <testcase name="no event sequence weakens protection before the full countdown has really elapsed" classname="app.sabr.core.protection.ProtectionModelTest" time="0.344"/>
+  <testcase name="a state from another key is never accepted even when the payload is identical" classname="app.sabr.core.protection.ProtectionModelTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

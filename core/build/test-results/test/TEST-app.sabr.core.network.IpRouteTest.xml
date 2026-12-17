@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.network.IpRouteTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:34:33.951Z" hostname="runnervm5g69j" time="0.004">
+  <properties/>
+  <testcase name="the shipped resolver route list is valid" classname="app.sabr.core.network.IpRouteTest" time="0.004"/>
+  <testcase name="rejects host names and bad prefixes" classname="app.sabr.core.network.IpRouteTest" time="0.0"/>
+  <testcase name="parses ipv4 and ipv6 routes" classname="app.sabr.core.network.IpRouteTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
