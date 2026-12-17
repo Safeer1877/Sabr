@@ -7,6 +7,15 @@ SERVICE="$PACKAGE/.vpn.SabrVpnService"
 adb shell am instrument -w -e class app.sabr.RebootPreparationTest "$PACKAGE.test/androidx.test.runner.AndroidJUnitRunner" | tee /tmp/prepare.txt
 grep -q "OK (1 test)" /tmp/prepare.txt
 
+echo "Opening Sabr once, as a user would, because finishing instrumentation force-stops the app"
+adb shell am start -W -n "$PACKAGE/.ui.MainActivity"
+for attempt in $(seq 1 30); do
+  adb shell dumpsys activity services "$SERVICE" | grep -q "ServiceRecord" && break
+  sleep 1
+done
+adb shell dumpsys activity services "$SERVICE" | grep -q "ServiceRecord"
+adb shell input keyevent KEYCODE_HOME
+
 echo "Rebooting the emulator"
 adb reboot
 adb wait-for-device

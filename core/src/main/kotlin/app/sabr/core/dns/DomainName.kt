@@ -20,6 +20,7 @@ value class DomainName private constructor(val value: String) {
         private const val LABEL_SEPARATOR = '.'
         private const val MAX_NAME_LENGTH = 253
         private const val MAX_LABEL_LENGTH = 63
+        private const val ASCII_LIMIT = 128
 
         fun parse(raw: String): DomainName? {
             val withoutRoot = raw.trim().removeSuffix(LABEL_SEPARATOR.toString())
@@ -31,8 +32,11 @@ value class DomainName private constructor(val value: String) {
             return if (isValid) DomainName(normalized) else null
         }
 
-        private fun toAscii(name: String): String? =
+        private fun toAscii(name: String): String? = if (name.all { it.code < ASCII_LIMIT }) {
+            name
+        } else {
             runCatching { IDN.toASCII(name, IDN.ALLOW_UNASSIGNED) }.getOrNull()
+        }
 
         private fun isValidLabel(label: String): Boolean =
             label.length in 1..MAX_LABEL_LENGTH && label.all(::isHostnameCharacter)

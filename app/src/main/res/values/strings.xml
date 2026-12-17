@@ -75,7 +75,7 @@
     <string name="check_bypass_apps">Apps that can get around filters</string>
     <string name="check_bypass_apps_ok">None found.</string>
     <string name="check_bypass_apps_fix">Found: %s. Consider uninstalling them. Hardened mode can disable them.</string>
-    <string name="check_unknown">Will be checked once focus is on.</string>
+    <string name="check_unknown">Checked while the filter is running.</string>
     <string name="check_open">Fix</string>
 
     <string name="strength_family">Second shield</string>

@@ -1,0 +1,50 @@
+# Sabr for iPhone and iPad
+
+## How it protects
+
+iOS does not let an ordinary app filter other apps' traffic the way Android's local VPN does. Sabr uses the Apple-approved route instead:
+
+| Layer | API | What it does |
+|---|---|---|
+| Adult website filter | `ManagedSettings` `webContent.blockedByFilter = .auto(...)` | Apple's own on-device classifier blocks adult websites in Safari and in every app that shows web pages. Sabr adds proxy, archive and Tor sites on top. |
+| App-removal lock (optional) | `ManagedSettings` `application.denyAppRemoval` | No app, including Sabr, can be deleted until the lock is turned off through the countdown. |
+| Second shield (optional) | `NEDNSSettingsManager` (DNS-over-HTTPS) | Sends DNS to CleanBrowsing's family filter, which blocks more adult domains and enforces SafeSearch on Google, Bing and YouTube. |
+| Patience | Same countdown as Android | At least 7 minutes, monotonic clock, resets on reboot or when the app leaves the screen. |
+| Integrity | HMAC-SHA256 with a key in the Keychain (this device only) | Edited settings fail verification and are treated as fully protected. |
+
+## What you need
+
+1. A Mac with Xcode 15 or newer.
+2. An Apple Developer Program membership ($99 a year): https://developer.apple.com/programs/
+3. Apple's approval for the **Family Controls** entitlement for distribution. Request it here, describing Sabr as a self-control content filter the user turns on for themselves: https://developer.apple.com/contact/request/family-controls-distribution
+   You can build and run on your own iPhone with a development profile before approval arrives. Approval is needed for TestFlight and the App Store.
+
+## Build and run on your iPhone
+
+```
+brew install xcodegen
+cd ios
+xcodegen generate
+open Sabr.xcodeproj
+```
+
+In Xcode:
+1. Select the **Sabr** target, then **Signing & Capabilities**.
+2. Choose your team. If `app.sabr.ios` is taken, change the bundle identifier to one you own (for example `com.yourname.sabr`).
+3. Check that **Family Controls** and **Network Extensions → DNS Settings** appear under capabilities. They come from `Sabr/Sabr.entitlements`.
+4. Connect your iPhone, choose it as the run destination and press Run.
+5. On the iPhone, open Sabr, tick the consent box and tap **Turn on**. Allow Screen Time access when iOS asks.
+
+To test the filter, open Safari and try an adult website: Apple's filter page should appear.
+
+## Release
+
+1. In Xcode choose **Product → Archive**, then **Distribute App → App Store Connect**.
+2. In App Store Connect, add a TestFlight build for your own testing first.
+3. For App Store review, explain in the notes that the user turns Sabr on for themselves, that it uses the Screen Time API to enable Apple's adult content filter, and that it collects no data.
+
+## Honest limits on iOS
+
+- A user can remove Sabr's Screen Time access in Settings, or turn off the DNS profile, without the countdown. iOS gives apps no way to prevent this. With the app-removal lock on, Sabr itself cannot be deleted.
+- Apple's filter is a classifier, not Sabr's 960,000-domain list, so results differ from Android.
+- Apps that show images without web pages (for example chat apps) cannot be filtered.

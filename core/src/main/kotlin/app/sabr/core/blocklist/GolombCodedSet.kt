@@ -74,6 +74,9 @@ private class RiceReader(
     private var bitPosition: Long,
     private val riceBits: Int,
 ) {
+    private var loadedByteIndex = NO_BYTE
+    private var loadedByte = 0
+
     fun next(): Long {
         var quotient = 0L
         while (readBit() == 1) quotient++
@@ -83,8 +86,12 @@ private class RiceReader(
     }
 
     private fun readBit(): Int {
-        val byte = buffer.get(dataStart + (bitPosition ushr BYTE_SHIFT).toInt()).toInt()
-        val bit = (byte ushr (BIT_INDEX_MASK - (bitPosition and BIT_INDEX_MASK.toLong()).toInt())) and 1
+        val byteIndex = (bitPosition ushr BYTE_SHIFT).toInt()
+        if (byteIndex != loadedByteIndex) {
+            loadedByte = buffer.get(dataStart + byteIndex).toInt()
+            loadedByteIndex = byteIndex
+        }
+        val bit = (loadedByte ushr (BIT_INDEX_MASK - (bitPosition and BIT_INDEX_MASK.toLong()).toInt())) and 1
         bitPosition++
         return bit
     }
@@ -92,5 +99,6 @@ private class RiceReader(
     private companion object {
         const val BYTE_SHIFT = 3
         const val BIT_INDEX_MASK = 7
+        const val NO_BYTE = -1
     }
 }
