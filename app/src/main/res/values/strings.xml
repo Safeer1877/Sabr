@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sabr</string>
+    <string name="tile_label">Focus</string>
+    <string name="special_use_explanation">Keeps the on-device content filter running so explicit websites stay blocked in every app. The filter is a local VPN that never sends browsing data anywhere.</string>
+
+    <string name="notification_channel_name">Focus status</string>
+    <string name="notification_channel_description">Shows that focus is on and how many days you have kept going.</string>
+    <string name="notification_title">Focus is on</string>
+    <plurals name="notification_day">
+        <item quantity="one">Day %d</item>
+        <item quantity="other">Day %d</item>
+    </plurals>
+    <string name="notification_revoked_title">Focus was switched off in system settings</string>
+    <string name="notification_revoked_text">Tap to turn it back on.</string>
+    <string name="vpn_session_name">Sabr focus</string>
+
+    <string name="tile_on_subtitle">Day %d</string>
+    <string name="tile_off_subtitle">Off</string>
+
+    <string name="onboarding_title">Stay steadfast</string>
+    <string name="onboarding_intro">Sabr filters adult and explicit websites across your whole phone, in every browser and app, so you can protect your gaze, your time and your heart.</string>
+    <string name="onboarding_how_title">How it works</string>
+    <string name="onboarding_how_filter">Android will ask you to allow a VPN. Sabr uses it only on this phone to check website names against its blocklist. Nothing is sent to us, ever.</string>
+    <string name="onboarding_how_safesearch">SafeSearch is switched on for Google, Bing, DuckDuckGo, Yandex and YouTube.</string>
+    <string name="onboarding_how_patience">Turning it on is instant. Turning it off needs a calm countdown of at least 7 minutes. Most urges pass within minutes, and Sabr gives you those minutes.</string>
+    <string name="onboarding_limits_title">What it cannot do</string>
+    <string name="onboarding_limits_text">No filter is perfect. Sabr cannot see inside apps you allow, such as images in a chat, and it cannot block a site visited by its bare IP address. It is a strong wall, not a guarantee.</string>
+    <string name="onboarding_exit_title">You stay in control</string>
+    <string name="onboarding_exit_text">You can always finish the countdown and switch Sabr off, or uninstall it. It has no account, no ads and no tracking, and it is open source.</string>
+    <string name="onboarding_consent">I understand what Sabr does and I choose to turn it on.</string>
+    <string name="onboarding_turn_on">Turn on</string>
+    <string name="onboarding_vpn_declined">Sabr needs the VPN permission to filter on this phone. Nothing leaves your device.</string>
+
+    <string name="home_status_on">Focus is on</string>
+    <string name="home_status_off">Focus is off</string>
+    <string name="home_status_error">Protection error</string>
+    <string name="home_status_error_detail">The blocklist could not be loaded, so Sabr is blocking all websites to keep you safe. Reinstalling the app will fix it.</string>
+    <string name="home_status_tampered">Settings could not be verified, so full protection is on.</string>
+    <plurals name="home_streak">
+        <item quantity="one">%d day of steadfastness</item>
+        <item quantity="other">%d days of steadfastness</item>
+    </plurals>
+    <plurals name="home_blocked_today">
+        <item quantity="one">%d site blocked today</item>
+        <item quantity="other">%d sites blocked today</item>
+    </plurals>
+    <string name="home_turn_on">Turn focus on</string>
+    <string name="home_struggling">I\'m struggling right now</string>
+    <string name="home_struggling_detail">Take a moment with a verse and remembrance</string>
+
+    <string name="section_protection">Protection checks</string>
+    <string name="section_strength">Strength</string>
+    <string name="section_device">Keep Sabr running</string>
+    <string name="section_about">About</string>
+
+    <string name="check_always_on">Always-on VPN</string>
+    <string name="check_always_on_ok">On. Android restarts Sabr by itself.</string>
+    <string name="check_always_on_fix">Turn on so Android keeps Sabr running and other VPNs cannot replace it.</string>
+    <string name="check_lockdown">Block connections without VPN</string>
+    <string name="check_lockdown_ok">On. Nothing loads if Sabr is ever stopped.</string>
+    <string name="check_lockdown_fix">Turn on so nothing can load while Sabr is stopped.</string>
+    <string name="check_battery">Battery: unrestricted</string>
+    <string name="check_battery_ok">Android will not put Sabr to sleep.</string>
+    <string name="check_battery_fix">Allow Sabr to run in the background.</string>
+    <string name="check_notifications">Status notification</string>
+    <string name="check_notifications_ok">You can always see that focus is on.</string>
+    <string name="check_notifications_fix">Allow notifications so you can see that focus is on.</string>
+    <string name="check_private_dns">Private DNS</string>
+    <string name="check_private_dns_ok">Not set to a provider.</string>
+    <string name="check_private_dns_fix">A Private DNS provider is set. Set it to Off or Automatic, or nothing will load.</string>
+    <string name="check_proxy">Proxy</string>
+    <string name="check_proxy_ok">No proxy is set.</string>
+    <string name="check_proxy_fix">A Wi-Fi proxy is set. Remove it in your Wi-Fi settings.</string>
+    <string name="check_bypass_apps">Apps that can get around filters</string>
+    <string name="check_bypass_apps_ok">None found.</string>
+    <string name="check_bypass_apps_fix">Found: %s. Consider uninstalling them. Hardened mode can disable them.</string>
+    <string name="check_unknown">Will be checked once focus is on.</string>
+    <string name="check_open">Fix</string>
+
+    <string name="strength_family">Second shield</string>
+    <string name="strength_family_detail">Also ask Cloudflare\'s family-safe DNS, which catches new adult sites before lists do. Your lookups then go to Cloudflare instead of your network.</string>
+    <string name="strength_social">Block social apps too</string>
+    <string name="strength_social_detail">Reddit, X, Tumblr and Telegram, where explicit content is common and cannot be filtered by name.</string>
+    <string name="strength_cooldown">Countdown length</string>
+    <string name="strength_cooldown_detail">Longer is stronger. Shortening it waits for the current countdown.</string>
+    <string name="strength_cooldown_minutes">%d min</string>
+    <string name="strength_hardened">Hardened mode</string>
+    <string name="strength_hardened_on">On. Sabr cannot be uninstalled or bypassed without the countdown.</string>
+    <string name="strength_hardened_off">Extra commitment for people who want it. Set up with a computer.</string>
+    <string name="strength_weakening_note">Changes that make Sabr stronger happen at once. Changes that weaken it go through the countdown.</string>
+
+    <string name="device_guide">Stop %s from closing Sabr</string>
+    <string name="device_guide_detail">Some phones close background apps to save battery. Allow Sabr to start automatically and run in the background.</string>
+
+    <string name="about_privacy">Private by design</string>
+    <string name="about_privacy_detail">Works offline. No accounts, analytics or ads. Nothing you browse leaves your phone through Sabr.</string>
+    <string name="about_source">Open source</string>
+    <string name="about_source_detail">Anyone can read the code and check these promises.</string>
+    <string name="about_source_url">https://github.com/Safeer1877/sabr</string>
+
+    <string name="turn_off">Turn off focus</string>
+
+    <string name="cooldown_title">Take a breath</string>
+    <string name="cooldown_subtitle">Stay on this screen. Leaving it starts the countdown again.</string>
+    <string name="cooldown_remaining">%1$d:%2$02d</string>
+    <string name="cooldown_remaining_description">%1$d minutes %2$d seconds left</string>
+    <string name="cooldown_ready">The countdown is complete.</string>
+    <string name="cooldown_confirm">Apply change</string>
+    <string name="cooldown_stay">Stay protected</string>
+    <string name="cooldown_change_off">Turning focus off</string>
+    <string name="cooldown_change_weaken">Weakening protection</string>
+    <plurals name="cooldown_streak">
+        <item quantity="one">You have kept going for %d day. That is worth protecting.</item>
+        <item quantity="other">You have kept going for %d days. That is worth protecting.</item>
+    </plurals>
+
+    <string name="after_off_title">Focus is off</string>
+    <string name="after_off_always_on">Always-on VPN is still set for Sabr. Turn it off in VPN settings, or your internet will stay blocked.</string>
+    <string name="after_off_open_settings">Open VPN settings</string>
+    <string name="after_off_done">Done</string>
+
+    <string name="calm_title">You are not alone in this</string>
+    <string name="calm_subtitle">The feeling will pass. Stay with these words for a moment.</string>
+    <string name="calm_back">I\'m okay now</string>
+
+    <string name="reflection_reference">Qur\'an %s</string>
+    <string name="reflection_attribution">Translation: Marmaduke Pickthall</string>
+    <string name="reflection_next">Another verse</string>
+    <string name="tasbih_count">%d</string>
+    <string name="tasbih_tap">Tap to count</string>
+    <string name="tasbih_next">Next remembrance</string>
+
+    <string name="hardened_title">Hardened mode</string>
+    <string name="hardened_intro">For people who want an extra commitment. When it is on, Sabr cannot be uninstalled, force-stopped or cleared, and Android itself blocks factory reset from Settings, safe mode, extra users, work profiles, VPN changes, Private DNS changes and USB debugging.</string>
+    <string name="hardened_exit">Leaving hardened mode uses the same countdown. Sabr then removes every restriction itself. A factory reset from the phone\'s recovery menu always stays possible.</string>
+    <string name="hardened_setup_title">Set up with a computer</string>
+    <string name="hardened_setup_step_accounts">1. Android only allows this on a phone with no accounts signed in. Temporarily remove your accounts in Settings, then add them back after step 3.</string>
+    <string name="hardened_setup_step_debugging">2. Turn on Developer options and USB debugging, and connect the phone to a computer with ADB installed.</string>
+    <string name="hardened_setup_step_command">3. Run this command on the computer:</string>
+    <string name="hardened_setup_command">adb shell dpm set-device-owner app.sabr/.hardened.SabrDeviceAdminReceiver</string>
+    <string name="hardened_setup_step_return">4. Come back here and switch hardened mode on.</string>
+    <string name="hardened_copy">Copy command</string>
+    <string name="hardened_copied">Command copied</string>
+    <string name="hardened_ready">Sabr is set up as device owner.</string>
+    <string name="hardened_not_ready">Sabr is not device owner yet. Follow the steps above.</string>
+    <string name="hardened_switch">Hardened mode</string>
+    <string name="back">Back</string>
+</resources>

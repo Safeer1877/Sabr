@@ -1,0 +1,67 @@
+package app.sabr.protection
+
+import app.sabr.core.cooldown.CooldownProgress
+import app.sabr.core.protection.ChangeOutcome
+import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.protection.ProtectionState
+import app.sabr.core.protection.ProtectionStateMachine
+import app.sabr.core.protection.StoredState
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+class ProtectionRepository(
+    private val store: StateStore,
+    private val machine: ProtectionStateMachine,
+    private val wallClock: () -> Long,
+) {
+    private val mutableState = MutableStateFlow(store.load())
+    val state: StateFlow<StoredState> = mutableState.asStateFlow()
+
+    fun currentProtection(): ProtectionState = when (val stored = mutableState.value) {
+        is StoredState.Valid -> stored.state
+        StoredState.Missing, StoredState.Tampered -> ProtectionState(
+            ProtectionSettings.protectedDefaults(wallClock()),
+            null,
+        )
+    }
+
+    fun shouldProtect(): Boolean = currentProtection().settings.isOn
+
+    @Synchronized
+    fun turnOn() {
+        val current = (mutableState.value as? StoredState.Valid)?.state?.settings
+        val settings = current?.copy(isOn = true, protectedSinceEpochMillis = wallClock())
+            ?: ProtectionSettings.protectedDefaults(wallClock())
+        persist(ProtectionState(settings, null))
+    }
+
+    @Synchronized
+    fun request(target: ProtectionSettings): ChangeOutcome {
+        val current = currentProtection()
+        val outcome = machine.request(current, target)
+        persist(
+            when (outcome) {
+                is ChangeOutcome.Applied -> outcome.state
+                is ChangeOutcome.CooldownStarted -> outcome.state
+            },
+        )
+        return outcome
+    }
+
+    fun progress(): CooldownProgress? = machine.progress(currentProtection())
+
+    @Synchronized
+    fun completePending(): ProtectionState = machine.completePending(currentProtection()).also(::persist)
+
+    @Synchronized
+    fun cancelPending() {
+        val current = currentProtection()
+        if (current.pendingChange != null) persist(machine.cancelPending(current))
+    }
+
+    private fun persist(state: ProtectionState) {
+        store.save(state)
+        mutableState.value = StoredState.Valid(state)
+    }
+}

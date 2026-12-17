@@ -1,0 +1,199 @@
+package app.sabr.ui
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import app.sabr.appContainer
+import app.sabr.core.cooldown.CooldownProgress
+import app.sabr.core.protection.ChangeOutcome
+import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.protection.StoredState
+import app.sabr.core.protection.Streak
+import app.sabr.system.HealthFinding
+import app.sabr.system.OemBackgroundGuide
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
+
+enum class Destination { HOME, COOLDOWN, CALM, HARDENED }
+
+data class CooldownUi(val remainingMillis: Long, val completedFraction: Float, val isComplete: Boolean, val turnsOff: Boolean)
+
+data class SabrUiState(
+    val isOnboarded: Boolean,
+    val isTampered: Boolean,
+    val settings: ProtectionSettings,
+    val dayNumber: Int,
+    val blockedToday: Int,
+    val isFilterReady: Boolean,
+    val findings: List<HealthFinding>,
+    val oemGuide: OemBackgroundGuide?,
+    val isDeviceOwner: Boolean,
+    val destination: Destination,
+    val cooldown: CooldownUi?,
+    val showAlwaysOnReminder: Boolean,
+    val activationRequested: Boolean,
+)
+
+private data class LocalUiState(
+    val destination: Destination = Destination.HOME,
+    val findings: List<HealthFinding> = emptyList(),
+    val showAlwaysOnReminder: Boolean = false,
+    val activationRequested: Boolean = false,
+    val isDeviceOwner: Boolean = false,
+)
+
+class MainViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val container = application.appContainer
+    val reflections = container.reflections
+    private val local = MutableStateFlow(LocalUiState(isDeviceOwner = container.hardenedMode.isDeviceOwner))
+    private val ticker = flow {
+        while (true) {
+            emit(System.currentTimeMillis())
+            delay(TICK_MILLIS)
+        }
+    }
+
+    val uiState: StateFlow<SabrUiState> = combine(
+        container.protection.state,
+        container.vpnStatus.status,
+        container.blockCounter.blockedToday,
+        local,
+        ticker,
+    ) { stored, vpn, blocked, localState, now ->
+        val protection = container.protection.currentProtection()
+        val cooldown = cooldownUi(protection.settings, protection.pendingChange?.target)
+        SabrUiState(
+            isOnboarded = stored !is StoredState.Missing,
+            isTampered = stored is StoredState.Tampered,
+            settings = protection.settings,
+            dayNumber = Streak.dayNumber(protection.settings.protectedSinceEpochMillis, now),
+            blockedToday = blocked,
+            isFilterReady = vpn.isFilterReady,
+            findings = localState.findings,
+            oemGuide = OemBackgroundGuide.forThisDevice(),
+            isDeviceOwner = localState.isDeviceOwner,
+            destination = visibleDestination(localState.destination, cooldown),
+            cooldown = cooldown,
+            showAlwaysOnReminder = localState.showAlwaysOnReminder,
+            activationRequested = localState.activationRequested,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), initialState())
+
+    fun onResumed() {
+        container.blockCounter.refresh()
+        if (container.protection.shouldProtect() && container.starter.hasVpnConsent()) container.starter.refreshStatus()
+        local.value = local.value.copy(
+            findings = container.health.inspect(),
+            isDeviceOwner = container.hardenedMode.isDeviceOwner,
+            destination = if (container.protection.progress() != null) Destination.COOLDOWN else local.value.destination,
+        )
+    }
+
+    fun requestActivation() {
+        local.value = local.value.copy(activationRequested = true)
+    }
+
+    fun onActivationHandled() {
+        local.value = local.value.copy(activationRequested = false)
+    }
+
+    fun onVpnConsentGranted() {
+        container.protection.turnOn()
+        container.starter.start()
+        local.value = local.value.copy(findings = container.health.inspect())
+    }
+
+    fun requestTurnOff() = requestChange(container.protection.currentProtection().settings.copy(isOn = false))
+
+    fun requestChange(target: ProtectionSettings) {
+        val before = container.protection.currentProtection().settings
+        when (container.protection.request(target)) {
+            is ChangeOutcome.CooldownStarted -> navigate(Destination.COOLDOWN)
+            is ChangeOutcome.Applied -> applyHardening(before, container.protection.currentProtection().settings)
+        }
+    }
+
+    fun confirmCooldown() {
+        val before = container.protection.currentProtection().settings
+        val after = container.protection.completePending().settings
+        applyHardening(before, after)
+        val turnedOff = before.isOn && !after.isOn
+        local.value = local.value.copy(
+            destination = Destination.HOME,
+            showAlwaysOnReminder = turnedOff && container.vpnStatus.status.value.isAlwaysOn != false,
+        )
+    }
+
+    fun cancelCooldown() {
+        container.protection.cancelPending()
+        navigate(Destination.HOME)
+    }
+
+    fun dismissAlwaysOnReminder() {
+        local.value = local.value.copy(showAlwaysOnReminder = false)
+    }
+
+    fun navigate(destination: Destination) {
+        local.value = local.value.copy(destination = destination)
+    }
+
+    private fun applyHardening(before: ProtectionSettings, after: ProtectionSettings) {
+        val wasHardened = before.isOn && before.hardenedMode
+        val isHardened = after.isOn && after.hardenedMode
+        when {
+            isHardened -> container.hardenedMode.enforce()
+            wasHardened -> container.hardenedMode.release()
+        }
+        local.value = local.value.copy(isDeviceOwner = container.hardenedMode.isDeviceOwner)
+    }
+
+    private fun visibleDestination(requested: Destination, cooldown: CooldownUi?): Destination =
+        if (requested == Destination.COOLDOWN && cooldown == null) Destination.HOME else requested
+
+    private fun cooldownUi(current: ProtectionSettings, target: ProtectionSettings?): CooldownUi? =
+        when (val progress = container.protection.progress()) {
+            null, CooldownProgress.Invalid -> null
+            CooldownProgress.Complete -> CooldownUi(
+                0,
+                1f,
+                isComplete = true,
+                turnsOff = current.isOn && target?.isOn == false,
+            )
+            is CooldownProgress.Running -> CooldownUi(
+                remainingMillis = progress.remainingMillis,
+                completedFraction = progress.completedFraction,
+                isComplete = false,
+                turnsOff = current.isOn && target?.isOn == false,
+            )
+        }
+
+    private fun initialState(): SabrUiState {
+        val protection = container.protection.currentProtection()
+        return SabrUiState(
+            isOnboarded = container.protection.state.value !is StoredState.Missing,
+            isTampered = container.protection.state.value is StoredState.Tampered,
+            settings = protection.settings,
+            dayNumber = Streak.dayNumber(protection.settings.protectedSinceEpochMillis, System.currentTimeMillis()),
+            blockedToday = container.blockCounter.blockedToday.value,
+            isFilterReady = container.vpnStatus.status.value.isFilterReady,
+            findings = emptyList(),
+            oemGuide = OemBackgroundGuide.forThisDevice(),
+            isDeviceOwner = local.value.isDeviceOwner,
+            destination = Destination.HOME,
+            cooldown = null,
+            showAlwaysOnReminder = false,
+            activationRequested = false,
+        )
+    }
+
+    private companion object {
+        const val TICK_MILLIS = 1_000L
+        const val STOP_TIMEOUT_MILLIS = 5_000L
+    }
+}

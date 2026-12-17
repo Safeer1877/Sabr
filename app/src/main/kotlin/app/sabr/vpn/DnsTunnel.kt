@@ -1,0 +1,83 @@
+package app.sabr.vpn
+
+import android.os.ParcelFileDescriptor
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
+import android.system.StructPollfd
+import app.sabr.core.filter.DnsResponder
+import app.sabr.core.packet.UdpPacketCodec
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import java.io.FileDescriptor
+
+class DnsTunnel(
+    private val tunnel: ParcelFileDescriptor,
+    private val responder: DnsResponder,
+    private val workers: CoroutineScope,
+) {
+    private val wakePipe: Array<FileDescriptor> = Os.pipe()
+    private val writeLock = Any()
+
+    @Volatile
+    private var isRunning = true
+
+    fun run() {
+        val tunnelPoll = pollFor(tunnel.fileDescriptor)
+        val wakePoll = pollFor(wakePipe[0])
+        val buffer = ByteArray(MAX_PACKET_BYTES)
+        try {
+            while (isRunning && awaitPacket(tunnelPoll, wakePoll)) {
+                if (tunnelPoll.revents.toInt() and OsConstants.POLLIN != 0) readPacket(buffer)
+            }
+        } finally {
+            wakePipe.forEach { runCatching { Os.close(it) } }
+        }
+    }
+
+    fun stop() {
+        isRunning = false
+        runCatching { Os.write(wakePipe[1], WAKE_SIGNAL, 0, WAKE_SIGNAL.size) }
+    }
+
+    private fun awaitPacket(tunnelPoll: StructPollfd, wakePoll: StructPollfd): Boolean {
+        tunnelPoll.revents = 0
+        wakePoll.revents = 0
+        try {
+            Os.poll(arrayOf(tunnelPoll, wakePoll), NO_TIMEOUT)
+        } catch (error: ErrnoException) {
+            if (error.errno != OsConstants.EINTR) throw error
+        }
+        val tunnelFailed = tunnelPoll.revents.toInt() and (OsConstants.POLLERR or OsConstants.POLLHUP) != 0
+        return wakePoll.revents.toInt() == 0 && !tunnelFailed
+    }
+
+    private fun readPacket(buffer: ByteArray) {
+        val length = try {
+            Os.read(tunnel.fileDescriptor, buffer, 0, buffer.size)
+        } catch (error: ErrnoException) {
+            if (error.errno != OsConstants.EAGAIN) throw error
+            return
+        }
+        val datagram = UdpPacketCodec.readUdp(buffer, length) ?: return
+        if (datagram.destinationPort != UpstreamDnsResolver.DNS_PORT) return
+        workers.launch {
+            responder.respond(datagram.payload)?.let { answer -> write(UdpPacketCodec.buildReply(datagram, answer)) }
+        }
+    }
+
+    private fun write(packet: ByteArray) = synchronized(writeLock) {
+        runCatching { Os.write(tunnel.fileDescriptor, packet, 0, packet.size) }
+    }
+
+    private fun pollFor(descriptor: FileDescriptor): StructPollfd = StructPollfd().apply {
+        fd = descriptor
+        events = OsConstants.POLLIN.toShort()
+    }
+
+    private companion object {
+        const val MAX_PACKET_BYTES = 32_767
+        const val NO_TIMEOUT = -1
+        val WAKE_SIGNAL = byteArrayOf(1)
+    }
+}

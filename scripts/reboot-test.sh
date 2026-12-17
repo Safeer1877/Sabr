@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PACKAGE=app.sabr
+SERVICE="$PACKAGE/.vpn.SabrVpnService"
+
+./gradlew --quiet :app:installDebug :app:installDebugAndroidTest
+adb shell am instrument -w -e class app.sabr.RebootPreparationTest "$PACKAGE.test/androidx.test.runner.AndroidJUnitRunner" | tee /tmp/prepare.txt
+grep -q "OK (1 test)" /tmp/prepare.txt
+
+echo "Rebooting the emulator"
+adb reboot
+adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+
+for attempt in $(seq 1 60); do
+  if adb shell dumpsys activity services "$SERVICE" | grep -q "ServiceRecord"; then
+    echo "Protection resumed after reboot (attempt $attempt)"
+    adb shell dumpsys connectivity | grep -i -m 3 "VPN" || true
+    adb shell ping -c 1 -W 2 pornhub.com || true
+    exit 0
+  fi
+  sleep 2
+done
+
+echo "Protection did not resume after reboot"
+exit 1

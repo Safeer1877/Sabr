@@ -1,0 +1,16 @@
+# Optional "Stricter" category: social apps where explicit content is common and cannot be filtered by name.
+reddit.com
+redd.it
+redditmedia.com
+redditstatic.com
+reddituploads.com
+x.com
+twitter.com
+twimg.com
+t.co
+tumblr.com
+telegram.org
+telegram.me
+t.me
+telesco.pe
+cdn-telegram.org

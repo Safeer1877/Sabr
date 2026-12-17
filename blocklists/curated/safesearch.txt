@@ -1,0 +1,38 @@
+# SafeSearch enforcement: <safe target>: <hosts answered with the target's addresses>
+# Google SafeSearch for every Google Search country domain
+forcesafesearch.google.com: www.google.com google.com www.google.ad google.ad www.google.ae google.ae www.google.com.af google.com.af www.google.com.ag google.com.ag www.google.al google.al www.google.am google.am www.google.co.ao google.co.ao
+forcesafesearch.google.com: www.google.com.ar google.com.ar www.google.as google.as www.google.at google.at www.google.com.au google.com.au www.google.az google.az www.google.ba google.ba www.google.com.bd google.com.bd www.google.be google.be
+forcesafesearch.google.com: www.google.bf google.bf www.google.bg google.bg www.google.com.bh google.com.bh www.google.bi google.bi www.google.bj google.bj www.google.com.bn google.com.bn www.google.com.bo google.com.bo www.google.com.br google.com.br
+forcesafesearch.google.com: www.google.bs google.bs www.google.bt google.bt www.google.co.bw google.co.bw www.google.by google.by www.google.com.bz google.com.bz www.google.ca google.ca www.google.cat google.cat www.google.cd google.cd
+forcesafesearch.google.com: www.google.cf google.cf www.google.cg google.cg www.google.ch google.ch www.google.ci google.ci www.google.co.ck google.co.ck www.google.cl google.cl www.google.cm google.cm www.google.cn google.cn
+forcesafesearch.google.com: www.google.com.co google.com.co www.google.co.cr google.co.cr www.google.com.cu google.com.cu www.google.cv google.cv www.google.com.cy google.com.cy www.google.cz google.cz www.google.de google.de www.google.dj google.dj
+forcesafesearch.google.com: www.google.dk google.dk www.google.dm google.dm www.google.com.do google.com.do www.google.dz google.dz www.google.com.ec google.com.ec www.google.ee google.ee www.google.com.eg google.com.eg www.google.es google.es
+forcesafesearch.google.com: www.google.com.et google.com.et www.google.fi google.fi www.google.com.fj google.com.fj www.google.fm google.fm www.google.fr google.fr www.google.ga google.ga www.google.ge google.ge www.google.gg google.gg
+forcesafesearch.google.com: www.google.com.gh google.com.gh www.google.com.gi google.com.gi www.google.gl google.gl www.google.gm google.gm www.google.gr google.gr www.google.com.gt google.com.gt www.google.gy google.gy www.google.com.hk google.com.hk
+forcesafesearch.google.com: www.google.hn google.hn www.google.hr google.hr www.google.ht google.ht www.google.hu google.hu www.google.co.id google.co.id www.google.ie google.ie www.google.co.il google.co.il www.google.im google.im
+forcesafesearch.google.com: www.google.co.in google.co.in www.google.iq google.iq www.google.is google.is www.google.it google.it www.google.je google.je www.google.com.jm google.com.jm www.google.jo google.jo www.google.co.jp google.co.jp
+forcesafesearch.google.com: www.google.co.ke google.co.ke www.google.com.kh google.com.kh www.google.ki google.ki www.google.kg google.kg www.google.co.kr google.co.kr www.google.com.kw google.com.kw www.google.kz google.kz www.google.la google.la
+forcesafesearch.google.com: www.google.com.lb google.com.lb www.google.li google.li www.google.lk google.lk www.google.co.ls google.co.ls www.google.lt google.lt www.google.lu google.lu www.google.lv google.lv www.google.com.ly google.com.ly
+forcesafesearch.google.com: www.google.co.ma google.co.ma www.google.md google.md www.google.me google.me www.google.mg google.mg www.google.mk google.mk www.google.ml google.ml www.google.com.mm google.com.mm www.google.mn google.mn
+forcesafesearch.google.com: www.google.com.mt google.com.mt www.google.mu google.mu www.google.mv google.mv www.google.mw google.mw www.google.com.mx google.com.mx www.google.com.my google.com.my www.google.co.mz google.co.mz www.google.com.na google.com.na
+forcesafesearch.google.com: www.google.com.ng google.com.ng www.google.com.ni google.com.ni www.google.ne google.ne www.google.nl google.nl www.google.no google.no www.google.com.np google.com.np www.google.nr google.nr www.google.nu google.nu
+forcesafesearch.google.com: www.google.co.nz google.co.nz www.google.com.om google.com.om www.google.com.pa google.com.pa www.google.com.pe google.com.pe www.google.com.pg google.com.pg www.google.com.ph google.com.ph www.google.com.pk google.com.pk www.google.pl google.pl
+forcesafesearch.google.com: www.google.pn google.pn www.google.com.pr google.com.pr www.google.ps google.ps www.google.pt google.pt www.google.com.py google.com.py www.google.com.qa google.com.qa www.google.ro google.ro www.google.rs google.rs
+forcesafesearch.google.com: www.google.ru google.ru www.google.rw google.rw www.google.com.sa google.com.sa www.google.com.sb google.com.sb www.google.sc google.sc www.google.se google.se www.google.com.sg google.com.sg www.google.sh google.sh
+forcesafesearch.google.com: www.google.si google.si www.google.sk google.sk www.google.com.sl google.com.sl www.google.sn google.sn www.google.so google.so www.google.sm google.sm www.google.sr google.sr www.google.st google.st
+forcesafesearch.google.com: www.google.com.sv google.com.sv www.google.td google.td www.google.tg google.tg www.google.co.th google.co.th www.google.com.tj google.com.tj www.google.tl google.tl www.google.tm google.tm www.google.tn google.tn
+forcesafesearch.google.com: www.google.to google.to www.google.com.tr google.com.tr www.google.tt google.tt www.google.com.tw google.com.tw www.google.co.tz google.co.tz www.google.com.ua google.com.ua www.google.co.ug google.co.ug www.google.co.uk google.co.uk
+forcesafesearch.google.com: www.google.com.uy google.com.uy www.google.co.uz google.co.uz www.google.com.vc google.com.vc www.google.co.ve google.co.ve www.google.co.vi google.co.vi www.google.com.vn google.com.vn www.google.vu google.vu www.google.ws google.ws
+forcesafesearch.google.com: www.google.co.za google.co.za www.google.co.zm google.co.zm www.google.co.zw google.co.zw
+
+# YouTube Restricted Mode (strict), the hosts Google documents for DNS enforcement
+restrict.youtube.com: www.youtube.com youtube.com m.youtube.com youtubei.googleapis.com youtube.googleapis.com www.youtube-nocookie.com
+
+# Bing strict SafeSearch
+strict.bing.com: www.bing.com bing.com
+
+# DuckDuckGo strict safe search
+safe.duckduckgo.com: duckduckgo.com www.duckduckgo.com start.duckduckgo.com
+
+# Yandex family search
+familysearch.yandex.ru: yandex.ru www.yandex.ru yandex.com www.yandex.com ya.ru www.ya.ru

@@ -1,0 +1,246 @@
+package app.sabr.vpn
+
+import android.app.PendingIntent
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.net.ConnectivityManager
+import android.net.VpnService
+import android.os.Build
+import android.os.ParcelFileDescriptor
+import androidx.core.app.ServiceCompat
+import androidx.core.content.getSystemService
+import app.sabr.R
+import app.sabr.appContainer
+import app.sabr.core.filter.DnsQueryDecider
+import app.sabr.core.filter.DnsResponder
+import app.sabr.core.filter.FilterRules
+import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.protection.Streak
+import app.sabr.system.ProtectionNotifier
+import app.sabr.ui.MainActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicReference
+
+class SabrVpnService : VpnService() {
+
+    private val container by lazy { appContainer }
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val workers = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(MAX_CONCURRENT_QUERIES))
+    private val settings = AtomicReference<ProtectionSettings>()
+    private val rules = AtomicReference<FilterRules>(FilterRules.Unavailable)
+    private var session: TunnelSession? = null
+    private var dayRefresh: Job? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        settings.set(container.protection.currentProtection().settings)
+        container.protection.state
+            .onEach { onProtectionChanged() }
+            .launchIn(serviceScope)
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        showForegroundNotification()
+        if (!container.protection.shouldProtect()) {
+            shutDown()
+            return START_NOT_STICKY
+        }
+        ensureTunnel()
+        refreshStatus()
+        return START_STICKY
+    }
+
+    override fun onRevoke() {
+        closeSession()
+        if (!container.protection.shouldProtect()) {
+            shutDown()
+            return
+        }
+        serviceScope.launch {
+            delay(REARM_DELAY_MILLIS)
+            if (prepare(this@SabrVpnService) == null) {
+                ensureTunnel()
+            } else {
+                container.notifier.showRevoked()
+                shutDown()
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        closeSession()
+        serviceScope.cancel()
+        workers.cancel()
+        super.onDestroy()
+    }
+
+    private fun onProtectionChanged() {
+        val current = container.protection.currentProtection().settings
+        settings.set(current)
+        when {
+            session == null -> Unit
+            !current.isOn -> shutDown()
+            else -> showForegroundNotification()
+        }
+    }
+
+    private fun ensureTunnel() {
+        if (session != null) return
+        if (prepare(this) != null) {
+            shutDown()
+            return
+        }
+        val loadedRules = container.filterRules.load()
+        rules.set(loadedRules)
+        val monitor = UnderlyingNetworkMonitor(requireNotNull(getSystemService<ConnectivityManager>())) { snapshot ->
+            setUnderlyingNetworks(snapshot?.let { arrayOf(it.network) })
+            reportNetwork(snapshot)
+        }
+        val descriptor = buildInterface().establish()
+        if (descriptor == null) {
+            shutDown()
+            return
+        }
+        monitor.start()
+        session = TunnelSession(descriptor, createTunnel(descriptor, monitor), monitor).also(TunnelSession::start)
+        container.vpnStatus.update { it.copy(isRunning = true, isFilterReady = loadedRules is FilterRules.Ready) }
+        scheduleDayRefresh()
+    }
+
+    private fun createTunnel(descriptor: ParcelFileDescriptor, monitor: UnderlyingNetworkMonitor): DnsTunnel {
+        val decider = DnsQueryDecider(rules::get) { settings.get().enabledCategories }
+        val upstream = UpstreamDnsResolver(servers = { upstreamServers(monitor) }, protect = ::protect)
+        return DnsTunnel(descriptor, DnsResponder(decider, upstream, container.blockCounter), workers)
+    }
+
+    private fun upstreamServers(monitor: UnderlyingNetworkMonitor): UpstreamServers {
+        val snapshot = monitor.preferred()
+        val networkServers = snapshot?.linkProperties?.dnsServers.orEmpty()
+        val useFamily = settings.get().useFamilyResolver || networkServers.isEmpty()
+        return UpstreamServers(snapshot?.network, if (useFamily) FamilyResolvers.addresses else networkServers)
+    }
+
+    private fun buildInterface(): Builder = Builder()
+        .setSession(getString(R.string.vpn_session_name))
+        .setMtu(TUNNEL_MTU)
+        .addAddress(TunnelAddresses.INTERFACE_IPV4, TunnelAddresses.IPV4_HOST_PREFIX)
+        .addAddress(TunnelAddresses.INTERFACE_IPV6, TunnelAddresses.IPV6_HOST_PREFIX)
+        .addDnsServer(TunnelAddresses.RESOLVER_IPV4)
+        .addRoute(TunnelAddresses.RESOLVER_IPV4, TunnelAddresses.IPV4_HOST_PREFIX)
+        .setConfigureIntent(openAppIntent())
+        .apply {
+            container.filterRules.resolverRoutes().forEach { route -> addRoute(route.address, route.prefixLength) }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) setMetered(false)
+        }
+
+    private fun refreshStatus() {
+        container.blockCounter.refresh()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            container.vpnStatus.update { it.copy(isAlwaysOn = isAlwaysOn, isLockdown = isLockdownEnabled) }
+        }
+        reportNetwork(session?.monitor?.preferred())
+    }
+
+    private fun reportNetwork(snapshot: NetworkSnapshot?) {
+        val properties = snapshot?.linkProperties ?: return
+        val hasPrivateDnsProvider = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+            properties.isPrivateDnsActive && properties.privateDnsServerName != null
+        container.vpnStatus.update {
+            it.copy(hasPrivateDnsProvider = hasPrivateDnsProvider, hasProxy = properties.httpProxy != null)
+        }
+    }
+
+    private fun scheduleDayRefresh() {
+        dayRefresh?.cancel()
+        dayRefresh = serviceScope.launch {
+            while (isActive) {
+                val since = settings.get().protectedSinceEpochMillis
+                val elapsed = (System.currentTimeMillis() - since).coerceAtLeast(0)
+                delay(MILLIS_PER_DAY - elapsed % MILLIS_PER_DAY)
+                showForegroundNotification()
+            }
+        }
+    }
+
+    private fun showForegroundNotification() {
+        val current = settings.get()
+        val day = Streak.dayNumber(current.protectedSinceEpochMillis, System.currentTimeMillis())
+        ServiceCompat.startForeground(
+            this,
+            ProtectionNotifier.STATUS_NOTIFICATION_ID,
+            container.notifier.statusNotification(day),
+            foregroundServiceType(),
+        )
+    }
+
+    private fun foregroundServiceType(): Int =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
+
+    private fun openAppIntent(): PendingIntent = PendingIntent.getActivity(
+        this,
+        0,
+        Intent(this, MainActivity::class.java),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    private fun closeSession() {
+        dayRefresh?.cancel()
+        session?.close()
+        session = null
+        container.vpnStatus.stopped()
+    }
+
+    private fun shutDown() {
+        closeSession()
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    private class TunnelSession(
+        private val descriptor: ParcelFileDescriptor,
+        private val tunnel: DnsTunnel,
+        val monitor: UnderlyingNetworkMonitor,
+    ) {
+        private val thread = Thread(tunnel::run, THREAD_NAME)
+
+        fun start() = thread.start()
+
+        fun close() {
+            monitor.stop()
+            tunnel.stop()
+            thread.join(JOIN_TIMEOUT_MILLIS)
+            runCatching { descriptor.close() }
+        }
+    }
+
+    companion object {
+        const val ACTION_START = "app.sabr.action.START"
+        const val ACTION_REFRESH_STATUS = "app.sabr.action.REFRESH_STATUS"
+        private const val MAX_CONCURRENT_QUERIES = 32
+        private const val TUNNEL_MTU = 1500
+        private const val REARM_DELAY_MILLIS = 1_500L
+        private const val MILLIS_PER_DAY = 86_400_000L
+        private const val THREAD_NAME = "sabr-dns-tunnel"
+        private const val JOIN_TIMEOUT_MILLIS = 2_000L
+    }
+}
+
+object TunnelAddresses {
+    const val INTERFACE_IPV4 = "192.0.2.1"
+    const val RESOLVER_IPV4 = "192.0.2.2"
+    const val INTERFACE_IPV6 = "fd53:6162:7200::1"
+    const val IPV4_HOST_PREFIX = 32
+    const val IPV6_HOST_PREFIX = 128
+}

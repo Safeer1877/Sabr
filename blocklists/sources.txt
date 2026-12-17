@@ -1,0 +1,5 @@
+# category  sha256  url
+# Every upstream list is pinned to an exact commit and verified by SHA-256 before it is compiled.
+adult e5c081026cd8fc67f4e5e632059375a28d6023bc9c3a5b68d05865a41c2d1c22 https://raw.githubusercontent.com/hagezi/dns-blocklists/36991aaafafda12193484ecb94bd3c4bdc607ce8/wildcard/nsfw-onlydomains.txt
+adult 5e876678921406025032ac6fa9908cfce98216f6af0f7c0cd8e74a334b232dd4 https://raw.githubusercontent.com/blocklistproject/Lists/ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6/alt-version/porn-nl.txt
+bypass 4e29b5482461d464646ffa487d1f321769aec0d3a578c20d05bcae2763d250a4 https://raw.githubusercontent.com/hagezi/dns-blocklists/36991aaafafda12193484ecb94bd3c4bdc607ce8/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
