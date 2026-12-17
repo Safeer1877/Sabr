@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
-enum class Destination { HOME, COOLDOWN, CALM, HARDENED, DIAGNOSTICS, ALLOWLIST }
+enum class Destination { HOME, COOLDOWN, CALM, HARDENED, DIAGNOSTICS, ALLOWLIST, SETTINGS, SETUP }
 
 data class CooldownUi(val remainingMillis: Long, val completedFraction: Float, val isComplete: Boolean, val turnsOff: Boolean)
 

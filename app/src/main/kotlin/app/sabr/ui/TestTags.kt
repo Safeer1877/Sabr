@@ -11,4 +11,5 @@ object TestTags {
     const val VERSE = "verse"
     const val TASBIH = "tasbih"
     const val SETUP_CARD = "setup_card"
+    const val SETTINGS_OPEN = "settings_open"
 }

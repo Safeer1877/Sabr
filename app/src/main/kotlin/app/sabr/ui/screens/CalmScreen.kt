@@ -2,16 +2,8 @@ package app.sabr.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,16 +16,13 @@ import androidx.compose.ui.text.style.TextAlign
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.PrimaryButton
 
 @Composable
 fun CalmScreen(reflections: ReflectionLibrary, onDone: () -> Unit) {
     BackHandler(onBack = onDone)
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState())
-            .padding(Spacing.md),
+    ScreenColumn(
+        modifier = Modifier.padding(horizontal = Spacing.md),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
@@ -41,7 +30,9 @@ fun CalmScreen(reflections: ReflectionLibrary, onDone: () -> Unit) {
             text = stringResource(R.string.calm_title),
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier
+                .padding(top = Spacing.xl)
+                .semantics { heading() },
         )
         Text(
             text = stringResource(R.string.calm_subtitle),
@@ -51,8 +42,6 @@ fun CalmScreen(reflections: ReflectionLibrary, onDone: () -> Unit) {
         )
         VerseCard(reflections)
         TasbihCounter(reflections)
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.calm_back))
-        }
+        PrimaryButton(stringResource(R.string.calm_back), onClick = onDone, modifier = Modifier.fillMaxWidth())
     }
 }
