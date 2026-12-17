@@ -78,7 +78,7 @@ class FilterAssetsTest {
             }
         }
         val rules = SelfHealingFilterRules(FilterRulesLoader(flaky)::load, { 0L })
-        val decider = DnsQueryDecider(rules::get) { emptySet() }
+        val decider = DnsQueryDecider(rules::get, { emptySet() })
         assertEquals(
             DnsDecision.Block(BlockReason.FILTER_UNAVAILABLE),
             decider.decide("wikipedia.org", DnsRecordType.A),
