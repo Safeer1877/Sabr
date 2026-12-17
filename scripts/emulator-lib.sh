@@ -30,6 +30,18 @@ wait_for_service() {
   return 1
 }
 
+wait_for_vpn_network() {
+  for attempt in $(seq 1 60); do
+    if adb shell dumpsys connectivity | grep -q "sessionId=Sabr focus"; then
+      echo "Android reports Sabr's VPN network (attempt $attempt)"
+      return 0
+    fi
+    sleep 1
+  done
+  echo "Android does not report Sabr's VPN network"
+  return 1
+}
+
 web_connection_refused_by_android() {
   local reply
   reply=$( (adb shell 'nc -w 10 example.com 80 < /dev/null' 2>&1 || true) | head -1 | tr -d '\r')

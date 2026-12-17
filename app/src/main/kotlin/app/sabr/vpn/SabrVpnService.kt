@@ -23,6 +23,7 @@ import app.sabr.system.ProtectionNotifier
 import app.sabr.system.ServiceEvent
 import app.sabr.system.summary
 import app.sabr.ui.MainActivity
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +36,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.atomic.AtomicReference
 
 class SabrVpnService : VpnService() {
@@ -132,10 +134,11 @@ class SabrVpnService : VpnService() {
             shutDown()
             return
         }
-        val rules = container.filterRules
+        val loadedRules = AtomicReference<FilterRules>(FilterRules.Unavailable)
         val connectivity = requireNotNull(getSystemService<ConnectivityManager>())
         val monitor = UnderlyingNetworkMonitor(connectivity, ::onNetworkChanged)
-        val routeWatcher = VpnRouteWatcher(connectivity) { onRoutesActive(rules) }
+        val routesActive = CompletableDeferred<Unit>()
+        val routeWatcher = VpnRouteWatcher(connectivity) { routesActive.complete(Unit) }
         routeWatcher.start()
         val descriptor = runCatching { buildInterface().establish() }
             .onFailure { container.events.record(ServiceEvent.ESTABLISH_FAILED, it.summary()) }
@@ -145,43 +148,45 @@ class SabrVpnService : VpnService() {
             scheduleRecovery()
             return
         }
+        val filterReady = workers.launch(Dispatchers.IO) { loadedRules.set(container.filterRules) }
         monitor.start()
         generation += 1
-        session = TunnelSession(descriptor, createTunnel(descriptor, monitor, rules, generation), monitor, routeWatcher)
-            .also(TunnelSession::start)
+        val tunnel = createTunnel(descriptor, monitor, loadedRules, filterReady, generation)
+        session = TunnelSession(descriptor, tunnel, monitor, routeWatcher).also(TunnelSession::start)
         startedAtElapsed = SystemClock.elapsedRealtime()
         container.events.markServiceRunning(true)
-        container.events.record(
-            ServiceEvent.PROTECTION_STARTED,
-            if (rules is FilterRules.Ready) "" else "filter unavailable",
-        )
-        confirmRoutesEventually(rules, generation)
+        reportRunningWhenReady(filterReady, routesActive, loadedRules, generation)
         mainScope.launch { scheduleDayRefresh() }
     }
 
-    private fun onRoutesActive(rules: FilterRules) {
-        container.vpnStatus.update { it.copy(isRunning = true, isFilterReady = rules is FilterRules.Ready) }
-    }
-
-    private fun confirmRoutesEventually(rules: FilterRules, sessionGeneration: Int) {
+    private fun reportRunningWhenReady(
+        filterReady: Job,
+        routesActive: CompletableDeferred<Unit>,
+        loadedRules: AtomicReference<FilterRules>,
+        sessionGeneration: Int,
+    ) {
         sessionScope.launch {
-            delay(ROUTE_CONFIRMATION_TIMEOUT_MILLIS)
-            if (sessionGeneration == generation && session != null && !container.vpnStatus.status.value.isRunning) {
-                container.events.record(ServiceEvent.ROUTES_UNCONFIRMED)
-                onRoutesActive(rules)
-            }
+            filterReady.join()
+            val isFilterReady = loadedRules.get() is FilterRules.Ready
+            container.events.record(ServiceEvent.PROTECTION_STARTED, if (isFilterReady) "" else "filter unavailable")
+            val confirmed = withTimeoutOrNull(ROUTE_CONFIRMATION_TIMEOUT_MILLIS) { routesActive.await() } != null
+            if (sessionGeneration != generation || session == null) return@launch
+            if (!confirmed) container.events.record(ServiceEvent.ROUTES_UNCONFIRMED)
+            container.vpnStatus.update { it.copy(isRunning = true, isFilterReady = isFilterReady) }
         }
     }
 
     private fun createTunnel(
         descriptor: ParcelFileDescriptor,
         monitor: UnderlyingNetworkMonitor,
-        rules: FilterRules,
+        loadedRules: AtomicReference<FilterRules>,
+        filterReady: Job,
         tunnelGeneration: Int,
     ): DnsTunnel {
-        val decider = DnsQueryDecider({ rules }) { settings.get().enabledCategories }
+        val decider = DnsQueryDecider(loadedRules::get) { settings.get().enabledCategories }
         val upstream = UpstreamDnsResolver(servers = { upstreamServers(monitor) }, protect = ::protect)
-        return DnsTunnel(descriptor, DnsResponder(decider, upstream, container.blockCounter), workers) { failure ->
+        val responder = DnsResponder(decider, upstream, container.blockCounter)
+        return DnsTunnel(descriptor, responder, workers, filterReady) { failure ->
             sessionScope.launch { if (tunnelGeneration == generation) recoverFrom(failure) }
         }
     }

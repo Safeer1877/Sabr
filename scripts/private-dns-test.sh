@@ -10,6 +10,7 @@ trap restore EXIT
 
 echo "== Private DNS Strict mode with a provider (dns.google) while Sabr is running"
 wait_for_service
+wait_for_vpn_network
 adb shell settings put global private_dns_specifier dns.google
 adb shell settings put global private_dns_mode hostname
 echo "Android settings: private_dns_mode=$(adb shell settings get global private_dns_mode | tr -d '\r') private_dns_specifier=$(adb shell settings get global private_dns_specifier | tr -d '\r')"

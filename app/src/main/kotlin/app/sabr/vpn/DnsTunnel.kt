@@ -8,6 +8,7 @@ import android.system.StructPollfd
 import app.sabr.core.filter.DnsResponder
 import app.sabr.core.packet.UdpPacketCodec
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.io.FileDescriptor
 
@@ -15,6 +16,7 @@ class DnsTunnel(
     private val tunnel: ParcelFileDescriptor,
     private val responder: DnsResponder,
     private val workers: CoroutineScope,
+    private val filterReady: Job,
     private val onUnexpectedStop: (Throwable?) -> Unit,
 ) {
     private val wakePipe: Array<FileDescriptor> = Os.pipe()
@@ -68,6 +70,7 @@ class DnsTunnel(
         val datagram = UdpPacketCodec.readUdp(buffer, length) ?: return
         if (datagram.destinationPort != UpstreamDnsResolver.DNS_PORT) return
         workers.launch {
+            filterReady.join()
             responder.respond(datagram.payload)?.let { answer -> write(UdpPacketCodec.buildReply(datagram, answer)) }
         }
     }

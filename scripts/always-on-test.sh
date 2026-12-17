@@ -18,6 +18,7 @@ show_android_view() {
 
 echo "== Control: Sabr running normally, no Always-on settings, to check the probes themselves work"
 wait_for_service
+wait_for_vpn_network
 name_resolves example.com || { echo "PROBE INVALID: DNS probe fails without Always-on"; exit 1; }
 web_page_loads || { echo "PROBE INVALID: web probe fails without Always-on, so it cannot judge lockdown"; exit 1; }
 echo "CONTROL: probes work"
@@ -26,6 +27,7 @@ echo "== Scenario A: Always-on VPN on, Block connections without VPN off (what S
 set_always_on 0
 reboot_and_wait
 wait_for_service
+wait_for_vpn_network
 show_android_view
 name_resolves example.com
 web_page_loads
@@ -39,6 +41,7 @@ echo "== Scenario B: Always-on VPN on, Block connections without VPN on (what 0.
 set_always_on 1
 reboot_and_wait
 wait_for_service
+wait_for_vpn_network
 show_android_view
 dns_alive=no
 name_resolves example.com && dns_alive=yes
