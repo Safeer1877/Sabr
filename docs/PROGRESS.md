@@ -1,5 +1,17 @@
 # Progress log
 
+## v0.1.2: lockdown outage fixed and proven (commit 4e0ce45)
+- Root cause of the Galaxy S23 Ultra outage: "Block connections without VPN" (lockdown) refuses all traffic not routed into the VPN. Sabr routes only DNS, so every website connection failed with EACCES while DNS kept working.
+- Fix: setup recommends Always-on only; lockdown is detected (API 29+) and flagged; hardened mode no longer sets lockdown.
+- Proof: `scripts/always-on-test.sh` reboots the emulator with Always-on, with and without lockdown, after a control run that validates the probes. Run: https://github.com/Safeer1877/Sabr/actions/runs/49997986101
+- `hardcodedPlainDnsResolversAreFilteredInsteadOfBypassingSabr` failed once (a real answer from 8.8.8.8) before passing in every other run. The test now waits for Android to report the 8.8.8.8 route and prints the active routes on failure. Watch for recurrence: it would mean a start-up window where hard-coded DNS bypasses Sabr.
+
+## Next (agreed sequence)
+2. Threading: state signing and `commit()` on a single background writer; session work off the main thread; event-driven health checks.
+3. Trust: curated and user allowlists, "must never block" CI check, release-build smoke test, fault injection, `pm clear` and Private DNS Strict tests.
+4. Hardened mode: experimental flag, ADB block as a separate opt-in, crash-loop emergency exit in a `:recovery` process, Device Owner CI test.
+5. DNS edge cases and distribution: SOA on NXDOMAIN, EDNS clamp and TCP/53, captive-portal and NAT64 handling, Play closed testing, F-Droid, iOS privacy manifest and shared test vectors.
+
 Updated as work happens, so anyone, including a later work session, can see exactly where things stand.
 
 ## v0.1.0: done and proven in CI
