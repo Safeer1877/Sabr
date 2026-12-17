@@ -30,7 +30,7 @@ For the strongest protection, open Sabr after installing and follow its "Finish 
 
 ## How it works
 
-The full engineering plan, threat model and the reasoning behind every decision are in [docs/PLAN.md](docs/PLAN.md). Current status is in [docs/PROGRESS.md](docs/PROGRESS.md).
+The full engineering plan, threat model and the reasoning behind every decision are in [docs/PLAN.md](docs/PLAN.md). Current status is in [docs/PROGRESS.md](docs/PROGRESS.md). Engineers continuing the work should start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ```
 core/                Pure Kotlin: DNS parsing, the compact blocklist, SafeSearch, countdown, signed state
