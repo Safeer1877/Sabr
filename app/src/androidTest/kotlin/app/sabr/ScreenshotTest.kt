@@ -30,7 +30,7 @@ class ScreenshotTest {
         capture("01-onboarding")
         TestEnvironment.container.protection.turnOn()
         capture("02-home")
-        compose.onNodeWithText(TestEnvironment.context.getString(R.string.home_struggling)).performClick()
+        compose.onNodeWithText(TestEnvironment.context.getString(R.string.home_struggling)).performScrollTo().performClick()
         capture("03-calm")
         compose.onNodeWithText(TestEnvironment.context.getString(R.string.calm_back)).performScrollTo().performClick()
         compose.onNodeWithText(
