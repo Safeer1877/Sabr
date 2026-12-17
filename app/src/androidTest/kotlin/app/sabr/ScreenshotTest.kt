@@ -67,8 +67,10 @@ class ScreenshotTest {
         compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
     }
 
+    // Wait for each screen change to finish, so the next back press reaches the new screen.
     private fun goBack() {
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
     }
 
     private fun capture(name: String) {
