@@ -15,16 +15,21 @@ class ProtectionRepository(
     private val store: StateStore,
     private val machine: ProtectionStateMachine,
     private val wallClock: () -> Long,
+    private val isDeviceOwner: () -> Boolean,
     private val writer: Executor,
     private val onSaveFailed: (Throwable) -> Unit,
 ) {
     private val mutableState = MutableStateFlow(store.load())
     val state: StateFlow<StoredState> = mutableState.asStateFlow()
 
+    /** Frozen, so an unverifiable state does not restart the streak on every redraw. */
+    private val unverifiedSinceEpochMillis = wallClock()
+
     fun currentProtection(): ProtectionState = when (val stored = mutableState.value) {
         is StoredState.Valid -> stored.state
-        StoredState.Missing, StoredState.Tampered -> ProtectionState(
-            ProtectionSettings.protectedDefaults(wallClock()),
+        StoredState.Missing -> ProtectionState(ProtectionSettings.protectedDefaults(wallClock()), null)
+        StoredState.Tampered -> ProtectionState(
+            ProtectionSettings.fullyProtected(unverifiedSinceEpochMillis, isDeviceOwner()),
             null,
         )
     }
@@ -33,9 +38,7 @@ class ProtectionRepository(
 
     @Synchronized
     fun turnOn() {
-        val current = (mutableState.value as? StoredState.Valid)?.state?.settings
-        val settings = current?.copy(isOn = true, protectedSinceEpochMillis = wallClock())
-            ?: ProtectionSettings.protectedDefaults(wallClock())
+        val settings = currentProtection().settings.copy(isOn = true, protectedSinceEpochMillis = wallClock())
         persist(ProtectionState(settings, null))
     }
 

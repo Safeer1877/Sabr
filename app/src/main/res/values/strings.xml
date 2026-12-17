@@ -38,7 +38,7 @@
     <string name="home_status_off">Focus is off</string>
     <string name="home_status_error">Protection error</string>
     <string name="home_status_error_detail">The blocklist could not be loaded, so Sabr is blocking all websites to keep you safe. Reinstalling the app will fix it.</string>
-    <string name="home_status_tampered">Settings could not be verified, so full protection is on.</string>
+    <string name="home_status_tampered">Sabr could not check its saved settings, so it switched to its strongest ones: protection on and a 60-minute wait before anything is weakened. You can change them, and anything weaker waits through the countdown.</string>
     <plurals name="home_streak">
         <item quantity="one">%d day of steadfastness</item>
         <item quantity="other">%d days of steadfastness</item>

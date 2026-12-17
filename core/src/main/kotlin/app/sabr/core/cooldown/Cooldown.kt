@@ -16,7 +16,8 @@ sealed interface CooldownProgress {
 
 object Cooldown {
     const val MINIMUM_MINUTES = 7
-    val ALLOWED_MINUTES: List<Int> = listOf(MINIMUM_MINUTES, 15, 30, 60)
+    const val MAXIMUM_MINUTES = 60
+    val ALLOWED_MINUTES: List<Int> = listOf(MINIMUM_MINUTES, 15, 30, MAXIMUM_MINUTES)
     private const val MILLIS_PER_MINUTE = 60_000L
 
     fun minutesToMillis(minutes: Int): Long = minutes.coerceAtLeast(MINIMUM_MINUTES) * MILLIS_PER_MINUTE
