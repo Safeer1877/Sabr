@@ -15,9 +15,12 @@ for attempt in $(seq 1 30); do
 done
 adb shell dumpsys activity services "$SERVICE" | grep -q "ServiceRecord"
 adb shell input keyevent KEYCODE_HOME
+echo "Waiting for Android to save package state, as on a phone in normal use"
+sleep 30
 
-echo "Rebooting the emulator"
-adb reboot
+echo "Rebooting the emulator gracefully"
+adb shell svc power reboot test || adb reboot
+sleep 10
 adb wait-for-device
 until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
 
