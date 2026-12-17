@@ -4,22 +4,15 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -40,8 +33,12 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
 import app.sabr.ui.CooldownUi
+import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import app.sabr.ui.design.CountdownDial
+import app.sabr.ui.design.GlassButton
+import app.sabr.ui.design.PrimaryButton
 
 @Composable
 fun CooldownScreen(
@@ -57,19 +54,17 @@ fun CooldownScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) onStay()
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState())
-            .padding(Spacing.md),
+    ScreenColumn(
+        modifier = Modifier.padding(horizontal = Spacing.md),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
         Text(
             text = stringResource(R.string.cooldown_title),
             style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier
+                .padding(top = Spacing.lg)
+                .semantics { heading() },
         )
         Text(
             text = stringResource(if (cooldown.turnsOff) R.string.cooldown_change_off else R.string.cooldown_change_weaken) +
@@ -82,29 +77,38 @@ fun CooldownScreen(
         Text(
             text = pluralStringResource(R.plurals.cooldown_streak, dayNumber, dayNumber),
             style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
+            color = LocalGlass.current.accent,
             textAlign = TextAlign.Center,
         )
-        Button(
+        PrimaryButton(
+            text = stringResource(R.string.cooldown_stay),
             onClick = onStay,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(TestTags.COOLDOWN_STAY),
-        ) {
-            Text(stringResource(R.string.cooldown_stay))
-        }
+        )
         VerseCard(reflections)
         TasbihCounter(reflections)
-        if (cooldown.isComplete) {
+        ConfirmWhenComplete(cooldown.isComplete, onConfirm)
+    }
+}
+
+@Composable
+private fun ConfirmWhenComplete(isComplete: Boolean, onConfirm: () -> Unit) {
+    AnimatedVisibility(visible = isComplete, enter = fadeIn() + expandVertically()) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+        ) {
             Text(stringResource(R.string.cooldown_ready), style = MaterialTheme.typography.bodyLarge)
-            OutlinedButton(
+            GlassButton(
+                text = stringResource(R.string.cooldown_confirm),
                 onClick = onConfirm,
+                contentColor = MaterialTheme.colorScheme.error,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag(TestTags.COOLDOWN_CONFIRM),
-            ) {
-                Text(stringResource(R.string.cooldown_confirm), color = MaterialTheme.colorScheme.error)
-            }
+            )
         }
     }
 }
@@ -115,22 +119,17 @@ private fun CountdownRing(cooldown: CooldownUi) {
     val minutes = (totalSeconds / SECONDS_PER_MINUTE).toInt()
     val seconds = (totalSeconds % SECONDS_PER_MINUTE).toInt()
     val description = stringResource(R.string.cooldown_remaining_description, minutes, seconds)
-    Box(
-        contentAlignment = Alignment.Center,
+    CountdownDial(
+        fraction = cooldown.completedFraction,
         modifier = Modifier
             .size(RING_SIZE.dp)
             .testTag(TestTags.COOLDOWN_TIMER)
             .semantics { contentDescription = description },
     ) {
-        CircularProgressIndicator(
-            progress = { cooldown.completedFraction },
-            modifier = Modifier.fillMaxSize(),
-            strokeWidth = RING_STROKE.dp,
-            trackColor = MaterialTheme.colorScheme.surfaceContainer,
-        )
         Text(
             text = stringResource(R.string.cooldown_remaining, minutes, seconds),
             style = MaterialTheme.typography.displayMedium,
+            color = MaterialTheme.colorScheme.onSurface,
         )
     }
 }
@@ -150,7 +149,6 @@ private fun KeepScreenOn() {
     }
 }
 
-private const val RING_SIZE = 220
-private const val RING_STROKE = 10
+private const val RING_SIZE = 248
 private const val MILLIS_PER_SECOND = 1_000L
 private const val SECONDS_PER_MINUTE = 60L

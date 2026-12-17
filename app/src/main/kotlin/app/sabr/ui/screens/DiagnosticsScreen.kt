@@ -5,17 +5,8 @@ import android.content.ClipboardManager
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -28,6 +19,7 @@ import app.sabr.R
 import app.sabr.system.LoggedEvent
 import app.sabr.system.ServiceEvent
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.GlassButton
 import kotlinx.coroutines.flow.StateFlow
 import java.time.Instant
 import java.time.ZoneId
@@ -40,16 +32,11 @@ fun DiagnosticsScreen(events: StateFlow<List<LoggedEvent>>, onBack: () -> Unit) 
     val logged by events.collectAsStateWithLifecycle()
     val copiedMessage = stringResource(R.string.diagnostics_copied)
     BackHandler(onBack = onBack)
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState())
-            .padding(bottom = Spacing.xl),
-    ) {
+    ScreenColumn {
         ScreenHeader(stringResource(R.string.diagnostics_title), onBack)
         Paragraph(stringResource(R.string.diagnostics_intro))
-        OutlinedButton(
+        GlassButton(
+            text = stringResource(R.string.diagnostics_copy),
             onClick = {
                 val report = diagnosticsReport(logged)
                 context.getSystemService<ClipboardManager>()?.setPrimaryClip(
@@ -60,18 +47,22 @@ fun DiagnosticsScreen(events: StateFlow<List<LoggedEvent>>, onBack: () -> Unit) 
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(Spacing.md),
-        ) {
-            Text(stringResource(R.string.diagnostics_copy))
-        }
-        if (logged.isEmpty()) Paragraph(stringResource(R.string.diagnostics_empty))
-        logged.asReversed().forEach { entry ->
-            SettingRow(
-                title = stringResource(entry.event.label()),
-                detail = listOf(
-                    formatTime(entry.atEpochMillis),
-                    entry.detail,
-                ).filter(String::isNotBlank).joinToString(" · "),
-            )
+        )
+        if (logged.isEmpty()) {
+            Paragraph(stringResource(R.string.diagnostics_empty))
+        } else {
+            GlassGroup {
+                logged.asReversed().forEachIndexed { index, entry ->
+                    if (index > 0) GroupDivider()
+                    SettingRow(
+                        title = stringResource(entry.event.label()),
+                        detail = listOf(
+                            formatTime(entry.atEpochMillis),
+                            entry.detail,
+                        ).filter(String::isNotBlank).joinToString("  "),
+                    )
+                }
+            }
         }
     }
 }

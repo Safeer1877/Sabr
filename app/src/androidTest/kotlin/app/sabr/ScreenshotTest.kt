@@ -13,6 +13,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.services.storage.TestStorage
 import app.sabr.ui.MainActivity
 import app.sabr.ui.TestTags
+import app.sabr.ui.ThemeMode
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,6 +42,14 @@ class ScreenshotTest {
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performClick()
         capture("05-countdown")
+        compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
+        compose.activityRule.scenario.onActivity { it.setThemeMode(ThemeMode.DARK) }
+        capture("06-home-dark")
+        compose.onNodeWithText(struggling).performScrollTo().performClick()
+        capture("07-calm-dark")
+        compose.onNodeWithText(TestEnvironment.context.getString(R.string.calm_back)).performScrollTo().performClick()
+        compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performClick()
+        capture("08-countdown-dark")
     }
 
     private fun capture(name: String) {

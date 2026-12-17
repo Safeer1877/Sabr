@@ -3,29 +3,30 @@ package app.sabr.ui.screens
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,76 +34,75 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.core.cooldown.Cooldown
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.system.OemBackgroundGuide
 import app.sabr.ui.Destination
+import app.sabr.ui.LocalGlass
 import app.sabr.ui.SabrUiState
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import app.sabr.ui.ThemeMode
+import app.sabr.ui.design.ChoicePills
+import app.sabr.ui.design.GlassButton
+import app.sabr.ui.design.GlassOrb
+import app.sabr.ui.design.GlassSurface
+import app.sabr.ui.design.PrimaryButton
 import kotlinx.coroutines.delay
 
 @Composable
 fun HomeScreen(
     state: SabrUiState,
+    themeMode: ThemeMode,
+    onThemeMode: (ThemeMode) -> Unit,
     onTurnOn: () -> Unit,
     onRestart: () -> Unit,
     onChange: (ProtectionSettings) -> Unit,
     onTurnOff: () -> Unit,
     onNavigate: (Destination) -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState())
-            .padding(bottom = Spacing.xl),
-    ) {
-        StatusHeader(state, onTurnOn, onRestart)
+    ScreenColumn {
+        StatusHero(state, onTurnOn, onRestart)
         if (state.settings.isOn) SetupCard(state.health)
-        SettingRow(
-            title = stringResource(R.string.home_struggling),
-            detail = stringResource(R.string.home_struggling_detail),
-            onClick = { onNavigate(Destination.CALM) },
-            leading = {
-                Icon(
-                    Icons.Filled.Favorite,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            },
-        )
-        HorizontalDivider()
+        StrugglingCard(onClick = { onNavigate(Destination.CALM) })
         ProblemsSection(state.health)
         SectionTitle(stringResource(R.string.section_strength))
-        StrengthSettings(state, onChange, onNavigate)
+        GlassGroup { StrengthSettings(state, onChange, onNavigate) }
+        Paragraph(stringResource(R.string.strength_weakening_note))
         state.oemGuide?.let { DeviceGuide(it) }
+        AppearanceSection(themeMode, onThemeMode)
         AboutSection(onNavigate)
         if (state.settings.isOn) {
-            OutlinedButton(
+            GlassButton(
+                text = stringResource(R.string.turn_off),
                 onClick = onTurnOff,
+                contentColor = MaterialTheme.colorScheme.error,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(Spacing.md)
+                    .padding(horizontal = Spacing.md, vertical = Spacing.lg)
                     .testTag(TestTags.HOME_TURN_OFF),
-            ) {
-                Text(stringResource(R.string.turn_off), color = MaterialTheme.colorScheme.error)
-            }
+            )
         }
     }
 }
 
 @Composable
-private fun StatusHeader(state: SabrUiState, onTurnOn: () -> Unit, onRestart: () -> Unit) {
+private fun StatusHero(state: SabrUiState, onTurnOn: () -> Unit, onRestart: () -> Unit) {
     val isStalled = state.settings.isOn && !state.isProtectionRunning
     var showStall by remember { mutableStateOf(false) }
     LaunchedEffect(isStalled) {
@@ -112,42 +112,148 @@ private fun StatusHeader(state: SabrUiState, onTurnOn: () -> Unit, onRestart: ()
             showStall = true
         }
     }
+    val glass = LocalGlass.current
     val title = when {
         !state.isFilterReady -> stringResource(R.string.home_status_error)
         state.settings.isOn -> stringResource(R.string.home_status_on)
         else -> stringResource(R.string.home_status_off)
     }
+    val hue = when {
+        !state.isFilterReady || showStall -> glass.orbAlert
+        state.settings.isOn -> glass.orbOn
+        else -> glass.orbOff
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.md, vertical = Spacing.lg)
+            .padding(top = Spacing.md)
             .testTag(TestTags.HOME_STATUS),
+        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        Text(text = title, style = MaterialTheme.typography.displaySmall, modifier = Modifier.semantics { heading() })
-        if (state.settings.isOn) {
-            Text(
-                text = pluralStringResource(R.plurals.home_streak, state.dayNumber, state.dayNumber),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
+        GlassOrb(
+            hue = hue,
+            breathing = state.settings.isOn && state.isFilterReady,
+            modifier = Modifier.clearAndSetSemantics { },
+        ) {
+            OrbLabel(state)
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.semantics { heading() },
+        )
+        StatusLines(state, onTurnOn)
+        Spacer(Modifier.height(Spacing.xs))
+        StatusAlerts(state, showStall, onRestart)
+    }
+}
+
+@Composable
+private fun StatusLines(state: SabrUiState, onTurnOn: () -> Unit) {
+    if (state.settings.isOn) {
+        Text(
+            text = pluralStringResource(R.plurals.home_streak, state.dayNumber, state.dayNumber),
+            style = MaterialTheme.typography.titleMedium,
+            color = LocalGlass.current.accent,
+        )
+        Text(
+            text = pluralStringResource(R.plurals.home_blocked_today, state.blockedToday, state.blockedToday),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else {
+        PrimaryButton(
+            text = stringResource(R.string.home_turn_on),
+            onClick = onTurnOn,
+            modifier = Modifier
+                .padding(top = Spacing.sm)
+                .widthIn(min = 240.dp),
+        )
+    }
+}
+
+@Composable
+private fun StatusAlerts(state: SabrUiState, showStall: Boolean, onRestart: () -> Unit) {
+    AnimatedVisibility(
+        visible = showStall,
+        enter = fadeIn() + expandVertically(),
+        exit = fadeOut() + shrinkVertically(),
+    ) {
+        AlertCard(stringResource(R.string.home_not_running)) {
+            PrimaryButton(
+                stringResource(R.string.home_restart),
+                onClick = onRestart,
+                modifier = Modifier.fillMaxWidth(),
             )
+        }
+    }
+    if (!state.isFilterReady) AlertCard(stringResource(R.string.home_status_error_detail))
+    if (state.isTampered) AlertCard(stringResource(R.string.home_status_tampered))
+}
+
+@Composable
+private fun OrbLabel(state: SabrUiState) {
+    val onOrb = Color.White
+    val glint = Shadow(Color.Black.copy(alpha = 0.25f), offset = Offset(0f, 2f), blurRadius = 8f)
+    when {
+        !state.isFilterReady -> Icon(
+            Icons.Filled.Warning,
+            contentDescription = null,
+            tint = onOrb,
+            modifier = Modifier.size(44.dp),
+        )
+        state.settings.isOn -> AnimatedContent(
+            targetState = state.dayNumber,
+            transitionSpec = {
+                (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut())
+            },
+            label = "dayNumber",
+        ) { day ->
             Text(
-                text = pluralStringResource(R.plurals.home_blocked_today, state.blockedToday, state.blockedToday),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = day.toString(),
+                style = MaterialTheme.typography.displayLarge.copy(shadow = glint),
+                color = onOrb,
             )
-        } else {
-            Button(onClick = onTurnOn) { Text(stringResource(R.string.home_turn_on)) }
         }
-        if (showStall) {
-            Text(stringResource(R.string.home_not_running), color = MaterialTheme.colorScheme.error)
-            Button(onClick = onRestart) { Text(stringResource(R.string.home_restart)) }
-        }
-        if (!state.isFilterReady) {
-            Text(stringResource(R.string.home_status_error_detail), color = MaterialTheme.colorScheme.error)
-        }
-        if (state.isTampered) {
-            Text(stringResource(R.string.home_status_tampered), color = MaterialTheme.colorScheme.error)
+        else -> Text(
+            text = stringResource(R.string.tile_off_subtitle),
+            style = MaterialTheme.typography.headlineSmall.copy(shadow = glint),
+            color = onOrb,
+        )
+    }
+}
+
+@Composable
+private fun StrugglingCard(onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    GlassSurface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+        tint = scheme.primaryContainer.copy(alpha = if (LocalGlass.current.isDark) 0.5f else 0.7f),
+        onClick = onClick,
+    ) {
+        Row(
+            modifier = Modifier.padding(Spacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+        ) {
+            IconTile(Icons.Filled.Favorite)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    stringResource(R.string.home_struggling),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = scheme.onPrimaryContainer,
+                )
+                Text(
+                    stringResource(R.string.home_struggling_detail),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            Chevron()
         }
     }
 }
@@ -159,55 +265,43 @@ private fun StrengthSettings(
     onNavigate: (Destination) -> Unit,
 ) {
     val settings = state.settings
-    SettingRow(
+    SwitchRow(
         title = stringResource(R.string.strength_family),
         detail = stringResource(R.string.strength_family_detail),
-        trailing = {
-            Switch(
-                checked = settings.useFamilyResolver,
-                onCheckedChange = { onChange(settings.copy(useFamilyResolver = it)) },
-            )
-        },
+        checked = settings.useFamilyResolver,
+        onCheckedChange = { onChange(settings.copy(useFamilyResolver = it)) },
     )
-    SettingRow(
+    GroupDivider()
+    SwitchRow(
         title = stringResource(R.string.strength_social),
         detail = stringResource(R.string.strength_social_detail),
-        trailing = {
-            Switch(
-                checked = settings.blockSocialApps,
-                onCheckedChange = { onChange(settings.copy(blockSocialApps = it)) },
-            )
-        },
+        checked = settings.blockSocialApps,
+        onCheckedChange = { onChange(settings.copy(blockSocialApps = it)) },
     )
+    GroupDivider()
     SettingRow(
         title = stringResource(R.string.strength_cooldown),
         detail = stringResource(R.string.strength_cooldown_detail),
     )
-    Row(
-        modifier = Modifier
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = Spacing.md),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-    ) {
-        Cooldown.ALLOWED_MINUTES.forEach { minutes ->
-            FilterChip(
-                selected = settings.cooldownMinutes == minutes,
-                onClick = { onChange(settings.copy(cooldownMinutes = minutes)) },
-                label = { Text(stringResource(R.string.strength_cooldown_minutes, minutes)) },
-            )
-        }
-    }
+    ChoicePills(
+        options = Cooldown.ALLOWED_MINUTES.toList(),
+        selected = settings.cooldownMinutes,
+        label = { stringResource(R.string.strength_cooldown_minutes, it) },
+        onSelect = { onChange(settings.copy(cooldownMinutes = it)) },
+        modifier = Modifier.padding(bottom = Spacing.sm),
+    )
+    GroupDivider()
     SettingRow(
         title = stringResource(R.string.strength_hardened),
         detail = stringResource(
             if (settings.hardenedMode && state.isDeviceOwner) R.string.strength_hardened_on else R.string.strength_hardened_off,
         ),
         onClick = { onNavigate(Destination.HARDENED) },
-        leading = { Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
+        leading = { IconTile(Icons.Filled.Lock) },
+        trailing = { Chevron() },
     )
+    GroupDivider()
     AllowlistRow(settings.allowedHosts.size, onNavigate)
-    Paragraph(stringResource(R.string.strength_weakening_note))
 }
 
 @Composable
@@ -220,7 +314,7 @@ private fun AllowlistRow(unlocked: Int, onNavigate: (Destination) -> Unit) {
             pluralStringResource(R.plurals.strength_allowlist_count, unlocked, unlocked)
         },
         onClick = { onNavigate(Destination.ALLOWLIST) },
-        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
+        trailing = { Chevron() },
     )
 }
 
@@ -228,16 +322,46 @@ private fun AllowlistRow(unlocked: Int, onNavigate: (Destination) -> Unit) {
 private fun DeviceGuide(guide: OemBackgroundGuide) {
     val context = LocalContext.current
     SectionTitle(stringResource(R.string.section_device))
-    SettingRow(
-        title = stringResource(R.string.device_guide, guide.brand),
-        detail = stringResource(R.string.device_guide_detail),
-        onClick = {
-            context.openFirstAvailable(
-                guide.screens.map { Intent().setComponent(it) } + appDetailsIntent(context),
-            )
-        },
-        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
-    )
+    GlassGroup {
+        SettingRow(
+            title = stringResource(R.string.device_guide, guide.brand),
+            detail = stringResource(R.string.device_guide_detail),
+            onClick = {
+                context.openFirstAvailable(
+                    guide.screens.map { Intent().setComponent(it) } + appDetailsIntent(context),
+                )
+            },
+            trailing = { Chevron() },
+        )
+    }
+}
+
+@Composable
+private fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit) {
+    SectionTitle(stringResource(R.string.appearance_title))
+    GlassGroup {
+        Text(
+            text = stringResource(R.string.appearance_detail),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = Spacing.md, bottom = Spacing.xs),
+        )
+        ChoicePills(
+            options = ThemeMode.entries,
+            selected = themeMode,
+            label = { mode ->
+                stringResource(
+                    when (mode) {
+                        ThemeMode.SYSTEM -> R.string.appearance_system
+                        ThemeMode.LIGHT -> R.string.appearance_light
+                        ThemeMode.DARK -> R.string.appearance_dark
+                    },
+                )
+            },
+            onSelect = onThemeMode,
+            modifier = Modifier.padding(bottom = Spacing.sm),
+        )
+    }
 }
 
 @Composable
@@ -245,19 +369,26 @@ private fun AboutSection(onNavigate: (Destination) -> Unit) {
     val context = LocalContext.current
     val sourceUrl = stringResource(R.string.about_source_url)
     SectionTitle(stringResource(R.string.section_about))
-    SettingRow(title = stringResource(R.string.about_privacy), detail = stringResource(R.string.about_privacy_detail))
-    SettingRow(
-        title = stringResource(R.string.about_diagnostics),
-        detail = stringResource(R.string.about_diagnostics_detail),
-        onClick = { onNavigate(Destination.DIAGNOSTICS) },
-        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
-    )
-    SettingRow(
-        title = stringResource(R.string.about_source),
-        detail = stringResource(R.string.about_source_detail),
-        onClick = { context.openFirstAvailable(listOf(Intent(Intent.ACTION_VIEW, sourceUrl.toUri()))) },
-        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
-    )
+    GlassGroup {
+        SettingRow(
+            title = stringResource(R.string.about_privacy),
+            detail = stringResource(R.string.about_privacy_detail),
+        )
+        GroupDivider()
+        SettingRow(
+            title = stringResource(R.string.about_diagnostics),
+            detail = stringResource(R.string.about_diagnostics_detail),
+            onClick = { onNavigate(Destination.DIAGNOSTICS) },
+            trailing = { Chevron() },
+        )
+        GroupDivider()
+        SettingRow(
+            title = stringResource(R.string.about_source),
+            detail = stringResource(R.string.about_source_detail),
+            onClick = { context.openFirstAvailable(listOf(Intent(Intent.ACTION_VIEW, sourceUrl.toUri()))) },
+            trailing = { Chevron() },
+        )
+    }
 }
 
 private const val STALL_GRACE_MILLIS = 3_000L

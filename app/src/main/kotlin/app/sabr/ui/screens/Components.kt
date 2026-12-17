@@ -1,37 +1,119 @@
 package app.sabr.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import app.sabr.R
+import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.GlassSurface
+import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.design.sabrSwitchColors
+
+/** The scrolling page every screen sits in, clear of the status bar, notch and gesture bar. */
+@Composable
+fun ScreenColumn(
+    modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(Spacing.sm),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = Spacing.xl),
+        horizontalAlignment = horizontalAlignment,
+        verticalArrangement = verticalArrangement,
+        content = content,
+    )
+}
 
 @Composable
 fun SectionTitle(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
-            .padding(start = Spacing.md, end = Spacing.md, top = Spacing.lg, bottom = Spacing.sm)
+            .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg, bottom = Spacing.xs)
             .semantics { heading() },
+    )
+}
+
+/** A frosted panel that holds a few related rows, separated by hairlines. */
+@Composable
+fun GlassGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    GlassSurface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.md),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(modifier = Modifier.padding(vertical = Spacing.xs), content = content)
+    }
+}
+
+@Composable
+fun GroupDivider() {
+    Box(
+        modifier = Modifier
+            .padding(horizontal = Spacing.md)
+            .fillMaxWidth()
+            .height(1.dp)
+            .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+    )
+}
+
+/** An icon on a small raised glass tile, to lead a row. */
+@Composable
+fun IconTile(icon: ImageVector, tint: Color = MaterialTheme.colorScheme.primary) {
+    GlassSurface(modifier = Modifier.size(40.dp), shape = MaterialTheme.shapes.small, strong = true, shadow = false) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.align(Alignment.Center).size(22.dp))
+    }
+}
+
+@Composable
+fun Chevron() {
+    Icon(
+        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -44,14 +126,84 @@ fun SettingRow(
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = { Text(detail) },
-        leadingContent = leading,
-        trailingContent = trailing,
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.background),
-        modifier = if (onClick != null) modifier.clickable(onClick = onClick) else modifier,
+    val feedback = rememberTapFeedback()
+    RowLayout(
+        title = title,
+        detail = detail,
+        leading = leading,
+        trailing = trailing,
+        modifier = if (onClick != null) {
+            modifier.clickable(
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.primary),
+                role = Role.Button,
+            ) {
+                feedback()
+                onClick()
+            }
+        } else {
+            modifier
+        },
     )
+}
+
+/** A row whose whole width flips the switch, not only the switch itself. */
+@Composable
+fun SwitchRow(
+    title: String,
+    detail: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val feedback = rememberTapFeedback()
+    RowLayout(
+        title = title,
+        detail = detail,
+        leading = null,
+        trailing = {
+            Switch(checked = checked, onCheckedChange = null, enabled = enabled, colors = sabrSwitchColors())
+        },
+        modifier = modifier.toggleable(
+            value = checked,
+            enabled = enabled,
+            role = Role.Switch,
+            interactionSource = null,
+            indication = ripple(color = MaterialTheme.colorScheme.primary),
+        ) {
+            feedback()
+            onCheckedChange(it)
+        },
+    )
+}
+
+@Composable
+private fun RowLayout(
+    title: String,
+    detail: String,
+    leading: (@Composable () -> Unit)?,
+    trailing: (@Composable () -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.md, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+    ) {
+        leading?.invoke()
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                detail,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        trailing?.invoke()
+    }
 }
 
 @Composable
@@ -59,24 +211,57 @@ fun ScreenHeader(title: String, onBack: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.xs, vertical = Spacing.sm),
+            .padding(horizontal = Spacing.md, vertical = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+        GlassSurface(
+            modifier = Modifier.size(48.dp),
+            shape = CircleShape,
+            strong = true,
+            onClick = onBack,
+            onClickLabel = stringResource(R.string.back),
+        ) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.back),
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.align(Alignment.Center),
+            )
         }
-        Text(text = title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.semantics { heading() },
+        )
     }
 }
 
 @Composable
 fun Paragraph(text: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs)) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs),
+    )
+}
+
+/** A glass card that warns: rose-tinted, for anything that needs the user right now. */
+@Composable
+fun AlertCard(text: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
+    val scheme = MaterialTheme.colorScheme
+    GlassSurface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.md),
+        shape = MaterialTheme.shapes.medium,
+        tint = scheme.errorContainer.copy(alpha = if (LocalGlass.current.isDark) 0.55f else 0.75f),
+    ) {
+        Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface)
+            action?.invoke()
+        }
     }
 }

@@ -3,6 +3,7 @@ package app.sabr.ui.screens
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,13 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,46 +23,63 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.system.DeviceHealth
 import app.sabr.system.Problem
 import app.sabr.system.SetupStep
+import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import app.sabr.ui.design.GlassButton
+import app.sabr.ui.design.GlassSurface
+import app.sabr.ui.design.PrimaryButton
 
 @Composable
 fun SetupCard(health: DeviceHealth) {
     val steps = health.pendingSteps
     val scheme = MaterialTheme.colorScheme
-    Card(
+    GlassSurface(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = Spacing.md, vertical = Spacing.sm)
             .testTag(TestTags.SETUP_CARD),
-        colors = CardDefaults.cardColors(
-            containerColor = if (steps.isEmpty()) scheme.surfaceContainer else scheme.primaryContainer,
-        ),
+        strong = steps.isNotEmpty(),
     ) {
-        Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Column(
+            modifier = Modifier
+                .padding(Spacing.md)
+                .animateContentSize(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+        ) {
             if (steps.isEmpty()) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
-                    Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(R.string.setup_done_title), style = MaterialTheme.typography.titleMedium)
+                    IconTile(Icons.Filled.CheckCircle)
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(R.string.setup_done_title), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            stringResource(R.string.setup_done_detail),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = scheme.onSurfaceVariant,
+                        )
+                    }
                 }
-                Text(stringResource(R.string.setup_done_detail), style = MaterialTheme.typography.bodyMedium)
             } else {
                 Text(
                     text = pluralStringResource(R.plurals.setup_steps_left, steps.size, steps.size),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.semantics { heading() },
                 )
-                Text(stringResource(R.string.setup_intro), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(R.string.setup_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                )
                 steps.forEachIndexed { index, step ->
-                    HorizontalDivider()
                     SetupStepRow(number = index + 1, step = step, isNext = index == 0)
                 }
             }
@@ -79,11 +91,14 @@ fun SetupCard(health: DeviceHealth) {
 private fun SetupStepRow(number: Int, step: SetupStep, isNext: Boolean) {
     val context = LocalContext.current
     val copy = step.copy()
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    Column(
+        modifier = Modifier.padding(top = Spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
         Text(
             text = stringResource(R.string.setup_step_number, number),
             style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
+            color = LocalGlass.current.accent,
         )
         Text(stringResource(copy.title), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(copy.detail), style = MaterialTheme.typography.bodyMedium)
@@ -93,13 +108,13 @@ private fun SetupStepRow(number: Int, step: SetupStep, isNext: Boolean) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         val open = { context.openFirstAvailable(listOf(step.intent(context), appDetailsIntent(context))) }
+        val buttonModifier = Modifier
+            .fillMaxWidth()
+            .padding(top = Spacing.xs)
         if (isNext) {
-            Button(onClick = { open() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(copy.action)) }
+            PrimaryButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
         } else {
-            OutlinedButton(
-                onClick = { open() },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(copy.action)) }
+            GlassButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
         }
     }
 }
@@ -109,26 +124,31 @@ fun ProblemsSection(health: DeviceHealth) {
     if (health.problems.isEmpty()) return
     val context = LocalContext.current
     SectionTitle(stringResource(R.string.section_problems))
-    health.problems.forEach { problem ->
-        val (title, detail) = when (problem) {
-            Problem.LOCKDOWN -> stringResource(R.string.problem_lockdown_title) to stringResource(R.string.problem_lockdown_detail)
-            Problem.PRIVATE_DNS -> stringResource(R.string.problem_private_dns_title) to stringResource(R.string.problem_private_dns_detail)
-            Problem.PROXY -> stringResource(R.string.problem_proxy_title) to stringResource(R.string.problem_proxy_detail)
-            Problem.BYPASS_APPS -> stringResource(R.string.problem_bypass_apps_title) to
-                stringResource(R.string.problem_bypass_apps_detail, health.bypassApps.joinToString())
+    GlassGroup {
+        health.problems.forEachIndexed { index, problem ->
+            val (title, detail) = when (problem) {
+                Problem.LOCKDOWN -> stringResource(R.string.problem_lockdown_title) to stringResource(R.string.problem_lockdown_detail)
+                Problem.PRIVATE_DNS -> stringResource(R.string.problem_private_dns_title) to
+                    stringResource(R.string.problem_private_dns_detail)
+                Problem.PROXY -> stringResource(R.string.problem_proxy_title) to stringResource(R.string.problem_proxy_detail)
+                Problem.BYPASS_APPS -> stringResource(R.string.problem_bypass_apps_title) to
+                    stringResource(R.string.problem_bypass_apps_detail, health.bypassApps.joinToString())
+            }
+            if (index > 0) GroupDivider()
+            SettingRow(
+                title = title,
+                detail = detail,
+                onClick = { context.openFirstAvailable(listOf(problem.intent(), appDetailsIntent(context))) },
+                leading = { IconTile(Icons.Filled.Warning, tint = MaterialTheme.colorScheme.error) },
+                trailing = {
+                    Text(
+                        stringResource(R.string.setup_open_settings),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                },
+            )
         }
-        SettingRow(
-            title = title,
-            detail = detail,
-            onClick = { context.openFirstAvailable(listOf(problem.intent(), appDetailsIntent(context))) },
-            leading = { Icon(Icons.Filled.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
-            trailing = {
-                Text(
-                    stringResource(R.string.setup_open_settings),
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            },
-        )
     }
 }
 

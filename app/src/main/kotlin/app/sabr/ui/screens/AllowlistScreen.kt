@@ -1,21 +1,12 @@
 package app.sabr.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +18,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import app.sabr.R
 import app.sabr.core.filter.Allowlist
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.QuietButton
+import app.sabr.ui.design.glassFieldColors
 
 /**
  * The personal allowlist. The user types a site; Sabr never suggests sites from what was
@@ -43,13 +37,7 @@ fun AllowlistScreen(
     var input by rememberSaveable { mutableStateOf("") }
     var refusal by rememberSaveable { mutableStateOf<Int?>(null) }
     BackHandler(onBack = onBack)
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState())
-            .padding(bottom = Spacing.xl),
-    ) {
+    ScreenColumn {
         ScreenHeader(stringResource(R.string.allowlist_title), onBack)
         Paragraph(stringResource(R.string.allowlist_intro))
         OutlinedTextField(
@@ -63,21 +51,24 @@ fun AllowlistScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             isError = refusal != null,
             supportingText = refusal?.let { message -> { Text(stringResource(message)) } },
+            shape = MaterialTheme.shapes.medium,
+            colors = glassFieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.md),
         )
-        Button(
+        PrimaryButton(
+            text = stringResource(R.string.allowlist_add),
             onClick = {
                 val check = onAllow(input)
                 refusal = check.refusalMessage()
                 if (refusal == null) input = ""
             },
             enabled = input.isNotBlank(),
-            modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
-        ) {
-            Text(stringResource(R.string.allowlist_add))
-        }
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+        )
         UnlockedSites(allowedHosts, onRemove)
         Text(
             text = stringResource(R.string.allowlist_limits),
@@ -94,14 +85,22 @@ private fun UnlockedSites(allowedHosts: Set<String>, onRemove: (String) -> Unit)
     if (allowedHosts.isEmpty()) {
         Paragraph(stringResource(R.string.allowlist_empty))
     }
-    allowedHosts.sorted().forEach { host ->
-        SettingRow(
-            title = host,
-            detail = stringResource(R.string.allowlist_entry_detail),
-            trailing = {
-                TextButton(onClick = { onRemove(host) }) { Text(stringResource(R.string.allowlist_remove)) }
-            },
-        )
+    if (allowedHosts.isEmpty()) return
+    GlassGroup {
+        allowedHosts.sorted().forEachIndexed { index, host ->
+            if (index > 0) GroupDivider()
+            SettingRow(
+                title = host,
+                detail = stringResource(R.string.allowlist_entry_detail),
+                trailing = {
+                    QuietButton(
+                        text = stringResource(R.string.allowlist_remove),
+                        onClick = { onRemove(host) },
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                },
+            )
+        }
     }
 }
 
