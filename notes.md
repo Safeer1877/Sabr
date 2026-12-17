@@ -1,30 +1,21 @@
-# Sabr 0.1.0, the first release
+# Sabr 0.1.1: easier setup and self-healing
 
-Sabr helps you stay steadfast. It filters adult and explicit content across your whole Android phone, in every browser and app. Turning it off always takes a calm countdown, never a single tap.
+Thanks to the first real-phone test on a Galaxy S23 Ultra.
 
-## Install
-1. Download **Sabr-0.1.0.apk** below on your Android phone (Android 8.0 or newer).
-2. Open it and allow installing from your browser or file manager if asked.
-3. Open Sabr, read the short explanation, tick the box and tap **Turn on**. Allow the VPN request; it stays on your phone.
-4. Follow the checklist on the home screen: turn on **Always-on VPN** and **Block connections without VPN**, set battery to unrestricted, and allow the status notification.
+## What's new
+- **Guided setup in plain language.** A "Finish setup" card walks you through each step with one button that opens the right screen. Technical warnings only appear when something actually needs your attention.
+- **Self-healing filter.** If the filter hits an error, it rebuilds itself within seconds instead of leaving your internet blocked.
+- **Restart protection button** on the home screen whenever the filter isn't running.
+- **Notification when Sabr turns itself back on** after being switched off in system settings, so you can set it to stay on again.
+- **Diagnostics** (in About): a private log of when protection starts and stops. It never includes websites. Copy it to report a problem.
 
-## What's inside
-- On-device filter covering about 963,000 adult domains and 15,000 filter-bypass domains, in a 4.6 MB app
-- SafeSearch enforced on Google (every country domain), Bing, DuckDuckGo, Yandex and YouTube
-- Encrypted DNS, Tor, translation and archive proxies blocked; hard-coded DNS servers are answered by Sabr's filter instead
-- Countdown of 7 to 60 minutes to weaken or turn off protection, with Qur'an verses (Pickthall translation), a dhikr counter and your streak
-- An "I'm struggling" calm screen, a Quick Settings tile, restart after reboot and updates
-- Optional hardened mode (Device Owner) and optional stricter social-app blocking
-- No accounts, analytics, ads or tracking, and fully open source under GPL-3.0
+## Update
+Download **Sabr-0.1.1.apk** below and open it. It installs over 0.1.0 and keeps your settings and streak.
 
-## Verify this APK
-Signing certificate SHA-256:
+## Verify
+Signing certificate SHA-256 (same as 0.1.0):
 `E0:7F:02:C3:72:17:CB:80:69:5D:7A:A7:D1:81:1F:89:6A:38:E0:64:5E:60:B6:6F:E5:8C:BE:40:09:73:91:8C`
 
-## Honest limits
-Sabr filters by website name. It cannot see inside apps you allow, or sites visited by bare IP address. See the README for the full list.
+APK SHA-256: `0b01b931db696f8dbae720d3b7832dfa7d79d31f9149d733c55839e9a4867cdc`
 
-## APK SHA-256
-`2672bcef7ff00dbfaa86967a213f464aa8b6d6605e0d32614059ee9626ee3a61`
-
-Built by CI from commit e4433bd, where the build, lint, 68 unit tests, 24 emulator tests and the reboot test all passed.
+Built by CI from commit 498157e, where the build, lint, 68 unit tests, 26 emulator tests, the reboot test and the iOS build all passed.
