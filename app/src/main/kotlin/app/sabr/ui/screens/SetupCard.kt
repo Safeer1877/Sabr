@@ -111,6 +111,7 @@ fun ProblemsSection(health: DeviceHealth) {
     SectionTitle(stringResource(R.string.section_problems))
     health.problems.forEach { problem ->
         val (title, detail) = when (problem) {
+            Problem.LOCKDOWN -> stringResource(R.string.problem_lockdown_title) to stringResource(R.string.problem_lockdown_detail)
             Problem.PRIVATE_DNS -> stringResource(R.string.problem_private_dns_title) to stringResource(R.string.problem_private_dns_detail)
             Problem.PROXY -> stringResource(R.string.problem_proxy_title) to stringResource(R.string.problem_proxy_detail)
             Problem.BYPASS_APPS -> stringResource(R.string.problem_bypass_apps_title) to
@@ -166,6 +167,7 @@ private fun SetupStep.intent(context: Context): Intent = when (this) {
 }
 
 private fun Problem.intent(): Intent = when (this) {
+    Problem.LOCKDOWN -> Intent(Settings.ACTION_VPN_SETTINGS)
     Problem.PRIVATE_DNS -> Intent(Settings.ACTION_WIRELESS_SETTINGS)
     Problem.PROXY -> Intent(Settings.ACTION_WIFI_SETTINGS)
     Problem.BYPASS_APPS -> Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)

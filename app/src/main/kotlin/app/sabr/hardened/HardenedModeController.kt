@@ -19,7 +19,7 @@ class HardenedModeController(private val context: Context, private val bypassApp
     fun enforce(): Boolean {
         val manager = policyManager?.takeIf { isDeviceOwner } ?: return false
         return runCatching {
-            manager.setAlwaysOnVpnPackage(admin, context.packageName, true)
+            manager.setAlwaysOnVpnPackage(admin, context.packageName, false)
             restrictions().forEach { manager.addUserRestriction(admin, it) }
             manager.setUninstallBlocked(admin, context.packageName, true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

@@ -58,7 +58,9 @@ fun SabrApp(viewModel: MainViewModel) {
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         CurrentScreen(state, viewModel, consentDeclined, beginActivation)
-        if (state.showAlwaysOnReminder) AlwaysOnReminderDialog(onDismiss = viewModel::dismissAlwaysOnReminder)
+        if (state.showAlwaysOnReminder) {
+            AlwaysOnReminderDialog(state.reminderMentionsLockdown, onDismiss = viewModel::dismissAlwaysOnReminder)
+        }
     }
 }
 

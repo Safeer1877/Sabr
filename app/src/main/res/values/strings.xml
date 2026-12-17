@@ -65,8 +65,8 @@
     <string name="setup_done_detail">Everything is set up. Sabr will keep running on its own.</string>
     <string name="setup_step_number">Step %d</string>
     <string name="setup_always_on_title">Keep Sabr always on</string>
-    <string name="setup_always_on_detail">So Sabr cannot be switched off by accident, and nothing loads without it.</string>
-    <string name="setup_always_on_how">Tap Open settings. Then tap the gear ⚙ next to Sabr and turn on both switches: Always-on VPN and Block connections without VPN.</string>
+    <string name="setup_always_on_detail">So Android restarts Sabr by itself, and other VPN apps cannot replace it.</string>
+    <string name="setup_always_on_how">Tap Open settings. Then tap the gear ⚙ next to Sabr and turn on Always-on VPN. Leave Block connections without VPN off.</string>
     <string name="setup_battery_title">Let Sabr run in the background</string>
     <string name="setup_battery_detail">So your phone does not close Sabr to save battery.</string>
     <string name="setup_battery_how">Tap Allow, then choose Allow on the screen that opens.</string>
@@ -75,6 +75,8 @@
     <string name="setup_notifications_how">Tap Allow, then turn notifications on for Sabr.</string>
     <string name="setup_open_settings">Open settings</string>
     <string name="setup_allow">Allow</string>
+    <string name="problem_lockdown_title">A VPN setting is stopping websites from loading</string>
+    <string name="problem_lockdown_detail">Block connections without VPN is on. Sabr only checks website names, so this setting blocks everything else. Tap Open settings, tap the gear ⚙ next to Sabr and turn it off. Keep Always-on VPN on.</string>
     <string name="problem_private_dns_title">A phone setting is stopping websites from loading</string>
     <string name="problem_private_dns_detail">Private DNS is set to a provider. Tap Open settings, find Private DNS and set it to Off or Automatic.</string>
     <string name="problem_proxy_title">A Wi-Fi setting can get around Sabr</string>
@@ -120,7 +122,8 @@
     </plurals>
 
     <string name="after_off_title">Focus is off</string>
-    <string name="after_off_always_on">Always-on VPN is still set for Sabr. Turn it off in VPN settings, or your internet will stay blocked.</string>
+    <string name="after_off_always_on">Always-on VPN is still set for Sabr. Turn it off in VPN settings so Android stops starting Sabr again.</string>
+    <string name="after_off_always_on_lockdown">Always-on VPN and Block connections without VPN are still on for Sabr. Turn them off in VPN settings, or websites will not load.</string>
     <string name="after_off_open_settings">Open VPN settings</string>
     <string name="after_off_done">Done</string>
 
@@ -136,7 +139,7 @@
     <string name="tasbih_next">Next remembrance</string>
 
     <string name="hardened_title">Hardened mode</string>
-    <string name="hardened_intro">For people who want an extra commitment. When it is on, Sabr cannot be uninstalled, force-stopped or cleared, and Android itself blocks factory reset from Settings, safe mode, extra users, work profiles, VPN changes, Private DNS changes and USB debugging.</string>
+    <string name="hardened_intro">For people who want an extra commitment. When it is on, Sabr cannot be uninstalled, force-stopped or cleared, Android keeps Sabr always on, and blocks factory reset from Settings, safe mode, extra users, work profiles, VPN changes, Private DNS changes and USB debugging.</string>
     <string name="hardened_exit">Leaving hardened mode uses the same countdown. Sabr then removes every restriction itself. A factory reset from the phone\'s recovery menu always stays possible.</string>
     <string name="hardened_setup_title">Set up with a computer</string>
     <string name="hardened_setup_step_accounts">1. Android only allows this on a phone with no accounts signed in. Temporarily remove your accounts in Settings, then add them back after step 3.</string>

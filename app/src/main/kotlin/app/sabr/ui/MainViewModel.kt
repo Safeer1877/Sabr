@@ -37,6 +37,7 @@ data class SabrUiState(
     val destination: Destination,
     val cooldown: CooldownUi?,
     val showAlwaysOnReminder: Boolean,
+    val reminderMentionsLockdown: Boolean,
     val activationRequested: Boolean,
 )
 
@@ -44,6 +45,7 @@ private data class LocalUiState(
     val destination: Destination = Destination.HOME,
     val bypassApps: List<String> = emptyList(),
     val showAlwaysOnReminder: Boolean = false,
+    val reminderMentionsLockdown: Boolean = false,
     val activationRequested: Boolean = false,
     val isDeviceOwner: Boolean = false,
 )
@@ -84,6 +86,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             destination = visibleDestination(localState.destination, cooldown),
             cooldown = cooldown,
             showAlwaysOnReminder = localState.showAlwaysOnReminder,
+            reminderMentionsLockdown = localState.reminderMentionsLockdown,
             activationRequested = localState.activationRequested,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), initialState())
@@ -130,9 +133,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val after = container.protection.completePending().settings
         applyHardening(before, after)
         val turnedOff = before.isOn && !after.isOn
+        val status = container.vpnStatus.status.value
         local.value = local.value.copy(
             destination = Destination.HOME,
-            showAlwaysOnReminder = turnedOff && container.vpnStatus.status.value.isAlwaysOn != false,
+            showAlwaysOnReminder = turnedOff && status.isAlwaysOn != false,
+            reminderMentionsLockdown = status.isLockdown == true,
         )
     }
 
@@ -195,6 +200,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             destination = Destination.HOME,
             cooldown = null,
             showAlwaysOnReminder = false,
+            reminderMentionsLockdown = false,
             activationRequested = false,
         )
     }

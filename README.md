@@ -26,7 +26,7 @@ You choose to turn it on. Once you do, it stays on. Turning it off isn't instant
 
 Download the latest APK from [Releases](https://github.com/Safeer1877/sabr/releases), open it and allow installing from your browser or file manager. Android 8.0 or newer.
 
-For the strongest protection, open Sabr after installing and follow its checklist: turn on **Always-on VPN** and **Block connections without VPN**, allow it to run in the background, and follow the tip for your phone's maker if one is shown.
+For the strongest protection, open Sabr after installing and follow its "Finish setup" steps: turn on **Always-on VPN** for Sabr, allow it to run in the background, and allow its notification. Leave **Block connections without VPN** off: Sabr only filters website names, so that setting would block every website.
 
 ## How it works
 

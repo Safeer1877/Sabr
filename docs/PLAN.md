@@ -99,7 +99,7 @@ The decider resolves the safe target through the upstream and answers the *origi
 1. Blocklist missing, corrupt or failing its checksum → every query is blocked, and the app shows "Protection error".
 2. Upstream unreachable → `SERVFAIL`, never a fallback to an unfiltered path.
 3. Stored state missing, unreadable or with an invalid signature → treated as **protected**.
-4. The tunnel dies → with Always-on VPN + "Block connections without VPN", Android itself blocks all traffic until Sabr restarts. The app detects whether these are on and guides the user to enable them.
+4. The tunnel dies → Sabr rebuilds it with backoff (0.1.1), and Always-on VPN makes Android restart Sabr if the process dies. **Correction (0.1.2):** an earlier version of this plan recommended "Block connections without VPN" (lockdown) as a fail-closed layer. That was wrong for a DNS-only VPN: lockdown blocks all traffic that is not routed into the tunnel, and Sabr only routes DNS, so lockdown blocks every website. This caused a real outage on a Galaxy S23 Ultra. Sabr now recommends Always-on only, warns when lockdown is on, and CI proves both behaviours (`scripts/always-on-test.sh`). The cost: if Sabr's process dies, the phone is briefly unfiltered rather than offline, until Always-on restarts it. Only a full local tunnel (planned research for v2) could make lockdown work.
 
 ### 2.7 Consent, the countdown and the internal key
 
@@ -114,7 +114,7 @@ The decider resolves the safe target through the upstream and answers the *origi
 Provisioned by the user with one ADB command (`adb shell dpm set-device-owner app.sabr/.hardened.SabrDeviceAdminReceiver`). Android requires no accounts to be on the phone at that moment; the in-app guide explains this step by step. When active, Sabr:
 - blocks its own uninstall (`setUninstallBlocked`)
 - stops users force-stopping it or clearing its data (`setUserControlDisabledPackages`, Android 11+)
-- turns on Always-on VPN with lockdown itself (`setAlwaysOnVpnPackage`)
+- turns on Always-on VPN itself (`setAlwaysOnVpnPackage`, lockdown off; see the correction in §2.6)
 - adds user restrictions: no factory reset from Settings, no safe boot, no extra users, no work profile, no VPN configuration changes, no Private DNS changes, no ADB debugging
 - suspends known bypass apps that are installed (Tor Browser, Orbot, browsers with built-in VPNs)
 
@@ -125,7 +125,7 @@ Leaving hardened mode goes through the countdown, then Sabr clears every restric
 - `START_STICKY` foreground VPN service with a low-importance, silent notification.
 - `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED` receivers restart protection after reboot and app updates.
 - In-app health checks detect, and link directly to the fix for:
-  - Always-on VPN and "Block connections without VPN" (read inside the service via `isAlwaysOn()` / `isLockdownEnabled()`, API 29+)
+  - Always-on VPN is on, and "Block connections without VPN" is **off** (read inside the service via `isAlwaysOn()` / `isLockdownEnabled()`, API 29+; unknown and not shown on Android 8–9)
   - battery-optimisation exemption (`isIgnoringBatteryOptimizations`)
   - notification permission
   - Private DNS set to a specific provider
@@ -158,8 +158,8 @@ Leaving hardened mode goes through the countdown, then Sabr clears every restric
 | 9 | Google Translate / cache / archive proxies | `translate.goog`, `webcache.googleusercontent.com`, archive.today family and `web.archive.org` blocked | Blocked |
 | 10 | Image search | SafeSearch enforced for Google, Bing, DuckDuckGo, Yandex | Blocked for those engines; others mitigated by lists |
 | 11 | Social apps (Reddit, X, Telegram, Tumblr) | Optional "Stricter" categories block them entirely. DNS cannot filter inside an allowed app. | Optional block; otherwise documented |
-| 12 | Force-stop | With lockdown, Android blocks all traffic while Sabr is stopped; hardened mode prevents force-stop | Fail closed / blocked |
-| 13 | Clear data | Keystore key and state wiped → treated as protected; lockdown blocks traffic until restart; hardened mode prevents clear data | Fail closed / blocked |
+| 12 | Force-stop | Always-on restarts Sabr; hardened mode prevents force-stop. Until the restart, the phone is unfiltered | Mitigated; blocked in hardened mode |
+| 13 | Clear data | Keystore key and state wiped → treated as protected when the service restarts; hardened mode prevents clearing data | Mitigated; blocked in hardened mode |
 | 14 | Safe mode | Third-party apps don't run in safe mode; hardened mode adds `DISALLOW_SAFE_BOOT` | Blocked in hardened mode only |
 | 15 | Airplane-mode toggling | The tunnel is independent of the network; the upstream follows the new network | Blocked |
 | 16 | Changing date/time | Countdown uses the monotonic clock | Blocked |

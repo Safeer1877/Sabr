@@ -11,12 +11,18 @@ import androidx.compose.ui.res.stringResource
 import app.sabr.R
 
 @Composable
-fun AlwaysOnReminderDialog(onDismiss: () -> Unit) {
+fun AlwaysOnReminderDialog(mentionsLockdown: Boolean, onDismiss: () -> Unit) {
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.after_off_title)) },
-        text = { Text(stringResource(R.string.after_off_always_on)) },
+        text = {
+            Text(
+                stringResource(
+                    if (mentionsLockdown) R.string.after_off_always_on_lockdown else R.string.after_off_always_on,
+                ),
+            )
+        },
         confirmButton = {
             TextButton(
                 onClick = {

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+PACKAGE=app.sabr
+SERVICE="$PACKAGE/.vpn.SabrVpnService"
+
+reboot_and_wait() {
+  echo "Rebooting the emulator gracefully"
+  adb shell svc power reboot test 2>/dev/null || true
+  sleep 10
+  for attempt in $(seq 1 120); do
+    adb wait-for-device 2>/dev/null || true
+    if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+      echo "Emulator booted again"
+      return 0
+    fi
+    sleep 2
+  done
+  echo "Emulator did not finish booting"
+  return 1
+}
+
+wait_for_service() {
+  for attempt in $(seq 1 60); do
+    if adb shell dumpsys activity services "$SERVICE" | grep -q "ServiceRecord"; then
+      echo "Sabr's VPN service is running (attempt $attempt)"
+      return 0
+    fi
+    sleep 2
+  done
+  echo "Sabr's VPN service is not running"
+  return 1
+}
+
+web_page_loads() {
+  local reply
+  reply=$(adb shell 'printf "HEAD / HTTP/1.0\r\nHost: example.com\r\n\r\n" | nc -w 10 example.com 80' 2>&1 | head -1 | tr -d '\r')
+  echo "  web probe (example.com:80): ${reply:-no reply}"
+  [[ "$reply" == HTTP/* ]]
+}
+
+name_resolves() {
+  local reply
+  reply=$(adb shell "ping -c 1 -W 2 $1" 2>&1 | head -1 | tr -d '\r')
+  echo "  DNS probe ($1): $reply"
+  [[ "$reply" == PING* ]]
+}
