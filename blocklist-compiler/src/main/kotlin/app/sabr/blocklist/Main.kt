@@ -13,6 +13,12 @@ fun main(args: Array<String>) {
     )
     compiler.compile().forEach { category ->
         println("${category.name}: ${category.domainCount} domains, ${category.bytes / BYTES_PER_KILOBYTE} KB")
+        if (category.droppedPublicSuffixes.isNotEmpty()) {
+            println("  public suffixes left out: ${category.droppedPublicSuffixes.joinToString()}")
+        }
+        if (category.keptPublicSuffixes.isNotEmpty()) {
+            println("  public suffixes kept by decision: ${category.keptPublicSuffixes.joinToString()}")
+        }
     }
 }
 
