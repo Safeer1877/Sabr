@@ -1,0 +1,100 @@
+12-17 20:36:29.423  9671  9685 I TestRunner: started: responderBlockedQueryEndToEnd(app.sabr.benchmark.FilterBenchmark)
+12-17 20:36:29.423  9671  9671 I MonitoringInstr: Finishing activity: androidx.benchmark.IsolationActivity@6416f77
+12-17 20:36:29.429  1617  1933 W MediaProvider: Failed to update quota for uri: content://media/external_primary/file/1000000037
+12-17 20:36:29.429  1617  1933 W MediaProvider: java.io.FileNotFoundException: No item at content://media/external_primary/file/1000000037
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider.queryForSingleItem(MediaProvider.java:8574)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider.queryForDataFile(MediaProvider.java:8514)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider.queryForDataFile(MediaProvider.java:8506)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:844)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(MediaProvider.java:0)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.lambda$onUpdate$1(MediaProvider.java:956)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.$r8$lambda$d1oamlpYRGmLAqSobOWu_Cv09p8(MediaProvider.java:0)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at com.android.providers.media.MediaProvider$5$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at android.os.Looper.loop(Looper.java:294)
+12-17 20:36:29.429  1617  1933 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-17 20:36:29.430  5863  9708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 238 [CONTEXT service_id=218 ]
+12-17 20:36:29.440  9671  9679 W System  : A resource failed to call close.
+12-17 20:36:29.444  5863  9708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 19 uptime_millis: 19 exec_start_elapsed_seconds: 238 [CONTEXT service_id=218 ]
+12-17 20:36:29.451  9671  9685 I GrantPermissionCallable: Permission: android.permission.WRITE_EXTERNAL_STORAGE is already granted!
+12-17 20:36:29.451  9671  9685 I GrantPermissionCallable: Permission: android.permission.READ_EXTERNAL_STORAGE is already granted!
+12-17 20:36:29.451  9671  9685 D Benchmark: -- Running app.sabr.benchmark.FilterBenchmark#responderBlockedQueryEndToEnd --
+12-17 20:36:29.451  9671  9685 D PerfettoCapture: Supported ABIs: x86_64, arm64-v8a
+12-17 20:36:29.451  9671  9685 D PerfettoCapture: Recording perfetto trace
+12-17 20:36:29.452  1617  2286 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:29.453  9671  9685 I PerfettoCapture: Cleanup perfetto before starting.
+12-17 20:36:29.462  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 238 [CONTEXT service_id=218 ]
+12-17 20:36:29.463  5863  9936 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 4 uptime_millis: 4 exec_start_elapsed_seconds: 238 [CONTEXT service_id=218 ]
+12-17 20:36:29.499  1617  2186 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:29.510  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-17 20:36:29.514  5863  9455 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-17 20:36:29.563  9671  9685 I PerfettoCapture: Starting perfetto tracing with cmd: cat /storage/emulated/0/Android/media/app.sabr.benchmark.test/trace_config.pb | perfetto --background-wait -c - -o /data/misc/perfetto-traces/trace_output.pb
+12-17 20:36:29.564  1617  5166 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:29.575  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-17 20:36:29.577  5863  9708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 5 uptime_millis: 5 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-17 20:36:29.578 10115 10115 W perfetto: type=1400 audit(0.0:420): avc:  denied  { write } for  path="/data/local/tmp/temporaryScript8632247820127060326.tmp_stderr" dev="dm-40" ino=65546 scontext=u:r:perfetto:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0
+12-17 20:36:29.590 10118 10118 I perfetto:    perfetto_cmd.cc:1053 Connected to the Perfetto traced service, starting tracing
+12-17 20:36:29.590   450   450 I perfetto: ng_service_impl.cc:1042 Configured tracing session 4, #sources:9, duration:0 ms, #buffers:2, total buffer size:36864 KB, total sessions:1, uid:0 session name: ""
+12-17 20:36:29.590   449   449 I perfetto:  probes_producer.cc:141 Ftrace setup (target_buf=7)
+12-17 20:36:29.591   449   449 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-17 20:36:29.728   449   449 I perfetto:    ftrace_procfs.cc:442 enabled ftrace in /sys/kernel/tracing/
+12-17 20:36:29.794  9671  9685 I PerfettoCapture: Perfetto output - 10118
+12-17 20:36:29.794  9671  9685 I PerfettoCapture: EXITCODE=0
+12-17 20:36:29.811  9671  9685 I PerfettoCapture: Perfetto tracing started successfully with pid 10118.
+12-17 20:36:29.813  1617  5166 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to app.sabr.benchmark.test
+12-17 20:36:29.814  9671  9685 D Benchmark: Set 9685 (Bench thread) to priority -20. Was -8, now -20
+12-17 20:36:29.814  9671  9685 D Benchmark: Set 9676 (Jit) to priority -15. Was 9, now -15
+12-17 20:36:29.823  9671  9685 I .benchmark.test: Explicit concurrent copying GC freed 139250(4681KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4129KB/8259KB, paused 73us,13us total 9.187ms
+12-17 20:36:29.830  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-17 20:36:29.834  5863  9455 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-17 20:36:32.621  2766  4221 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.622  2766  2766 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.624  2766  2766 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.624  2766  2766 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-17 20:36:32.624  2766  2766 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.625  2766  2766 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.625  2766  2766 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.625  2766  2766 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@d034d22 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.628  2766  2766 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@d034d22 added [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.628  2766  2766 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4997 [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:32.628  2766  2766 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4997 millis [CONTEXT enable_persistent_logger=true ]
+12-17 20:36:33.475   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:36:34.769  9671  9685 D Benchmark: timeNs[ 0:10]: 10878 10837 11103 11050 10889 10937 10814 10912 10976 10766
+12-17 20:36:34.769  9671  9685 D Benchmark: timeNs[10:20]: 10948 10843 10775 10922 10881 10928 10970 10859 10986 10812
+12-17 20:36:34.769  9671  9685 D Benchmark: timeNs[20:30]: 10935 10947 10819 10935 11299 10815 11008 10964 12345 11539
+12-17 20:36:34.769  9671  9685 D Benchmark: timeNs[30:40]: 11120 10927 11084 10959 11026 10800 10969 10942 10884 10940
+12-17 20:36:34.769  9671  9685 D Benchmark: timeNs[40:50]: 11071 10921 10908 10951 10859 10878 10875 10761 10946 10880
+12-17 20:36:35.230  9671  9685 D Benchmark: allocationCount[ 0:10]: 64 64 64 64 64
+12-17 20:36:35.232  9671  9685 D Benchmark: Set 9685 (Bench thread) to priority -8. Was -20, now -8
+12-17 20:36:35.232  9671  9685 D Benchmark: Set 9676 (Jit) to priority 9. Was -15, now 9
+12-17 20:36:35.233  9671  9685 D Benchmark: Warmup: t=0.803, iter=70385, fastAvg=10627, slowAvg=10575
+12-17 20:36:35.233  9671  9685 I PerfettoCapture: Stopping perfetto.
+12-17 20:36:35.234  1617  2286 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:35.254  5863  9455 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 244 [CONTEXT service_id=218 ]
+12-17 20:36:35.255 10118 10118 I perfetto:    perfetto_cmd.cc:1265 SIGINT/SIGTERM received: disabling tracing.
+12-17 20:36:35.259   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=25)
+12-17 20:36:35.267  5863  9455 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 13 uptime_millis: 13 exec_start_elapsed_seconds: 244 [CONTEXT service_id=218 ]
+12-17 20:36:35.268   449   449 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-17 20:36:35.296  9671  9685 D Benchmark: kill -TERM command output - Output(stdout=, stderr=)
+12-17 20:36:35.391   449   449 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-17 20:36:35.399   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=26)
+12-17 20:36:35.399   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=27)
+12-17 20:36:35.399   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=28)
+12-17 20:36:35.399   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=29)
+12-17 20:36:35.406 10118 10118 I perfetto:    perfetto_cmd.cc:1210 Trace written into the output file
+12-17 20:36:35.410   450   450 I perfetto: ng_service_impl.cc:2553 Tracing session 4 ended, total sessions:0
+12-17 20:36:35.414  9671  9685 D Benchmark: Waiting 100 ms for [ProcessPid(processName=perfetto, pid=10118)] to die
+12-17 20:36:35.431  9671  9685 I PerfettoCapture: Writing to /storage/emulated/0/Android/media/app.sabr.benchmark.test/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace.
+12-17 20:36:35.433  1617  5092 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:35.453  5863  9936 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 244 [CONTEXT service_id=218 ]
+12-17 20:36:35.454  5863  9708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 244 [CONTEXT service_id=218 ]
+12-17 20:36:35.504  9671  9685 D Benchmark: Moving /storage/emulated/0/Android/media/app.sabr.benchmark.test/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace to /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace
+12-17 20:36:35.506  1617  5166 W SQLiteQueryBuilder: Allowing abusive custom column: AND
+12-17 20:36:35.508  9671  9685 I Benchmark: EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd[Metric (timeNs) results: median 10932.118318079321, min 10761.252155458284, max 12345.893354556307, standardDeviation: 238.3775579546785, Metric (allocationCount) results: median 64.98514391829156, min 64.9847459875315, max 64.98540920546492, standardDeviation: 2.409590413161323E-4]count=7539
+12-17 20:36:35.508  9671  9685 D Benchmark: writing results to /storage/emulated/0/Android/media/app.sabr.benchmark.test/app.sabr.benchmark.test-benchmarkData.json
+12-17 20:36:35.510  1617  2230 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:35.511  9671  9685 D Benchmark: Moving /storage/emulated/0/Android/media/app.sabr.benchmark.test/app.sabr.benchmark.test-benchmarkData.json to /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json
+12-17 20:36:35.512  1617  5166 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to app.sabr.benchmark.test
+12-17 20:36:35.514  9671  9685 I TestRunner: finished: responderBlockedQueryEndToEnd(app.sabr.benchmark.FilterBenchmark)

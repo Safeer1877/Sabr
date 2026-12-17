@@ -1,0 +1,17 @@
+12-17 20:35:10.041  8146  8175 I TestRunner: started: bundledBlocklistsLoadFromMemoryMap(app.sabr.FilterAssetsTest)
+12-17 20:35:10.043  2874  5780 D TrafficStats: tagSocket(80) with statsTag=0x1809, statsUid=-1
+12-17 20:35:10.034  2874  2874 W binder:2874_7: type=1400 audit(0.0:296): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-17 20:35:10.056  4295  8165 E BugleRcsEngine: [116] brfg.a: DroidGuardLogger: Could not create DroidGuard token creation event
+12-17 20:35:10.056  4295  8165 I BugleRcsEngine: [116] brfq.d: (PEv2-SM-Bugle-256481499): RequestWithImsiState: event Send config request [5527330a-662c-4413-a12d-d230cbe0584d]
+12-17 20:35:10.057  4295  8165 I BugleRcsEngine: [116] brfq.d: (PEv2-SM-Bugle-256481499): InProgressState: event Send config request [5527330a-662c-4413-a12d-d230cbe0584d]
+12-17 20:35:10.057  4295  8165 W BugleRcsEngine: [116] bpxc.w: Unable to send diagnostic log
+12-17 20:35:10.058  4295  8178 W BugleRcsEngine: [117] bpxc.w: Unable to send diagnostic log
+12-17 20:35:10.060   335  8179 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10130 0}
+12-17 20:35:10.061   335  8180 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-17 20:35:10.061   335  8180 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d233461e690
+12-17 20:35:10.061   335  8180 I resolv  : doQuery: rcode=0, ancount=1, return value=76
+12-17 20:35:10.061   335  8181 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-17 20:35:10.061   335  8181 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d233461e230
+12-17 20:35:10.061   335  8181 I resolv  : doQuery: rcode=0, ancount=1, return value=64
+12-17 20:35:10.062  4295  8178 D TrafficStats: tagSocket(120) with statsTag=0x10c7, statsUid=-1
+12-17 20:35:10.084  8146  8175 I TestRunner: finished: bundledBlocklistsLoadFromMemoryMap(app.sabr.FilterAssetsTest)

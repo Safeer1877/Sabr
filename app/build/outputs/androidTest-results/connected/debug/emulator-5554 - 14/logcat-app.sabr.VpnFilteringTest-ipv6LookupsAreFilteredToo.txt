@@ -1,0 +1,564 @@
+12-17 20:35:42.918  9269  9294 I TestRunner: started: ipv6LookupsAreFilteredToo(app.sabr.VpnFilteringTest)
+12-17 20:35:42.924  9269  9294 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-17 20:35:42.932   835   879 D SplashScreenView: Build android.window.SplashScreenView{150a40f V.E...... ......ID 0,0-0,0}
+12-17 20:35:42.932   835   879 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-17 20:35:42.932   835   879 D SplashScreenView: Branding: view: android.view.View{3ec9c9c G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-17 20:35:42.948  9269  9298 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-17 20:35:42.949  9269  9298 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-17 20:35:42.950   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-17 20:35:42.958  9269  9298 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-17 20:35:42.966  9269  9269 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@287a003 in: PRE_ON_CREATE
+12-17 20:35:42.976  9269  9269 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-17 20:35:42.990  1084  1807 D EGL_emulation: app_time_stats: avg=397.25ms min=2.97ms max=1351.03ms count=4
+12-17 20:35:42.997  9269  9269 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@287a003 in: CREATED
+12-17 20:35:42.997  9269  9269 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=app.sabr.ui.MainActivity@287a003
+12-17 20:35:42.998  9269  9269 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@287a003 in: STARTED
+12-17 20:35:42.998  9269  9269 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=app.sabr.ui.MainActivity@287a003
+12-17 20:35:43.030  9269  9269 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@287a003 in: RESUMED
+12-17 20:35:43.032  9269  9269 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=app.sabr.ui.MainActivity@287a003
+12-17 20:35:43.035  9269  9269 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-17 20:35:43.036  9269  9269 W OpenGLRenderer: Unknown dataspace 0
+12-17 20:35:43.055  9269  9269 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-17 20:35:43.063   521   763 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+12-17 20:35:43.083   521   755 D NetdWrapper: NetdWrapper interface add, iface= tun0
+12-17 20:35:43.085   521  1582 D VpnJni  : Address added on tun0: 192.0.2.1/32
+12-17 20:35:43.086   521  1582 D VpnJni  : Address added on tun0: fd53:6162:7200::1/128
+12-17 20:35:43.087   521  1582 D Vpn     : setting state=CONNECTING, reason=establish
+12-17 20:35:43.088   521  1582 D Vpn     : setting state=CONNECTING, reason=agentConnect
+12-17 20:35:43.088   521  1582 I ConnectivityService: Update score for net 120 : +IS_UNMETERED+IS_VPN
+12-17 20:35:43.089   521  1582 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{120}  handle{518801772557}  ni{VPN CONNECTING extra: } created=2026-12-17T20:35:43.088Z Score(Policies : IS_UNMETERED&IS_VPN ; KeepConnected : 0)   lp{{InterfaceName: tun0 LinkAddresses: [ 192.0.2.1/32,fd53:6162:7200::1/128 ] DnsAddresses: [ /192.0.2.2 ] Domains:  MTU: 1500 Routes: [ 192.0.2.2/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.1/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.1/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.2/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.2/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.3/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.3/32 -> 0.0.0.0 tun0 mtu 0,2606:4700:4700::1111/128 -> :: tun0 mtu 0,2606:4700:4700::1001/128 -> :: tun0 mtu 0,2606:4700:4700::1112/128 -> :: tun0 mtu 0,2606:4700:4700::1002/128 -> :: tun0 mtu 0,2606:4700:4700::1113/128 -> :: tun0 mtu 0,2606:4700:4700::1003/128 -> :: tun0 mtu 0,8.8.8.8/32 -> 0.0.0.0 tun0 mtu 0,8.8.4.4/32 -> 0.0.0.0 tun0 mtu 0,2001:4860:4860::8888/128 -> :: tun0 mtu 0,2001:4860:4860::8844/128 -> :: tun0 mtu 0,9.9.9.9/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.112/32 -> 0.0.0.0 tun0 mtu 0,9.9.9.10/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.10/32 -> 0.0.0.0 tun0 mtu 0,9.9.9.11/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.11/32 -> 0.0.0.0 tun0 mtu 0,2620:fe::fe/128 -> :: tun0 mtu 0,2620:fe::9/128 -> :: tun0 mtu 0,2620:fe::10/128 -> :: tun0 mtu 0,2620:fe::11/128 -> :: tun0 mtu 0,208.67.222.222/32 -> 0.0.0.0 tun0 mtu 0,208.67.220.220/32 -> 0.0.0.0 tun0 mtu 0,208.67.222.123/32 -> 0.0.0.0 tun0 mtu 0,208.67.220.123/32 -> 0.0.0.0 tun0 mtu 0,2620:119:35::35/128 -> :: tun0 mtu 0,2620:119:53::53/128 -> :: tun0 mtu 0,94.140.14.14/32 -> 0.0.0.0 tun0 mtu 0,94.140.15.15/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.15/32 -> 0.0.0.0 tun0 mtu 0,94.140.15.16/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.140/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.141/32 -> 0.0.0.0 tun0 mtu 0,2a10:50c0::ad1:ff/128 -> :: tun0 mtu 0,2a10:50c0::ad2:ff/128 -> :: tun0 mtu 0,45.90.28.0/24 -> 0.0.0.0 tun0 mtu 0,45.90.30.0/24 -> 0.0.0.0 tun0 mtu 0,2a07:a8c0::/32 -> :: tun0 mtu 0,2a07:a8c1::/32 -> :: tun0 mtu 0,185.228.168.0/24 -> 0.0.0.0 tun0 mtu 0,185.228.169.0/24 -> 0.0.0.0 tun0 mtu 0,76.76.2.0/24 -> 0.0.0.0 tun0 mtu 0,76.76.10.0/24 -> 0.0.0.0 tun0 mtu 0,194.242.2.0/24 -> 0.0.0.0 tun0 mtu 0,185.222.222.222/32 -> 0.0.0.0 tun0 mtu 0,45.11.45.11/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.8/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.1/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.7/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.3/32 -> 0.0.0.0 tun0 mtu 0,223.5.5.5/32 -> 0.0.0.0 tun0 mtu 0,223.6.6.6/32 -> 0.0.0.0 tun0 mtu 0,119.29.29.29/32 -> 0.0.0.0 tun0 mtu 0,1.12.12.12/32 -> 0.0.0.0 tun0 mtu 0,120.53.53.53/32 -> 0.0.0.0 tun0 mtu 0,193.110.81.0/32 -> 0.0.0.0 tun0 mtu 0,185.253.5.0/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> OwnerUid: 10192 AdminUids: [10192] UnderlyingNetworks: Null]}  factorySerialNumber=2}
+12-17 20:35:43.089   521  1582 D Vpn     : setting state=CONNECTED, reason=agentConnect
+12-17 20:35:43.089   521  1582 I Vpn     : Established by app.sabr on tun0
+12-17 20:35:43.091   521   763 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+12-17 20:35:43.092   335   368 I netd    : getFwmarkForNetwork(120) -> {MarkMaskParcel{mark: 120, mask: 65535}} <0.00ms>
+12-17 20:35:43.093   521   763 D ConnectivityService: [120 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-17 20:35:43.094   335   368 I netd    : networkCreate(NativeNetworkConfig{netId: 120, networkType: VIRTUAL, permission: 0, secure: true, vpnType: SERVICE, excludeLocalRoutes: false}) <0.08ms>
+12-17 20:35:43.094   335   368 I netd    : createNetworkCache(120) <0.06ms>
+12-17 20:35:43.094   335   368 I netd    : setNetworkAllowlist([NativeUidRangeConfig{netId: 101, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}, NativeUidRangeConfig{netId: 120, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}, NativeUidRangeConfig{netId: 100, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}]) <0.00ms>
+12-17 20:35:43.095   521   763 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-17 20:35:43.096   521   763 D InetDiagMessage: Destroyed 1 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-17 20:35:43.096  5863  7247 V NativeCrypto: Read error: ssl=0x72a70088a5d8: I/O error during system call, Software caused connection abort
+12-17 20:35:43.096   521   763 D InetDiagMessage: Destroyed live tcp sockets for uids={[0, 99999]} exemptUids={1016, 10192} in 2ms
+12-17 20:35:43.097   335   368 I netd    : networkAddUidRangesParcel(NativeUidRangeConfig{netId: 120, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}) <0.00ms>
+12-17 20:35:43.097  5863  5910 V NativeCrypto: SSL shutdown failed: ssl=0x72a70088a5d8: I/O error during system call, Broken pipe
+12-17 20:35:43.098  5863  5910 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-17 20:35:43.098  5863  5910 W WakeLock: GCM_HB_ALARM counter does not exist
+12-17 20:35:43.099   521   763 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-17 20:35:43.100   521   763 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-17 20:35:43.100   521   763 D InetDiagMessage: Destroyed live tcp sockets for uids={[0, 99999]} exemptUids={1016, 10192} in 2ms
+12-17 20:35:43.101  5863  7247 D TrafficStats: tagSocket(-1) with statsTag=0x30000407, statsUid=-1
+12-17 20:35:43.101  5863  7247 I TrafficStats: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-17 20:35:43.101  5863  7247 D TrafficStats: tagSocket(204) with statsTag=0x30000407, statsUid=-1
+12-17 20:35:43.104   521   763 D ConnectivityService: [120 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-17 20:35:43.106   521   763 W DnsManager: updatePrivateDns(120, PrivateDnsConfig{true:/[]})
+12-17 20:35:43.106   521   763 D ConnectivityService: Setting DNS servers for network 120 to [/192.0.2.2]
+12-17 20:35:43.106   521   763 D DnsManager: sendDnsConfigurationForNetwork(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-17 20:35:43.107   996  9304 D NetworkMonitor/120: checkAndRenewResourceConfig: update captive portal https urls to [https://www.google.com/generate_204]
+12-17 20:35:43.107   335   368 I resolv  : setDoh: No suitable DoH server found
+12-17 20:35:43.107   335   368 I resolv  : resolv_set_nameservers: netid = 120, addr = 192.0.2.2
+12-17 20:35:43.107   335   368 I netd    : DnsResolverService::setResolverConfiguration(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.1ms)
+12-17 20:35:43.107   335   368 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 120, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.16ms>
+12-17 20:35:43.107   521   763 D ConnectivityService: Adding iface tun0 to network 120
+12-17 20:35:43.108   521   549 E IPCThreadState: Binder transaction failure: 728249/29201/-28
+12-17 20:35:43.108   521   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-17 20:35:43.108   521   549 E IPCThreadState: Binder transaction failure: 728265/29201/-28
+12-17 20:35:43.108   521   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-17 20:35:43.109   335   368 I netd    : networkAddInterface(120, tun0) <0.72ms>
+12-17 20:35:43.111   335  9305 W resolv  : Validating DnsTlsServer 192.0.2.2 with mark 0xf0078
+12-17 20:35:43.116   996  9304 D NetworkMonitor/120: checkAndRenewResourceConfig: update captive portal http urls to [http://connectivitycheck.gstatic.com/generate_204]
+12-17 20:35:43.116   996  9304 D NetworkMonitor/120: checkAndRenewResourceConfig: update captive portal fallback urls to[http://www.google.com/gen_204, http://play.googleapis.com/generate_204]
+12-17 20:35:43.116   996  9304 D NetworkMonitor: Starting on network 120 with capport HTTPS URL [https://www.google.com/generate_204] and HTTP URL [http://connectivitycheck.gstatic.com/generate_204]
+12-17 20:35:43.116   335   368 I netd    : wakeupAddInterface(tun0, 518801772557:tun0, -2147483648, -2147483648) <0.39ms>
+12-17 20:35:43.120   335   368 I netd    : interfaceSetMtu(tun0, 1500) <0.08ms>
+12-17 20:35:43.121   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 192.0.2.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.121   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 1.1.1.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.03ms>
+12-17 20:35:43.121   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 1.0.0.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.03ms>
+12-17 20:35:43.121   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 1.1.1.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.122   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 1.0.0.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.122   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 1.1.1.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.02ms>
+12-17 20:35:43.122   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 1.0.0.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.02ms>
+12-17 20:35:43.122   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2606:4700:4700::1111/128, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-17 20:35:43.122   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2606:4700:4700::1001/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-17 20:35:43.123   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2606:4700:4700::1112/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.123   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2606:4700:4700::1002/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.123   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2606:4700:4700::1113/128, ifName: tun0, nextHop: , mtu: 0}) <0.11ms>
+12-17 20:35:43.124   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2606:4700:4700::1003/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.124   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 8.8.8.8/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.124   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 8.8.4.4/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.124   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2001:4860:4860::8888/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.125   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2001:4860:4860::8844/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.125   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 9.9.9.9/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.125   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 149.112.112.112/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.125   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 9.9.9.10/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.126   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 149.112.112.10/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.126   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 9.9.9.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.126   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 149.112.112.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-17 20:35:43.127   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2620:fe::fe/128, ifName: tun0, nextHop: , mtu: 0}) <0.11ms>
+12-17 20:35:43.127   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2620:fe::9/128, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-17 20:35:43.127   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2620:fe::10/128, ifName: tun0, nextHop: , mtu: 0}) <0.10ms>
+12-17 20:35:43.127   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2620:fe::11/128, ifName: tun0, nextHop: , mtu: 0}) <0.10ms>
+12-17 20:35:43.128   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 208.67.222.222/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.128   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 208.67.220.220/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.128   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 208.67.222.123/32, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-17 20:35:43.129   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 208.67.220.123/32, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-17 20:35:43.129   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2620:119:35::35/128, ifName: tun0, nextHop: , mtu: 0}) <0.14ms>
+12-17 20:35:43.129   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2620:119:53::53/128, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-17 20:35:43.129   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 94.140.14.14/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.130   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 94.140.15.15/32, ifName: tun0, nextHop: , mtu: 0}) <0.13ms>
+12-17 20:35:43.130   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 94.140.14.15/32, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-17 20:35:43.130   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 94.140.15.16/32, ifName: tun0, nextHop: , mtu: 0}) <0.14ms>
+12-17 20:35:43.131   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 94.140.14.140/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.131   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 94.140.14.141/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.131   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2a10:50c0::ad1:ff/128, ifName: tun0, nextHop: , mtu: 0}) <0.12ms>
+12-17 20:35:43.132   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2a10:50c0::ad2:ff/128, ifName: tun0, nextHop: , mtu: 0}) <0.18ms>
+12-17 20:35:43.132   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 45.90.28.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.132   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 45.90.30.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-17 20:35:43.132   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2a07:a8c0::/32, ifName: tun0, nextHop: , mtu: 0}) <0.11ms>
+12-17 20:35:43.133   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 2a07:a8c1::/32, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-17 20:35:43.133   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 185.228.168.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.133   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 185.228.169.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.10ms>
+12-17 20:35:43.133   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 76.76.2.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.134   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 76.76.10.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.134   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 194.242.2.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.134   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 185.222.222.222/32, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-17 20:35:43.135   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 45.11.45.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-17 20:35:43.135   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 77.88.8.8/32, ifName: tun0, nextHop: , mtu: 0}) <0.03ms>
+12-17 20:35:43.135   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 77.88.8.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-17 20:35:43.135   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 77.88.8.7/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.135   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 77.88.8.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.136   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 223.5.5.5/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.136   335   368 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 223.6.6.6/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.136   335   365 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 119.29.29.29/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-17 20:35:43.136   335   365 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 1.12.12.12/32, ifName: tun0, nextHop: , mtu: 0}) <0.03ms>
+12-17 20:35:43.136   335   365 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 120.53.53.53/32, ifName: tun0, nextHop: , mtu: 0}) <0.02ms>
+12-17 20:35:43.137   335   365 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 193.110.81.0/32, ifName: tun0, nextHop: , mtu: 0}) <0.02ms>
+12-17 20:35:43.137   335   365 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 185.253.5.0/32, ifName: tun0, nextHop: , mtu: 0}) <0.02ms>
+12-17 20:35:43.137   335   365 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: 192.0.2.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.02ms>
+12-17 20:35:43.137   335   365 I netd    : networkAddRouteParcel(120, RouteInfoParcel{destination: fd53:6162:7200::1/128, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-17 20:35:43.137   521   763 D ConnectivityService: Setting DNS servers for network 120 to [/192.0.2.2]
+12-17 20:35:43.137   521   763 D DnsManager: sendDnsConfigurationForNetwork(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-17 20:35:43.137   335   365 I resolv  : setDoh: No suitable DoH server found
+12-17 20:35:43.137   335   365 I netd    : DnsResolverService::setResolverConfiguration(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.04ms)
+12-17 20:35:43.137   335   365 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 120, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.06ms>
+12-17 20:35:43.138   521   549 E IPCThreadState: Binder transaction failure: 728463/29201/-28
+12-17 20:35:43.138   521   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-17 20:35:43.138   521   549 E IPCThreadState: Binder transaction failure: 728478/29201/-28
+12-17 20:35:43.138   521   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-17 20:35:43.158   335   368 I netd    : tetherGetStats() -> {[]} <0.21ms>
+12-17 20:35:43.162   996  9304 D NetworkMonitor/120: Network would not satisfy default request, resolving private DNS
+12-17 20:35:43.166   521   763 E IPCThreadState: Binder transaction failure: 728551/29201/-28
+12-17 20:35:43.166   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10804)
+12-17 20:35:43.166   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=73, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.170   521   763 E IPCThreadState: Binder transaction failure: 728579/29201/-28
+12-17 20:35:43.170   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-17 20:35:43.170   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.171   521   763 E IPCThreadState: Binder transaction failure: 728580/29201/-28
+12-17 20:35:43.171   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-17 20:35:43.171   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.171   521   791 D NetworkTimeUpdateService: New default network 120; checking time.
+12-17 20:35:43.173  5863  5910 D TrafficStats: tagSocket(205) with statsTag=0x30000407, statsUid=-1
+12-17 20:35:43.175   521   763 E IPCThreadState: Binder transaction failure: 728589/29201/-28
+12-17 20:35:43.175   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-17 20:35:43.175   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.176   521   763 E IPCThreadState: Binder transaction failure: 728591/29201/-28
+12-17 20:35:43.177   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10804)
+12-17 20:35:43.177   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.178  4961  5203 I BugleRcsEngine: [85] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[ae6181e6-aa48]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-17 20:35:43.180   521   763 E IPCThreadState: Binder transaction failure: 728601/29201/-28
+12-17 20:35:43.180   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10804)
+12-17 20:35:43.181  4961  5034 I BugleRcsEngine: [66] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-17 20:35:43.181   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.181  4961  5034 I BugleRcsEngine: [66] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-17 20:35:43.182   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.36ms>
+12-17 20:35:43.183   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.34ms>
+12-17 20:35:43.184   521   763 E IPCThreadState: Binder transaction failure: 728634/29201/-28
+12-17 20:35:43.184   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.30ms>
+12-17 20:35:43.185   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.31ms>
+12-17 20:35:43.188   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-17 20:35:43.189   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.189  4961  5203 I BugleRcsEngine: [85] brnl.h: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-17 20:35:43.189  4961  5203 I BugleRcsEngine: [85] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[ae6181e6-aa48]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-17 20:35:43.191   521   763 E IPCThreadState: Binder transaction failure: 728697/29201/-28
+12-17 20:35:43.191   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10792)
+12-17 20:35:43.192   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=68, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.192  4961  5203 I BugleRcsEngine: [85] brnl.h: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-17 20:35:43.193   521   763 E IPCThreadState: Binder transaction failure: 728720/29201/-28
+12-17 20:35:43.198   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10772)
+12-17 20:35:43.198  1699  3550 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.199   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.199  4295  5045 D TrafficStats: tagSocket(116) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.199  1699  2602 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.200  1699  3550 D TrafficStats: tagSocket(183) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.202   521   763 D ConnectivityService: Sending CONNECTED broadcast for type 17 [120 WIFI|VPN] isDefaultNetwork=false
+12-17 20:35:43.202  5863  6226 D TrafficStats: tagSocket(207) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.203  1699  2602 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.205  4295  5045 D TrafficStats: tagSocket(116) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.205  5863  6226 D TrafficStats: tagSocket(207) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.206   521   763 D ConnectivityService: NetReassign [7 : 100 → 120, 134 : 100 → 120, 17 : 100 → 120, 72 : 100 → 120, 22 : 100 → 120, 53 : 100 → 120, 74 : 100 → 120, 35 : 100 → 120, 153 : 100 → 120, 45 : 100 → 120, 86 : 100 → 120, 113 : 100 → 120, 91 : 100 → 120, 88 : 100 → 120, 58 : 100 → 120, 125 : 100 → 120, 81 : 100 → 120, 40 : 100 → 120, 55 : 100 → 120, 136 : 100 → 120, 15 : 100 → 120, 151 : 100 → 120, 47 : 100 → 120, 60 : 100 → 120, 109 : 100 → 120, 49 : 100 → 120, 31 : 100 → 120, 97 : 100 → 120, 111 : 100 → 120, 67 : 100 → 120, 27 : 100 → 120, 33 : 100 → 120, 65 : 100 → 120, 37 : 100 → 120, 24 : 100 → 120, 140 : 100 → 120, 42 : 100 → 120, 76 : 100 → 120, 51 : 100 → 120, 62 : 100 → 120, 103 : 100 → 120, 78 : 100 → 120, 99 : 100 → 120] [c 0] [a 43] [i 1]
+12-17 20:35:43.207   521   763 E IPCThreadState: Binder transaction failure: 728819/29201/-28
+12-17 20:35:43.208   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-17 20:35:43.208   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.208   521   834 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=57, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3098900 ] accessLevel:3
+12-17 20:35:43.209   521   763 E IPCThreadState: Binder transaction failure: 728830/29201/-28
+12-17 20:35:43.209   521   753 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=58, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3094946 ] accessLevel:3
+12-17 20:35:43.210  5863  5910 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 752733]
+12-17 20:35:43.212   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.28ms>
+12-17 20:35:43.213   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.26ms>
+12-17 20:35:43.213   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-17 20:35:43.213   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.214   521   763 E IPCThreadState: Binder transaction failure: 728895/29201/-28
+12-17 20:35:43.214   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-17 20:35:43.214   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.214   521   763 E IPCThreadState: Binder transaction failure: 728896/29201/-28
+12-17 20:35:43.214   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-17 20:35:43.214   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.215   521   763 E IPCThreadState: Binder transaction failure: 728898/29201/-28
+12-17 20:35:43.215   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 544)
+12-17 20:35:43.215   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.215   335  9307 I resolv  : GetAddrInfoHandler::run: {100 786532 120 917624 10131 0}
+12-17 20:35:43.216   521   763 E IPCThreadState: Binder transaction failure: 728902/29201/-28
+12-17 20:35:43.217   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-17 20:35:43.217   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.217   521   763 E IPCThreadState: Binder transaction failure: 728907/29201/-28
+12-17 20:35:43.217   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-17 20:35:43.218   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.218   521   763 E IPCThreadState: Binder transaction failure: 728910/29201/-28
+12-17 20:35:43.218   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 564)
+12-17 20:35:43.218   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=68, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.218   521   763 E IPCThreadState: Binder transaction failure: 728911/29201/-28
+12-17 20:35:43.218   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-17 20:35:43.218   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=73, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.219   521   763 D ConnectivityService: reportNetworkConnectivity(100, false) by 10131
+12-17 20:35:43.219   996  2599 D NetworkMonitor/100: Forcing reevaluation for UID 10131. Dns signal count: 0
+12-17 20:35:43.219   335   368 I netd    : tetherGetStats() -> {[]} <0.19ms>
+12-17 20:35:43.220  1505  2012 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.222   521   763 I ConnectivityService: Update score for net 120 : +EVER_EVALUATED
+12-17 20:35:43.223   335  9308 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-17 20:35:43.224   521   763 D ConnectivityService: [120 WIFI|VPN] validation passed
+12-17 20:35:43.224   521   763 I ConnectivityService: Update capabilities for net 120 : +VALIDATED
+12-17 20:35:43.224   521   763 I ConnectivityService: Update score for net 120 : +EVER_VALIDATED+IS_VALIDATED
+12-17 20:35:43.224  1505  2012 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.225   521   763 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-17 20:35:43.226  2766  2766 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-17 20:35:43.226   521   763 E IPCThreadState: Binder transaction failure: 728977/29201/-28
+12-17 20:35:43.226   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.226   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.227   521   763 E IPCThreadState: Binder transaction failure: 728978/29201/-28
+12-17 20:35:43.228  1505  2012 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.229   335  9309 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-17 20:35:43.230   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.230   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.230   521   763 E IPCThreadState: Binder transaction failure: 728991/29201/-28
+12-17 20:35:43.230   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.230   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.230   521   763 E IPCThreadState: Binder transaction failure: 728992/29201/-28
+12-17 20:35:43.230   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.230   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.231   521   763 E IPCThreadState: Binder transaction failure: 728993/29201/-28
+12-17 20:35:43.231   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 828)
+12-17 20:35:43.231   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.231   521   538 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=120, capabilities=[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> AdminUids: [10192] UnderlyingNetworks: [100]], availableNetworkCount: 3
+12-17 20:35:43.231  1699  2602 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.231   521   763 E IPCThreadState: Binder transaction failure: 729010/29201/-28
+12-17 20:35:43.232   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.232   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.232   521   763 E IPCThreadState: Binder transaction failure: 729012/29201/-28
+12-17 20:35:43.232   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.232   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.232   521   763 E IPCThreadState: Binder transaction failure: 729013/29201/-28
+12-17 20:35:43.232   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 848)
+12-17 20:35:43.232   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=68, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.232   521   763 E IPCThreadState: Binder transaction failure: 729018/29201/-28
+12-17 20:35:43.232   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.232   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=73, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.233  5863  6226 D TrafficStats: tagSocket(208) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.234  4295  5045 D TrafficStats: tagSocket(116) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.238  4961  5203 I BugleRcsEngine: [85] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[ae6181e6-aa48]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-17 20:35:43.238   521   763 D ConnectivityService: Setting DNS servers for network 120 to [/192.0.2.2]
+12-17 20:35:43.238  1699  3550 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.238   521   763 D DnsManager: sendDnsConfigurationForNetwork(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-17 20:35:43.238   335   368 I resolv  : setDoh: No suitable DoH server found
+12-17 20:35:43.238   335   368 I netd    : DnsResolverService::setResolverConfiguration(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.05ms)
+12-17 20:35:43.238   335   368 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 120, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.07ms>
+12-17 20:35:43.239  4961  5034 I BugleRcsEngine: [66] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-17 20:35:43.239   521   549 E IPCThreadState: Binder transaction failure: 729100/29201/-28
+12-17 20:35:43.239   521   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-17 20:35:43.240   521   549 E IPCThreadState: Binder transaction failure: 729115/29201/-28
+12-17 20:35:43.240   521   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-17 20:35:43.241   521   763 D ConnectivityService: [120 WIFI|VPN] changed underlying networks to [101]
+12-17 20:35:43.241   521   763 I ConnectivityService: Update capabilities for net 120 : -NOT_METERED
+12-17 20:35:43.241  4961  5203 I BugleRcsEngine: [85] brnl.h: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-17 20:35:43.241   521   763 I ConnectivityService: Update score for net 120 : -IS_UNMETERED
+12-17 20:35:43.241   521   834 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=58, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3094946 ] accessLevel:3
+12-17 20:35:43.242   521   763 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 0]
+12-17 20:35:43.242   996  9312 D TrafficStats: tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-17 20:35:43.243   996  9311 D TrafficStats: tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+12-17 20:35:43.243   521   763 E IPCThreadState: Binder transaction failure: 729174/29201/-28
+12-17 20:35:43.244   996  9311 D TrafficStats: tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+12-17 20:35:43.244   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.244   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.244   521   763 E IPCThreadState: Binder transaction failure: 729175/29201/-28
+12-17 20:35:43.244   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.244   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.245   521   763 E IPCThreadState: Binder transaction failure: 729177/29201/-28
+12-17 20:35:43.245   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.245   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.245   521   763 E IPCThreadState: Binder transaction failure: 729178/29201/-28
+12-17 20:35:43.245   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.245   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.245   521   763 E IPCThreadState: Binder transaction failure: 729179/29201/-28
+12-17 20:35:43.245   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 828)
+12-17 20:35:43.245   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.246   521   753 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=59, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3094482 ] accessLevel:3
+12-17 20:35:43.247  1699  2602 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.247   521   538 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=120, capabilities=[ Transports: CELLULAR|VPN Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=1800Kbps LinkDnBandwidth>=4300Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> AdminUids: [10192] UnderlyingNetworks: [101]], availableNetworkCount: 3
+12-17 20:35:43.248   521   763 E IPCThreadState: Binder transaction failure: 729196/29201/-28
+12-17 20:35:43.249   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.249   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.249   521   763 E IPCThreadState: Binder transaction failure: 729204/29201/-28
+12-17 20:35:43.249   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.249   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.249   521   763 E IPCThreadState: Binder transaction failure: 729206/29201/-28
+12-17 20:35:43.249   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 848)
+12-17 20:35:43.249   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=68, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.250   521   763 E IPCThreadState: Binder transaction failure: 729207/29201/-28
+12-17 20:35:43.250   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.250   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=73, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.251  2766  2766 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-17 20:35:43.251  1505  2012 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.252  5863  6226 D TrafficStats: tagSocket(208) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.252   335  9315 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 20:35:43.252   335  9315 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d22446239d0
+12-17 20:35:43.255  4295  5045 D TrafficStats: tagSocket(116) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.256  1699  3550 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.256  4961  5203 I BugleRcsEngine: [85] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[ae6181e6-aa48]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-17 20:35:43.257  4961  5034 I BugleRcsEngine: [66] bqvv.c: Connected state: [1], networkType: [MOBILE]
+12-17 20:35:43.257   335  9316 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 20:35:43.257   335  9316 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d2204617530
+12-17 20:35:43.257   996   996 D TrafficStats: tagSocket(109) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.259  4961  5203 I BugleRcsEngine: [85] brnl.h: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-17 20:35:43.265  5863  5910 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 752789]
+12-17 20:35:43.266  5863  5910 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-17 20:35:43.266   996   996 D TrafficStats: tagSocket(109) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.267   996  9312 D TrafficStats: tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-17 20:35:43.268   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.268   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.268   996   996 D TrafficStats: tagSocket(109) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.268   996   996 D TrafficStats: tagSocket(109) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.269   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.269   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.269   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.269   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.270   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.270   335   368 I netd    : tetherGetStats() -> {[]} <0.17ms>
+12-17 20:35:43.272   996   996 D TrafficStats: tagSocket(107) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.272   996   996 D TrafficStats: tagSocket(107) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.273   996   996 D TrafficStats: tagSocket(107) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.273   996   996 D TrafficStats: tagSocket(107) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.274   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.45ms>
+12-17 20:35:43.274   996   996 D TrafficStats: tagSocket(107) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.274   335  9317 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 20:35:43.274   335  9317 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d233461d510
+12-17 20:35:43.275   996  9311 D NetworkMonitor/100: PROBE_DNS www.google.com 31ms OK 142.251.155.119,142.251.152.119,142.251.154.119,142.251.151.119,142.251.150.119,142.251.153.119,142.251.156.119,142.251.157.119,2001:4860:4827:7700::,2001:4860:482d:7700::,2001:4860:4826:7700::,2001:4860:482b:7700::,2001:4860:482c:7700::,2001:4860:4829:7700::,2001:4860:482a:7700::,2001:4860:4828:7700::
+12-17 20:35:43.275   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.32ms>
+12-17 20:35:43.276   335   368 I netd    : bandwidthSetInterfaceQuota(tun0, 9223372036854775807) <0.27ms>
+12-17 20:35:43.278   335  9319 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-17 20:35:43.279   335  9318 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 20:35:43.279   335  9318 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d233461e5b0
+12-17 20:35:43.279   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.279  5863  5910 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 752803]
+12-17 20:35:43.279   996   996 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.282   996  9312 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 39ms OK 142.251.150.120,2001:4860:4826:7800::
+12-17 20:35:43.282   335  9321 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-17 20:35:43.283   335  9321 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d2204617530
+12-17 20:35:43.283   335  9321 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-17 20:35:43.285   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:35:43.285   335  9322 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-17 20:35:43.286   335  9320 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-17 20:35:43.286   335  9320 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d22446239d0
+12-17 20:35:43.286   335  9320 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-17 20:35:43.288   996  9311 D TrafficStats: tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-17 20:35:43.289   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:35:43.289   335  9324 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-17 20:35:43.289   335  9324 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d233461e5b0
+12-17 20:35:43.289   335  9324 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-17 20:35:43.294   335  9323 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-17 20:35:43.294   335  9323 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7d233461d510
+12-17 20:35:43.294   335  9323 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-17 20:35:43.294  9269  9293 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.294   996  9312 D TrafficStats: tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+12-17 20:35:43.295   335   368 I netd    : tetherGetStats() -> {[]} <0.52ms>
+12-17 20:35:43.298   521   834 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=59, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3094482 ] accessLevel:3
+12-17 20:35:43.298   521   753 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=60, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3093701 ] accessLevel:3
+12-17 20:35:43.298   521   763 D DnsManager: sendDnsConfigurationForNetwork(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-17 20:35:43.298   335   368 I resolv  : setDoh: No suitable DoH server found
+12-17 20:35:43.298   335   368 I netd    : DnsResolverService::setResolverConfiguration(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.07ms)
+12-17 20:35:43.298   335   368 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 120, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0, 4]}) <0.10ms>
+12-17 20:35:43.308   335  9309 I resolv  : res_nsend: used send_dg 79 terrno: 0
+12-17 20:35:43.308   335  9309 I resolv  : doQuery: rcode=0, ancount=2, return value=79
+12-17 20:35:43.309   835   905 D EGL_emulation: app_time_stats: avg=266.03ms min=20.10ms max=919.71ms count=4
+12-17 20:35:43.309   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:35:43.309   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:35:43.309   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:35:43.309   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:35:43.309   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:35:43.309   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:35:43.309   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:35:43.309  9269  9313 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.313   996  9312 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=30ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 17 Dec 2026 20:35:43 GMT], X-Android-Received-Millis=[1797539743312], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797539743304]}
+12-17 20:35:43.314   335   368 I netd    : tetherGetStats() -> {[]} <0.21ms>
+12-17 20:35:43.319   335  9308 I resolv  : res_nsend: used send_dg 107 terrno: 0
+12-17 20:35:43.319   335  9308 I resolv  : doQuery: rcode=0, ancount=2, return value=107
+12-17 20:35:43.320  5863  5925 D TrafficStats: tagSocket(-1) with statsTag=0x30000407, statsUid=-1
+12-17 20:35:43.321  5863  5925 I TrafficStats: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-17 20:35:43.321  5863  5925 D TrafficStats: tagSocket(210) with statsTag=0x30000407, statsUid=-1
+12-17 20:35:43.323   996  9311 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=47ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 17 Dec 2026 20:35:43 GMT], X-Android-Received-Millis=[1797539743323], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797539743314]}
+12-17 20:35:43.324   996  9310 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=93ms
+12-17 20:35:43.339   335   368 I netd    : tetherGetStats() -> {[]} <0.20ms>
+12-17 20:35:43.340   521   763 D ConnectivityService: [120 CELLULAR|VPN] changed underlying networks to [100]
+12-17 20:35:43.341   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.34ms>
+12-17 20:35:43.342   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.28ms>
+12-17 20:35:43.342   335   368 I netd    : bandwidthRemoveInterfaceQuota(tun0) <0.26ms>
+12-17 20:35:43.343   335   368 I netd    : bandwidthSetInterfaceQuota(tun0, 9223372036854775807) <0.25ms>
+12-17 20:35:43.344   521   763 I ConnectivityService: Update capabilities for net 120 : +NOT_METERED
+12-17 20:35:43.344   521   763 I ConnectivityService: Update score for net 120 : +IS_UNMETERED
+12-17 20:35:43.345   521   763 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 0]
+12-17 20:35:43.346   521   538 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=120, capabilities=[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> AdminUids: [10192] UnderlyingNetworks: [100]], availableNetworkCount: 3
+12-17 20:35:43.346  2766  2766 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-17 20:35:43.347   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:35:43.347   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.24ms>
+12-17 20:35:43.348   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.26ms>
+12-17 20:35:43.348   335   368 I netd    : bandwidthRemoveInterfaceQuota(tun0) <0.24ms>
+12-17 20:35:43.349   521   763 E IPCThreadState: Binder transaction failure: 729618/29201/-28
+12-17 20:35:43.349   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.349   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.349   521   763 E IPCThreadState: Binder transaction failure: 729621/29201/-28
+12-17 20:35:43.349   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.349   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.350   521   763 E IPCThreadState: Binder transaction failure: 729624/29201/-28
+12-17 20:35:43.350   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.350   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.351  1505  2012 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.352   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:35:43.352   521   763 E IPCThreadState: Binder transaction failure: 729628/29201/-28
+12-17 20:35:43.352   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-17 20:35:43.353   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.354   521   763 E IPCThreadState: Binder transaction failure: 729651/29201/-28
+12-17 20:35:43.354   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 828)
+12-17 20:35:43.354   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-17 20:35:43.354  1699  2602 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.355   521   763 E IPCThreadState: Binder transaction failure: 729660/29201/-28
+12-17 20:35:43.355   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.355   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.355   521   763 E IPCThreadState: Binder transaction failure: 729661/29201/-28
+12-17 20:35:43.355   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.355   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.355   521   763 E IPCThreadState: Binder transaction failure: 729664/29201/-28
+12-17 20:35:43.355   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 848)
+12-17 20:35:43.355   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=68, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.355   521   763 E IPCThreadState: Binder transaction failure: 729667/29201/-28
+12-17 20:35:43.355   521   763 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 860)
+12-17 20:35:43.355   521   763 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=73, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-17 20:35:43.356  1699  3550 D TrafficStats: tagSocket(181) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.357  4295  5045 D TrafficStats: tagSocket(116) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.358  4961  5203 I BugleRcsEngine: [85] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[ae6181e6-aa48]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-17 20:35:43.358  4961  5034 I BugleRcsEngine: [66] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-17 20:35:43.360  4961  5203 I BugleRcsEngine: [85] brnl.h: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-17 20:35:43.360  5863  6226 D TrafficStats: tagSocket(211) with statsTag=0xffffffff, statsUid=-1
+12-17 20:35:43.368   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:35:43.368   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:35:43.368   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:35:43.382   335   368 I netd    : tetherGetStats() -> {[]} <0.18ms>
+12-17 20:35:43.386   521   763 D DnsManager: sendDnsConfigurationForNetwork(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-17 20:35:43.386   335   368 I resolv  : setDoh: No suitable DoH server found
+12-17 20:35:43.386   335   368 I netd    : DnsResolverService::setResolverConfiguration(120, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.07ms)
+12-17 20:35:43.386   335   368 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 120, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.10ms>
+12-17 20:35:43.412   335   368 I netd    : tetherGetStats() -> {[]} <0.19ms>
+12-17 20:35:43.413   521   763 D ConnectivityService: [100 WIFI] validation passed
+12-17 20:35:43.481  9269  9296 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-17 20:35:43.496   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-17 20:35:43.496  9269  9296 I Gralloc4: mapper 4.x is not supported
+12-17 20:35:43.708  5863  5992 I NearbyDiscovery: FastPairHandler: Received action android.net.conn.CONNECTIVITY_CHANGE [CONTEXT service_id=265 ]
+12-17 20:35:43.710  5863  5910 W ctxmgr  : [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-17 20:35:43.711  1505  1575 I DeviceStatusMonitor: DeviceStatusMonitor.handleBroadcast():122 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+12-17 20:35:43.712  1505  1575 I DeviceStatusMonitor: DeviceStatusMonitor.notifyIfNetworkChanged():179 notifyIfNetworkChanged: newState = NON_METERED, airplaneModeOn = false, notifyAnyway = false
+12-17 20:35:43.840  5863  5910 D TrafficStats: tagSocket(205) with statsTag=0x30000407, statsUid=-1
+12-17 20:35:43.843  5863  5910 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-17 20:35:43.844  5863  5910 W WakeLock: GCM_HB_ALARM counter does not exist
+12-17 20:35:43.845  5863  5910 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 753369]
+12-17 20:35:43.880  5863  7247 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 753404]
+12-17 20:35:43.881  5863  7247 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-17 20:35:43.881  5863  7247 W WakeLock: GCM_CONN_ALARM counter does not exist
+12-17 20:35:43.884  5863  7247 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 753407]
+12-17 20:35:44.339   521   538 W ziparchive: Unable to open '/data/app/~~nAPpNExoEfv3Wya9EfpUMw==/app.sabr-WP-Zn3NcxaD7XcswJcGzBg==/base.dm': No such file or directory
+12-17 20:35:44.341   521   538 I ActivityTaskManager: Displayed app.sabr/.ui.MainActivity for user 0: +1s410ms
+12-17 20:35:44.350  9269  9269 I Choreographer: Skipped 75 frames!  The application may be doing too much work on its main thread.
+12-17 20:35:44.354  9269  9327 I OpenGLRenderer: Davey! duration=1299ms; Flags=1, FrameTimelineVsyncId=18359, IntendedVsync=192573840110, Vsync=192573840110, InputEventId=0, HandleInputStart=192586726379, AnimationStart=192586729094, PerformTraversalsStart=192586730359, DrawStart=193035934280, FrameDeadline=192590506776, FrameInterval=192586713236, FrameStartTime=16666666, SyncQueued=193068345986, SyncStart=193068594314, IssueDrawCommandsStart=193068850980, SwapBuffers=193788715229, FrameCompleted=193874027431, DequeueBufferDuration=3210, QueueBufferDuration=196369, GpuCompleted=193874027431, SwapBuffersCompleted=193859142202, DisplayPresentTime=0, CommandSubmissionCompleted=193788715229,
+12-17 20:35:44.355   521  2717 W InputManager-JNI: Input channel object '7410801 Splash Screen app.sabr (client)' was disposed without first being removed with the input manager!
+12-17 20:35:44.361  1699  2456 I PBSessionCacheImpl: Deleted sessionId[7474078561950276] from persistence.
+12-17 20:35:44.361  1084  2113 D OneSearchSuggestProvider: Shut down the binder channel
+12-17 20:35:44.361  1084  1131 I ImeTracker: com.google.android.apps.nexuslauncher:e46b5171: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-17 20:35:44.362  1084  5510 I IPCThreadState: oneway function results for code 2 on binder at 0x72a8008dfc00 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-17 20:35:44.363   521  2718 I ImeTracker: com.google.android.apps.nexuslauncher:e46b5171: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-17 20:35:44.366  1019  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-17 20:35:44.366  1019  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-17 20:35:44.366  1019  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-17 20:35:44.369   521  1582 I ImeTracker: app.sabr:149031c6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-17 20:35:44.369   521  1582 I ImeTracker: app.sabr:149031c6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-17 20:35:44.375  5863  6802 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-17 20:35:44.376  5863  6802 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-17 20:35:44.377  5863  6802 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-17 20:35:44.378  5863  6802 I FontLog : Pulling font file for id = 14, cache size = 10 [CONTEXT service_id=132 ]
+12-17 20:35:44.379  1019  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-17 20:35:44.379  1019  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-17 20:35:44.379  1019  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-17 20:35:44.380  1699  2463 W SearchServiceCore: Abort, client detached.
+12-17 20:35:44.381  5863  6802 I FontLog : Pulling font file for id = 14, cache size = 10 [CONTEXT service_id=132 ]
+12-17 20:35:44.383  1505  1505 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-17 20:35:44.400  1505  1505 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-17 20:35:44.400  1505  1505 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sabr fieldId=0 fieldName=null extras=null}, false)
+12-17 20:35:44.400  1505  1505 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-17 20:35:44.406  1505  1505 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-17 20:35:44.419  9269  9294 I UiAutomation: Initialized for user 0 on display 0
+12-17 20:35:44.422  1604  3576 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-17 20:35:44.422   521   521 E IPCThreadState: Binder transaction failure: 730424/29201/-28
+12-17 20:35:44.422   521   521 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-17 20:35:44.422   521   521 E IPCThreadState: Binder transaction failure: 730426/29201/-28
+12-17 20:35:44.422   521   521 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-17 20:35:44.422  1604  1930 I AiAiEcho: Predicting[0]:
+12-17 20:35:44.422  1604  1930 I AiAiEcho: EchoTargets:
+12-17 20:35:44.422  1604  1930 I AiAiEcho: Filtered by AiAi flag check:
+12-17 20:35:44.422  1604  1930 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-17 20:35:44.422   521   521 E IPCThreadState: Binder transaction failure: 730445/29201/-28
+12-17 20:35:44.422   521   521 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-17 20:35:44.422   521   521 E IPCThreadState: Binder transaction failure: 730447/29201/-28
+12-17 20:35:44.422   521   521 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-17 20:35:44.422  1604  1930 I AiAiEcho: Predicting[0]:
+12-17 20:35:44.422  1604  1930 I AiAiEcho: EchoTargets:
+12-17 20:35:44.422  1604  1930 I AiAiEcho: Filtered by AiAi flag check:
+12-17 20:35:44.422  1604  1930 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-17 20:35:44.422   521   521 E IPCThreadState: Binder transaction failure: 730466/29201/-28
+12-17 20:35:44.422   521   521 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-17 20:35:44.422   521   521 E IPCThreadState: Binder transaction failure: 730468/29201/-28
+12-17 20:35:44.422   521   521 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-17 20:35:44.424  1604  1930 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-17 20:35:44.424  1604  1930 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-17 20:35:44.425  9269  9333 V UiAutomation: Init UiAutomation@2998409[id=14, displayId=0, flags=0]
+12-17 20:35:44.426   835   835 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-17 20:35:44.429  1699  2279 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-17 20:35:44.429  1699  2279 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-17 20:35:44.434  1614  1677 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-17 20:35:44.434  1614  1677 I A       : [Memory] eligibility: StashEligibility{4}
+12-17 20:35:44.436  1614  2330 I A       : Unsubscribed to apa or classic variant change.
+12-17 20:35:44.456   835   835 D TileServices: Couldn't find tile for ComponentInfo{app.sabr/app.sabr.system.ProtectionTileService}(0)
+12-17 20:35:44.462   335  9342 I resolv  : GetAddrInfoHandler::run: {100 100 120 917624 10192 0}
+12-17 20:35:44.465   335  9343 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-17 20:35:44.465   335  9344 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-17 20:35:44.470   335  9343 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-17 20:35:44.470   335  9343 I resolv  : doQuery: rcode=3, ancount=0, return value=100
+12-17 20:35:44.472   335  9344 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-17 20:35:44.472   335  9344 I resolv  : doQuery: rcode=3, ancount=0, return value=100
+12-17 20:35:44.476   335  9345 I resolv  : ResNSendHandler::run: 4 / {100 100 120 917624 10192 0}
+12-17 20:35:44.510   335  9345 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-17 20:35:44.510   335  9345 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x7d2204619ed0) ? IGNORING ADD
+12-17 20:35:44.580  9269  9294 I TestRunner: finished: ipv6LookupsAreFilteredToo(app.sabr.VpnFilteringTest)

@@ -1,0 +1,2 @@
+12-17 20:34:58.119  7762  7786 I TestRunner: started: runningFlagDetectsUnexpectedStops(app.sabr.EventLogTest)
+12-17 20:34:58.126  7762  7786 I TestRunner: finished: runningFlagDetectsUnexpectedStops(app.sabr.EventLogTest)

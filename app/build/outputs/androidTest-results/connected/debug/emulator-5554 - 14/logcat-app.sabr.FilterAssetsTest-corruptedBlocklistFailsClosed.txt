@@ -1,0 +1,2 @@
+12-17 20:34:59.604  7886  7911 I TestRunner: started: corruptedBlocklistFailsClosed(app.sabr.FilterAssetsTest)
+12-17 20:34:59.621  7886  7911 I TestRunner: finished: corruptedBlocklistFailsClosed(app.sabr.FilterAssetsTest)

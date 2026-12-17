@@ -1,0 +1,6 @@
+12-17 20:34:57.143  7700  7725 I TestRunner: started: eventsSurviveAProcessRestartAndStayBounded(app.sabr.EventLogTest)
+12-17 20:34:57.151   335   368 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-17 20:34:57.152   335   368 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.03ms>
+12-17 20:34:57.152   335   368 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.03ms>
+12-17 20:34:57.153   335   368 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-17 20:34:57.396  7700  7725 I TestRunner: finished: eventsSurviveAProcessRestartAndStayBounded(app.sabr.EventLogTest)

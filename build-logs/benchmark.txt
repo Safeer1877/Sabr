@@ -1,0 +1,79 @@
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :benchmark:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :benchmark:preBuild UP-TO-DATE
+> Task :benchmark:preReleaseBuild UP-TO-DATE
+> Task :benchmark:generateReleaseResValues FROM-CACHE
+> Task :benchmark:generateReleaseResources FROM-CACHE
+> Task :benchmark:packageReleaseResources FROM-CACHE
+> Task :benchmark:parseReleaseLocalResources FROM-CACHE
+> Task :benchmark:generateReleaseRFile FROM-CACHE
+> Task :benchmark:compileReleaseKotlin NO-SOURCE
+> Task :benchmark:javaPreCompileRelease FROM-CACHE
+> Task :benchmark:compileReleaseJavaWithJavac NO-SOURCE
+> Task :benchmark:preReleaseAndroidTestBuild UP-TO-DATE
+> Task :benchmark:bundleLibCompileToJarRelease
+> Task :benchmark:writeReleaseAarMetadata
+> Task :benchmark:compileReleaseLibraryResources FROM-CACHE
+> Task :benchmark:checkReleaseAndroidTestAarMetadata
+> Task :benchmark:generateReleaseAndroidTestResValues FROM-CACHE
+> Task :benchmark:mapReleaseAndroidTestSourceSetPaths
+> Task :benchmark:generateReleaseAndroidTestResources FROM-CACHE
+> Task :benchmark:mergeReleaseAndroidTestResources FROM-CACHE
+> Task :benchmark:extractDeepLinksRelease FROM-CACHE
+> Task :benchmark:processReleaseManifest FROM-CACHE
+> Task :benchmark:processReleaseAndroidTestManifest
+> Task :benchmark:processReleaseAndroidTestResources FROM-CACHE
+> Task :benchmark:compileReleaseAndroidTestKotlin FROM-CACHE
+> Task :benchmark:javaPreCompileReleaseAndroidTest FROM-CACHE
+> Task :benchmark:compileReleaseAndroidTestJavaWithJavac NO-SOURCE
+> Task :benchmark:mergeReleaseAndroidTestShaders
+> Task :benchmark:compileReleaseAndroidTestShaders NO-SOURCE
+> Task :benchmark:generateReleaseAndroidTestAssets UP-TO-DATE
+> Task :benchmark:mergeReleaseShaders
+> Task :benchmark:compileReleaseShaders NO-SOURCE
+> Task :benchmark:generateReleaseAssets UP-TO-DATE
+> Task :benchmark:mergeReleaseAssets
+> Task :benchmark:mergeReleaseAndroidTestAssets
+> Task :benchmark:compressReleaseAndroidTestAssets FROM-CACHE
+> Task :benchmark:bundleLibRuntimeToDirRelease
+> Task :benchmark:checkReleaseAndroidTestDuplicateClasses
+> Task :benchmark:dexBuilderReleaseAndroidTest FROM-CACHE
+> Task :benchmark:desugarReleaseAndroidTestFileDependencies FROM-CACHE
+> Task :benchmark:mergeExtDexReleaseAndroidTest FROM-CACHE
+> Task :benchmark:mergeDexReleaseAndroidTest FROM-CACHE
+> Task :benchmark:bundleLibRuntimeToJarRelease
+> Task :benchmark:processReleaseAndroidTestJavaRes
+> Task :benchmark:processReleaseJavaRes NO-SOURCE
+> Task :benchmark:mergeReleaseAndroidTestGlobalSynthetics FROM-CACHE
+> Task :benchmark:mergeReleaseJniLibFolders
+> Task :benchmark:mergeReleaseNativeLibs NO-SOURCE
+> Task :benchmark:copyReleaseJniLibsProjectOnly
+> Task :benchmark:mergeReleaseAndroidTestJniLibFolders
+> Task :benchmark:mergeReleaseAndroidTestNativeLibs
+> Task :benchmark:validateSigningReleaseAndroidTest
+
+> Task :benchmark:stripReleaseAndroidTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libbenchmarkNative.so. Run with --info option to learn more.
+
+> Task :benchmark:writeReleaseAndroidTestSigningConfigVersions
+> Task :benchmark:mergeReleaseAndroidTestJavaResource
+> Task :benchmark:packageReleaseAndroidTest
+> Task :benchmark:createReleaseAndroidTestApkListingFileRedirect
+[EmulatorConsole]: Failed to start Emulator console for 5554
+
+> Task :benchmark:connectedReleaseAndroidTest
+Starting 4 tests on emulator-5554 - 14
+
+emulator-5554 - 14 Tests 0/4 completed. (0 skipped) (0 failed)
+emulator-5554 - 14 Tests 1/4 completed. (0 skipped) (0 failed)
+emulator-5554 - 14 Tests 2/4 completed. (0 skipped) (0 failed)
+Finished 4 tests on emulator-5554 - 14
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1797539750141.json
+
+BUILD SUCCESSFUL in 47s
+47 actionable tasks: 24 executed, 21 from cache, 2 up-to-date

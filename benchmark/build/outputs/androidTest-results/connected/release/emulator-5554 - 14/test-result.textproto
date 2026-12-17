@@ -1,0 +1,957 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-17T20:36:36.741994794Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 4
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "FilterBenchmark"
+    test_package: "app.sabr.benchmark"
+    test_method: "packetParseAndReply"
+    start_time {
+      seconds: 1797539758
+      nanos: 384000000
+    }
+    end_time {
+      seconds: 1797539771
+      nanos: 589000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/additionaltestoutput.benchmark.message_app.sabr.benchmark.FilterBenchmark.packetParseAndReply.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-app.sabr.benchmark.FilterBenchmark-packetParseAndReply.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "13.000137520843003"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "13.000103140632252"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "3.0750595328027315E-5"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "580.416920220721"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "567.6021350110876"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "26.07631508114145"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    [Trace](file://FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace)    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "13.000137520843003"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "13.000103140632252"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "3.0750595328027315E-5"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "580.416920220721"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "567.6021350110876"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "26.07631508114145"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    [Trace](file://FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace)    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "13.000137520843003"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "13.000103140632252"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "3.0750595328027315E-5"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "580.416920220721"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "567.6021350110876"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "26.07631508114145"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    [Trace](file://FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace)    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "13.000137520843003"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "13.000103140632252"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "3.0750595328027315E-5"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "580.416920220721"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "567.6021350110876"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "26.07631508114145"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "NOTE: Your device is running a version of ART where method tracing is known to\naffect performance measurement after trace capture, so method tracing is\noff by default.\n\nTo use method tracing, either flash this device, use a different device, or\nenable method tracing with MicrobenchmarkConfig / instrumentation argument, and\nonly run one test at a time.\n\nFor more information, see https://issuetracker.google.com/issues/316174880\n\nWARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\n567   ns          13 allocs    [Trace](file://FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace)    EMULATOR_FilterBenchmark.packetParseAndReply"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterBenchmark"
+    test_package: "app.sabr.benchmark"
+    test_method: "deciderMissFourLabelsIncludingParse"
+    start_time {
+      seconds: 1797539771
+      nanos: 938000000
+    }
+    end_time {
+      seconds: 1797539782
+      nanos: 123000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/additionaltestoutput.benchmark.message_app.sabr.benchmark.FilterBenchmark.deciderMissFourLabelsIncludingParse.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-app.sabr.benchmark.FilterBenchmark-deciderMissFourLabelsIncludingParse.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "60.00113895216401"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "60.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "5.093548923705361E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "41929.04783599089"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "41046.856492027335"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "891.9392349196571"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       41,046   ns          60 allocs    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       41,046   ns          60 allocs    [Trace](file://FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace)    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "60.00113895216401"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "60.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "5.093548923705361E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "41929.04783599089"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "41046.856492027335"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "891.9392349196571"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       41,046   ns          60 allocs    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       41,046   ns          60 allocs    [Trace](file://FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace)    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "60.00113895216401"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "60.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "5.093548923705361E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "41929.04783599089"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "41046.856492027335"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "891.9392349196571"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       41,046   ns          60 allocs    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       41,046   ns          60 allocs    [Trace](file://FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace)    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "60.00113895216401"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "60.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "5.093548923705361E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "41929.04783599089"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "41046.856492027335"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "891.9392349196571"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       41,046   ns          60 allocs    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       41,046   ns          60 allocs    [Trace](file://FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace)    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterBenchmark"
+    test_package: "app.sabr.benchmark"
+    test_method: "matcherMissFourLabels"
+    start_time {
+      seconds: 1797539782
+      nanos: 385000000
+    }
+    end_time {
+      seconds: 1797539789
+      nanos: 708000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/additionaltestoutput.benchmark.message_app.sabr.benchmark.FilterBenchmark.matcherMissFourLabels.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-app.sabr.benchmark.FilterBenchmark-matcherMissFourLabels.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "11.000324605063838"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "11.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "1.4516779771654565E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "13014.078716727981"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "12852.336507249513"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "252.7463044360725"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       12,852   ns          11 allocs    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       12,852   ns          11 allocs    [Trace](file://FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace)    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "11.000324605063838"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "11.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "1.4516779771654565E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "13014.078716727981"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "12852.336507249513"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "252.7463044360725"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       12,852   ns          11 allocs    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       12,852   ns          11 allocs    [Trace](file://FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace)    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "11.000324605063838"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "11.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "1.4516779771654565E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "13014.078716727981"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "12852.336507249513"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "252.7463044360725"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       12,852   ns          11 allocs    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       12,852   ns          11 allocs    [Trace](file://FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace)    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "11.000324605063838"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "11.0"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "1.4516779771654565E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "13014.078716727981"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "12852.336507249513"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "252.7463044360725"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       12,852   ns          11 allocs    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       12,852   ns          11 allocs    [Trace](file://FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace)    EMULATOR_FilterBenchmark.matcherMissFourLabels"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterBenchmark"
+    test_package: "app.sabr.benchmark"
+    test_method: "responderBlockedQueryEndToEnd"
+    start_time {
+      seconds: 1797539789
+      nanos: 943000000
+    }
+    end_time {
+      seconds: 1797539795
+      nanos: 788000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/additionaltestoutput.benchmark.message_app.sabr.benchmark.FilterBenchmark.responderBlockedQueryEndToEnd.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-app.sabr.benchmark.FilterBenchmark-responderBlockedQueryEndToEnd.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "64.98514391829156"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "64.9847459875315"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "2.409590413161323E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "10932.118318079321"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "10761.252155458284"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "238.3775579546785"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       10,761   ns          64 allocs    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       10,761   ns          64 allocs    [Trace](file://FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace)    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "64.98514391829156"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "64.9847459875315"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "2.409590413161323E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "10932.118318079321"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "10761.252155458284"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "238.3775579546785"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       10,761   ns          64 allocs    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       10,761   ns          64 allocs    [Trace](file://FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace)    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "64.98514391829156"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "64.9847459875315"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "2.409590413161323E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "10932.118318079321"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "10761.252155458284"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "238.3775579546785"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       10,761   ns          64 allocs    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       10,761   ns          64 allocs    [Trace](file://FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace)    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_allocation_count_median"
+    value: "64.98514391829156"
+  }
+  details {
+    key: "EMULATOR_allocation_count_min"
+    value: "64.9847459875315"
+  }
+  details {
+    key: "EMULATOR_allocation_count_stddev"
+    value: "2.409590413161323E-4"
+  }
+  details {
+    key: "EMULATOR_time_nanos_median"
+    value: "10932.118318079321"
+  }
+  details {
+    key: "EMULATOR_time_nanos_min"
+    value: "10761.252155458284"
+  }
+  details {
+    key: "EMULATOR_time_nanos_stddev"
+    value: "238.3775579546785"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "       10,761   ns          64 allocs    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "       10,761   ns          64 allocs    [Trace](file://FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace)    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

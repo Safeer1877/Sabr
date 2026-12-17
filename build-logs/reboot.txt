@@ -1,0 +1,27 @@
+Installed on 1 device.
+Installed on 1 device.
+
+app.sabr.RebootPreparationTest:.
+
+Time: 2.861
+
+OK (1 test)
+
+
+Opening Sabr once, as a user would, because finishing instrumentation force-stops the app
+Starting: Intent { cmp=app.sabr/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.sabr/.ui.MainActivity
+TotalTime: 1629
+WaitTime: 1635
+Complete
+Sabr's VPN service is running (attempt 1)
+Android reports Sabr's VPN network (attempt 2)
+Waiting for Android to save package state, as on a phone in normal use
+Rebooting the emulator gracefully
+Emulator booted again
+Sabr's VPN service is running (attempt 6)
+Android reports Sabr's VPN network (attempt 1)
+  DNS probe (pornhub.com): ping: unknown host pornhub.com
+Protection resumed after reboot

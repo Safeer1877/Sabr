@@ -1,0 +1,71 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "app.sabr.benchmark.test"
+    test_package: "app.sabr.benchmark.test"
+    test_runner_class: "androidx.benchmark.junit4.AndroidBenchmarkRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output"
+    }
+    args_map {
+      key: "androidx.benchmark.output.enable"
+      value: "true"
+    }
+    args_map {
+      key: "androidx.benchmark.suppressErrors"
+      value: "EMULATOR,LOW-BATTERY,UNLOCKED"
+    }
+    args_map {
+      key: "no-isolated-storage"
+      value: "1"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/Sabr/Sabr/benchmark/build/outputs/apk/androidTest/release/benchmark-release-androidTest.apk"
+  install_options {
+    force_compilation: FULL_COMPILATION
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/Sabr/Sabr/benchmark/build/outputs/apk/androidTest/release/benchmark-release-androidTest.apk] on device emulator-5554.
+INFO: Running force AOT compilation for app.sabr.benchmark.test
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/app.sabr.benchmark.test-benchmarkData.json
+INFO: Copying files from device to host: /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/app.sabr.benchmark.test-benchmarkData.json
+INFO: Copying files from device to host: /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/app.sabr.benchmark.test-benchmarkData.json
+INFO: Copying files from device to host: /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/app.sabr.benchmark.test-benchmarkData.json
+INFO: Copying files from device to host: /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_packetParseAndReply_2026-12-17-20-36-10.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-17-20-36-35.perfetto-trace
+INFO: Copying /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json to /home/runner/work/Sabr/Sabr/benchmark/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/app.sabr.benchmark.test-benchmarkData.json
+INFO: Stop logcat streaming.
+INFO: Uninstalling app.sabr.benchmark.test for device emulator-5554.
+INFO: Execute app.sabr.benchmark.FilterBenchmark.packetParseAndReply: PASSED
+INFO: Execute app.sabr.benchmark.FilterBenchmark.deciderMissFourLabelsIncludingParse: PASSED
+INFO: Execute app.sabr.benchmark.FilterBenchmark.matcherMissFourLabels: PASSED
+INFO: Execute app.sabr.benchmark.FilterBenchmark.responderBlockedQueryEndToEnd: PASSED

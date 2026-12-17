@@ -1,0 +1,1 @@
+       12,852   ns          11 allocs    [Trace](file://FilterBenchmark_matcherMissFourLabels_2026-12-17-20-36-29.perfetto-trace)    EMULATOR_FilterBenchmark.matcherMissFourLabels

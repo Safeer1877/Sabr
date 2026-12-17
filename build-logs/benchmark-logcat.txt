@@ -1,0 +1,21 @@
+--------- beginning of main
+12-17 20:35:58.148  9671  9685 W Benchmark: NOTE: Your device is running a version of ART where method tracing is known to
+12-17 20:35:58.148  9671  9685 W Benchmark: affect performance measurement after trace capture, so method tracing is
+12-17 20:35:58.148  9671  9685 W Benchmark: off by default.
+12-17 20:35:58.148  9671  9685 W Benchmark: 
+12-17 20:35:58.148  9671  9685 W Benchmark: To use method tracing, either flash this device, use a different device, or
+12-17 20:35:58.148  9671  9685 W Benchmark: enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+12-17 20:35:58.148  9671  9685 W Benchmark: only run one test at a time.
+12-17 20:35:58.148  9671  9685 W Benchmark: 
+12-17 20:35:58.148  9671  9685 W Benchmark: For more information, see https://issuetracker.google.com/issues/316174880
+12-17 20:35:59.637  9671  9685 W Benchmark: 
+12-17 20:35:59.637  9671  9685 W Benchmark: WARNING: Running on Emulator
+12-17 20:35:59.637  9671  9685 W Benchmark:     Benchmark is running on an emulator, which is not representative of
+12-17 20:35:59.637  9671  9685 W Benchmark:     real user devices. Use a physical device to benchmark. Emulator
+12-17 20:35:59.637  9671  9685 W Benchmark:     benchmark improvements might not carry over to a real user's
+12-17 20:35:59.637  9671  9685 W Benchmark:     experience (or even regress real device performance). 
+12-17 20:35:59.637  9671  9685 W Benchmark: 
+12-17 20:36:10.995  9671  9685 I Benchmark: EMULATOR_FilterBenchmark.packetParseAndReply[Metric (timeNs) results: median 580.416920220721, min 567.6021350110876, max 685.0433878259673, standardDeviation: 26.07631508114145, Metric (allocationCount) results: median 13.000137520843003, min 13.000103140632252, max 13.000171901053754, standardDeviation: 3.0750595328027315E-5]count=58173
+12-17 20:36:21.838  9671  9685 I Benchmark: EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse[Metric (timeNs) results: median 41929.04783599089, min 41046.856492027335, max 45777.665527714504, standardDeviation: 891.9392349196571, Metric (allocationCount) results: median 60.00113895216401, min 60.0, max 60.00113895216401, standardDeviation: 5.093548923705361E-4]count=2634
+12-17 20:36:29.413  9671  9685 I Benchmark: EMULATOR_FilterBenchmark.matcherMissFourLabels[Metric (timeNs) results: median 13014.078716727981, min 12852.336507249513, max 14234.141311404457, standardDeviation: 252.7463044360725, Metric (allocationCount) results: median 11.000324605063838, min 11.0, max 11.000324605063838, standardDeviation: 1.4516779771654565E-4]count=9242
+12-17 20:36:35.508  9671  9685 I Benchmark: EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd[Metric (timeNs) results: median 10932.118318079321, min 10761.252155458284, max 12345.893354556307, standardDeviation: 238.3775579546785, Metric (allocationCount) results: median 64.98514391829156, min 64.9847459875315, max 64.98540920546492, standardDeviation: 2.409590413161323E-4]count=7539

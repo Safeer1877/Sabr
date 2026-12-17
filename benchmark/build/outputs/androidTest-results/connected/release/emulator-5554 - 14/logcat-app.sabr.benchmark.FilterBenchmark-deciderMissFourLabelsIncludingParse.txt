@@ -1,0 +1,152 @@
+12-17 20:36:11.307  9671  9685 I TestRunner: started: deciderMissFourLabelsIncludingParse(app.sabr.benchmark.FilterBenchmark)
+12-17 20:36:11.308  9671  9671 I MonitoringInstr: Finishing activity: androidx.benchmark.IsolationActivity@6416f77
+12-17 20:36:11.310  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.311  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.312  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.312  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.316  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.317  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.317  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.317  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.318  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.318  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.320  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.321  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.325  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.325  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.331  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.333  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.335  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.336  1708  2287 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.337  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.342  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.344  9671  9685 I GrantPermissionCallable: Permission: android.permission.WRITE_EXTERNAL_STORAGE is already granted!
+12-17 20:36:11.344  9671  9685 I GrantPermissionCallable: Permission: android.permission.READ_EXTERNAL_STORAGE is already granted!
+12-17 20:36:11.344  9671  9685 D Benchmark: -- Running app.sabr.benchmark.FilterBenchmark#deciderMissFourLabelsIncludingParse --
+12-17 20:36:11.344  9671  9685 D PerfettoCapture: Supported ABIs: x86_64, arm64-v8a
+12-17 20:36:11.344  9671  9685 D PerfettoCapture: Recording perfetto trace
+12-17 20:36:11.345  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.346  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.348  1617  2186 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:11.351  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.356  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.358  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.358  1683  2598 D TrafficStats: tagSocket(138) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.361  9671  9685 I PerfettoCapture: Cleanup perfetto before starting.
+12-17 20:36:11.361  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.363  2874  3486 D TrafficStats: tagSocket(67) with statsTag=0xffffffff, statsUid=-1
+12-17 20:36:11.390  5863  9708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 220 [CONTEXT service_id=218 ]
+12-17 20:36:11.408  5863  9708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 53 uptime_millis: 53 exec_start_elapsed_seconds: 220 [CONTEXT service_id=218 ]
+12-17 20:36:11.423  1617  2186 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:11.459  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 220 [CONTEXT service_id=218 ]
+12-17 20:36:11.462  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 220 [CONTEXT service_id=218 ]
+12-17 20:36:11.486  9671  9685 I PerfettoCapture: Starting perfetto tracing with cmd: cat /storage/emulated/0/Android/media/app.sabr.benchmark.test/trace_config.pb | perfetto --background-wait -c - -o /data/misc/perfetto-traces/trace_output.pb
+12-17 20:36:11.488  1617  9831 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:11.499  5863  9455 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 221 [CONTEXT service_id=218 ]
+12-17 20:36:11.501  5863  9936 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 5 uptime_millis: 5 exec_start_elapsed_seconds: 221 [CONTEXT service_id=218 ]
+12-17 20:36:11.506  9949  9949 W perfetto: type=1400 audit(0.0:418): avc:  denied  { write } for  path="/data/local/tmp/temporaryScript5741817215077727960.tmp_stderr" dev="dm-40" ino=65546 scontext=u:r:perfetto:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0
+12-17 20:36:11.531  9952  9952 I perfetto:    perfetto_cmd.cc:1053 Connected to the Perfetto traced service, starting tracing
+12-17 20:36:11.531   450   450 I perfetto: ng_service_impl.cc:1042 Configured tracing session 2, #sources:9, duration:0 ms, #buffers:2, total buffer size:36864 KB, total sessions:1, uid:0 session name: ""
+12-17 20:36:11.532   449   449 I perfetto:  probes_producer.cc:141 Ftrace setup (target_buf=3)
+12-17 20:36:11.533   449   449 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-17 20:36:11.553  5863  5863 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-17 20:36:11.572  5863  5863 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-17 20:36:11.671   449   449 I perfetto:    ftrace_procfs.cc:442 enabled ftrace in /sys/kernel/tracing/
+12-17 20:36:11.737  9671  9685 I PerfettoCapture: Perfetto output - 9952
+12-17 20:36:11.737  9671  9685 I PerfettoCapture: EXITCODE=0
+12-17 20:36:11.753  9671  9685 I PerfettoCapture: Perfetto tracing started successfully with pid 9952.
+12-17 20:36:11.757  1617  2230 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to app.sabr.benchmark.test
+12-17 20:36:11.759  9671  9685 D Benchmark: Set 9685 (Bench thread) to priority -20. Was -8, now -20
+12-17 20:36:11.759  9671  9685 D Benchmark: Set 9676 (Jit) to priority -15. Was 9, now -15
+12-17 20:36:11.766  9671  9685 I .benchmark.test: Explicit concurrent copying GC freed 948(203KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4124KB/8248KB, paused 58us,9us total 6.984ms
+12-17 20:36:11.769  5863  9455 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 221 [CONTEXT service_id=218 ]
+12-17 20:36:11.770  5863  9936 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 221 [CONTEXT service_id=218 ]
+12-17 20:36:12.449   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:36:15.453   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:36:16.082  1699  1699 E A       : disposing SearchServiceClient after timeout []
+12-17 20:36:18.099   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-17 20:36:18.128  1863  1889 D StrictMode: StrictMode policy violation: android.os.strictmode.SqliteObjectLeakedViolation: Finalizing a Cursor that has not been deactivated or closed. database = /data/user/0/com.android.providers.contacts/databases/contacts2.db, table = raw_contacts, query = SELECT contacts_view._id AS _id, contacts_view.display_name AS display_name, contacts_view.photo_thumb_uri AS photo_thumb_uri, data1 AS number, data2 AS type, data3 AS label, contacts_view.lookup AS lookup FROM raw_contacts JOIN view_contacts as contacts_view ON (contacts_view._id = raw_contacts.contact_id) JOIN (SELECT data_id,normalized_number FROM phone_lookup WHERE (phone_lookup.min_match = '7654321')) AS lookup ON lookup.data_id=data._id JOIN data ON data.raw_contact_id=raw_contacts._id WHERE (PHONE_NUMBERS_EQUAL(data.data1, '+15551234567', 0, 7)) ORDER BY  length(lookup.normalized_number) DESC
+12-17 20:36:18.128  1863  1889 D StrictMode: 	at android.os.StrictMode.onSqliteObjectLeaked(StrictMode.java:2222)
+12-17 20:36:18.128  1863  1889 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:282)
+12-17 20:36:18.128  1863  1889 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-17 20:36:18.128  1863  1889 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-17 20:36:18.128  1863  1889 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-17 20:36:18.128  1863  1889 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-17 20:36:18.128  1863  1889 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-17 20:36:18.130  1863  1889 D StrictMode: StrictMode policy violation: android.os.strictmode.LeakedClosableViolation: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.os.StrictMode$AndroidCloseGuardReporter.report(StrictMode.java:1994)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at dalvik.system.CloseGuard.warnIfOpen(CloseGuard.java:336)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.AbstractCursor.finalize(AbstractCursor.java:531)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:291)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-17 20:36:18.130  1863  1889 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.AbstractCursor.<init>(AbstractCursor.java:227)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.AbstractWindowedCursor.<init>(AbstractWindowedCursor.java:39)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.sqlite.SQLiteCursor.<init>(SQLiteCursor.java:98)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:52)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1714)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:592)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.doQuery(ContactsProvider2.java:7543)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7249)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryCorpLookupIfNecessary(ContactsProvider2.java:7728)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLookupEnterprise(ContactsProvider2.java:7867)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryPhoneLookupEnterprise(ContactsProvider2.java:7838)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7172)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryDirectoryIfNecessary(ContactsProvider2.java:5883)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryInternal(ContactsProvider2.java:5728)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.query(ContactsProvider2.java:5673)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-17 20:36:18.130  1863  1889 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-17 20:36:18.130  4295  4423 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-17 20:36:18.455   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:36:18.920  5955  6002 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-17 20:36:18.923  5955  6002 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+12-17 20:36:18.923  5955  6002 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+12-17 20:36:21.000  9671  9685 D Benchmark: timeNs[ 0:10]: 41219 41285 42991 41932 42862 43274 42601 43254 42389 41646
+12-17 20:36:21.000  9671  9685 D Benchmark: timeNs[10:20]: 41816 43026 41243 42717 41594 43043 42183 42923 42483 41051
+12-17 20:36:21.000  9671  9685 D Benchmark: timeNs[20:30]: 41351 41046 41461 41925 45777 42201 41529 41649 42946 42048
+12-17 20:36:21.000  9671  9685 D Benchmark: timeNs[30:40]: 41177 43170 41397 41060 41776 43449 41861 41491 41914 43010
+12-17 20:36:21.000  9671  9685 D Benchmark: timeNs[40:50]: 41977 42840 41992 42527 41254 42506 41559 41302 41298 41153
+12-17 20:36:21.459   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-17 20:36:21.569  9671  9685 W .benchmark.test: Suspending all threads took: 6.597ms
+12-17 20:36:21.569  9671  9685 D Benchmark: allocationCount[ 0:10]: 60 60 60 60 60
+12-17 20:36:21.569  9671  9685 D Benchmark: Set 9685 (Bench thread) to priority -8. Was -20, now -8
+12-17 20:36:21.569  9671  9685 D Benchmark: Set 9676 (Jit) to priority 9. Was -15, now 9
+12-17 20:36:21.569  9671  9685 D Benchmark: Warmup: t=3.676, iter=87054, fastAvg=40008, slowAvg=41517
+12-17 20:36:21.569  9671  9685 I PerfettoCapture: Stopping perfetto.
+12-17 20:36:21.571  1617  5166 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:21.591  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 231 [CONTEXT service_id=218 ]
+12-17 20:36:21.592  5863  9815 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 231 [CONTEXT service_id=218 ]
+12-17 20:36:21.595  9952  9952 I perfetto:    perfetto_cmd.cc:1265 SIGINT/SIGTERM received: disabling tracing.
+12-17 20:36:21.597   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=9)
+12-17 20:36:21.605   449   449 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-17 20:36:21.632  9671  9685 D Benchmark: kill -TERM command output - Output(stdout=, stderr=)
+12-17 20:36:21.727   449   449 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-17 20:36:21.734   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=10)
+12-17 20:36:21.735   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=11)
+12-17 20:36:21.735   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=12)
+12-17 20:36:21.735   449   449 I perfetto:  probes_producer.cc:454 Producer stop (id=13)
+12-17 20:36:21.739  9952  9952 I perfetto:    perfetto_cmd.cc:1210 Trace written into the output file
+12-17 20:36:21.740   450   450 I perfetto: ng_service_impl.cc:2553 Tracing session 2 ended, total sessions:0
+12-17 20:36:21.750  9671  9685 D Benchmark: Waiting 100 ms for [ProcessPid(processName=perfetto, pid=9952)] to die
+12-17 20:36:21.768  9671  9685 I PerfettoCapture: Writing to /storage/emulated/0/Android/media/app.sabr.benchmark.test/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace.
+12-17 20:36:21.769  1617  2286 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:21.786  5863  9936 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 231 [CONTEXT service_id=218 ]
+12-17 20:36:21.789  5863  9708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 231 [CONTEXT service_id=218 ]
+12-17 20:36:21.834  9671  9685 D Benchmark: Moving /storage/emulated/0/Android/media/app.sabr.benchmark.test/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace to /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-17-20-36-21.perfetto-trace
+12-17 20:36:21.836  1617  2286 W SQLiteQueryBuilder: Allowing abusive custom column: AND
+12-17 20:36:21.838  9671  9685 I Benchmark: EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse[Metric (timeNs) results: median 41929.04783599089, min 41046.856492027335, max 45777.665527714504, standardDeviation: 891.9392349196571, Metric (allocationCount) results: median 60.00113895216401, min 60.0, max 60.00113895216401, standardDeviation: 5.093548923705361E-4]count=2634
+12-17 20:36:21.839  9671  9685 D Benchmark: writing results to /storage/emulated/0/Android/media/app.sabr.benchmark.test/app.sabr.benchmark.test-benchmarkData.json
+12-17 20:36:21.840  1617  2286 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 20:36:21.842  9671  9685 D Benchmark: Moving /storage/emulated/0/Android/media/app.sabr.benchmark.test/app.sabr.benchmark.test-benchmarkData.json to /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json
+12-17 20:36:21.843  1617  5092 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to app.sabr.benchmark.test
+12-17 20:36:21.846  9671  9685 I TestRunner: finished: deciderMissFourLabelsIncludingParse(app.sabr.benchmark.FilterBenchmark)

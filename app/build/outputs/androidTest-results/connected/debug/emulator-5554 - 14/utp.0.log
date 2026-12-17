@@ -1,0 +1,104 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "app.sabr"
+    test_package: "app.sabr.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/app.sabr/additional_test_output"
+    }
+    args_map {
+      key: "clearPackageData"
+      value: "true"
+    }
+    args_map {
+      key: "useTestStorageService"
+      value: "true"
+    }
+    no_window_animation: true
+    use_test_storage_service: true
+  }
+}
+am_instrument_timeout: 31536000
+use_orchestrator: true
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/Sabr/Sabr/app/build/outputs/apk/debug/app-debug.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/.gradle/caches/modules-2/files-2.1/androidx.test/orchestrator/1.5.1/9ae94ac64698cc631a0ca557048b916833658a2/orchestrator-1.5.1.apk"
+  apk_paths: "/home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.services/test-services/1.5.0/ec3d249c3ca1d08fa0108f6e2ea72d4c882e3f6b/test-services-1.5.0.apk"
+  install_options {
+    install_as_test_service: true
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/Sabr/Sabr/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/Sabr/Sabr/app/build/outputs/apk/debug/app-debug.apk] on device emulator-5554.
+INFO: Installing [/home/runner/.gradle/caches/modules-2/files-2.1/androidx.test/orchestrator/1.5.1/9ae94ac64698cc631a0ca557048b916833658a2/orchestrator-1.5.1.apk, /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.services/test-services/1.5.0/ec3d249c3ca1d08fa0108f6e2ea72d4c882e3f6b/test-services-1.5.0.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/Sabr/Sabr/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/app.sabr/additional_test_output to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14
+INFO: /sdcard/Android/media/app.sabr/additional_test_output is not a directory
+INFO: Copying files from device to host: /sdcard/googletest/test_outputfiles to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots
+INFO: Copying files from device to host: /sdcard/googletest/test_outputfiles/screenshots to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/01-onboarding.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/01-onboarding.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/02-home.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/02-home.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/03-calm.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/03-calm.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/04-settings.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/04-settings.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/05-hardened.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/05-hardened.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/06-countdown.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/06-countdown.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/07-home-light.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/07-home-light.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/08-calm-light.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/08-calm-light.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/09-settings-light.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/09-settings-light.png
+INFO: Copying /sdcard/googletest/test_outputfiles/screenshots/10-countdown-light.png to /home/runner/work/Sabr/Sabr/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 14/screenshots/10-countdown-light.png
+INFO: Stop logcat streaming.
+INFO: Uninstalling app.sabr for device emulator-5554.
+INFO: Uninstalling androidx.test.orchestrator for device emulator-5554.
+INFO: Uninstalling androidx.test.services for device emulator-5554.
+INFO: Uninstalling app.sabr.test for device emulator-5554.
+INFO: Execute app.sabr.BypassVectorTest.hardcodedPlainDnsResolversAreFilteredInsteadOfBypassingSabr: PASSED
+INFO: Execute app.sabr.BypassVectorTest.dnsOverHttpsByIpAddressIsDropped: PASSED
+INFO: Execute app.sabr.BypassVectorTest.socialAppsAreBlockedOnlyAfterChoosingStricter: PASSED
+INFO: Execute app.sabr.BypassVectorTest.translationCacheAndArchiveProxiesAreBlocked: PASSED
+INFO: Execute app.sabr.BypassVectorTest.dnsOverHttpsHostnamesAreBlocked: PASSED
+INFO: Execute app.sabr.BypassVectorTest.firefoxCanaryDisablesDefaultDnsOverHttps: PASSED
+INFO: Execute app.sabr.BypassVectorTest.dnsOverTlsIsDropped: PASSED
+INFO: Execute app.sabr.BypassVectorTest.torAndProxyServicesAreBlocked: PASSED
+INFO: Execute app.sabr.CooldownFlowTest.leavingTheScreenResetsTheCountdown: PASSED
+INFO: Execute app.sabr.CooldownFlowTest.stayingProtectedCancelsTheCountdown: PASSED
+INFO: Execute app.sabr.CooldownFlowTest.theChangeCannotBeConfirmedBeforeTheCountdownEnds: PASSED
+INFO: Execute app.sabr.CooldownFlowTest.rotatingThePhoneKeepsTheCountdown: PASSED
+INFO: Execute app.sabr.EventLogTest.eventsSurviveAProcessRestartAndStayBounded: PASSED
+INFO: Execute app.sabr.EventLogTest.runningFlagDetectsUnexpectedStops: PASSED
+INFO: Execute app.sabr.FilterAssetsTest.aTransientLoadFailureHealsWithoutRestartingTheProcess: PASSED
+INFO: Execute app.sabr.FilterAssetsTest.corruptedBlocklistFailsClosed: PASSED
+INFO: Execute app.sabr.FilterAssetsTest.missingBlocklistFailsClosed: PASSED
+INFO: Execute app.sabr.FilterAssetsTest.realListsClassifyKnownDomains: PASSED
+INFO: Execute app.sabr.FilterAssetsTest.lookupsStayFastOnDevice: PASSED
+INFO: Execute app.sabr.FilterAssetsTest.bundledBlocklistsLoadFromMemoryMap: PASSED
+INFO: Execute app.sabr.ProtectionStoreTest.losingTheKeystoreKeyGivesTheStrongestSettingsNotTheDefaults: PASSED
+INFO: Execute app.sabr.ProtectionStoreTest.turningOnAfterKeyLossKeepsTheStrongestSettings: PASSED
+INFO: Execute app.sabr.ProtectionStoreTest.aSavedStateIsReadBackByAFreshStoreWithTheRealKeystore: PASSED
+INFO: Execute app.sabr.RebootPreparationTest.protectionIsActiveBeforeReboot: PASSED
+INFO: Execute app.sabr.ScreenshotTest.captureKeyScreens: PASSED
+INFO: Execute app.sabr.VpnFilteringTest.ordinaryDomainsStillResolve: PASSED
+INFO: Execute app.sabr.VpnFilteringTest.vpnIsRunningWithFilterReady: PASSED
+INFO: Execute app.sabr.VpnFilteringTest.safeSearchIsEnforcedForSearchEnginesAndYouTube: PASSED
+INFO: Execute app.sabr.VpnFilteringTest.adultDomainsDoNotResolve: PASSED
+INFO: Execute app.sabr.VpnFilteringTest.ipv6LookupsAreFilteredToo: PASSED
