@@ -144,7 +144,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun restartProtection() {
-        container.starter.start()
+        container.starter.restart()
     }
 
     fun requestTurnOff() = requestChange(container.protection.currentProtection().settings.copy(isOn = false))

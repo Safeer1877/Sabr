@@ -7,6 +7,7 @@ import app.sabr.core.filter.BlockReason
 import app.sabr.core.filter.DnsDecision
 import app.sabr.core.filter.DnsQueryDecider
 import app.sabr.core.filter.FilterRules
+import app.sabr.core.filter.SelfHealingFilterRules
 import app.sabr.filter.AndroidBlocklistAssets
 import app.sabr.filter.BlocklistAssets
 import app.sabr.filter.FilterRulesLoader
@@ -14,6 +15,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.IOException
 import java.nio.ByteBuffer
 
 @RunWith(AndroidJUnit4::class)
@@ -61,6 +63,29 @@ class FilterAssetsTest {
             DnsDecision.Block(BlockReason.FILTER_UNAVAILABLE),
             decider.decide("wikipedia.org", DnsRecordType.A),
         )
+    }
+
+    @Test
+    fun aTransientLoadFailureHealsWithoutRestartingTheProcess() {
+        var failuresLeft = 1
+        val flaky = object : BlocklistAssets by assets {
+            override fun map(path: String): ByteBuffer {
+                if (failuresLeft > 0) {
+                    failuresLeft--
+                    throw IOException("simulated transient failure")
+                }
+                return assets.map(path)
+            }
+        }
+        val rules = SelfHealingFilterRules(FilterRulesLoader(flaky)::load, { 0L })
+        val decider = DnsQueryDecider(rules::get) { emptySet() }
+        assertEquals(
+            DnsDecision.Block(BlockReason.FILTER_UNAVAILABLE),
+            decider.decide("wikipedia.org", DnsRecordType.A),
+        )
+        rules.retrySoon()
+        assertEquals(DnsDecision.Forward, decider.decide("wikipedia.org", DnsRecordType.A))
+        assertTrue(rules.isReady)
     }
 
     @Test

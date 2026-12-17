@@ -14,6 +14,10 @@ class ProtectionStarter(private val context: Context) {
         ContextCompat.startForegroundService(context, serviceIntent(SabrVpnService.ACTION_START))
     }
 
+    fun restart() {
+        ContextCompat.startForegroundService(context, serviceIntent(SabrVpnService.ACTION_RESTART))
+    }
+
     fun refreshStatus() {
         runCatching { context.startService(serviceIntent(SabrVpnService.ACTION_REFRESH_STATUS)) }
     }

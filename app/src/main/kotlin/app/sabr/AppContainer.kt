@@ -1,8 +1,9 @@
 package app.sabr
 
 import android.content.Context
+import android.os.SystemClock
 import app.sabr.content.ReflectionLibrary
-import app.sabr.core.filter.FilterRules
+import app.sabr.core.filter.SelfHealingFilterRules
 import app.sabr.core.network.IpRoute
 import app.sabr.core.protection.ProtectionStateMachine
 import app.sabr.core.protection.SignedStateCodec
@@ -47,11 +48,12 @@ class AppContainer(private val context: Context) {
         store = SharedPreferencesStateStore(context, SignedStateCodec(KeystoreStateSigner())),
         machine = ProtectionStateMachine(clock),
         wallClock = System::currentTimeMillis,
+        isDeviceOwner = { hardenedMode.isDeviceOwner },
         writer = diskWriter,
         onSaveFailed = { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) },
     )
     private val filterRulesLoader = FilterRulesLoader(AndroidBlocklistAssets(context.assets))
-    val filterRules: FilterRules by lazy { filterRulesLoader.load() }
+    val filterRules = SelfHealingFilterRules(filterRulesLoader::load, SystemClock::elapsedRealtime)
     val resolverRoutes: List<IpRoute> by lazy { filterRulesLoader.resolverRoutes() }
     val vpnStatus = VpnStatusRegistry()
     val blockCounter = BlockCounter(context, System::currentTimeMillis, diskWriter)
