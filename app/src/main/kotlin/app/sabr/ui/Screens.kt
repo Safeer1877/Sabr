@@ -15,6 +15,7 @@ import app.sabr.ui.screens.AllyScreen
 import app.sabr.ui.screens.CalmScreen
 import app.sabr.ui.screens.CityScreen
 import app.sabr.ui.screens.CooldownScreen
+import app.sabr.ui.screens.CreditsScreen
 import app.sabr.ui.screens.DiagnosticsScreen
 import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
@@ -59,6 +60,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     JOURNEY(PAGE),
     HARDENED(SUBPAGE),
     DIAGNOSTICS(SUBPAGE),
+    CREDITS(SUBPAGE),
     ALLOWLIST(SUBPAGE),
 }
 
@@ -108,6 +110,7 @@ internal fun CurrentScreen(
         Screen.SETTINGS -> SettingsScreen(state, appearance.mode, appearance.onChange, viewModel::requestChange, go)
         Screen.SETUP -> SetupScreen(health = state.health, onDone = { go(Destination.HOME) })
         Screen.DIAGNOSTICS -> DiagnosticsScreen(events = viewModel.events, onBack = { go(Destination.SETTINGS) })
+        Screen.CREDITS -> CreditsScreen(viewModel.reflections.credits, onBack = { go(Destination.SETTINGS) })
         Screen.ALLOWLIST -> AllowlistScreen(
             allowedHosts = state.settings.allowedHosts,
             onAllow = viewModel::requestAllowSite,

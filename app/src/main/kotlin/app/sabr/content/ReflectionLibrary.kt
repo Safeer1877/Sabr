@@ -44,6 +44,8 @@ class ReflectionLibrary(private val assets: AssetManager) {
         }
     }
 
+    val credits: String by lazy { assets.open(CREDITS_PATH).bufferedReader().use { it.readText() } }
+
     /** The last two columns are always the meaning in English and in Urdu. */
     private fun translated(row: List<String>) = Meaning(english = row[row.size - 2], urdu = row.last())
 
@@ -60,6 +62,7 @@ class ReflectionLibrary(private val assets: AssetManager) {
         const val VERSES_PATH = "reflections.tsv"
         const val REMEMBRANCES_PATH = "remembrances.tsv"
         const val ADHKAR_PATH = "adhkar.tsv"
+        const val CREDITS_PATH = "credits.txt"
         const val ADHKAR_FIELDS = 6
         const val MORNING = "morning"
         const val EVENING = "evening"

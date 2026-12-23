@@ -145,6 +145,8 @@
     <string name="about_privacy_detail">انٹرنیٹ کے بغیر کام کرتا ہے۔ نہ اکاؤنٹ، نہ تجزیہ، نہ اشتہار۔ آپ جو دیکھتے ہیں وہ صبر کے ذریعے فون سے باہر نہیں جاتا۔</string>
     <string name="about_source">اوپن سورس</string>
     <string name="about_source_detail">کوئی بھی کوڈ پڑھ کر ان وعدوں کی جانچ کر سکتا ہے۔</string>
+    <string name="credits_title">اعتراف اور لائسنس</string>
+    <string name="credits_detail">وہ لوگ جن کے کام پر صبر قائم ہے۔</string>
 
     <string name="turn_off">فوکس بند کریں</string>
 

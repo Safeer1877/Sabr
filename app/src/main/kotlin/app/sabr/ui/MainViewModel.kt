@@ -40,6 +40,7 @@ enum class Destination {
     CALM,
     HARDENED,
     DIAGNOSTICS,
+    CREDITS,
     ALLOWLIST,
     SETTINGS,
     SETUP,

@@ -16,6 +16,7 @@ import androidx.test.services.storage.TestStorage
 import app.sabr.ui.MainActivity
 import app.sabr.ui.TestTags
 import app.sabr.ui.ThemeMode
+import app.sabr.ui.screens.Tab
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,6 +56,11 @@ class ScreenshotTest {
         goBack()
         openCountdown()
         capture("10-countdown-light")
+        compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
+        Tab.entries.drop(1).forEachIndexed { index, tab ->
+            compose.onNodeWithTag(TestTags.tab(tab.name)).performClick()
+            capture("${index + 11}-${tab.name.lowercase()}-light")
+        }
     }
 
     private fun string(id: Int) = TestEnvironment.context.getString(id)

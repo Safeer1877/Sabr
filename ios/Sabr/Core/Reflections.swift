@@ -25,7 +25,7 @@ struct ReflectionLibrary {
         text.split(separator: "\n")
             .filter { !$0.hasPrefix("#") && !$0.trimmingCharacters(in: .whitespaces).isEmpty }
             .map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
-            .filter { $0.count == 3 }
+            .filter { $0.count >= 3 }
     }
 
     private static func rows(named name: String) -> [[String]] {

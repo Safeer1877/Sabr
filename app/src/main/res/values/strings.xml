@@ -148,6 +148,8 @@
     <string name="about_privacy_detail">Works offline. No accounts, analytics or ads. Nothing you browse leaves your phone through Sabr.</string>
     <string name="about_source">Open source</string>
     <string name="about_source_detail">Anyone can read the code and check these promises.</string>
+    <string name="credits_title">Credits and licences</string>
+    <string name="credits_detail">The people whose work Sabr stands on.</string>
     <string name="about_source_url" translatable="false">https://github.com/Safeer1877/sabr</string>
 
     <string name="turn_off">Turn off focus</string>

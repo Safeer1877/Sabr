@@ -169,6 +169,8 @@
     <string name="about_privacy_detail">يعمل بلا إنترنت. لا حسابات ولا تحليلات ولا إعلانات. لا يغادر هاتفك عبر صبر أي شيء مما تتصفحه.</string>
     <string name="about_source">مفتوح المصدر</string>
     <string name="about_source_detail">يستطيع أي شخص قراءة الشيفرة والتحقق من هذه الوعود.</string>
+    <string name="credits_title">الشكر والتراخيص</string>
+    <string name="credits_detail">من بُني صبر على أعمالهم.</string>
 
     <string name="turn_off">إيقاف التركيز</string>
 

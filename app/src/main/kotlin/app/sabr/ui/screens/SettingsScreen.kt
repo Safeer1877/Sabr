@@ -205,5 +205,12 @@ private fun AboutSection(onNavigate: (Destination) -> Unit) {
             onClick = { context.openFirstAvailable(listOf(Intent(Intent.ACTION_VIEW, sourceUrl.toUri()))) },
             trailing = { Chevron() },
         )
+        GroupDivider()
+        SettingRow(
+            title = stringResource(R.string.credits_title),
+            detail = stringResource(R.string.credits_detail),
+            onClick = { onNavigate(Destination.CREDITS) },
+            trailing = { Chevron() },
+        )
     }
 }

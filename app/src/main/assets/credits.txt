@@ -1,0 +1,35 @@
+Sabr is free software under the GNU General Public License, version 3. Its source code is at github.com/Safeer1877/sabr.
+
+It stands on the work of others. May Allah reward everyone who shared theirs.
+
+QUR'AN
+Text from Tanzil (tanzil.net), through github.com/fawazahmed0/quran-api. English translation by Marmaduke Pickthall. Urdu translation by Fateh Muhammad Jalandhry.
+
+ADHKAR
+Morning-And-Evening-Adhkar-DB. Copyright (c) 2024 Seen Arabic. MIT License.
+
+PRAYER TIMES AND QIBLA
+adhan-java. Copyright (c) 2016 Batoul Apps. MIT License.
+
+CITIES
+GeoNames (geonames.org), CC BY 4.0. Shortened to larger cities and to the fields Sabr needs.
+
+PICTURE CHECK
+image-safety-classifier-xs. Copyright (c) 2026 Owen Elliott. MIT License. Converted to another format. It is based on SwiftFormer, Apache License 2.0.
+LiteRT (TensorFlow Lite) by Google, Apache License 2.0.
+
+BLOCKLISTS
+HaGeZi DNS Blocklists, GPL-3.0. The Block List Project, Unlicense.
+
+APP
+Kotlin by JetBrains, and AndroidX and Jetpack Compose by Google, Apache License 2.0. Manrope typeface, SIL Open Font License 1.1.
+
+APACHE LICENSE 2.0
+The full text is at apache.org/licenses/LICENSE-2.0.
+
+MIT LICENSE
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
