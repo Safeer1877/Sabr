@@ -1,6 +1,6 @@
 # Sabr
 
-**Sabr helps you stay steadfast.** It quietly filters adult and explicit content across your phone, in every browser and app, so you can protect your gaze, your time and your heart.
+**Sabr helps you stay steadfast.** It filters explicit websites across your phone, can help inside your apps too, reminds you to pray, and stands with you in hard moments. It works offline, and it is free for the sake of Allah.
 
 > "O ye who believe! Seek help in steadfastness and prayer. Lo! Allah is with the steadfast." (Qur'an 2:153, Pickthall)
 
@@ -13,11 +13,17 @@ You choose to turn it on. Once you do, it stays on. Turning it off isn't instant
 - **Blocks the usual workarounds:** encrypted DNS (DoH and DoT) providers, translation and archive proxies, Tor and public proxy sites. Apps that hard-code a public DNS server get filtered answers instead of getting around Sabr.
 - **Patience by design.** Strengthening is instant; weakening waits through a countdown of 7 to 60 minutes. While you wait, Sabr shows a Qur'anic verse, a dhikr counter and your streak.
 - **Fails closed.** If the blocklist is damaged or the settings are tampered with, Sabr blocks rather than allows.
+- **Sabr Guard, if you choose it.** Closes Reels and Shorts while the rest of the app keeps working, covers explicit pictures, checks the address in your browser, and lets the apps you pick rest at prayer time and at night. It uses Android's accessibility permission, decides everything on the phone and keeps nothing it sees.
+- **Prayer.** Prayer times for about 31,800 cities, qibla, the Hijri date and reminders, without internet and without your location.
+- **Heart.** A calm screen for hard moments, a way back after a slip, morning and evening adhkar with their sources, and a private encrypted journal.
+- **Someone you trust.** A friend can hold a code that is needed before Sabr can be weakened. Without it, the change waits 24 hours, so nobody is ever locked in.
+- **English, Arabic and Urdu.**
 - **Optional hardened mode** (Android Device Owner) for people who want an extra commitment.
 
 ## Private by design
 
 - Works fully offline. Nothing you browse is sent anywhere by Sabr.
+- Guard reads the open app and its pictures in memory only. It never saves, logs or sends them.
 - No accounts, analytics, ads or crash reporting. The app contains no network libraries; the only sockets it opens forward your own DNS lookups to the resolver your phone would have used anyway.
 - Settings are signed with a key that lives inside the Android Keystore and cannot be read out, even by Sabr.
 - 100% open source under GPL-3.0, so anyone can check these promises.
@@ -33,10 +39,11 @@ For the strongest protection, open Sabr after installing and follow its "Finish 
 The full engineering plan, threat model and the reasoning behind every decision are in [docs/PLAN.md](docs/PLAN.md). Current status is in [docs/PROGRESS.md](docs/PROGRESS.md). Engineers continuing the work should start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ```
-core/                Pure Kotlin: DNS parsing, the compact blocklist, SafeSearch, countdown, signed state
+core/                Pure Kotlin: DNS parsing, the compact blocklist, SafeSearch, countdown, signed state, guard rules, prayer times
 blocklist-compiler/  Build-time tool: downloads pinned lists, verifies SHA-256, compiles them
-app/                 Android app: VPN service, UI, Quick Settings tile, boot restart, hardened mode
+app/                 Android app: VPN service, Guard, prayer, journal, widget, UI, boot restart, hardened mode
 blocklists/          Pinned upstream sources and Sabr's own curated lists
+tools/image-model/   Rebuilds and measures the picture model
 ios/                 iPhone and iPad app (Screen Time), see docs/IOS.md
 ```
 
@@ -48,15 +55,29 @@ ios/                 iPhone and iPad app (Screen Time), see docs/IOS.md
 
 The first build downloads the pinned blocklists and verifies their hashes. Run `scripts/detekt.sh` for static analysis.
 
-## Blocklist credits
+## Credits
 
 - [HaGeZi DNS blocklists](https://github.com/hagezi/dns-blocklists): NSFW and DoH/VPN/TOR/Proxy bypass lists, GPL-3.0
 - [The Block List Project](https://github.com/blocklistproject/Lists): porn list, Unlicense
-- Qur'an text: [Tanzil](https://tanzil.net) via [quran-api](https://github.com/fawazahmed0/quran-api); English translation by Marmaduke Pickthall (1930, public domain)
+- Qur'an text: [Tanzil](https://tanzil.net) via [quran-api](https://github.com/fawazahmed0/quran-api); English translation by Marmaduke Pickthall (1930, public domain), Urdu by Fateh Muhammad Jalandhry
+- Adhkar: [Seen-Arabic](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB), MIT
+- Prayer times: [adhan-java](https://github.com/batoulapps/adhan-java), MIT
+- Cities: [GeoNames](https://www.geonames.org), CC BY 4.0
+- Picture check: [image-safety-classifier-xs](https://huggingface.co/OwenElliott/image-safety-classifier-xs), MIT, see [docs/IMAGE-SHIELD.md](docs/IMAGE-SHIELD.md)
+
+The full notices are in the app under Settings, Credits and licences.
 
 ## Honest limits
 
-No filter is perfect. Sabr works on website names, so it cannot see inside apps you allow (for example images in a chat), and it cannot block a site visited by its bare IP address. On Android, anyone can switch a VPN off from system settings unless hardened mode is on; Sabr turns itself back on when that happens and tells you. You can always uninstall Sabr in normal mode, and a factory reset from the recovery menu is always possible.
+No filter is perfect. The website filter works on website names, so it cannot see inside apps, and it cannot block a site visited by its bare IP address. Guard helps inside apps, with limits of its own:
+
+- The picture check misses some explicit pictures and covers some innocent ones. A picture can show for a moment before it is covered. It needs Android 11.
+- Closing Reels and Shorts depends on how those apps are built today. An app update can break it until Sabr is updated.
+- Guard cannot see apps that forbid screenshots, or anything in a work profile, Secure Folder or Private Space.
+- Guard can be switched off in Android's accessibility settings. Sabr then says so on its home screen.
+- Prayer times are calculated and can differ from your mosque by a few minutes. You can adjust each one.
+
+On Android, anyone can switch a VPN off from system settings unless hardened mode is on; Sabr turns itself back on when that happens and tells you. You can always uninstall Sabr in normal mode, and a factory reset from the recovery menu is always possible.
 
 ## License
 

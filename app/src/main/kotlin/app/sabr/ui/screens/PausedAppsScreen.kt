@@ -2,6 +2,8 @@ package app.sabr.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import android.provider.AlarmClock
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.PrimaryButton
@@ -71,11 +74,18 @@ fun PausedAppsScreen(chosen: Set<String>, onSave: (Set<String>) -> Unit, onBack:
 
 private fun Context.launchableApps(): List<InstalledApp> {
     val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-    val calls = packageManager.resolveActivity(Intent(Intent.ACTION_DIAL), 0)?.activityInfo?.packageName
+    val essential = alwaysReachable.mapNotNull { packageManager.resolveActivity(it, 0)?.activityInfo?.packageName }
     return packageManager.queryIntentActivities(launcher, 0)
         .map { InstalledApp(it.activityInfo.packageName, it.loadLabel(packageManager).toString()) }
-        // Sabr must stay reachable, and so must a phone call.
-        .filter { it.packageName != packageName && it.packageName != calls }
+        .filter { it.packageName != packageName && it.packageName !in essential }
         .distinctBy { it.packageName }
         .sortedBy { it.name.lowercase() }
 }
+
+/** Never offered: a phone call, a message, an alarm and the phone's settings must always be in reach. */
+private val alwaysReachable = listOf(
+    Intent(Intent.ACTION_DIAL),
+    Intent(Intent.ACTION_SENDTO, "smsto:".toUri()),
+    Intent(AlarmClock.ACTION_SHOW_ALARMS),
+    Intent(Settings.ACTION_SETTINGS),
+)

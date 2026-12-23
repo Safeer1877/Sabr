@@ -283,11 +283,11 @@
         <item quantity="many">اختير %d تطبيقًا</item>
         <item quantity="other">اختير %d تطبيق</item>
     </plurals>
-    <string name="guard_paused_apps_intro">تُغلق هذه التطبيقات وقت الصلاة وفي الليل إذا فعّلت ذلك. لا تختر ما قد تحتاجه في حالة طارئة.</string>
+    <string name="guard_paused_apps_intro">تُغلق هذه التطبيقات وقت الصلاة وفي الليل إذا فعّلت ذلك. تبقى المكالمات والرسائل والمنبّه والإعدادات مفتوحة دائمًا.</string>
     <string name="guard_app_rests">يرتاح</string>
     <string name="guard_app_open">مفتوح دائمًا</string>
     <string name="guard_pause_prayer">الراحة وقت الصلاة</string>
-    <string name="guard_pause_prayer_detail">لمدة 20 دقيقة من دخول وقت كل صلاة، أو حتى تخبره أنك صليت.</string>
+    <string name="guard_pause_prayer_detail">لمدة 20 دقيقة من دخول وقت كل صلاة، أو حتى تخبره أنك صليت أو أن لك عذرًا.</string>
     <string name="guard_pause_prayer_city">اختر مدينتك أولًا ليعرف صبر أوقات الصلاة.</string>
     <string name="guard_night">الراحة ليلًا</string>
     <string name="guard_night_detail">الساعات المتأخرة هي الأصعب. دع هذه التطبيقات تنام أيضًا.</string>
@@ -324,7 +324,7 @@
     <string name="pause_night_title">استرح الآن</string>
     <string name="pause_night_detail">يرتاح هذا التطبيق حتى %s. نم مبكرًا لعلك تستيقظ للفجر.</string>
     <string name="pause_close">إغلاق</string>
-    <string name="pause_prayed">لقد صليت</string>
+    <string name="pause_prayed">صليت، أو لي عذر</string>
 
     <string name="ally_title">شخص تثق به</string>
     <string name="ally_row_off">دع أحدًا يحمل المفتاح معك</string>

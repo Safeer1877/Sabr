@@ -251,11 +251,11 @@
         <item quantity="one">%d ایپ چنی گئی</item>
         <item quantity="other">%d ایپس چنی گئیں</item>
     </plurals>
-    <string name="guard_paused_apps_intro">یہ ایپس نماز کے وقت اور رات کو بند ہو جاتی ہیں، اگر آپ وہ آن کریں۔ جو ہنگامی حالت میں چاہیے اسے نہ چنیں۔</string>
+    <string name="guard_paused_apps_intro">یہ ایپس نماز کے وقت اور رات کو بند ہو جاتی ہیں، اگر آپ وہ آن کریں۔ کال، پیغام، الارم اور سیٹنگز ہمیشہ کھلی رہتی ہیں۔</string>
     <string name="guard_app_rests">آرام کرے گی</string>
     <string name="guard_app_open">ہمیشہ کھلی</string>
     <string name="guard_pause_prayer">نماز کے وقت آرام</string>
-    <string name="guard_pause_prayer_detail">ہر نماز کا وقت شروع ہونے کے بعد 20 منٹ تک، یا جب تک آپ بتائیں کہ نماز پڑھ لی۔</string>
+    <string name="guard_pause_prayer_detail">ہر نماز کا وقت شروع ہونے کے بعد 20 منٹ تک، یا جب تک آپ بتائیں کہ نماز پڑھ لی یا عذر ہے۔</string>
     <string name="guard_pause_prayer_city">پہلے اپنا شہر چنیں تاکہ صبر کو نماز کے اوقات معلوم ہوں۔</string>
     <string name="guard_night">رات کو آرام</string>
     <string name="guard_night_detail">رات کا آخری پہر سب سے مشکل ہوتا ہے۔ ان ایپس کو بھی سونے دیں۔</string>
@@ -292,7 +292,7 @@
     <string name="pause_night_title">اب آرام کریں</string>
     <string name="pause_night_detail">یہ ایپ %s تک آرام کر رہی ہے۔ جلدی سوئیں تاکہ فجر کے لیے اٹھ سکیں۔</string>
     <string name="pause_close">بند کریں</string>
-    <string name="pause_prayed">نماز پڑھ لی ہے</string>
+    <string name="pause_prayed">نماز پڑھ لی ہے، یا عذر ہے</string>
 
     <string name="ally_title">قابلِ اعتماد شخص</string>
     <string name="ally_row_off">کسی کو اپنے ساتھ چابی رکھنے دیں</string>

@@ -258,11 +258,11 @@
         <item quantity="one">%d app chosen</item>
         <item quantity="other">%d apps chosen</item>
     </plurals>
-    <string name="guard_paused_apps_intro">These apps close at prayer time and at night, if you turn those on. Leave out anything you need in an emergency.</string>
+    <string name="guard_paused_apps_intro">These apps close at prayer time and at night, if you turn those on. Calls, messages, alarms and settings always stay open.</string>
     <string name="guard_app_rests">Rests</string>
     <string name="guard_app_open">Always open</string>
     <string name="guard_pause_prayer">Rest at prayer time</string>
-    <string name="guard_pause_prayer_detail">For 20 minutes after each prayer begins, or until you say you have prayed.</string>
+    <string name="guard_pause_prayer_detail">For 20 minutes after each prayer begins, or until you say you have prayed or are excused.</string>
     <string name="guard_pause_prayer_city">Choose your city first, so Sabr knows the prayer times.</string>
     <string name="guard_night">Rest at night</string>
     <string name="guard_night_detail">The late hours are the hardest. Let these apps sleep too.</string>
@@ -299,7 +299,7 @@
     <string name="pause_night_title">Rest now</string>
     <string name="pause_night_detail">This app is resting until %s. Sleep early, and you may wake for Fajr.</string>
     <string name="pause_close">Close</string>
-    <string name="pause_prayed">I have prayed</string>
+    <string name="pause_prayed">I have prayed, or I am excused</string>
 
     <string name="ally_title">A trusted person</string>
     <string name="ally_row_off">Let someone hold the key with you</string>

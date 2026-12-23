@@ -15,7 +15,6 @@ public final class StandInActivity extends Activity {
     public static final String SHORT_VIDEO = "short-video";
     public static final String BROWSER = "browser";
     public static final String PICTURES = "pictures";
-    private static final int PICTURE_SIDE = 480;
     private static final int STRIPE = 4;
 
     @Override
@@ -23,7 +22,7 @@ public final class StandInActivity extends Activity {
         super.onCreate(savedInstanceState);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, 200, 0, 0);
+        content.setPadding(0, getResources().getDisplayMetrics().heightPixels / 10, 0, 0);
         String scene = String.valueOf(getIntent().getStringExtra(SCENE));
         content.addView(label("Stand-in app"));
         if (scene.equals(SHORT_VIDEO)) {
@@ -35,8 +34,10 @@ public final class StandInActivity extends Activity {
             bar.setId(app.sabr.test.R.id.stand_in_address);
             content.addView(bar);
         } else if (scene.equals(PICTURES)) {
-            content.addView(picture(Color.RED), new LinearLayout.LayoutParams(PICTURE_SIDE, PICTURE_SIDE));
-            content.addView(picture(Color.GREEN), new LinearLayout.LayoutParams(PICTURE_SIDE, PICTURE_SIDE));
+            // Both must fit on any screen, or the harmless one would be missing instead of uncovered.
+            int side = getResources().getDisplayMetrics().heightPixels / 4;
+            content.addView(picture(Color.RED, side), new LinearLayout.LayoutParams(side, side));
+            content.addView(picture(Color.GREEN, side), new LinearLayout.LayoutParams(side, side));
         }
         setContentView(content);
     }
@@ -49,10 +50,10 @@ public final class StandInActivity extends Activity {
     }
 
     /** Fine stripes: they are sharp while visible and melt into one colour once covered. */
-    private ImageView picture(int color) {
-        Bitmap bitmap = Bitmap.createBitmap(PICTURE_SIDE, PICTURE_SIDE, Bitmap.Config.ARGB_8888);
-        for (int x = 0; x < PICTURE_SIDE; x++) {
-            for (int y = 0; y < PICTURE_SIDE; y++) {
+    private ImageView picture(int color, int side) {
+        Bitmap bitmap = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888);
+        for (int x = 0; x < side; x++) {
+            for (int y = 0; y < side; y++) {
                 bitmap.setPixel(x, y, (x / STRIPE) % 2 == 0 ? color : Color.BLACK);
             }
         }

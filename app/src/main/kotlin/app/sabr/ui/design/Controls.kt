@@ -70,6 +70,7 @@ import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -372,7 +373,9 @@ private fun Modifier.holdGesture(isOn: Boolean, gesture: HoldGesture): Modifier 
         }
         var finished = false
         val job: Job = gesture.scope.launch {
-            gesture.hold.animateTo(1f, tween(HOLD_MILLIS, easing = LinearEasing))
+            launch { gesture.hold.animateTo(1f, tween(HOLD_MILLIS, easing = LinearEasing)) }
+            // The animation ends at once on a phone with animations off, but the hold must still be a hold.
+            delay(HOLD_MILLIS.toLong())
             finished = true
             gesture.view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             gesture.onTurnOff()

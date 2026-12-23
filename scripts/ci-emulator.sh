@@ -14,4 +14,5 @@ adb logcat -d > build-logs/logcat-reboot.txt 2>&1 || true
 bash scripts/always-on-test.sh 2>&1 | tee build-logs/always-on.txt || status=1
 adb logcat -d > build-logs/logcat-always-on.txt 2>&1 || true
 bash scripts/private-dns-test.sh 2>&1 | tee build-logs/private-dns.txt || status=1
+bash scripts/release-smoke-test.sh 2>&1 | tee build-logs/release.txt || status=1
 exit $status

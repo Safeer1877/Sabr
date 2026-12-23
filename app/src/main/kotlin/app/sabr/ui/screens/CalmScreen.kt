@@ -35,6 +35,8 @@ import app.sabr.ui.design.GlassButton
 import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
+import app.sabr.ui.design.rememberMotionEnabled
+import kotlinx.coroutines.delay
 
 @Composable
 fun CalmScreen(reflections: ReflectionLibrary, intention: String, onOvercame: () -> Unit, onDone: () -> Unit) {
@@ -76,14 +78,22 @@ fun CalmScreen(reflections: ReflectionLibrary, intention: String, onOvercame: ()
 /** Breathe with the circle: in as it grows, out, for longer, as it sinks. */
 @Composable
 private fun BreathingOrb() {
-    val scale = remember { Animatable(SMALL) }
+    val hasMotion = rememberMotionEnabled()
+    val scale = remember { Animatable(if (hasMotion) SMALL else 1f) }
     var isBreathingIn by remember { mutableStateOf(true) }
+    // The words keep their own time, so they still guide the breath on a phone with animations off.
     LaunchedEffect(Unit) {
         while (true) {
-            isBreathingIn = true
-            scale.animateTo(1f, tween(IN_MILLIS))
-            isBreathingIn = false
-            scale.animateTo(SMALL, tween(OUT_MILLIS))
+            delay(if (isBreathingIn) IN_MILLIS else OUT_MILLIS)
+            isBreathingIn = !isBreathingIn
+        }
+    }
+    if (hasMotion) {
+        LaunchedEffect(isBreathingIn) {
+            scale.animateTo(
+                if (isBreathingIn) 1f else SMALL,
+                tween((if (isBreathingIn) IN_MILLIS else OUT_MILLIS).toInt()),
+            )
         }
     }
     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(ORB.dp)) {
@@ -121,5 +131,5 @@ private fun IntentionCard(intention: String) {
 
 private const val ORB = 180
 private const val SMALL = 0.6f
-private const val IN_MILLIS = 4_000
-private const val OUT_MILLIS = 6_000
+private const val IN_MILLIS = 4_000L
+private const val OUT_MILLIS = 6_000L
