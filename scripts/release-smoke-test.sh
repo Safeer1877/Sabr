@@ -32,10 +32,12 @@ tap() {
       sleep 2
       return
     fi
-    adb shell input swipe 500 1500 500 900 300
-    sleep 1
+    # Slowly, so that the list stops where the finger does and the place found is still right.
+    adb shell input swipe 500 1500 500 900 1500
+    sleep 2
   done
   echo "Not found on the screen: $1"
+  adb exec-out screencap -p > build-logs/release-not-found.png
   adb shell cat "$SCREEN" || true
   exit 1
 }
