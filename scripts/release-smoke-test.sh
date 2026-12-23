@@ -82,4 +82,19 @@ if find_on_screen "The picture check could not start on this phone. The website 
   echo "The picture check failed in the release build"
   exit 1
 fi
-echo "The release build runs, and its picture check started"
+
+echo "Letting Chrome rest at night, then opening it at 23:30"
+tap "Apps that rest"
+tap "Chrome"
+adb shell input swipe 500 700 500 2000 200
+sleep 1
+tap "Save"
+tap "Rest at night"
+adb shell settings put global auto_time 0
+adb shell su 0 date "$(adb shell date +%m%d | tr -d '\r')2330"
+adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1
+sleep 12
+adb exec-out screencap -p > build-logs/release-rest.png
+adb logcat -d > build-logs/logcat-release-rest.txt
+find_on_screen "Rest now" > /dev/null || { echo "The rest screen did not open in the release build"; exit 1; }
+echo "The release build runs, starts its picture check and lets an app rest"

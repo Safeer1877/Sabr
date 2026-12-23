@@ -39,6 +39,7 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         null
     }
     private val shortVideos = ShortVideoGuard(service, main) { container.guardRules.shortVideos }
+    private val rests = RestGuard(service, main) { container.pauses.current(it) }
     private val ignoredPackages = setOfNotNull(service.packageName, SYSTEM_UI, homePackage(service))
     private val check = Runnable(::runCheck)
     private var nextCheckAt = Long.MAX_VALUE
@@ -89,21 +90,16 @@ class GuardEngine(private val service: AccessibilityService, private val contain
             clear()
             return
         }
-        if (rest(packageName, settings.guard) || closeShortVideo(root, packageName, settings.guard)) return clear()
+        if (rests.restIfDue(packageName, settings.guard) || closeShortVideo(root, packageName, settings.guard)) {
+            clear()
+            // Look again, in case the app is still there and stays silent.
+            schedule(AFTER_CLOSING_DELAY)
+            return
+        }
         coverPage(root, packageName, settings)
         val level = settings.guard.shieldLevel
         if (level == ShieldLevel.OFF) shield?.clear() else shield?.check(root, level)
         if (power?.isInteractive == true && settings.guard.needsRegularChecks(packageName)) schedule(shield.nextDelay())
-    }
-
-    private fun rest(packageName: String, guard: GuardSettings): Boolean {
-        if (packageName !in guard.pausedApps) return false
-        val pause = container.pauses.current(guard) ?: return false
-        main.post {
-            service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
-            service.startActivity(PauseActivity.intent(service, pause))
-        }
-        return true
     }
 
     private fun closeShortVideo(root: AccessibilityNodeInfo, packageName: String, guard: GuardSettings): Boolean =
@@ -154,6 +150,7 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         const val NEW_SCREEN_DELAY = 60L
         const val CHANGE_DELAY = 250L
         const val QUIET_DELAY = 5_000L
+        const val AFTER_CLOSING_DELAY = 1_000L
         const val AFTER_FAILURE_DELAY = 2_000L
     }
 }

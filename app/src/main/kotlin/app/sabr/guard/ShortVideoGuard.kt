@@ -36,7 +36,7 @@ class ShortVideoGuard(
     }
 
     private companion object {
-        const val SETTLE_MILLIS = 400L
+        const val SETTLE_MILLIS = 800L
         const val SAME_VISIT_MILLIS = 3_000L
         const val ATTEMPTS_BEFORE_HOME = 3
     }

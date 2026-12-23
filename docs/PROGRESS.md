@@ -1,6 +1,40 @@
 # Progress log
 
-## Unreleased: public-suffix guard and "must never block" check
+## 1.0.0 (built, not released)
+
+**Added**
+- Guard, an optional accessibility service: closes Reels and Shorts, checks the browser's address, covers explicit pictures, rests chosen apps at prayer time and at night.
+- Prayer times, qibla, Hijri date and reminders, all offline.
+- Heart: a way back after a slip, morning and evening adhkar with sources, an encrypted journal.
+- A trusted person's code. Without it, weakening Sabr takes 24 hours.
+- Arabic and Urdu, four tabs, a home screen widget.
+
+**Fixed**
+- The block counter wrote to storage on every blocked lookup. It now writes in batches.
+- With the phone's animations off, the hold on the off switch lasted no time, and the breathing circle looped without pause.
+- Lookups cut short by the DNS server were passed on as they were. Sabr now asks again over TCP.
+
+**Proven in CI** (run @@RUN@@)
+- 162 `core` tests, 27 blocklist tests, 50 app tests on the JVM, and 34 device tests on an Android 14 emulator with a phone-sized screen.
+- `GuardTest`: the real service, over a second app, closes a short-video screen and leaves an ordinary one alone, covers a blocked page and keeps the address bar free, covers one picture and not the other, and rests an app at night. The short-video rule and the picture scorer are stand-ins.
+- `ImageClassifierTest`: the shipped model gives the reference scores on a device.
+- `scripts/release-smoke-test.sh`: the shrunken build sets up, turns on the picture check and starts the model.
+- Reboot, Always-on and Private DNS results are unchanged from 0.1.3.
+
+**Not proven**
+- The Reels and Shorts rules on the real Instagram, YouTube, Facebook and Snapchat apps.
+- How many explicit pictures the model catches, see [IMAGE-SHIELD.md](IMAGE-SHIELD.md).
+- Any real phone, battery use, and Android versions other than 14.
+- The iPhone app after its verse reader changed: GitHub had no Mac to run the job on.
+- Arabic and Urdu interface texts and the Urdu meanings of the short dhikr. A native speaker and a person of knowledge should read them.
+
+**Next**
+1. Try the preview build on real phones, with the real apps, and correct `assets/guard/short-video.txt`.
+2. Review of the Arabic, the Urdu and the religious texts.
+3. Sign and release with the owner's key.
+4. Bring prayer, Heart and the translations to the iPhone app.
+
+## Also in 1.0.0: public-suffix guard and "must never block" check
 - Bug fixed (invariant L1): the adult list contained public suffixes such as `co.cz`, `tochigi.jp`, `in.net` and `dynu.net`. Because Sabr also blocks every name under a listed one, whole namespaces of ordinary sites were blocked.
 - The compiler now pins the Public Suffix List by commit and SHA-256 in `blocklists/sources.txt` and refuses any entry that is a public suffix unless `blocklists/curated/public-suffix-decisions.txt` records `keep` or `drop` for that exact category and name. An undecided suffix fails the build and names it.
 - Decisions: 10 open namespaces dropped from adult; `sex.hu`, `szex.hu`, `sex.pl` (registry-designated adult namespaces) and 3 single EC2 machine names kept; 12 tunnel and proxy namespaces kept in bypass (`ngrok.*`, `localtonet.com`, `tunnelmole.net`, `torproject.net`, `translate.goog`, one EC2 name).

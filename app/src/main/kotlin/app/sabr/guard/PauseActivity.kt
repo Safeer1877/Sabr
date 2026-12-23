@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import app.sabr.appContainer
@@ -16,7 +17,7 @@ import app.sabr.ui.design.StudioBackground
 import app.sabr.ui.screens.PauseScreen
 import java.time.Instant
 
-/** Shown instead of a resting app. It explains why, and never holds the user: Home always works. */
+/** Shown over a resting app. It explains why, and never holds the user: closing it leads home. */
 class PauseActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,6 +27,7 @@ class PauseActivity : ComponentActivity() {
         val until = clock(pause.until)
         setContent {
             SabrTheme(ThemeMode.DARK) {
+                BackHandler(onBack = ::goHome)
                 StudioBackground {
                     PauseScreen(
                         prayer = (pause as? Pause.Prayer)?.name,
@@ -35,11 +37,25 @@ class PauseActivity : ComponentActivity() {
                             if (pause is Pause.Prayer) appContainer.pauses.markPrayed(pause)
                             finish()
                         },
-                        onClose = ::finish,
+                        onClose = ::goHome,
                     )
                 }
             }
         }
+    }
+
+    /** The screen may still be open from an earlier rest. It should give today's reason. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        recreate()
+    }
+
+    private fun goHome() {
+        startActivity(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+        finish()
     }
 
     companion object {

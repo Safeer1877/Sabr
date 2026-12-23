@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -28,6 +29,8 @@ import app.sabr.ui.design.PrimaryButton
 fun GuardSetupScreen(isAllowed: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
     BackHandler(onBack = onBack)
+    // Back from Android's settings with the permission given, there is nothing left to do here.
+    LaunchedEffect(isAllowed) { if (isAllowed) onBack() }
     ScreenColumn {
         ScreenHeader(stringResource(R.string.guard_setup_title), onBack)
         Paragraph(stringResource(R.string.guard_setup_intro))
@@ -43,27 +46,23 @@ fun GuardSetupScreen(isAllowed: Boolean, onBack: () -> Unit) {
         val wide = Modifier
             .fillMaxWidth()
             .padding(horizontal = Spacing.md, vertical = Spacing.sm)
-        if (isAllowed) {
-            PrimaryButton(stringResource(R.string.setup_continue), onClick = onBack, modifier = wide)
-        } else {
-            PrimaryButton(
-                text = stringResource(R.string.guard_setup_agree),
-                onClick = {
-                    context.openFirstAvailable(
-                        listOf(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), appDetailsIntent(context)),
-                    )
-                },
+        PrimaryButton(
+            text = stringResource(R.string.guard_setup_agree),
+            onClick = {
+                context.openFirstAvailable(
+                    listOf(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), appDetailsIntent(context)),
+                )
+            },
+            modifier = wide,
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            SectionTitle(stringResource(R.string.guard_setup_grey_title))
+            Paragraph(stringResource(R.string.guard_setup_grey))
+            GlassButton(
+                text = stringResource(R.string.guard_setup_app_info),
+                onClick = { context.openFirstAvailable(listOf(appDetailsIntent(context))) },
                 modifier = wide,
             )
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                SectionTitle(stringResource(R.string.guard_setup_grey_title))
-                Paragraph(stringResource(R.string.guard_setup_grey))
-                GlassButton(
-                    text = stringResource(R.string.guard_setup_app_info),
-                    onClick = { context.openFirstAvailable(listOf(appDetailsIntent(context))) },
-                    modifier = wide,
-                )
-            }
         }
     }
 }
