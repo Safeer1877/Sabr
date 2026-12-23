@@ -56,48 +56,46 @@ tap "I understand what Sabr does and I choose to turn it on."
 tap "Turn on"
 tap "I'll finish this later"
 tap "Guard"
+
+# Every choice comes before Guard is allowed. Reading the screen pauses Guard for a moment, Sabr then
+# shows a card about it, and the rows would move between finding and tapping them.
 tap "Standard" $TAB_BAR
+tap "Back"
+tap "Apps that rest" $TAB_BAR
+tap "Chrome"
+adb shell input swipe 500 700 500 2000 200
+sleep 2
+tap "Save"
+tap "Back"
+tap "Rest at night" $TAB_BAR
+
 adb shell settings put secure enabled_accessibility_services "$PACKAGE/$SERVICE"
 adb shell settings put secure accessibility_enabled 1
 sleep 3
 adb shell am start -W -a android.settings.SETTINGS
 sleep 15
-
 adb logcat -d > build-logs/logcat-release.txt
-if grep -A8 "FATAL EXCEPTION" build-logs/logcat-release.txt | grep "$PACKAGE"; then
-  echo "The release build crashed"
-  exit 1
-fi
 pid=$(adb shell pidof "$PACKAGE" | tr -d '\r')
 if [ -z "$pid" ]; then
   echo "The release build is not running"
   exit 1
 fi
-if ! grep -E " $pid +[0-9]+ I tflite +: Initialized TensorFlow Lite runtime" build-logs/logcat-release.txt; then
-  echo "The release build never loaded the picture check"
-  exit 1
-fi
-adb shell am start -W -n "$PACKAGE/app.sabr.ui.MainActivity"
-sleep 3
-adb exec-out screencap -p > build-logs/release-guard.png
-find_on_screen "Standard" > /dev/null || { echo "The Guard screen did not come back"; exit 1; }
-if find_on_screen "The picture check could not start on this phone. The website filter still works."; then
-  echo "The picture check failed in the release build"
+# Android writes this once the whole model is loaded and ready.
+if ! grep -E " $pid +[0-9]+ I tflite +: Replacing .*XNNPack" build-logs/logcat-release.txt; then
+  echo "The release build never started the picture check"
   exit 1
 fi
 
-echo "Letting Chrome rest at night, then opening it at 23:30"
-tap "Apps that rest" $TAB_BAR
-tap "Chrome"
-adb shell input swipe 500 700 500 2000 200
-sleep 1
-tap "Save"
-tap "Rest at night" $TAB_BAR
+echo "Opening Chrome at 23:30, when it should rest"
 adb shell settings put global auto_time 0
 adb shell su 0 date "$(adb shell date +%m%d | tr -d '\r')2330"
 adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1
 sleep 12
 adb exec-out screencap -p > build-logs/release-rest.png
-adb logcat -d > build-logs/logcat-release-rest.txt
+adb logcat -d > build-logs/logcat-release.txt
+if grep -A8 "FATAL EXCEPTION" build-logs/logcat-release.txt | grep "$PACKAGE"; then
+  echo "The release build crashed"
+  exit 1
+fi
 find_on_screen "Rest now" > /dev/null || { echo "The rest screen did not open in the release build"; exit 1; }
 echo "The release build runs, starts its picture check and lets an app rest"
