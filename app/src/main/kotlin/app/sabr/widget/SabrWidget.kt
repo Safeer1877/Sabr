@@ -6,16 +6,15 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.text.format.DateFormat
 import android.widget.RemoteViews
 import app.sabr.R
 import app.sabr.appContainer
 import app.sabr.core.protection.Streak
+import app.sabr.prayer.clock
 import app.sabr.prayer.label
 import app.sabr.ui.MainActivity
 import java.time.Instant
 import java.time.ZoneId
-import java.util.Date
 
 /** The home screen widget: the day of steadfastness and the next prayer. */
 class SabrWidget : AppWidgetProvider() {
@@ -38,7 +37,7 @@ class SabrWidget : AppWidgetProvider() {
         )
         setTextViewText(
             R.id.widget_prayer,
-            next?.let { "${context.getString(it.name.label())}  ${DateFormat.getTimeFormat(context).format(Date.from(it.at))}" }
+            next?.let { "${context.getString(it.name.label())}  ${context.clock(it.at)}" }
                 ?: context.getString(R.string.widget_no_city),
         )
         val open = PendingIntent.getActivity(

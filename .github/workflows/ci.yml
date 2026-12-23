@@ -37,7 +37,7 @@ jobs:
       - name: Unit tests, Android Lint and builds
         run: |
           set -o pipefail
-          ./gradlew --stacktrace :core:test :blocklist-compiler:build :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :benchmark:assembleReleaseAndroidTest 2>&1 | tee build-logs/gradle.txt
+          ./gradlew --stacktrace :core:test :blocklist-compiler:build :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :benchmark:assembleReleaseAndroidTest 2>&1 | tee build-logs/gradle.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

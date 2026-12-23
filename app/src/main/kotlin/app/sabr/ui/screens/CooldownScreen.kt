@@ -57,10 +57,12 @@ fun CooldownScreen(
     reflections: ReflectionLibrary,
     onConfirm: () -> Unit,
     onStay: () -> Unit,
+    onLeave: () -> Unit,
 ) {
     val activity = LocalContext.current.findActivity()
-    KeepScreenOn()
-    BackHandler(onBack = onStay)
+    // The 24 hour wait runs in the background, so leaving this screen does not end it.
+    if (!cooldown.isLongWait) KeepScreenOn()
+    BackHandler(onBack = if (cooldown.isLongWait) onLeave else onStay)
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (!cooldown.isLongWait && activity?.isChangingConfigurations != true) onStay()
     }
@@ -90,8 +92,7 @@ fun CooldownScreen(
                     .semantics { heading() },
             )
             Text(
-                text = stringResource(if (cooldown.turnsOff) R.string.cooldown_change_off else R.string.cooldown_change_weaken) +
-                    ". " + stringResource(R.string.cooldown_subtitle),
+                text = explanation(cooldown),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -115,6 +116,14 @@ fun CooldownScreen(
         }
         ConfirmWhenComplete(cooldown.isComplete, settled, onConfirm)
     }
+}
+
+@Composable
+private fun explanation(cooldown: CooldownUi): String {
+    val change = stringResource(
+        if (cooldown.turnsOff) R.string.cooldown_change_off else R.string.cooldown_change_weaken,
+    )
+    return if (cooldown.isLongWait) change else change + "\n" + stringResource(R.string.cooldown_subtitle)
 }
 
 // Bringing a node into view was experimental in older Compose releases; the opt-in is harmless now.

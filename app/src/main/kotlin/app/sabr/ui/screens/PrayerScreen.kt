@@ -1,10 +1,5 @@
 package app.sabr.ui.screens
 
-import android.content.Context
-import android.icu.text.DateFormatSymbols
-import android.icu.util.IslamicCalendar
-import android.icu.util.ULocale
-import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -29,6 +25,7 @@ import app.sabr.core.prayer.HijriDate
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.prayer.PrayerTime
+import app.sabr.prayer.clock
 import app.sabr.prayer.label
 import app.sabr.ui.Destination
 import app.sabr.ui.LocalGlass
@@ -40,7 +37,6 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.util.Date
 
 @Composable
 fun PrayerScreen(settings: PrayerSettings?, onRemind: (Boolean) -> Unit, onNavigate: (Destination) -> Unit) {
@@ -112,8 +108,7 @@ private fun NextPrayer(next: PrayerTime?, now: Instant) {
 
 @Composable
 private fun HijriLine(today: LocalDate) {
-    val locale = ULocale.getDefault()
-    val months = remember(locale) { DateFormatSymbols(IslamicCalendar(locale), locale).months }
+    val months = stringArrayResource(R.array.hijri_months)
     val date = HijriDate.of(today)
     Text(
         text = stringResource(R.string.prayer_hijri, date.day, months[date.month - 1], date.year),
@@ -187,8 +182,6 @@ private fun rememberNow() = produceState(Instant.now()) {
         value = Instant.now()
     }
 }
-
-private fun Context.clock(at: Instant): String = DateFormat.getTimeFormat(this).format(Date.from(at))
 
 private const val MINUTES_PER_HOUR = 60
 private const val REFRESH_MILLIS = 10_000L

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sabr</string>
+    <!-- Which translation of the verses to show: en, ur, or ar for none. -->
+    <string name="content_language">en</string>
     <string name="tile_label">Focus</string>
-    <string name="special_use_explanation">Keeps the on-device content filter running so explicit websites stay blocked in every app. The filter is a local VPN that never sends browsing data anywhere.</string>
+    <string name="special_use_explanation" translatable="false">Keeps the on-device content filter running so explicit websites stay blocked in every app. The filter is a local VPN that never sends browsing data anywhere.</string>
 
     <string name="notification_channel_name">Focus status</string>
     <string name="notification_channel_description">Shows that focus is on and how many days you have kept going.</string>
@@ -75,6 +77,9 @@
     <string name="appearance_light">Light</string>
     <string name="appearance_dark">Dark</string>
 
+    <string name="language_title">Language</string>
+    <string name="language_detail">Choose Sabr\'s language in Android\'s settings.</string>
+
     <plurals name="setup_steps_left">
         <item quantity="one">Finish setup: 1 step left</item>
         <item quantity="other">Finish setup: %d steps left</item>
@@ -106,7 +111,7 @@
     <string name="strength_family">Extra filtering</string>
     <string name="strength_family_detail">Also check every website with Cloudflare\'s family filter, which knows about brand-new adult sites. Website names are then looked up through Cloudflare.</string>
     <string name="strength_social">Block social apps too</string>
-    <string name="strength_social_detail">Blocks Reddit, X, Tumblr and Telegram completely, because explicit content inside them cannot be filtered.</string>
+    <string name="strength_social_detail">Blocks Reddit, X, Tumblr and Telegram completely, because the website filter cannot see the explicit content inside them.</string>
     <string name="strength_cooldown">Countdown length</string>
     <string name="strength_cooldown_detail">How long you wait before Sabr can be turned off. Longer is stronger.</string>
     <string name="strength_cooldown_minutes">%d min</string>
@@ -143,13 +148,13 @@
     <string name="about_privacy_detail">Works offline. No accounts, analytics or ads. Nothing you browse leaves your phone through Sabr.</string>
     <string name="about_source">Open source</string>
     <string name="about_source_detail">Anyone can read the code and check these promises.</string>
-    <string name="about_source_url">https://github.com/Safeer1877/sabr</string>
+    <string name="about_source_url" translatable="false">https://github.com/Safeer1877/sabr</string>
 
     <string name="turn_off">Turn off focus</string>
 
     <string name="cooldown_title">Take a breath</string>
     <string name="cooldown_subtitle">Stay on this screen. Leaving it starts the countdown again.</string>
-    <string name="cooldown_remaining">%1$d:%2$02d</string>
+    <string name="cooldown_remaining" translatable="false">%1$d:%2$02d</string>
     <string name="cooldown_remaining_description">Time left: %1$d:%2$02d</string>
     <string name="cooldown_ready">The countdown is complete.</string>
     <string name="cooldown_confirm">Apply change</string>
@@ -173,7 +178,7 @@
     <string name="reflection_reference">Qur\'an %s</string>
     <string name="reflection_attribution">Translation: Marmaduke Pickthall</string>
     <string name="reflection_next">Another verse</string>
-    <string name="tasbih_count">%d</string>
+    <string name="tasbih_count" translatable="false">%d</string>
     <string name="tasbih_tap">Tap to count</string>
     <string name="tasbih_next">Next remembrance</string>
 
@@ -184,7 +189,7 @@
     <string name="hardened_setup_step_accounts">1. Android only allows this on a phone with no accounts signed in. Temporarily remove your accounts in Settings, then add them back after step 3.</string>
     <string name="hardened_setup_step_debugging">2. Turn on Developer options and USB debugging, and connect the phone to a computer with ADB installed.</string>
     <string name="hardened_setup_step_command">3. Run this command on the computer:</string>
-    <string name="hardened_setup_command">adb shell dpm set-device-owner app.sabr/.hardened.SabrDeviceAdminReceiver</string>
+    <string name="hardened_setup_command" translatable="false">adb shell dpm set-device-owner app.sabr/.hardened.SabrDeviceAdminReceiver</string>
     <string name="hardened_setup_step_return">4. Come back here and switch hardened mode on.</string>
     <string name="hardened_copy">Copy command</string>
     <string name="hardened_copied">Command copied</string>
@@ -332,22 +337,22 @@
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
     <string name="prayer_in">in %1$d h %2$d min</string>
-    <string name="prayer_hijri">%1$d %2$s %3$d</string>
+    <string name="prayer_hijri" translatable="false">%1$d %2$s %3$d</string>
     <string name="prayer_no_times">The sun does not rise or set here today, so times cannot be calculated. Please follow your local mosque.</string>
     <string name="prayer_away">Your phone\'s clock does not match %s. If you are travelling, tap to choose the city you are in.</string>
     <string name="prayer_section_more">More</string>
     <string name="prayer_remind">Remind me</string>
     <string name="prayer_remind_detail">A notification when each prayer begins.</string>
     <string name="prayer_settings">Prayer settings</string>
-    <string name="prayer_settings_row">%1$s · %2$s</string>
+    <string name="prayer_settings_row" translatable="false">%1$s · %2$s</string>
     <string name="prayer_note">Calculated times can differ from your mosque by a few minutes. The Hijri date follows Umm al-Qura and can differ from your local moon sighting by a day.</string>
     <string name="prayer_method">Calculation method</string>
     <string name="prayer_method_detail">Sabr chose the one usually followed in your country. If your mosque\'s times differ, change it here.</string>
     <string name="prayer_asr_rule">Asr</string>
     <string name="prayer_adjust">Match my mosque</string>
     <string name="prayer_adjust_detail">Move a prayer earlier or later by a few minutes.</string>
-    <string name="minus_one">−1</string>
-    <string name="plus_one">+1</string>
+    <string name="minus_one" translatable="false">\u200E−1</string>
+    <string name="plus_one" translatable="false">\u200E+1</string>
     <string name="asr_standard">Shafi\'i, Maliki, Hanbali</string>
     <string name="asr_hanafi">Hanafi</string>
     <string name="method_mwl">Muslim World League</string>
@@ -403,7 +408,7 @@
     <string name="adhkar_row">A few minutes that guard the whole day</string>
     <string name="adhkar_morning">Morning</string>
     <string name="adhkar_evening">Evening</string>
-    <string name="adhkar_count">%1$d / %2$d</string>
+    <string name="adhkar_count" translatable="false">%1$d / %2$d</string>
     <string name="adhkar_skip">Skip</string>
     <string name="adhkar_source">Source: %s</string>
     <string name="adhkar_complete">You have finished. May Allah accept it from you.</string>

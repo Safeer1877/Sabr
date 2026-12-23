@@ -1,6 +1,8 @@
 package app.sabr.ui.screens
 
 import android.content.Intent
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -164,6 +166,18 @@ private fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> 
             onSelect = onThemeMode,
             modifier = Modifier.padding(bottom = Spacing.sm),
         )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val context = LocalContext.current
+            GroupDivider()
+            SettingRow(
+                title = stringResource(R.string.language_title),
+                detail = stringResource(R.string.language_detail),
+                onClick = {
+                    val page = Intent(Settings.ACTION_APP_LOCALE_SETTINGS, "package:${context.packageName}".toUri())
+                    runCatching { context.startActivity(page) }
+                },
+            )
+        }
     }
 }
 

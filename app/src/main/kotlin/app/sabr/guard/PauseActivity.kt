@@ -3,19 +3,18 @@ package app.sabr.guard
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.text.format.DateFormat
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import app.sabr.appContainer
 import app.sabr.core.guard.Pause
 import app.sabr.core.prayer.PrayerName
+import app.sabr.prayer.clock
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.ThemeMode
 import app.sabr.ui.design.StudioBackground
 import app.sabr.ui.screens.PauseScreen
 import java.time.Instant
-import java.util.Date
 
 /** Shown instead of a resting app. It explains why, and never holds the user: Home always works. */
 class PauseActivity : ComponentActivity() {
@@ -24,7 +23,7 @@ class PauseActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val pause = intent.pause()
-        val until = DateFormat.getTimeFormat(this).format(Date.from(pause.until))
+        val until = clock(pause.until)
         setContent {
             SabrTheme(ThemeMode.DARK) {
                 StudioBackground {

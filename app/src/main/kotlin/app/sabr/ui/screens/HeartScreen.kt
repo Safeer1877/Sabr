@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -20,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDirection
 import app.sabr.R
 import app.sabr.core.journey.DayPart
 import app.sabr.core.journey.Journey
@@ -98,6 +100,8 @@ fun JourneyScreen(journey: Journey, onIntention: (String) -> Unit, onErase: () -
             value = intention,
             onValueChange = { intention = it.take(Journey.MAX_INTENTION) },
             label = { Text(stringResource(R.string.journey_intention)) },
+            // The user may write in another language than the app speaks.
+            textStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
             minLines = 2,
             shape = MaterialTheme.shapes.medium,
             colors = glassFieldColors(),

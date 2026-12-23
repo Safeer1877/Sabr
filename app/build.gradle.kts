@@ -113,6 +113,9 @@ android {
 
     androidResources {
         noCompress += listOf("gcs", "tflite")
+        // Lets Android list Sabr's languages, so each app can speak a different one.
+        generateLocaleConfig = true
+        localeFilters += listOf("en", "ar", "ur")
     }
 
     packaging {

@@ -175,6 +175,11 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
-        fun parameters(): List<Array<Any>> = listOf(arrayOf("en", ThemeMode.DARK), arrayOf("en", ThemeMode.LIGHT))
+        fun parameters(): List<Array<Any>> = listOf(
+            arrayOf("en", ThemeMode.DARK),
+            arrayOf("en", ThemeMode.LIGHT),
+            arrayOf("ar", ThemeMode.DARK),
+            arrayOf("ur", ThemeMode.LIGHT),
+        )
     }
 }

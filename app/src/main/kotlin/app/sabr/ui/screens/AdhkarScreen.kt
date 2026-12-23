@@ -98,12 +98,14 @@ private fun DhikrCard(dhikr: Dhikr, count: Int, onCount: () -> Unit) {
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Text(
-                dhikr.transliteration,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(dhikr.meaning, style = MaterialTheme.typography.bodyLarge)
+            if (needsTransliteration()) {
+                Text(
+                    dhikr.transliteration,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            MeaningText(dhikr.meaning, MaterialTheme.typography.bodyLarge)
             Text(
                 stringResource(R.string.adhkar_count, count, dhikr.times),
                 style = MaterialTheme.typography.titleLarge,

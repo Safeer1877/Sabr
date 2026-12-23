@@ -2,9 +2,18 @@ package app.sabr.content
 
 import android.content.res.AssetManager
 
-data class Verse(val reference: String, val arabic: String, val meaning: String)
+/** A meaning in the languages Sabr speaks. Arabic readers need none, so it is null for them. */
+data class Meaning(private val english: String, private val urdu: String = english) {
+    fun inLanguage(language: String): String? = when (language) {
+        "ar" -> null
+        "ur" -> urdu
+        else -> english
+    }
+}
 
-data class Remembrance(val arabic: String, val transliteration: String, val meaning: String)
+data class Verse(val reference: String, val arabic: String, val meaning: Meaning)
+
+data class Remembrance(val arabic: String, val transliteration: String, val meaning: Meaning)
 
 /** One morning or evening remembrance, said [times] times. */
 data class Dhikr(
@@ -13,31 +22,32 @@ data class Dhikr(
     val times: Int,
     val arabic: String,
     val transliteration: String,
-    val meaning: String,
+    val meaning: Meaning,
     val source: String,
 )
 
 class ReflectionLibrary(private val assets: AssetManager) {
 
     val verses: List<Verse> by lazy {
-        rows(VERSES_PATH).map { (reference, arabic, meaning) -> Verse(reference, arabic, meaning) }
+        rows(VERSES_PATH, TRANSLATED_FIELDS).map { Verse(it[0], it[1], translated(it)) }
     }
 
     val remembrances: List<Remembrance> by lazy {
-        rows(
-            REMEMBRANCES_PATH,
-        ).map { (arabic, transliteration, meaning) -> Remembrance(arabic, transliteration, meaning) }
+        rows(REMEMBRANCES_PATH, TRANSLATED_FIELDS).map { Remembrance(it[0], it[1], translated(it)) }
     }
 
     val adhkar: List<Dhikr> by lazy {
         rows(ADHKAR_PATH, ADHKAR_FIELDS).map { fields ->
             val (time, times, arabic) = fields
-            val (transliteration, meaning, source) = fields.takeLast(FIELD_COUNT)
-            Dhikr(time != EVENING, time != MORNING, times.toInt(), arabic, transliteration, meaning, source)
+            val (transliteration, meaning, source) = fields.takeLast(LAST_FIELDS)
+            Dhikr(time != EVENING, time != MORNING, times.toInt(), arabic, transliteration, Meaning(meaning), source)
         }
     }
 
-    private fun rows(path: String, fieldCount: Int = FIELD_COUNT): List<List<String>> = assets.open(
+    /** The last two columns are always the meaning in English and in Urdu. */
+    private fun translated(row: List<String>) = Meaning(english = row[row.size - 2], urdu = row.last())
+
+    private fun rows(path: String, fieldCount: Int): List<List<String>> = assets.open(
         path,
     ).bufferedReader().useLines { lines ->
         lines.filter { it.isNotBlank() && !it.startsWith(COMMENT_PREFIX) }
@@ -55,6 +65,7 @@ class ReflectionLibrary(private val assets: AssetManager) {
         const val EVENING = "evening"
         const val COMMENT_PREFIX = "#"
         const val FIELD_SEPARATOR = '\t'
-        const val FIELD_COUNT = 3
+        const val TRANSLATED_FIELDS = 4
+        const val LAST_FIELDS = 3
     }
 }

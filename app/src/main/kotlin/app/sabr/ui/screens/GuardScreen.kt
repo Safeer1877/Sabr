@@ -20,6 +20,7 @@ import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
 import app.sabr.core.guard.ShieldLevel
 import app.sabr.guard.ScreenCapture
+import app.sabr.prayer.clock
 import app.sabr.system.Problem
 import app.sabr.system.SetupStep
 import app.sabr.ui.Destination
@@ -163,7 +164,7 @@ private fun TimeRow(title: String, minuteOfDay: Int, onPick: (Int) -> Unit) {
     }
     SettingRow(
         title = title,
-        detail = DateFormat.getTimeFormat(context).format(moment.time),
+        detail = context.clock(moment.toInstant()),
         onClick = {
             TimePickerDialog(
                 context,

@@ -41,11 +41,13 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import app.sabr.R
+import app.sabr.content.Meaning
 import app.sabr.content.ReflectionLibrary
 import app.sabr.ui.LocalGlass
 import app.sabr.ui.Spacing
@@ -90,11 +92,7 @@ fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier, startAt
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Text(
-                        text = verse.meaning,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+                    MeaningText(verse.meaning, MaterialTheme.typography.bodyLarge)
                     VerseSource(verse.reference)
                 }
             }
@@ -107,6 +105,18 @@ fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier, startAt
     }
 }
 
+/** The meaning in the reader's language. Arabic readers see only the original. */
+@Composable
+internal fun MeaningText(meaning: Meaning, style: TextStyle, color: Color = MaterialTheme.colorScheme.onSurface) {
+    meaning.inLanguage(stringResource(R.string.content_language))?.let {
+        Text(it, style = style.copy(textDirection = TextDirection.Content), color = color)
+    }
+}
+
+/** Arabic and Urdu readers read the Arabic script, so Latin letters would only be in the way. */
+@Composable
+internal fun needsTransliteration(): Boolean = stringResource(R.string.content_language) == "en"
+
 @Composable
 private fun VerseSource(reference: String) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -115,11 +125,13 @@ private fun VerseSource(reference: String) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        Text(
-            text = stringResource(R.string.reflection_attribution),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (stringResource(R.string.content_language) != "ar") {
+            Text(
+                text = stringResource(R.string.reflection_attribution),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -140,16 +152,17 @@ fun TasbihCounter(library: ReflectionLibrary, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Default),
             textAlign = TextAlign.Center,
         )
-        Text(
-            text = remembrance.transliteration,
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = remembrance.meaning,
-            style = MaterialTheme.typography.bodyMedium,
+        if (needsTransliteration()) {
+            Text(
+                text = remembrance.transliteration,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+        }
+        MeaningText(
+            meaning = remembrance.meaning,
+            style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
         )
         TasbihBead(count = count, onCount = { count += 1 })
         QuietButton(

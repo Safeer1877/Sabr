@@ -102,6 +102,7 @@ internal fun CurrentScreen(
                 reflections = viewModel.reflections,
                 onConfirm = viewModel::confirmCooldown,
                 onStay = viewModel::cancelCooldown,
+                onLeave = { go(Destination.HOME) },
             )
         }
         Screen.SETTINGS -> SettingsScreen(state, appearance.mode, appearance.onChange, viewModel::requestChange, go)
