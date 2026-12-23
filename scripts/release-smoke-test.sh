@@ -51,6 +51,7 @@ adb shell am start -W -n "$PACKAGE/app.sabr.ui.MainActivity"
 sleep 5
 tap "I understand what Sabr does and I choose to turn it on."
 tap "Turn on"
+tap "I'll finish this later"
 tap "Guard"
 tap "Standard"
 adb shell settings put secure enabled_accessibility_services "$PACKAGE/$SERVICE"

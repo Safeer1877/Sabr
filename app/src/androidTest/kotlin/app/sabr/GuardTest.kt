@@ -5,7 +5,9 @@ import android.app.UiAutomation
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.os.Build
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.graphics.get
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -46,14 +48,14 @@ class GuardTest {
             "settings put secure enabled_accessibility_services ${TestEnvironment.context.packageName}/$SERVICE",
         )
         TestEnvironment.shell("settings put secure accessibility_enabled 1")
-        TestEnvironment.waitUntil("the guard to connect") { container.guardStatus.status.value.isConnected }
+        waitUntil("the guard to connect") { container.guardStatus.status.value.isConnected }
     }
 
     @After
     fun turnGuardOff() {
         TestEnvironment.shell("am force-stop $standIn")
         TestEnvironment.shell("settings delete secure enabled_accessibility_services")
-        TestEnvironment.waitUntil("the guard to disconnect") { !container.guardStatus.status.value.isConnected }
+        waitUntil("the guard to disconnect") { !container.guardStatus.status.value.isConnected }
         container.guardRules = realRules
     }
 
@@ -72,30 +74,30 @@ class GuardTest {
     private fun closesShortVideosAndLeavesOtherScreensAlone() {
         strengthen { copy(hideShortVideos = true) }
         open(StandInActivity.BROWSER, "example.com")
-        TestEnvironment.waitUntil("the stand-in app to open") { isShowing(STAND_IN_TITLE) }
+        waitUntil("the stand-in app to open") { isShowing(STAND_IN_TITLE) }
         Thread.sleep(SETTLE_MILLIS)
         assertTrue("An ordinary screen was closed", isShowing(STAND_IN_TITLE))
 
         open(StandInActivity.SHORT_VIDEO)
         Thread.sleep(SETTLE_MILLIS)
-        TestEnvironment.waitUntil("the short video to close") { !isShowing("Endless video") }
+        waitUntil("the short video to close") { !isShowing("Endless video") }
     }
 
     private fun coversABlockedPageAndKeepsTheAddressBarFree() {
         strengthen { copy(checkBrowsers = true) }
         val message = TestEnvironment.context.getString(R.string.page_cover_blocked)
         open(StandInActivity.BROWSER, "https://www.pornhub.com/")
-        TestEnvironment.waitUntil("the page to be covered") { isShowing(message) }
+        waitUntil("the page to be covered") { isShowing(message) }
         assertTrue("The address bar must stay visible", isShowing("pornhub"))
 
         open(StandInActivity.BROWSER, "https://en.wikipedia.org/wiki/Patience")
-        TestEnvironment.waitUntil("the cover to go away") { !isShowing(message) }
+        waitUntil("the cover to go away") { !isShowing(message) }
     }
 
     private fun coversOnlyTheExplicitPicture() {
         strengthen { copy(shieldLevel = ShieldLevel.STANDARD) }
         open(StandInActivity.PICTURES)
-        TestEnvironment.waitUntil("the explicit picture to be covered") {
+        waitUntil("the explicit picture to be covered") {
             val screen = automation.takeScreenshot()
             screen.sharpEdges(Color::red) == 0 && screen.sharpEdges(Color::green) > MANY_EDGES
         }
@@ -111,7 +113,7 @@ class GuardTest {
         strengthen { copy(pausedApps = setOf(standIn), night = night) }
         val title = TestEnvironment.context.getString(R.string.pause_night_title)
         open(StandInActivity.BROWSER, "example.com")
-        TestEnvironment.waitUntil("the rest screen") { isShowing(title) }
+        waitUntil("the rest screen") { isShowing(title) }
         assertFalse(isShowing(STAND_IN_TITLE))
     }
 
@@ -129,7 +131,20 @@ class GuardTest {
         )
     }
 
-    private fun isShowing(text: String): Boolean = automation.windows.mapNotNull { it.root }.any { it.shows(text) }
+    private fun waitUntil(what: String, condition: () -> Boolean) =
+        TestEnvironment.waitUntil(what, found = ::describeScreen, condition = condition)
+
+    private fun describeScreen(): String = liveWindows().joinToString(prefix = "On screen: ") {
+        "${it.title} (${it.root?.packageName}, active ${it.isActive})"
+    }
+
+    /** Read from Android each time. The cached list can miss a window that opened during the last read. */
+    private fun liveWindows(): List<AccessibilityWindowInfo> {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) automation.clearCache()
+        return automation.windows
+    }
+
+    private fun isShowing(text: String): Boolean = liveWindows().mapNotNull { it.root }.any { it.shows(text) }
 
     private fun AccessibilityNodeInfo.shows(text: String): Boolean =
         findAccessibilityNodeInfosByText(text).orEmpty().any { it.isVisibleToUser }

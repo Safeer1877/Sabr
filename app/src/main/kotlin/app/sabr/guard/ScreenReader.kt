@@ -56,7 +56,7 @@ class ScreenReader(private val root: AccessibilityNodeInfo, private val packageN
     }
 
     private companion object {
-        const val MAX_NODES = 600
+        const val MAX_NODES = 1_200
         val pictureTypes = listOf("ImageView", "widget.Image", "VideoView", "SurfaceView", "TextureView", "ImageButton")
     }
 }

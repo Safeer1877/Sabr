@@ -109,10 +109,15 @@ object TestEnvironment {
         }
     }
 
-    fun waitUntil(what: String, timeoutMillis: Long = DEFAULT_TIMEOUT_MILLIS, condition: () -> Boolean) {
+    fun waitUntil(
+        what: String,
+        timeoutMillis: Long = DEFAULT_TIMEOUT_MILLIS,
+        found: () -> String = { "" },
+        condition: () -> Boolean,
+    ) {
         val deadline = SystemClock.elapsedRealtime() + timeoutMillis
         while (!condition()) {
-            check(SystemClock.elapsedRealtime() < deadline) { "Timed out waiting for $what" }
+            check(SystemClock.elapsedRealtime() < deadline) { "Timed out waiting for $what. ${found()}" }
             SystemClock.sleep(POLL_MILLIS)
         }
     }
