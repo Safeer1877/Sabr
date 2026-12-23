@@ -9,13 +9,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.time.Instant
 import java.time.ZoneId
-import java.util.concurrent.Executor
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.TimeUnit
 
-class BlockCounter(context: Context, private val wallClock: () -> Long, private val writer: Executor) : BlockListener {
+class BlockCounter(context: Context, private val wallClock: () -> Long, private val writer: ScheduledExecutorService) : BlockListener {
 
     private val preferences = context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
     private val mutableToday = MutableStateFlow(readToday())
     val blockedToday: StateFlow<Int> = mutableToday.asStateFlow()
+    private var isSaveDue = false
     private var countedDay = preferences.getLong(KEY_DAY, NO_DAY)
 
     @Synchronized
@@ -24,11 +26,19 @@ class BlockCounter(context: Context, private val wallClock: () -> Long, private 
         val count = if (countedDay == day) mutableToday.value + 1 else 1
         countedDay = day
         mutableToday.value = count
-        writer.execute {
-            preferences.edit(commit = true) {
-                putLong(KEY_DAY, day)
-                putInt(KEY_COUNT, count)
-            }
+        // A page can trigger dozens of blocked lookups. One write a few seconds later covers them all.
+        if (!isSaveDue) {
+            isSaveDue = true
+            writer.schedule(::save, SAVE_DELAY_SECONDS, TimeUnit.SECONDS)
+        }
+    }
+
+    @Synchronized
+    private fun save() {
+        isSaveDue = false
+        preferences.edit {
+            putLong(KEY_DAY, countedDay)
+            putInt(KEY_COUNT, mutableToday.value)
         }
     }
 
@@ -50,6 +60,7 @@ class BlockCounter(context: Context, private val wallClock: () -> Long, private 
         const val FILE_NAME = "daily_count"
         const val KEY_DAY = "day"
         const val KEY_COUNT = "count"
+        const val SAVE_DELAY_SECONDS = 3L
         const val NO_DAY = -1L
     }
 }

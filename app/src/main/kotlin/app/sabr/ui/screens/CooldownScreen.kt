@@ -62,7 +62,7 @@ fun CooldownScreen(
     KeepScreenOn()
     BackHandler(onBack = onStay)
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-        if (activity?.isChangingConfigurations != true) onStay()
+        if (!cooldown.isLongWait && activity?.isChangingConfigurations != true) onStay()
     }
     // Rack focus: while waiting, the verse and dhikr are sharp and the clock sits softly behind.
     // When the wait ends, they recede and the slide switch comes into focus.

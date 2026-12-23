@@ -188,7 +188,11 @@ class SabrVpnService : VpnService() {
             enabledCategories = { settings.get().enabledCategories },
             allowedHosts = { settings.get().allowedHosts },
         )
-        val upstream = UpstreamDnsResolver(servers = { upstreamServers(monitor) }, protect = ::protect)
+        val upstream = UpstreamDnsResolver(
+            servers = { upstreamServers(monitor) },
+            protect = ::protect,
+            protectTcp = ::protect,
+        )
         val responder = DnsResponder(decider, upstream, container.blockCounter)
         val gate = QueryGate(elapsedMillis = SystemClock::elapsedRealtime)
         return DnsTunnel(descriptor, responder, workers, filterReady, gate) { failure ->

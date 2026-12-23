@@ -1,0 +1,179 @@
+package app.sabr
+
+import android.accessibilityservice.AccessibilityServiceInfo
+import android.app.UiAutomation
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.graphics.get
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import app.sabr.core.guard.GuardSettings
+import app.sabr.core.guard.ImageScore
+import app.sabr.core.guard.NightWindow
+import app.sabr.core.guard.ShieldLevel
+import app.sabr.core.guard.ShortVideoRules
+import app.sabr.guard.GuardRules
+import app.sabr.guard.PictureScorer
+import app.sabr.guard.SabrGuardService
+import org.junit.After
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.time.LocalTime
+import kotlin.math.abs
+
+/** The real accessibility service, looking at a real second app. Only the rules and the scorer are stand-ins. */
+@RunWith(AndroidJUnit4::class)
+class GuardTest {
+
+    private val container = TestEnvironment.container
+    private val realRules = container.guardRules
+    private val standIn = InstrumentationRegistry.getInstrumentation().context.packageName
+    private val automation: UiAutomation = TestEnvironment.automation
+
+    @Before
+    fun turnGuardOn() {
+        automation.serviceInfo = automation.serviceInfo.apply {
+            flags = flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+        }
+        container.guardRules = StandInRules()
+        container.protection.turnOn()
+        TestEnvironment.shell(
+            "settings put secure enabled_accessibility_services ${TestEnvironment.context.packageName}/$SERVICE",
+        )
+        TestEnvironment.shell("settings put secure accessibility_enabled 1")
+        TestEnvironment.waitUntil("the guard to connect") { container.guardStatus.status.value.isConnected }
+    }
+
+    @After
+    fun turnGuardOff() {
+        TestEnvironment.shell("am force-stop $standIn")
+        TestEnvironment.shell("settings delete secure enabled_accessibility_services")
+        TestEnvironment.waitUntil("the guard to disconnect") { !container.guardStatus.status.value.isConnected }
+        container.guardRules = realRules
+    }
+
+    /**
+     * One test in this order, because settings can only be strengthened without the countdown, and
+     * the lock has no way around it, not even for tests.
+     */
+    @Test
+    fun followsEachSettingAsItIsTurnedOn() {
+        closesShortVideosAndLeavesOtherScreensAlone()
+        coversABlockedPageAndKeepsTheAddressBarFree()
+        coversOnlyTheExplicitPicture()
+        aChosenAppRestsAtNight()
+    }
+
+    private fun closesShortVideosAndLeavesOtherScreensAlone() {
+        strengthen { copy(hideShortVideos = true) }
+        open(StandInActivity.BROWSER, "example.com")
+        TestEnvironment.waitUntil("the stand-in app to open") { isShowing(STAND_IN_TITLE) }
+        Thread.sleep(SETTLE_MILLIS)
+        assertTrue("An ordinary screen was closed", isShowing(STAND_IN_TITLE))
+
+        open(StandInActivity.SHORT_VIDEO)
+        Thread.sleep(SETTLE_MILLIS)
+        TestEnvironment.waitUntil("the short video to close") { !isShowing("Endless video") }
+    }
+
+    private fun coversABlockedPageAndKeepsTheAddressBarFree() {
+        strengthen { copy(checkBrowsers = true) }
+        val message = TestEnvironment.context.getString(R.string.page_cover_blocked)
+        open(StandInActivity.BROWSER, "https://www.pornhub.com/")
+        TestEnvironment.waitUntil("the page to be covered") { isShowing(message) }
+        assertTrue("The address bar must stay visible", isShowing("pornhub"))
+
+        open(StandInActivity.BROWSER, "https://en.wikipedia.org/wiki/Patience")
+        TestEnvironment.waitUntil("the cover to go away") { !isShowing(message) }
+    }
+
+    private fun coversOnlyTheExplicitPicture() {
+        strengthen { copy(shieldLevel = ShieldLevel.STANDARD) }
+        open(StandInActivity.PICTURES)
+        TestEnvironment.waitUntil("the explicit picture to be covered") {
+            val screen = automation.takeScreenshot()
+            screen.sharpEdges(Color::red) == 0 && screen.sharpEdges(Color::green) > MANY_EDGES
+        }
+        Thread.sleep(SETTLE_MILLIS)
+        val screen = automation.takeScreenshot()
+        assertTrue("The cover did not stay", screen.sharpEdges(Color::red) == 0)
+        assertTrue("A harmless picture was covered", screen.sharpEdges(Color::green) > MANY_EDGES)
+    }
+
+    private fun aChosenAppRestsAtNight() {
+        val now = LocalTime.now().toSecondOfDay() / SECONDS_PER_MINUTE
+        val night = NightWindow((now + DAY - HOUR) % DAY, (now + HOUR) % DAY)
+        strengthen { copy(pausedApps = setOf(standIn), night = night) }
+        val title = TestEnvironment.context.getString(R.string.pause_night_title)
+        open(StandInActivity.BROWSER, "example.com")
+        TestEnvironment.waitUntil("the rest screen") { isShowing(title) }
+        assertFalse(isShowing(STAND_IN_TITLE))
+    }
+
+    private fun strengthen(change: GuardSettings.() -> GuardSettings) {
+        val settings = container.protection.currentProtection().settings
+        container.protection.request(settings.copy(guard = settings.guard.change()))
+    }
+
+    private fun open(scene: String, address: String = "") {
+        TestEnvironment.context.startActivity(
+            Intent().setClassName(standIn, StandInActivity::class.java.name)
+                .putExtra(StandInActivity.SCENE, scene)
+                .putExtra(StandInActivity.ADDRESS, address)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+        )
+    }
+
+    private fun isShowing(text: String): Boolean = automation.windows.mapNotNull { it.root }.any { it.shows(text) }
+
+    private fun AccessibilityNodeInfo.shows(text: String): Boolean =
+        findAccessibilityNodeInfosByText(text).orEmpty().any { it.isVisibleToUser }
+
+    /** Places where [channel] jumps between two neighbouring pixels, as in the stand-in's striped pictures. */
+    private fun Bitmap.sharpEdges(channel: (Int) -> Int): Int {
+        val readable = copy(Bitmap.Config.ARGB_8888, false)
+        val others = listOf<(Int) -> Int>(Color::red, Color::green, Color::blue).filter { it != channel }
+        return (0 until readable.height step ROW_STEP).sumOf { y ->
+            (1 until readable.width).count { x ->
+                val pixel = readable[x, y]
+                val before = readable[x - 1, y]
+                val isPure = others.all { it(pixel) < DARK && it(before) < DARK }
+                isPure && abs(channel(pixel) - channel(before)) > JUMP
+            }
+        }
+    }
+
+    private inner class StandInRules : GuardRules(TestEnvironment.context.assets) {
+        override val shortVideos = ShortVideoRules.parse("$standIn id stand_in_short_video")
+        override val addressBars = mapOf(standIn to listOf("stand_in_address"))
+        override fun loadScorer(): PictureScorer = RedIsExplicit
+    }
+
+    /** Stands in for the model, so that no explicit picture is ever needed to test the covers. */
+    private object RedIsExplicit : PictureScorer {
+        override fun score(pixels: IntArray): ImageScore {
+            val isRed = pixels.count { Color.red(it) > JUMP && Color.green(it) < DARK } > pixels.size / 4
+            return if (isRed) ImageScore(0f, 1f, 0f) else ImageScore(0f, 0f, 1f)
+        }
+
+        override fun close() = Unit
+    }
+
+    private companion object {
+        val SERVICE: String = SabrGuardService::class.java.name
+        const val STAND_IN_TITLE = "Stand-in app"
+        const val SETTLE_MILLIS = 3_000L
+        const val SECONDS_PER_MINUTE = 60
+        const val HOUR = 60
+        const val DAY = 1_440
+        const val MANY_EDGES = 200
+        const val ROW_STEP = 16
+        const val JUMP = 100
+        const val DARK = 70
+    }
+}

@@ -2,6 +2,7 @@ package app.sabr
 
 import android.content.Context
 import android.os.SystemClock
+import androidx.annotation.VisibleForTesting
 import app.sabr.content.ReflectionLibrary
 import app.sabr.core.filter.SelfHealingFilterRules
 import app.sabr.core.network.IpRoute
@@ -9,7 +10,13 @@ import app.sabr.core.protection.ProtectionStateMachine
 import app.sabr.core.protection.SignedStateCodec
 import app.sabr.filter.AndroidBlocklistAssets
 import app.sabr.filter.FilterRulesLoader
+import app.sabr.guard.GuardRules
+import app.sabr.guard.GuardStatusRegistry
+import app.sabr.guard.PauseController
 import app.sabr.hardened.HardenedModeController
+import app.sabr.journey.JourneyStore
+import app.sabr.prayer.PrayerReminder
+import app.sabr.prayer.PrayerStore
 import app.sabr.protection.AndroidMonotonicClock
 import app.sabr.protection.KeystoreStateSigner
 import app.sabr.protection.ProtectionRepository
@@ -24,6 +31,7 @@ import app.sabr.system.ProtectionTileService
 import app.sabr.system.ServiceEvent
 import app.sabr.system.summary
 import app.sabr.vpn.VpnStatusRegistry
+import app.sabr.widget.SabrWidget
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,15 +41,15 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import java.util.concurrent.Executor
-import java.util.concurrent.ExecutorService
+import java.time.Instant
 import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
 
 class AppContainer(private val context: Context) {
 
     val applicationScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val vpnSessionDispatcher: CoroutineDispatcher = singleThread(VPN_SESSION_THREAD).asCoroutineDispatcher()
-    private val diskWriter: Executor = singleThread(DISK_WRITER_THREAD)
+    private val diskWriter: ScheduledExecutorService = singleThread(DISK_WRITER_THREAD)
     val clock = AndroidMonotonicClock(context.contentResolver)
     val events = EventLog(context, System::currentTimeMillis, diskWriter)
     val protection = ProtectionRepository(
@@ -58,10 +66,21 @@ class AppContainer(private val context: Context) {
     val vpnStatus = VpnStatusRegistry()
     val blockCounter = BlockCounter(context, System::currentTimeMillis, diskWriter)
     val notifier = ProtectionNotifier(context)
+
+    /** Tests replace the rules to try the guard on a stand-in app. */
+    @set:VisibleForTesting
+    var guardRules: GuardRules = GuardRules(context.assets)
+    val guardStatus = GuardStatusRegistry(context)
+    val prayers = PrayerStore(context)
+    val prayerReminder = PrayerReminder(context, prayers)
+    val pauses = PauseController(prayers, Instant::now)
+    val journeys: JourneyStore by lazy {
+        JourneyStore(context, diskWriter) { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) }
+    }
     val starter = ProtectionStarter(context)
     val bypassApps = BypassAppDetector(context.packageManager)
     val hardenedMode = HardenedModeController(context, bypassApps)
-    val health = DeviceHealthInspector(context, bypassApps)
+    val health = DeviceHealthInspector(context, bypassApps, guardStatus)
     val reflections = ReflectionLibrary(context.assets)
 
     fun onApplicationStarted() {
@@ -73,12 +92,24 @@ class AppContainer(private val context: Context) {
             .distinctUntilChanged()
             .onEach { settings ->
                 ProtectionTileService.requestRefresh(context)
+                SabrWidget.refresh(context)
                 if (settings.isOn && settings.hardenedMode) hardenedMode.enforce()
+            }
+            .launchIn(applicationScope)
+        prayers.settings
+            .onEach {
+                prayerReminder.scheduleNext()
+                SabrWidget.refresh(context)
             }
             .launchIn(applicationScope)
     }
 
-    private fun singleThread(name: String): ExecutorService = Executors.newSingleThreadExecutor { Thread(it, name) }
+    private fun singleThread(name: String): ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor {
+        Thread(
+            it,
+            name,
+        )
+    }
 
     private fun recordCrashes() {
         val previous = Thread.getDefaultUncaughtExceptionHandler()

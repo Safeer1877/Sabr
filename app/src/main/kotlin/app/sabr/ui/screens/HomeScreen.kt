@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.sabr.R
+import app.sabr.ui.CooldownUi
 import app.sabr.ui.Destination
 import app.sabr.ui.LocalGlass
 import app.sabr.ui.SabrUiState
@@ -71,6 +72,7 @@ fun HomeScreen(
     onRestart: () -> Unit,
     onTurnOff: () -> Unit,
     onNavigate: (Destination) -> Unit,
+    onCancelChange: () -> Unit,
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -88,8 +90,10 @@ fun HomeScreen(
         ) {
             TopBar(state, onOpenSettings = { onNavigate(Destination.SETTINGS) })
             StreakHero(state)
+            state.cooldown?.takeIf { it.isLongWait }?.let { WaitingChange(it, onNavigate, onCancelChange) }
             SwitchSection(state, onTurnOn, onTurnOff, onRestart, onNavigate)
             StrugglingCard(onClick = { onNavigate(Destination.CALM) })
+            TabBarSpace()
         }
     }
 }
@@ -262,6 +266,23 @@ private fun StatusAlerts(state: SabrUiState, onRestart: () -> Unit, onNavigate: 
     }
 }
 
+/** A weakening change that is waiting out its 24 hours, always one tap from being cancelled. */
+@Composable
+private fun WaitingChange(cooldown: CooldownUi, onNavigate: (Destination) -> Unit, onCancel: () -> Unit) {
+    val hours = (cooldown.remainingMillis / MILLIS_PER_HOUR).toInt() + 1
+    AlertCard(
+        text = if (cooldown.isComplete) {
+            stringResource(R.string.long_wait_ready)
+        } else {
+            pluralStringResource(R.plurals.long_wait_running, hours, hours)
+        },
+        onClick = if (cooldown.isComplete) ({ onNavigate(Destination.COOLDOWN) }) else null,
+        modifier = Modifier.padding(bottom = Spacing.md),
+    ) {
+        PrimaryButton(stringResource(R.string.cooldown_stay), onClick = onCancel, modifier = Modifier.fillMaxWidth())
+    }
+}
+
 @Composable
 private fun StrugglingCard(onClick: () -> Unit) {
     GlassSurface(
@@ -290,4 +311,5 @@ private fun StrugglingCard(onClick: () -> Unit) {
 }
 
 private const val STALL_GRACE_MILLIS = 3_000L
+private const val MILLIS_PER_HOUR = 3_600_000L
 private const val THREE_DIGITS = 100

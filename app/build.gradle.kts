@@ -112,7 +112,7 @@ android {
     }
 
     androidResources {
-        noCompress += "gcs"
+        noCompress += listOf("gcs", "tflite")
     }
 
     packaging {
@@ -135,6 +135,10 @@ android {
     }
 
     testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { it.systemProperty("robolectric.graphicsMode", "NATIVE") }
+        }
         animationsDisabled = true
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
     }
@@ -171,6 +175,13 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.core)
+    implementation(libs.litert)
+
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)

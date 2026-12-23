@@ -62,7 +62,7 @@ class MainActivity : ComponentActivity() {
     private fun handleShortcut(intent: Intent?) {
         when (intent?.action) {
             ACTION_REQUEST_TURN_OFF -> viewModel.requestTurnOff()
-            ACTION_TURN_ON -> viewModel.requestActivation()
+            ACTION_TURN_ON -> viewModel.setActivationRequested(true)
         }
     }
 

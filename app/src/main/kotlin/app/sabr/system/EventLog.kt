@@ -23,6 +23,10 @@ enum class ServiceEvent {
     ROUTES_UNCONFIRMED,
     STATE_SAVE_FAILED,
     CRASHED,
+    GUARD_CONNECTED,
+    GUARD_DISCONNECTED,
+    GUARD_CHECK_FAILED,
+    SHIELD_FAILED,
 }
 
 data class LoggedEvent(val atEpochMillis: Long, val event: ServiceEvent, val detail: String)

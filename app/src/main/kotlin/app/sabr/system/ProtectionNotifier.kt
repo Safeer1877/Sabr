@@ -14,6 +14,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import app.sabr.R
+import app.sabr.core.prayer.PrayerName
+import app.sabr.prayer.label
 import app.sabr.ui.MainActivity
 
 class ProtectionNotifier(private val context: Context) {
@@ -30,7 +32,12 @@ class ProtectionNotifier(private val context: Context) {
                 setSound(null, null)
                 enableVibration(false)
             }
-        context.getSystemService<NotificationManager>()?.createNotificationChannel(channel)
+        val prayer = NotificationChannel(
+            PRAYER_CHANNEL_ID,
+            context.getString(R.string.notification_prayer_channel),
+            NotificationManager.IMPORTANCE_HIGH,
+        )
+        context.getSystemService<NotificationManager>()?.createNotificationChannels(listOf(channel, prayer))
     }
 
     fun statusNotification(dayNumber: Int): Notification = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -50,18 +57,32 @@ class ProtectionNotifier(private val context: Context) {
 
     fun showRearmed() = showAlert(R.string.notification_rearmed_title, R.string.notification_rearmed_text)
 
-    private fun showAlert(title: Int, text: Int) {
+    /** A gentle reminder with the phone's own notification sound, on its own channel so it can be changed. */
+    fun showPrayer(prayer: PrayerName) {
+        val name = context.getString(prayer.label())
+        showAlert(
+            PRAYER_CHANNEL_ID,
+            PRAYER_NOTIFICATION_ID,
+            context.getString(R.string.notification_prayer_title, name),
+            name,
+        )
+    }
+
+    private fun showAlert(title: Int, text: Int) =
+        showAlert(CHANNEL_ID, REVOKED_NOTIFICATION_ID, context.getString(title), context.getString(text))
+
+    private fun showAlert(channel: String, id: Int, title: String, text: String) {
         val canNotify = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         if (!canNotify) return
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val notification = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_focus)
-            .setContentTitle(context.getString(title))
-            .setContentText(context.getString(text))
+            .setContentTitle(title)
+            .setContentText(text)
             .setContentIntent(openApp())
             .setAutoCancel(true)
             .build()
-        NotificationManagerCompat.from(context).notify(REVOKED_NOTIFICATION_ID, notification)
+        NotificationManagerCompat.from(context).notify(id, notification)
     }
 
     private fun openApp(): PendingIntent = PendingIntent.getActivity(
@@ -74,6 +95,8 @@ class ProtectionNotifier(private val context: Context) {
     companion object {
         const val STATUS_NOTIFICATION_ID = 1
         private const val REVOKED_NOTIFICATION_ID = 2
+        private const val PRAYER_NOTIFICATION_ID = 3
+        private const val PRAYER_CHANNEL_ID = "prayer_times"
         private const val CHANNEL_ID = "focus_status"
     }
 }

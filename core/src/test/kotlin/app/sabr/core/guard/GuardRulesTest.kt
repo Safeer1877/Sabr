@@ -47,6 +47,15 @@ class GuardRulesTest {
     }
 
     @Test
+    fun `the search inside a results page is read`() {
+        assertEquals("fajr time", WebAddress.searchIn("google.com/search?hl=en&q=fajr+time#top"))
+        assertEquals("a b", WebAddress.searchIn("duckduckgo.com/?q=a%20b"))
+        assertEquals("fajr time", WebAddress.searchIn("fajr time"))
+        assertEquals("100%", WebAddress.searchIn("example.com/?q=100%"))
+        assertEquals("", WebAddress.searchIn("example.com/page"))
+    }
+
+    @Test
     fun `someone looking for help is never turned away`() {
         listOf("free porn", "PORN", "pórn videos").forEach { assertTrue(it, terms.isExplicitSearch(it)) }
         listOf(

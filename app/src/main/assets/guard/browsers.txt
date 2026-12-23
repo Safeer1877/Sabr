@@ -1,0 +1,16 @@
+# Browsers and the view that shows their address.
+# Format: package view-name
+com.android.chrome                  url_bar
+com.chrome.beta                     url_bar
+com.chrome.dev                      url_bar
+com.brave.browser                   url_bar
+com.microsoft.emmx                  url_bar
+com.vivaldi.browser                 url_bar
+com.kiwibrowser.browser             url_bar
+com.sec.android.app.sbrowser        location_bar_edit_text
+org.mozilla.firefox                 mozac_browser_toolbar_url_view
+org.mozilla.firefox                 ADDRESSBAR_URL_BOX
+org.mozilla.firefox_beta            mozac_browser_toolbar_url_view
+org.mozilla.focus                   mozac_browser_toolbar_url_view
+com.duckduckgo.mobile.android       omnibarTextInput
+com.opera.mini.native               url_field

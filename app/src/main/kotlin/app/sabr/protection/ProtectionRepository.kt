@@ -43,9 +43,9 @@ class ProtectionRepository(
     }
 
     @Synchronized
-    fun request(target: ProtectionSettings): ChangeOutcome {
+    fun request(target: ProtectionSettings, allyAgreed: Boolean = false): ChangeOutcome {
         val current = currentProtection()
-        val outcome = machine.request(current, target)
+        val outcome = machine.request(current, target, allyAgreed)
         persist(
             when (outcome) {
                 is ChangeOutcome.Applied -> outcome.state

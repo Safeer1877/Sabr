@@ -57,10 +57,14 @@ import app.sabr.ui.design.pressDepth
 import app.sabr.ui.design.rememberPress
 
 @Composable
-fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier) {
+fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier, startAt: String? = null) {
     val verses = library.verses
     if (verses.isEmpty()) return
-    var index by rememberSaveable { mutableIntStateOf(0) }
+    var index by rememberSaveable {
+        mutableIntStateOf(
+            verses.indexOfFirst { it.reference == startAt }.coerceAtLeast(0),
+        )
+    }
     GlassSurface(
         modifier = modifier
             .fillMaxWidth()
@@ -91,18 +95,7 @@ fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier) {
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = stringResource(R.string.reflection_reference, verse.reference),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = stringResource(R.string.reflection_attribution),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    VerseSource(verse.reference)
                 }
             }
             QuietButton(
@@ -111,6 +104,22 @@ fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier) {
                 modifier = Modifier.align(Alignment.End),
             )
         }
+    }
+}
+
+@Composable
+private fun VerseSource(reference: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            text = stringResource(R.string.reflection_reference, reference),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = stringResource(R.string.reflection_attribution),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

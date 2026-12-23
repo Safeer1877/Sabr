@@ -94,6 +94,10 @@ private fun ServiceEvent.label(): Int = when (this) {
     ServiceEvent.ROUTES_UNCONFIRMED -> R.string.event_routes_unconfirmed
     ServiceEvent.STATE_SAVE_FAILED -> R.string.event_state_save_failed
     ServiceEvent.CRASHED -> R.string.event_crashed
+    ServiceEvent.GUARD_CONNECTED -> R.string.event_guard_connected
+    ServiceEvent.GUARD_DISCONNECTED -> R.string.event_guard_disconnected
+    ServiceEvent.GUARD_CHECK_FAILED -> R.string.event_guard_check_failed
+    ServiceEvent.SHIELD_FAILED -> R.string.event_shield_failed
 }
 
 private const val REPORT_LABEL = "Sabr diagnostics"

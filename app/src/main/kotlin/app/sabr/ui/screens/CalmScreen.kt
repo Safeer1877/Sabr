@@ -1,25 +1,44 @@
 package app.sabr.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.GlassButton
+import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.QuietButton
 
 @Composable
-fun CalmScreen(reflections: ReflectionLibrary, onDone: () -> Unit) {
+fun CalmScreen(reflections: ReflectionLibrary, intention: String, onOvercame: () -> Unit, onDone: () -> Unit) {
+    val context = LocalContext.current
     BackHandler(onBack = onDone)
     ScreenColumn(
         modifier = Modifier.padding(horizontal = Spacing.md),
@@ -40,8 +59,67 @@ fun CalmScreen(reflections: ReflectionLibrary, onDone: () -> Unit) {
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        BreathingOrb()
+        if (intention.isNotEmpty()) IntentionCard(intention)
         VerseCard(reflections)
         TasbihCounter(reflections)
-        PrimaryButton(stringResource(R.string.calm_back), onClick = onDone, modifier = Modifier.fillMaxWidth())
+        PrimaryButton(stringResource(R.string.calm_passed), onClick = onOvercame, modifier = Modifier.fillMaxWidth())
+        GlassButton(
+            text = stringResource(R.string.calm_message_friend),
+            onClick = { context.shareText(context.getString(R.string.calm_message_text)) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        QuietButton(stringResource(R.string.back), onClick = onDone)
     }
 }
+
+/** Breathe with the circle: in as it grows, out, for longer, as it sinks. */
+@Composable
+private fun BreathingOrb() {
+    val scale = remember { Animatable(SMALL) }
+    var isBreathingIn by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            isBreathingIn = true
+            scale.animateTo(1f, tween(IN_MILLIS))
+            isBreathingIn = false
+            scale.animateTo(SMALL, tween(OUT_MILLIS))
+        }
+    }
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(ORB.dp)) {
+        GlassSurface(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    scaleX = scale.value
+                    scaleY = scale.value
+                },
+            shape = CircleShape,
+            strong = true,
+            content = {},
+        )
+        Text(
+            stringResource(if (isBreathingIn) R.string.calm_breathe_in else R.string.calm_breathe_out),
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
+@Composable
+private fun IntentionCard(intention: String) {
+    GlassSurface(modifier = Modifier.fillMaxWidth(), strong = true) {
+        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Text(
+                stringResource(R.string.calm_your_words),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(intention, style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+private const val ORB = 180
+private const val SMALL = 0.6f
+private const val IN_MILLIS = 4_000
+private const val OUT_MILLIS = 6_000

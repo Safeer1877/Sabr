@@ -1,5 +1,6 @@
 package app.sabr
 
+import android.app.UiAutomation
 import android.content.Context
 import android.net.DnsResolver
 import android.os.CancellationSignal
@@ -24,8 +25,13 @@ object TestEnvironment {
     val context: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
     val container: AppContainer get() = context.appContainer
 
+    /** Android switches every accessibility service off while a test holds the default connection. */
+    val automation: UiAutomation
+        get() = InstrumentationRegistry.getInstrumentation()
+            .getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
+
     fun shell(command: String): String {
-        val output = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
+        val output = automation.executeShellCommand(command)
         return ParcelFileDescriptor.AutoCloseInputStream(output).bufferedReader().use { it.readText() }
     }
 

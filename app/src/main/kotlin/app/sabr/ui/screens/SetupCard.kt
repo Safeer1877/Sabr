@@ -147,6 +147,7 @@ fun ProblemsSection(health: DeviceHealth) {
                 Problem.PROXY -> stringResource(R.string.problem_proxy_title) to stringResource(R.string.problem_proxy_detail)
                 Problem.BYPASS_APPS -> stringResource(R.string.problem_bypass_apps_title) to
                     stringResource(R.string.problem_bypass_apps_detail, health.bypassApps.joinToString())
+                Problem.SHIELD_FAILED -> stringResource(R.string.problem_shield_title) to stringResource(R.string.problem_shield_detail)
             }
             if (index > 0) GroupDivider()
             SettingRow(
@@ -187,6 +188,12 @@ private fun SetupStep.copy(): StepCopy = when (this) {
         R.string.setup_notifications_how,
         R.string.setup_allow,
     )
+    SetupStep.GUARD -> StepCopy(
+        R.string.setup_guard_title,
+        R.string.setup_guard_detail,
+        R.string.guard_setup_how,
+        R.string.setup_open_settings,
+    )
 }
 
 private fun SetupStep.intent(context: Context): Intent = when (this) {
@@ -198,6 +205,7 @@ private fun SetupStep.intent(context: Context): Intent = when (this) {
     SetupStep.NOTIFICATIONS -> Intent(
         Settings.ACTION_APP_NOTIFICATION_SETTINGS,
     ).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+    SetupStep.GUARD -> Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
 }
 
 private fun Problem.intent(): Intent = when (this) {
@@ -205,4 +213,5 @@ private fun Problem.intent(): Intent = when (this) {
     Problem.PRIVATE_DNS -> Intent(Settings.ACTION_WIRELESS_SETTINGS)
     Problem.PROXY -> Intent(Settings.ACTION_WIFI_SETTINGS)
     Problem.BYPASS_APPS -> Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)
+    Problem.SHIELD_FAILED -> Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
 }

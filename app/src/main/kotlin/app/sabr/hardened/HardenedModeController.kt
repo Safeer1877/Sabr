@@ -62,5 +62,9 @@ class HardenedModeController(private val context: Context, private val bypassApp
         add(UserManager.DISALLOW_CONFIG_VPN)
         add(UserManager.DISALLOW_DEBUGGING_FEATURES)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) add(UserManager.DISALLOW_CONFIG_PRIVATE_DNS)
+        // Apps in Android 15's Private Space run outside this profile's VPN.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            add(UserManager.DISALLOW_ADD_PRIVATE_PROFILE)
+        }
     }
 }

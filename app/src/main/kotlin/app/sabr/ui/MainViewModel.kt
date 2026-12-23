@@ -7,8 +7,10 @@ import app.sabr.appContainer
 import app.sabr.core.cooldown.CooldownProgress
 import app.sabr.core.filter.Allowlist
 import app.sabr.core.filter.FilterRules
+import app.sabr.core.guard.GuardSettings
 import app.sabr.core.protection.ChangeOutcome
 import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.protection.ProtectionState
 import app.sabr.core.protection.StoredState
 import app.sabr.core.protection.Streak
 import app.sabr.system.DeviceHealth
@@ -25,12 +27,42 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
-enum class Destination { HOME, COOLDOWN, CALM, HARDENED, DIAGNOSTICS, ALLOWLIST, SETTINGS, SETUP }
+enum class Destination {
+    HOME,
+    GUARD,
+    PRAYER,
+    HEART,
+    COOLDOWN,
+    CALM,
+    HARDENED,
+    DIAGNOSTICS,
+    ALLOWLIST,
+    SETTINGS,
+    SETUP,
+    GUARD_SETUP,
+    PAUSED_APPS,
+    ALLY,
+    ALLY_GATE,
+    CITY,
+    PRAYER_SETTINGS,
+    QIBLA,
+    TAWBAH,
+    ADHKAR,
+    JOURNEY,
+}
 
-data class CooldownUi(val remainingMillis: Long, val completedFraction: Float, val isComplete: Boolean, val turnsOff: Boolean)
+data class CooldownUi(
+    val remainingMillis: Long,
+    val completedFraction: Float,
+    val isComplete: Boolean,
+    val turnsOff: Boolean,
+    /** The 24 hour wait without the trusted person's code. It runs in the background. */
+    val isLongWait: Boolean,
+)
 
 data class SabrUiState(
     val isOnboarded: Boolean,
@@ -48,6 +80,8 @@ data class SabrUiState(
     val showAlwaysOnReminder: Boolean,
     val reminderMentionsLockdown: Boolean,
     val activationRequested: Boolean,
+    val isGuardAllowed: Boolean = false,
+    val hasCity: Boolean = false,
 )
 
 private data class LocalUiState(
@@ -58,6 +92,8 @@ private data class LocalUiState(
     val reminderMentionsLockdown: Boolean = false,
     val activationRequested: Boolean = false,
     val isDeviceOwner: Boolean = false,
+    /** Where the city picker goes back to. */
+    val cityReturnsTo: Destination = Destination.PRAYER,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -65,6 +101,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val container = application.appContainer
     val reflections = container.reflections
     val events = container.events.events
+    val allyGate = AllyGate(container.protection, viewModelScope, ::apply)
     private val local = MutableStateFlow(LocalUiState(isDeviceOwner = container.hardenedMode.isDeviceOwner))
     private var installedBypassApps: List<String> = emptyList()
 
@@ -78,6 +115,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         container.vpnStatus.status
             .onEach { refreshHealth() }
             .launchIn(viewModelScope)
+        merge(container.guardStatus.status, container.protection.state)
+            .onEach { refreshHealth() }
+            .launchIn(viewModelScope)
     }
 
     val uiState: StateFlow<SabrUiState> = combine(
@@ -89,7 +129,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     ) { stored, vpn, blocked, localState, _ ->
         val now = System.currentTimeMillis()
         val protection = container.protection.currentProtection()
-        val cooldown = cooldownUi(protection.settings, protection.pendingChange?.target)
+        val cooldown = cooldownUi(protection)
         SabrUiState(
             isOnboarded = stored !is StoredState.Missing,
             isTampered = stored is StoredState.Tampered,
@@ -106,6 +146,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             showAlwaysOnReminder = localState.showAlwaysOnReminder,
             reminderMentionsLockdown = localState.reminderMentionsLockdown,
             activationRequested = localState.activationRequested,
+            isGuardAllowed = container.guardStatus.isAllowed(),
+            hasCity = container.prayers.settings.value != null,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), initialState())
 
@@ -117,7 +159,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun refreshHealth() {
-        local.value = local.value.copy(health = container.health.inspect(container.vpnStatus.status.value, installedBypassApps))
+        local.value = local.value.copy(
+            health = container.health.inspect(
+                container.vpnStatus.status.value,
+                container.protection.currentProtection().settings.guard,
+                installedBypassApps,
+            ),
+        )
     }
 
     fun onResumed() {
@@ -128,16 +176,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         local.value = local.value.copy(
             resumedAt = System.currentTimeMillis(),
             isDeviceOwner = container.hardenedMode.isDeviceOwner,
-            destination = if (container.protection.progress() != null) Destination.COOLDOWN else local.value.destination,
+            destination = if (hasShortWait()) Destination.COOLDOWN else local.value.destination,
         )
     }
 
-    fun requestActivation() {
-        local.value = local.value.copy(activationRequested = true)
-    }
-
-    fun onActivationHandled() {
-        local.value = local.value.copy(activationRequested = false)
+    fun setActivationRequested(isRequested: Boolean) {
+        local.value = local.value.copy(activationRequested = isRequested)
     }
 
     fun onVpnConsentGranted() {
@@ -171,10 +215,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun requestTurnOff() = requestChange(container.protection.currentProtection().settings.copy(isOn = false))
 
-    fun requestChange(target: ProtectionSettings) {
+    fun changeGuard(guard: GuardSettings) {
+        requestChange(container.protection.currentProtection().settings.copy(guard = guard))
+        if (guard.isAnythingOn && !container.guardStatus.isAllowed() && local.value.destination == Destination.GUARD) {
+            navigate(Destination.GUARD_SETUP)
+        }
+    }
+
+    fun setAlly(code: String?) {
+        val settings = container.protection.currentProtection().settings
+        if (code == null) {
+            requestChange(settings.copy(allyLock = null))
+        } else {
+            allyGate.createLock(code) {
+                requestChange(settings.copy(allyLock = it))
+            }
+        }
+    }
+
+    fun requestChange(target: ProtectionSettings) =
+        if (allyGate.holds(target)) navigate(Destination.ALLY_GATE) else apply(target, allyAgreed = false)
+
+    private fun apply(target: ProtectionSettings, allyAgreed: Boolean) {
         val before = container.protection.currentProtection().settings
-        when (container.protection.request(target)) {
-            is ChangeOutcome.CooldownStarted -> navigate(Destination.COOLDOWN)
+        when (val outcome = container.protection.request(target, allyAgreed)) {
+            is ChangeOutcome.CooldownStarted ->
+                navigate(
+                    if (outcome.state.pendingChange?.session?.isLongWait == true) Destination.HOME else Destination.COOLDOWN,
+                )
             is ChangeOutcome.Applied -> applyHardening(before, container.protection.currentProtection().settings)
         }
     }
@@ -202,8 +270,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun navigate(destination: Destination) {
-        local.value = local.value.copy(destination = destination)
+        val from = local.value.destination
+        val cityReturnsTo = if (destination == Destination.CITY) from else local.value.cityReturnsTo
+        local.value = local.value.copy(destination = destination, cityReturnsTo = cityReturnsTo)
     }
+
+    fun leaveCityPicker() = navigate(local.value.cityReturnsTo)
+
+    private fun hasShortWait(): Boolean =
+        container.protection.progress() != null && container.protection.currentProtection().pendingChange?.session?.isLongWait == false
 
     private fun applyHardening(before: ProtectionSettings, after: ProtectionSettings) {
         val wasHardened = before.isOn && before.hardenedMode
@@ -218,22 +293,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun visibleDestination(requested: Destination, cooldown: CooldownUi?): Destination =
         if (requested == Destination.COOLDOWN && cooldown == null) Destination.HOME else requested
 
-    private fun cooldownUi(current: ProtectionSettings, target: ProtectionSettings?): CooldownUi? =
-        when (val progress = container.protection.progress()) {
+    private fun cooldownUi(state: ProtectionState): CooldownUi? {
+        val pending = state.pendingChange ?: return null
+        val turnsOff = state.settings.isOn && !pending.target.isOn
+        val isLongWait = pending.session.isLongWait
+        return when (val progress = container.protection.progress()) {
             null, CooldownProgress.Invalid -> null
-            CooldownProgress.Complete -> CooldownUi(
-                0,
-                1f,
-                isComplete = true,
-                turnsOff = current.isOn && target?.isOn == false,
-            )
-            is CooldownProgress.Running -> CooldownUi(
-                remainingMillis = progress.remainingMillis,
-                completedFraction = progress.completedFraction,
-                isComplete = false,
-                turnsOff = current.isOn && target?.isOn == false,
-            )
+            CooldownProgress.Complete -> CooldownUi(0, 1f, isComplete = true, turnsOff, isLongWait)
+            is CooldownProgress.Running ->
+                CooldownUi(
+                    progress.remainingMillis,
+                    progress.completedFraction,
+                    isComplete = false,
+                    turnsOff,
+                    isLongWait,
+                )
         }
+    }
 
     private fun initialState(): SabrUiState {
         val protection = container.protection.currentProtection()

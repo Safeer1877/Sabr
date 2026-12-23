@@ -199,8 +199,8 @@ fun Modifier.bevel(
     glass: GlassColors,
     rimTop: Color = glass.rimTop,
     rimBottom: Color = glass.rimBottom,
-): Modifier = drawWithContent {
-    drawContent()
+): Modifier = drawBehind {
+    // Behind the content: a shade over it would dim the lowest line of text on every card.
     drawRect(Brush.verticalGradient(SHADE_START to Color.Transparent, 1f to glass.innerShade))
 }.border(width = 1.dp, brush = Brush.verticalGradient(listOf(rimTop, rimBottom)), shape = shape)
 
