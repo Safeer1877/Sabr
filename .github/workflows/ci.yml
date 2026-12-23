@@ -25,10 +25,19 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          # Kept on every branch, so a run does not depend on Maven Central answering each time.
+          cache-read-only: false
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .gradle/blocklist-sources
           key: blocklist-sources-${{ hashFiles('blocklists/sources.txt') }}
+      - name: Keep the Android files that Robolectric downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml', 'app/build.gradle.kts') }}
+          restore-keys: robolectric-
       - name: Detekt (ktlint formatting rules included)
         run: |
           set -o pipefail
@@ -68,6 +77,9 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          # Kept on every branch, so a run does not depend on Maven Central answering each time.
+          cache-read-only: false
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .gradle/blocklist-sources
