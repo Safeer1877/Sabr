@@ -12,10 +12,12 @@ class ScreenReader(private val root: AccessibilityNodeInfo, private val packageN
 
     override fun isSelected(viewId: String): Boolean = nodes(viewId).any { it.isVisibleToUser && it.isSelected }
 
-    override fun isSelectedLabel(label: String): Boolean = root.findAccessibilityNodeInfosByText(
-        label,
-    ).orEmpty().any { node ->
-        node.isSelected && node.isVisibleToUser && (isLabel(node.contentDescription, label) || isLabel(node.text, label))
+    /**
+     * Looks at every view itself. Android's search by text finds nothing in the many apps that draw
+     * their views with Compose or a similar toolkit.
+     */
+    override fun isSelectedLabel(label: String): Boolean = visibleNodes.any { node ->
+        node.isSelected && (isLabel(node.contentDescription, label) || isLabel(node.text, label))
     }
 
     /** The browser's address and where its bar is. Null while the user is typing in it. */
@@ -25,19 +27,22 @@ class ScreenReader(private val root: AccessibilityNodeInfo, private val packageN
         return if (bar.isFocused || text.isBlank()) null else AddressBar(text, bar.region())
     }
 
-    /** Where pictures and videos are drawn, as far as the app says. Looks at a limited number of views. */
-    fun pictures(): List<ScreenRegion> {
-        val found = mutableListOf<ScreenRegion>()
+    /** Where pictures and videos are drawn, as far as the app says. */
+    fun pictures(): List<ScreenRegion> = visibleNodes.filter(::isPicture).map { it.region() }
+
+    /** What is on the screen, from the outside in, up to a limit that keeps a check short. */
+    private val visibleNodes: List<AccessibilityNodeInfo> by lazy {
+        val found = mutableListOf<AccessibilityNodeInfo>()
         val queue = ArrayDeque(listOf(root))
         var visited = 0
         while (queue.isNotEmpty() && visited < MAX_NODES) {
             val node = queue.removeFirst()
             visited++
             if (!node.isVisibleToUser) continue
-            if (isPicture(node)) found += node.region()
+            found += node
             for (index in 0 until node.childCount) node.getChild(index)?.let(queue::addLast)
         }
-        return found
+        found
     }
 
     private fun isPicture(node: AccessibilityNodeInfo): Boolean {

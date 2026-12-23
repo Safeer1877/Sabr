@@ -78,9 +78,11 @@ class GuardTest {
         Thread.sleep(SETTLE_MILLIS)
         assertTrue("An ordinary screen was closed", isShowing(STAND_IN_TITLE))
 
-        open(StandInActivity.SHORT_VIDEO)
-        Thread.sleep(SETTLE_MILLIS)
-        waitUntil("the short video to close") { !isShowing("Endless video") }
+        for (scene in listOf(StandInActivity.SHORT_VIDEO, StandInActivity.SHORT_VIDEO_TAB)) {
+            open(scene)
+            Thread.sleep(SETTLE_MILLIS)
+            waitUntil("the $scene to close") { !isShowing("Endless video") }
+        }
     }
 
     private fun coversABlockedPageAndKeepsTheAddressBarFree() {
@@ -146,8 +148,9 @@ class GuardTest {
 
     private fun isShowing(text: String): Boolean = liveWindows().mapNotNull { it.root }.any { it.shows(text) }
 
-    private fun AccessibilityNodeInfo.shows(text: String): Boolean =
-        findAccessibilityNodeInfosByText(text).orEmpty().any { it.isVisibleToUser }
+    /** Android's own search by text finds nothing in Compose screens, such as Sabr's. */
+    private fun AccessibilityNodeInfo.shows(text: String): Boolean = isVisibleToUser &&
+        (this.text?.contains(text) == true || (0 until childCount).any { getChild(it)?.shows(text) == true })
 
     /** Places where [channel] jumps between two neighbouring pixels, as in the stand-in's striped pictures. */
     private fun Bitmap.sharpEdges(channel: (Int) -> Int): Int {
@@ -164,7 +167,9 @@ class GuardTest {
     }
 
     private inner class StandInRules : GuardRules(TestEnvironment.context.assets) {
-        override val shortVideos = ShortVideoRules.parse("$standIn id stand_in_short_video")
+        override val shortVideos = ShortVideoRules.parse(
+            "$standIn id stand_in_short_video\n$standIn selected-label Clips",
+        )
         override val addressBars = mapOf(standIn to listOf("stand_in_address"))
         override fun loadScorer(): PictureScorer = RedIsExplicit
     }

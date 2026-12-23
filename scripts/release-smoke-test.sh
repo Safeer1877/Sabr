@@ -21,11 +21,12 @@ else:
 ' "$1"
 }
 
-# Taps $1, scrolling down to find it.
+# Taps $1, scrolling down to find it. Below $2, if given, it lies hidden under the tab bar.
+TAB_BAR=2000
 tap() {
-  local place
+  local place lowest=${2:-9999}
   for _ in $(seq 1 12); do
-    if place=$(find_on_screen "$1"); then
+    if place=$(find_on_screen "$1") && [ "${place#* }" -lt "$lowest" ]; then
       # shellcheck disable=SC2086
       adb shell input tap $place
       sleep 2
@@ -53,7 +54,7 @@ tap "I understand what Sabr does and I choose to turn it on."
 tap "Turn on"
 tap "I'll finish this later"
 tap "Guard"
-tap "Standard"
+tap "Standard" $TAB_BAR
 adb shell settings put secure enabled_accessibility_services "$PACKAGE/$SERVICE"
 adb shell settings put secure accessibility_enabled 1
 sleep 3
@@ -84,12 +85,12 @@ if find_on_screen "The picture check could not start on this phone. The website 
 fi
 
 echo "Letting Chrome rest at night, then opening it at 23:30"
-tap "Apps that rest"
+tap "Apps that rest" $TAB_BAR
 tap "Chrome"
 adb shell input swipe 500 700 500 2000 200
 sleep 1
 tap "Save"
-tap "Rest at night"
+tap "Rest at night" $TAB_BAR
 adb shell settings put global auto_time 0
 adb shell su 0 date "$(adb shell date +%m%d | tr -d '\r')2330"
 adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1

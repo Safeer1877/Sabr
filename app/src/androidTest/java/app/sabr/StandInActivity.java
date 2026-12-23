@@ -13,6 +13,7 @@ public final class StandInActivity extends Activity {
     public static final String SCENE = "scene";
     public static final String ADDRESS = "address";
     public static final String SHORT_VIDEO = "short-video";
+    public static final String SHORT_VIDEO_TAB = "short-video-tab";
     public static final String BROWSER = "browser";
     public static final String PICTURES = "pictures";
     private static final int STRIPE = 4;
@@ -29,6 +30,11 @@ public final class StandInActivity extends Activity {
             TextView player = label("Endless video");
             player.setId(app.sabr.test.R.id.stand_in_short_video);
             content.addView(player);
+        } else if (scene.equals(SHORT_VIDEO_TAB)) {
+            TextView tab = label("Endless video");
+            tab.setContentDescription("Clips, tab 3 of 5");
+            tab.setSelected(true);
+            content.addView(tab);
         } else if (scene.equals(BROWSER)) {
             TextView bar = label(getIntent().getStringExtra(ADDRESS));
             bar.setId(app.sabr.test.R.id.stand_in_address);
