@@ -49,7 +49,7 @@ core/
   protection/        AllyLock (PBKDF2 code of a trusted person), 24-hour wait without it
 app/
   guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, ImageShield, PauseController
-  prayer/            PrayerStore, PrayerReminder (inexact alarms, no location)
+  prayer/            PrayerStore, PrayerReminder (exact alarms, no location)
   journey/           JourneyStore (AES-GCM, key in AndroidKeyStore)
   content/           Verses, adhkar and their sources, from TSV assets
   widget/            Home screen widget
