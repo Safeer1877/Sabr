@@ -138,7 +138,7 @@ class GuardTest {
         "${it.title} (${it.root?.packageName}, active ${it.isActive})"
     }
 
-    /** Read from Android each time. The cached list can miss a window that opened during the last read. */
+    /** Read from Android each time instead of from a cached list. */
     private fun liveWindows(): List<AccessibilityWindowInfo> {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) automation.clearCache()
         return automation.windows

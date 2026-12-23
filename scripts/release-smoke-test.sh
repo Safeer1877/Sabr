@@ -65,7 +65,12 @@ if grep -A8 "FATAL EXCEPTION" build-logs/logcat-release.txt | grep "$PACKAGE"; t
   echo "The release build crashed"
   exit 1
 fi
-if ! grep -E "Load .*$PACKAGE.*libtensorflowlite_jni\.so.*: ok" build-logs/logcat-release.txt; then
+pid=$(adb shell pidof "$PACKAGE" | tr -d '\r')
+if [ -z "$pid" ]; then
+  echo "The release build is not running"
+  exit 1
+fi
+if ! grep -E " $pid +[0-9]+ I tflite +: Initialized TensorFlow Lite runtime" build-logs/logcat-release.txt; then
   echo "The release build never loaded the picture check"
   exit 1
 fi
