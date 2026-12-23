@@ -1,0 +1,32 @@
+# Endless short-video screens that the in-app guard closes.
+# Format: package kind value   (kinds: app, id, selected-id, selected-label)
+#         web address host/path
+# View names belong to the apps and can change with any update. A rule that no longer
+# matches does nothing; it never closes the wrong screen.
+
+com.google.android.youtube  id  reel_watch_player
+com.google.android.youtube  id  reel_player_page_container
+com.google.android.youtube  id  reel_recycler
+com.google.android.youtube  id  reel_watch_fragment_root
+com.google.android.youtube  id  shorts_player
+com.google.android.youtube  selected-label  Shorts
+
+com.instagram.android  id  clips_viewer_view_pager
+com.instagram.android  id  clips_viewer
+com.instagram.android  selected-id  clips_tab
+
+com.facebook.katana  selected-label  Reels
+com.facebook.lite    selected-label  Reels
+com.snapchat.android selected-label  Spotlight
+
+com.zhiliaoapp.musically     app
+com.zhiliaoapp.musically.go  app
+com.ss.android.ugc.trill     app
+
+web address youtube.com/shorts
+web address instagram.com/reels
+web address instagram.com/reel
+web address facebook.com/reel
+web address facebook.com/reels
+web address snapchat.com/spotlight
+web address tiktok.com

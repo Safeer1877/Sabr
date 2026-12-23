@@ -4,6 +4,9 @@ import app.sabr.core.cooldown.Cooldown
 import app.sabr.core.cooldown.CooldownSession
 import app.sabr.core.cooldown.MonotonicClock
 import app.sabr.core.cooldown.MonotonicInstant
+import app.sabr.core.guard.GuardSettings
+import app.sabr.core.guard.NightWindow
+import app.sabr.core.guard.ShieldLevel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -72,29 +75,36 @@ class ProtectionModelTest {
         val codec = SignedStateCodec(HmacTestSigner(ByteArray(KEY_BYTES) { 9 }))
         var state = ProtectionState(ProtectionSettings.protectedDefaults(0), null)
         var pendingStartedAtTrueMillis = 0L
+        var allyAgreed = false
         repeat(STEPS) {
             val before = state
             when (random.nextInt(EVENT_KINDS)) {
                 0, 1 -> {
                     val target = randomSettings(random)
-                    state = when (val outcome = machine.request(state, target)) {
+                    val agreed = random.nextBoolean()
+                    state = when (val outcome = machine.request(state, target, agreed)) {
                         is ChangeOutcome.Applied -> outcome.state.also {
                             assertEquals(ProtectionPolicy.sanitize(target), it.settings)
                         }
                         is ChangeOutcome.CooldownStarted -> outcome.state.also {
                             pendingStartedAtTrueMillis = device.trueMillis
+                            allyAgreed = agreed
                         }
                     }
                 }
                 2 -> state = machine.completePending(state)
                 3 -> state = machine.cancelPending(state)
-                4, 5 -> device.advance(random.nextLong(0, MAX_ADVANCE_MILLIS))
+                4 -> device.advance(random.nextLong(0, MAX_ADVANCE_MILLIS))
+                5 -> device.advance(random.nextLong(0, LONG_ADVANCE_MILLIS))
                 6 -> device.reboot(random)
                 else -> state = (codec.decode(codec.encode(state)) as StoredState.Valid).state
             }
             if (ProtectionPolicy.weakens(before.settings, state.settings)) {
                 val waited = device.trueMillis - pendingStartedAtTrueMillis
-                val required = Cooldown.minutesToMillis(before.settings.cooldownMinutes)
+                val needsLongWait = before.settings.allyLock != null && !allyAgreed
+                val required = Cooldown.minutesToMillis(
+                    if (needsLongWait) AllyLock.LONG_WAIT_MINUTES else before.settings.cooldownMinutes,
+                )
                 assertTrue("weakened after $waited ms of $required ms", waited >= required)
                 assertEquals(before.pendingChange?.target, state.settings)
             }
@@ -132,6 +142,15 @@ class ProtectionModelTest {
         useFamilyResolver = random.nextBoolean(),
         hardenedMode = random.nextBoolean(),
         allowedHosts = HOST_POOL.filter { random.nextInt(HOST_ODDS) == 0 }.toSet(),
+        guard = GuardSettings(
+            hideShortVideos = random.nextBoolean(),
+            checkBrowsers = random.nextBoolean(),
+            shieldLevel = ShieldLevel.entries.random(random),
+            pausedApps = APP_POOL.filter { random.nextBoolean() }.toSet(),
+            pauseAtPrayer = random.nextBoolean(),
+            night = NIGHT_POOL.random(random),
+        ),
+        allyLock = ALLY_POOL.random(random),
     )
 
     private fun randomState(random: Random) = ProtectionState(
@@ -152,6 +171,7 @@ class ProtectionModelTest {
         const val STEPS = 200
         const val EVENT_KINDS = 8
         const val MAX_ADVANCE_MILLIS = 20 * 60_000L
+        const val LONG_ADVANCE_MILLIS = 25 * 3_600_000L
         const val INITIAL_UPTIME_MILLIS = 3_600_000L
         const val MIN_BOOT_MILLIS = 5_000L
         const val MAX_BOOT_MILLIS = 120_000L
@@ -161,6 +181,9 @@ class ProtectionModelTest {
         const val STORED_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.|="
         const val HOST_ODDS = 3
         val HOST_POOL = listOf("web.archive.org", "example.com", "news.example.org")
+        val APP_POOL = listOf("com.instagram.android", "com.example.game")
+        val NIGHT_POOL = listOf(null, NightWindow(1_320, 300), NightWindow(1_380, 240), NightWindow(0, 360))
+        val ALLY_POOL = listOf(null, AllyLock.of("ABCD-2346"), AllyLock.of("WXYZ-7892"))
         val COOLDOWN_CHOICES = listOf(-5, 0, 1, 6, 7, 15, 30, 60, 61, Int.MAX_VALUE / 120_000)
     }
 }

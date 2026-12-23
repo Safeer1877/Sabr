@@ -1,0 +1,50 @@
+package app.sabr.core.guard
+
+import app.sabr.core.prayer.PrayerName
+import app.sabr.core.prayer.PrayerTime
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
+
+/** Why the user's distracting apps are resting right now, and until when. */
+sealed interface Pause {
+    val until: Instant
+
+    data class Prayer(val name: PrayerName, val at: Instant, override val until: Instant) : Pause
+    data class Night(override val until: Instant) : Pause
+}
+
+object PauseSchedule {
+    /** Long enough to make wudu and pray, short enough not to resent. */
+    val PRAYER_PAUSE: Duration = Duration.ofMinutes(20)
+
+    /**
+     * The pause in force at [now], if any. [prayedAt] is the start time of the prayer the user has
+     * told Sabr they already prayed; that prayer no longer pauses anything.
+     */
+    fun current(
+        settings: GuardSettings,
+        prayers: List<PrayerTime>,
+        now: Instant,
+        zone: ZoneId,
+        prayedAt: Instant? = null,
+    ): Pause? = prayerPause(settings, prayers, now, prayedAt) ?: nightPause(settings.night, now.atZone(zone))
+
+    private fun prayerPause(settings: GuardSettings, prayers: List<PrayerTime>, now: Instant, prayedAt: Instant?): Pause? {
+        if (!settings.pauseAtPrayer) return null
+        val current = prayers.filter { it.name.isPrayer }.firstOrNull { prayer ->
+            !now.isBefore(prayer.at) && now.isBefore(prayer.at + PRAYER_PAUSE)
+        }
+        return current?.takeIf { it.at != prayedAt }?.let { Pause.Prayer(it.name, it.at, it.at + PRAYER_PAUSE) }
+    }
+
+    private fun nightPause(window: NightWindow?, now: ZonedDateTime): Pause? {
+        val minute = now.hour * MINUTES_PER_HOUR + now.minute
+        if (window == null || !window.contains(minute)) return null
+        val remaining = (window.endMinute - minute).mod(NightWindow.MINUTES_PER_DAY)
+        return Pause.Night(now.withSecond(0).withNano(0).plusMinutes(remaining.toLong()).toInstant())
+    }
+
+    private const val MINUTES_PER_HOUR = 60
+}

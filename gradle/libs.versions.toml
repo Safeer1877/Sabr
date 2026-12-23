@@ -8,6 +8,9 @@ activityCompose = "1.10.1"
 coreKtx = "1.16.0"
 lifecycle = "2.8.7"
 junit = "4.13.2"
+adhan = "1.2.1"
+litert = "1.4.2"
+robolectric = "4.16"
 androidxTestExtJunit = "1.2.1"
 androidxTestRunner = "1.6.2"
 androidxTestRules = "1.6.1"
@@ -28,6 +31,9 @@ compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview"
 compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+adhan = { module = "com.batoulapps.adhan:adhan", version.ref = "adhan" }
+litert = { module = "com.google.ai.edge.litert:litert", version.ref = "litert" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 junit = { module = "junit:junit", version.ref = "junit" }
 androidx-benchmark-junit4 = { module = "androidx.benchmark:benchmark-junit4", version.ref = "benchmark" }
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestExtJunit" }

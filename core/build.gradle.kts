@@ -17,6 +17,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.adhan)
     testImplementation(libs.junit)
 }
 

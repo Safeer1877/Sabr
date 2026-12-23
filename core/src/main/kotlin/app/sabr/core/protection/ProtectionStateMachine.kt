@@ -11,10 +11,16 @@ sealed interface ChangeOutcome {
 
 class ProtectionStateMachine(private val clock: MonotonicClock) {
 
-    fun request(current: ProtectionState, target: ProtectionSettings): ChangeOutcome {
+    /**
+     * Applies [target] at once if it does not weaken protection; otherwise starts the wait. With an
+     * ally lock set, a weakening without the ally's code ([allyAgreed]) takes the long wait.
+     */
+    fun request(current: ProtectionState, target: ProtectionSettings, allyAgreed: Boolean = false): ChangeOutcome {
         val sanitized = ProtectionPolicy.sanitize(target)
         return if (ProtectionPolicy.weakens(current.settings, sanitized)) {
-            val session = Cooldown.start(clock, current.settings.cooldownMinutes)
+            val needsLongWait = current.settings.allyLock != null && !allyAgreed
+            val minutes = if (needsLongWait) AllyLock.LONG_WAIT_MINUTES else current.settings.cooldownMinutes
+            val session = Cooldown.start(clock, minutes)
             ChangeOutcome.CooldownStarted(ProtectionState(current.settings, PendingChange(sanitized, session)))
         } else {
             ChangeOutcome.Applied(ProtectionState(sanitized, pendingChange = null))

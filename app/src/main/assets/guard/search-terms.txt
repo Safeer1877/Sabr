@@ -1,0 +1,28 @@
+# Searches the in-app guard stops. Kept deliberately short and unambiguous: words that also
+# have an innocent, medical or family meaning do not belong here.
+porn
+porno
+pornography
+pornhub
+xvideos
+xnxx
+xhamster
+xxx
+hentai
+milf
+nudes
+onlyfans
+redtube
+youporn
+سكس
+اباحي
+اباحية
+
+# A search with any of these words is somebody looking for help or knowledge. Never stopped.
+[help]
+stop quit quitting stopping leave leaving avoid block blocking blocker filter
+help recover recovery addiction addicted addict therapy therapist counselling counseling doctor
+haram halal islam islamic muslim quran hadith fatwa ruling sin sinful repent repentance forgive
+forgiveness tawbah tauba dua allah prayer ramadan sabr harm harms harmful effects damage dangers
+law research study statistics science news why
+توبة حكم حرام حلال الاسلام علاج ادمان ترك اضرار استغفار دعاء

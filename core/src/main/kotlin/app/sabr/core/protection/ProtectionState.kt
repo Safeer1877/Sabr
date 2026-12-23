@@ -4,6 +4,8 @@ import app.sabr.core.cooldown.Cooldown
 import app.sabr.core.cooldown.CooldownSession
 import app.sabr.core.dns.DomainName
 import app.sabr.core.filter.BlockCategory
+import app.sabr.core.guard.GuardSettings
+import app.sabr.core.guard.ShieldLevel
 
 data class ProtectionSettings(
     val isOn: Boolean,
@@ -14,6 +16,8 @@ data class ProtectionSettings(
     val hardenedMode: Boolean,
     /** Sites the user unlocked through the countdown; see [app.sabr.core.filter.Allowlist]. */
     val allowedHosts: Set<String> = emptySet(),
+    val guard: GuardSettings = GuardSettings(),
+    val allyLock: AllyLock? = null,
 ) {
     val enabledCategories: Set<BlockCategory>
         get() = buildSet {
@@ -38,7 +42,8 @@ data class ProtectionSettings(
          * hardened mode kept while Sabr is still Device Owner, so the countdown that releases
          * it stays reachable (N1). Social blocking and the family resolver stay off: they
          * change what the user sees and who receives their lookups (P1), which only the user
-         * may choose.
+         * may choose. The in-app checks for explicit content are on; they can only act if the
+         * user has already given Sabr the accessibility permission.
          */
         fun fullyProtected(sinceEpochMillis: Long, isDeviceOwner: Boolean): ProtectionSettings = ProtectionSettings(
             isOn = true,
@@ -47,6 +52,7 @@ data class ProtectionSettings(
             blockSocialApps = false,
             useFamilyResolver = false,
             hardenedMode = isDeviceOwner,
+            guard = GuardSettings(checkBrowsers = true, shieldLevel = ShieldLevel.STANDARD),
         )
     }
 }
@@ -63,10 +69,13 @@ object ProtectionPolicy {
             (from.useFamilyResolver && !to.useFamilyResolver) ||
             (from.hardenedMode && !to.hardenedMode) ||
             to.cooldownMinutes < from.cooldownMinutes ||
-            !from.allowedHosts.containsAll(to.allowedHosts)
+            !from.allowedHosts.containsAll(to.allowedHosts) ||
+            from.guard.weakens(to.guard) ||
+            (from.allyLock != null && to.allyLock != from.allyLock)
 
     fun sanitize(settings: ProtectionSettings): ProtectionSettings = settings.copy(
         cooldownMinutes = settings.cooldownMinutes.coerceAtLeast(Cooldown.MINIMUM_MINUTES),
         allowedHosts = settings.allowedHosts.filterTo(HashSet()) { DomainName.parse(it)?.value == it },
+        guard = settings.guard.sanitized(),
     )
 }
