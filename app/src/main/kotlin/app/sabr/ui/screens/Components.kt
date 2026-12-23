@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.ui.LocalGlass
@@ -46,10 +47,14 @@ import app.sabr.ui.design.SabrSwitch
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberTapFeedback
 
-/** The scrolling page every screen sits in, clear of the status bar, notch and gesture bar. */
+/**
+ * The scrolling page every screen sits in, clear of the status bar, notch and gesture bar. [sideMargin]
+ * lies inside the scrolling area, so shadows at the sides are not cut off.
+ */
 @Composable
 fun ScreenColumn(
     modifier: Modifier = Modifier,
+    sideMargin: Dp = 0.dp,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(Spacing.sm),
     content: @Composable ColumnScope.() -> Unit,
@@ -60,7 +65,7 @@ fun ScreenColumn(
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .edgeFade()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = Spacing.xl),
+            .padding(start = sideMargin, end = sideMargin, bottom = Spacing.xl),
         horizontalAlignment = horizontalAlignment,
         verticalArrangement = verticalArrangement,
         content = content,

@@ -168,6 +168,11 @@ Leaving hardened mode goes through the countdown, then Sabr clears every restric
 | 19 | Factory reset | Blocked from Settings in hardened mode; recovery-mode reset can never be blocked by an app | Mitigated by design |
 | 20 | Second user | VPN is per user; hardened mode adds `DISALLOW_ADD_USER` | Blocked in hardened mode only |
 | 21 | Work profile | Hardened mode adds `DISALLOW_ADD_MANAGED_PROFILE` | Blocked in hardened mode only |
+| 22 | Explicit pictures inside apps | Guard's picture check covers what the model finds, see IMAGE-SHIELD.md | Mitigated if the user turns it on |
+| 23 | Reels, Shorts and similar | Guard leaves the short-video screen by rules in `assets/guard`; an app update can break a rule | Mitigated if the user turns it on |
+| 24 | A blocked page through an unknown resolver or proxy | Guard compares the browser's address bar with the blocklist | Mitigated for the browsers it knows |
+| 25 | Turning Guard off in Android's accessibility settings | Android always allows it; detected and shown on the home screen | Detected only |
+| 26 | Weakening Sabr in a weak moment | Countdown; with a trusted person's code set, 24 hours without the code | Blocked until the wait ends |
 
 ---
 
@@ -181,6 +186,9 @@ Leaving hardened mode goes through the countdown, then Sabr clears every restric
 6. **Bypass-app detection** via a declared `<queries>` list (no broad package visibility needed), with suspension in hardened mode.
 7. **Reproducible, auditable blocklists** pinned by commit and hash.
 8. **Local-only counter** of blocked lookups today (a number only; never which domains).
+9. **Prayer first**: prayer times, qibla and reminders offline, and apps that rest until the user has prayed. Sabr takes the user at their word.
+10. **Return, not shame**: after a slip, a short path back (repentance, a trigger, one next step). The journal is encrypted, and one tap erases it.
+11. **Someone you trust**: a friend holds a code. Nothing is sent to them, and a 24-hour wait keeps the user from ever being locked in.
 
 ---
 

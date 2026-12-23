@@ -30,7 +30,7 @@ fun PauseScreen(
     onClose: () -> Unit,
 ) {
     ScreenColumn(
-        modifier = Modifier.padding(horizontal = Spacing.md),
+        sideMargin = Spacing.md,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {

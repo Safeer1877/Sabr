@@ -35,7 +35,36 @@ Check every change against these. If a change weakens one, stop and tell the own
 
 ---
 
-## 3. Current state (v0.1.3, commit `eeaecb7`, released)
+## 3. Current state
+
+### Version 1.0.0 (built, not released)
+
+Everything in "v0.1.3" below still holds. Added on top, see [PROGRESS.md](PROGRESS.md) for what is proven:
+
+```
+core/
+  guard/             GuardSettings, ShortVideoRules, WebAddress, SearchTerms, ShieldPolicy, RegionPlanner, PauseSchedule
+  prayer/            PrayerSettings, PrayerCalculator (adhan-java), CityDirectory, HijriDate
+  journey/           The private journal's model
+  protection/        AllyLock (PBKDF2 code of a trusted person), 24-hour wait without it
+app/
+  guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, ImageShield, PauseController
+  prayer/            PrayerStore, PrayerReminder (inexact alarms, no location)
+  journey/           JourneyStore (AES-GCM, key in AndroidKeyStore)
+  content/           Verses, adhkar and their sources, from TSV assets
+  widget/            Home screen widget
+tools/image-model/   Rebuilds and measures the picture model, see IMAGE-SHIELD.md
+```
+
+Rules for this part:
+- **Guard keeps nothing.** Screen text and pictures live in memory for one check. Never log an address, a text or an app name.
+- **Guard never holds anyone.** A resting app sends the user Home. Calls, messages, alarms, settings and Sabr itself can never be chosen to rest.
+- **Tests only strengthen settings.** There is no way around the countdown in the code, not even for tests.
+- **Never use an explicit picture in a test.** `GuardTest` uses a stand-in scorer that calls red stripes explicit.
+- **Compose animations finish at once when the phone's animations are off.** Never use one as a timer.
+- **Qur'an, hadith and adhkar come only from verified, licensed sources**, never from memory.
+
+### Version 0.1.3 (commit `eeaecb7`, released)
 
 Releases: https://github.com/Safeer1877/Sabr/releases (signed APKs v0.1.0–v0.1.3).
 
@@ -51,7 +80,7 @@ Releases: https://github.com/Safeer1877/Sabr/releases (signed APKs v0.1.0–v0.1
 - **iOS:** builds, passes its unit tests in the simulator, and runs (onboarding screenshot).
 
 **What is not proven:**
-- the minified (R8) release build that users actually install
+- the minified (R8) release build that users actually install (since 1.0.0: `scripts/release-smoke-test.sh`)
 - hardened mode (Device Owner)
 - Android below 14
 - real Samsung/Xiaomi/Oppo background killing
@@ -101,7 +130,9 @@ scripts/             detekt.sh, ci-emulator.sh, emulator-lib.sh, reboot-test.sh,
 
 ## 4. How to work in this environment (read carefully; these cost hours to learn)
 
-**The workspace cannot reach Google Maven, Maven Central, the Gradle plugin portal or `dl.google.com`.** You cannot build Android locally. GitHub, `raw.githubusercontent.com` and the npm/pip registries work.
+**Try a local build first:** set `ANDROID_HOME` and run `./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assemblePreview`. It worked in the session that built 1.0.0. There is no emulator locally (no KVM), so device tests run only in CI.
+
+Some earlier sessions could not reach Google Maven, Maven Central, the Gradle plugin portal or `dl.google.com`. If yours cannot either, use the tools below.
 
 **Local tools** (reinstall in a fresh session):
 ```
