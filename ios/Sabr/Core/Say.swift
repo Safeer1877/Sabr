@@ -5,9 +5,13 @@ import Foundation
 enum Say {
     static func text(_ key: String, _ arguments: [CVarArg] = []) -> String {
         let format = Bundle.main.localizedString(forKey: key, value: nil, table: nil)
-        guard !arguments.isEmpty else { return format }
-        let text = String(format: format, locale: .current, arguments: arguments)
-        return isRightToLeft ? rightToLeft + text : text
+        let text = arguments.isEmpty ? format : String(format: format, locale: .current, arguments: arguments)
+        return isRightToLeft && (!arguments.isEmpty || beginsWithName(text)) ? rightToLeft + text : text
+    }
+
+    /// A sentence that begins with a name such as iPhone would be laid out from the left.
+    static func beginsWithName(_ text: String) -> Bool {
+        text.first(where: \.isLetter)?.isASCII == true && text.contains { $0.isLetter && !$0.isASCII }
     }
 
     /// iPhone closes every inserted word off from the rest. A text of nothing else, such as a sura and its

@@ -16,11 +16,11 @@ private struct UnderWater: ViewModifier {
         if #available(iOS 17.0, *) {
             TimelineView(.animation(paused: !water.isMoving)) { _ in
                 let isMoving = water.isMoving && !isStill
-                let rings = isMoving ? numbers : []
+                let rings = isMoving ? numbers : [], farthest = Self.farthest
                 content.visualEffect { content, place in
                     content.distortionEffect(
                         ShaderLibrary.underWater(.float2(place.frame(in: .global).origin), .floatArray(rings)),
-                        maxSampleOffset: Self.farthest, isEnabled: isMoving
+                        maxSampleOffset: farthest, isEnabled: isMoving
                     )
                 }
             }

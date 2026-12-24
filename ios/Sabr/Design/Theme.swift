@@ -72,6 +72,9 @@ struct Room: Equatable {
     /// The number sits a little higher on a small phone, so that the words below it are still in view.
     var stageShare: CGFloat { size.height < 700 ? 0.47 : 0.56 }
 
+    /// On a small phone the objects keep a little below the edge, so that they do not reach into the title.
+    var stageTop: CGFloat { size.height < 700 ? 34 : 0 }
+
     /// How round the phone's own corners are. iPhone does not say, but the room it keeps at the top tells its shape.
     var corner: Float {
         if size.width > 600 { return 18 }

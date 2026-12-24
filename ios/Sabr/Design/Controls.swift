@@ -70,15 +70,19 @@ struct QuietButton: View {
             Touch.tap()
             action()
         } label: {
-            Text(text)
-                .type(.label)
-                .foregroundColor(color ?? colors.ink)
-                .padding(.horizontal, Spacing.sm)
-                .frame(minHeight: 48)
-                .contentShape(Rectangle())
+            // A short word is sometimes measured a hair too narrow and then breaks in two.
+            ViewThatFits(in: .horizontal) {
+                words.fixedSize()
+                words
+            }
+            .padding(.horizontal, Spacing.sm)
+            .frame(minHeight: 48)
+            .contentShape(Rectangle())
         }
         .buttonStyle(PressDepth())
     }
+
+    private var words: some View { Text(text).type(.label).foregroundColor(color ?? colors.ink) }
 }
 
 /// A few choices of which exactly one is made.

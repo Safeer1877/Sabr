@@ -162,6 +162,7 @@ struct RootView: View {
         Outlook(
             scene: scene,
             stageHeight: Float(room.size.height * (router.page == .qibla ? Self.needleShare : room.stageShare)),
+            stageTop: Float(room.stageTop),
             horizon: Float(room.size.height - room.bottom - HorizonBar.height),
             isRightToLeft: isRightToLeft,
             isAtPlaces: isAtPlaces,

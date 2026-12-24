@@ -85,6 +85,12 @@ final class SayTests: XCTestCase {
         XCTAssertEqual(PluralForm.of(0, language: "en"), .other)
     }
 
+    func testOnlyAMixedSentenceThatBeginsWithANameNeedsTheMark() {
+        XCTAssertTrue(Say.beginsWithName("iPhone کی سیٹنگز"))
+        XCTAssertFalse(Say.beginsWithName("إعدادات iPhone"))
+        XCTAssertFalse(Say.beginsWithName("ur"))
+    }
+
     func testDigitsKeepTheirScript() {
         XCTAssertEqual(Numerals.sculpted("٢٣"), "٢٣")
         XCTAssertEqual(Numerals.sculpted("۲۳۴"), "٢٣۴")

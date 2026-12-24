@@ -6,6 +6,7 @@ import QuartzCore
 struct Outlook: Equatable {
     var scene = Scene()
     var stageHeight: Float = 460
+    var stageTop: Float = 0
     var horizon: Float = 0
     var isRightToLeft = false
     var isAtPlaces = false
@@ -102,7 +103,7 @@ final class WindowStage: ObservableObject {
             page: outlook.isWelcome ? greetingPage : page, isRightToLeft: outlook.isRightToLeft,
             scroll: outlook.isAtPlaces ? placesScroll : pageScroll,
             stage: outlook.isAtPlaces ? placesHeight : outlook.isWelcome ? greetingHeight ?? outlook.stageHeight : outlook.stageHeight,
-            top: outlook.isWelcome ? greetingTop : 0,
+            top: outlook.isWelcome ? greetingTop : outlook.stageTop,
             horizon: away.value >= 0.999 ? nil : outlook.horizon + away.value * Self.gone
         )
         return whole

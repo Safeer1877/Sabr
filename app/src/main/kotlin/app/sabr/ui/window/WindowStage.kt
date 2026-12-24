@@ -134,7 +134,12 @@ val LocalWindowStage = staticCompositionLocalOf { WindowStage() }
  * and [above] is how far below the top of the screen the page begins.
  */
 @Composable
-fun StageSpace(modifier: Modifier = Modifier, above: Dp = safeTop(), share: Float = stageShare(), top: Dp = 0.dp) {
+fun StageSpace(
+    modifier: Modifier = Modifier,
+    above: Dp = safeTop(),
+    share: Float = stageShare(),
+    top: Dp = stageTop(),
+) {
     val stage = LocalWindowStage.current
     val density = LocalDensity.current
     val height = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } * share
@@ -159,6 +164,8 @@ fun StageAbove(
     val stage = LocalWindowStage.current
     val density = LocalDensity.current
     val screen = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val top = stageTop()
+    SideEffect { stage.top = top.value }
     val most = (screen * stageShare() - above).coerceAtLeast(0.dp)
     Layout(contents = listOf({ Spacer(modifier) }, below)) { (space, rest), limits ->
         val free = limits.copy(minHeight = 0)
@@ -191,6 +198,12 @@ fun stageShare(): Float = with(LocalDensity.current) {
     if (LocalWindowInfo.current.containerSize.height.toDp().value < SHORT) SMALL_SHARE else SHARE
 }
 
+/** On a small phone the objects keep a little below the edge, so that they do not reach into the title. */
+@Composable
+fun stageTop(): Dp = with(LocalDensity.current) {
+    if (LocalWindowInfo.current.containerSize.height.toDp().value < SHORT) SMALL_TOP.dp else 0.dp
+}
+
 /** Lets the object rise and fade as [scroll], in pixels, moves the page up over it. */
 @Composable
 fun FollowScroll(scroll: () -> Float) {
@@ -214,6 +227,7 @@ fun FollowPage(scroll: ScrollState) {
 private const val SHORT = 700
 private const val SHARE = 0.56f
 private const val SMALL_SHARE = 0.47f
+private const val SMALL_TOP = 34
 
 /** The object never gets less room than this part of the usual. */
 private const val LEAST = 0.62f
