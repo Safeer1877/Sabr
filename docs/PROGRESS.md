@@ -8,7 +8,7 @@
 
 **Proven in CI** ([run 51669629496](https://github.com/Safeer1877/Sabr/actions/runs/51669629496), commit 9c8f9d4): everything listed for preview 4, and that a file which cannot be read is never written over.
 
-iPhone ([run 51665933858](https://github.com/Safeer1877/Sabr/actions/runs/51665933858), commit 8341b37): the unit tests, every page in English, Arabic and Urdu, on a small iPhone and an iPad, and the Release build for a real iPhone. It has not run on a real iPhone.
+iPhone ([run 51682740146](https://github.com/Safeer1877/Sabr/actions/runs/51682740146), commit d40c35b): the unit tests, that no verse, meaning or hadith is cut short for want of room, every page in English, Arabic and Urdu, every page on a small iPhone in English, the five places and a few pages on an iPad in English, and the Release build for a real iPhone. It has not run on a real iPhone.
 
 ## 1.0.0, preview 6
 
