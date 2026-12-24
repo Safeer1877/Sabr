@@ -45,6 +45,9 @@ class WindowStage {
     /** The same for a page that is not one of the places. */
     var pageScroll by mutableFloatStateOf(0f)
     var height by mutableFloatStateOf(DEFAULT_HEIGHT)
+
+    /** What the object must stay below, for a page with something of its own at the top. */
+    var top by mutableFloatStateOf(0f)
     var held by mutableFloatStateOf(0f)
     val beads = Beads()
     var spins by mutableIntStateOf(0)
@@ -97,6 +100,7 @@ class WindowStage {
             isRightToLeft,
             if (isAtPlaces) scroll else pageScroll,
             height,
+            top,
             horizon,
         ),
     )
@@ -130,11 +134,14 @@ val LocalWindowStage = staticCompositionLocalOf { WindowStage() }
  * and [above] is how far below the top of the screen the page begins.
  */
 @Composable
-fun StageSpace(modifier: Modifier = Modifier, above: Dp = safeTop(), share: Float = stageShare()) {
+fun StageSpace(modifier: Modifier = Modifier, above: Dp = safeTop(), share: Float = stageShare(), top: Dp = 0.dp) {
     val stage = LocalWindowStage.current
     val density = LocalDensity.current
     val height = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } * share
-    SideEffect { stage.height = height.value }
+    SideEffect {
+        stage.height = height.value
+        stage.top = top.value
+    }
     Spacer(modifier.fillMaxWidth().height((height - above).coerceAtLeast(0.dp)))
 }
 

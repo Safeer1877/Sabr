@@ -117,8 +117,9 @@ class WindowMotion(shapes: Map<String, Shape>) {
         val scrolled = smooth(place.scroll / (place.stage * 0.62f))
         val sway = if (scene.moves) 1f else 0f
         val isNumberTall = shown is Subject.Places || shown is Subject.Number
-        val size = minOf(height * 0.235f, width * 0.56f, place.stage * 0.5f) * mix(1f, 0.68f, look.value) * if (isNumberTall) 1f else 0.94f
-        val centre = mix(place.stage * 0.545f - place.scroll * 0.55f, height * 0.155f, look.value)
+        val free = place.stage - place.top
+        val size = minOf(height * 0.235f, width * 0.56f, free * 0.5f) * mix(1f, 0.68f, look.value) * if (isNumberTall) 1f else 0.94f
+        val centre = mix(place.middle - place.scroll * 0.55f, height * 0.155f, look.value)
         val breath = breath(nowNanos)
         val page = place.page
         val nearHome = if (shown is Subject.Places) 1f - min(1f, abs(page)) else 1f

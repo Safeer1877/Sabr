@@ -77,6 +77,11 @@ data class ScenePlace(
     val scroll: Float = 0f,
     /** Height of the part of the page that is left free for the object. */
     val stage: Float = 460f,
+    /** What the object must stay below, for a page that has something of its own at the top. */
+    val top: Float = 0f,
     /** Where the top of the horizon is, or null when it is not shown. */
     val horizon: Float? = null,
-)
+) {
+    /** Where the middle of the object is before the page is scrolled. */
+    val middle: Float get() = mix(top, stage, 0.545f)
+}

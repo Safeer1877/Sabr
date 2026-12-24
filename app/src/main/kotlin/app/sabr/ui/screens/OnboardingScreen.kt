@@ -266,7 +266,14 @@ private fun ColumnScope.Wishes(chosen: Set<Hope>, onChange: (Set<Hope>) -> Unit)
         stage.greetingPage = page
         stage.greetingLayers = arches(chosen)
     }
-    if (hasRoomForWishes()) StageSpace(above = stepTop(), share = WISHES_SHARE) else Spacer(Modifier.height(Spacing.xl))
+    if (hasRoomForWishes()) {
+        val height = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp().value }
+        // As much as the four hopes and the button leave over, and below the lights of the steps.
+        val share = (1 - WISHES_HEIGHT / height).coerceIn(WISHES_SHARE, WISHES_MOST)
+        StageSpace(above = stepTop(), share = share, top = safeTop() + LIGHTS.dp)
+    } else {
+        Spacer(Modifier.height(Spacing.xl))
+    }
     Heading(R.string.welcome_wishes, R.string.welcome_wishes_detail)
     Hope.entries.forEach { wish ->
         SwitchRow(
@@ -382,6 +389,9 @@ private fun Hope.detail(): Int = when (this) {
 private const val STEP_HEADER = 56
 private const val HELLO_SHARE = 0.58f
 private const val WISHES_SHARE = 0.3f
+private const val WISHES_MOST = 0.38f
+private const val WISHES_HEIGHT = 555f
+private const val LIGHTS = 20
 private const val ROOMY = 780
 private const val WAIT_SHARE = 0.5f
 private const val TOUCH = 1.2f

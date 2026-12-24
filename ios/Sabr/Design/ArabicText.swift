@@ -2,8 +2,7 @@ import SwiftUI
 import UIKit
 
 /// Longer Arabic in the hand of the mushaf, always from right to left. iPhone's own text view sets it,
-/// because only that lets the lines stand as close as they do in a printed page, and knows which ayah a
-/// finger is on.
+/// because only that keeps every line equally high, and knows which ayah a finger is on.
 struct ArabicText: UIViewRepresentable {
     let text: NSAttributedString
     /// Gets the ayah that was tapped.
@@ -18,6 +17,7 @@ struct ArabicText: UIViewRepresentable {
         view.clipsToBounds = false
         view.adjustsFontForContentSizeCategory = false
         view.textContainer.lineFragmentPadding = 0
+        view.textContainerInset = .zero
         view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         view.accessibilityLanguage = "ar"
         view.addGestureRecognizer(UITapGestureRecognizer(target: context.coordinator, action: #selector(Hand.tapped)))
@@ -29,9 +29,6 @@ struct ArabicText: UIViewRepresentable {
         view.isUserInteractionEnabled = onTap != nil
         guard !view.attributedText.isEqual(to: text) else { return }
         view.attributedText = text
-        // The signs above the first line reach higher than the line itself.
-        let size = (text.length > 0 ? text.attribute(.font, at: 0, effectiveRange: nil) as? UIFont : nil)?.pointSize ?? 25
-        view.textContainerInset = UIEdgeInsets(top: size * 0.35, left: 0, bottom: size * 0.1, right: 0)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
@@ -64,8 +61,8 @@ extension NSAttributedString.Key {
 
 /// How the Arabic is set.
 struct Script {
-    /// As close as the lines can stand without the signs of one touching those of the next.
-    private static let lineHeight: CGFloat = 1.95
+    /// What the font was drawn for. Any closer, and a sign where to pause hangs below a word of the line above.
+    private static let lineHeight: CGFloat = 2.45
 
     let size: CGFloat
     let ink: Color

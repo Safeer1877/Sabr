@@ -117,8 +117,8 @@ final class WindowMotion {
         let scrolled = smooth(place.scroll / (place.stage * 0.62))
         let sway: Float = scene.moves ? 1 : 0
         let isTall = isPlaces || shown.kind == Subject.number("").kind
-        let size = min(height * 0.235, width * 0.56, place.stage * 0.5) * mix(1, 0.68, look.value) * (isTall ? 1 : 0.94)
-        let centre = mix(place.stage * 0.545 - place.scroll * 0.55, height * 0.155, look.value)
+        let size = min(height * 0.235, width * 0.56, (place.stage - place.top) * 0.5) * mix(1, 0.68, look.value) * (isTall ? 1 : 0.94)
+        let centre = mix(mix(place.top, place.stage, 0.545) - place.scroll * 0.55, height * 0.155, look.value)
         let nearHome = isPlaces ? 1 - min(1, abs(place.page)) : 1
         let between = isPlaces ? abs(place.page - place.page.rounded()) * 2 : 0
         let floorWidth = mix(width * 0.34, floorWidth(scene, shown, width), nearHome)

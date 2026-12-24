@@ -63,9 +63,12 @@ private struct BreathWord: View {
                 .shadow(color: colors.isDark ? colors.ground.opacity(0.9) : .clear, radius: 5)
                 .shadow(color: colors.isDark ? colors.ground.opacity(0.7) : .clear, radius: 14)
                 .id(step)
-                .transition(.opacity)
+                // One word goes before the next one comes.
+                .transition(.asymmetric(
+                    insertion: .opacity.animation(.easeOut(duration: 0.4).delay(0.3)), removal: .opacity.animation(.easeIn(duration: 0.3))
+                ))
         }
-        .animation(.easeInOut(duration: 0.5), value: step)
+        .animation(.easeInOut(duration: 0.7), value: step)
         .task {
             while !Task.isCancelled {
                 let now = Breathing.step(CACurrentMediaTime() - since)

@@ -220,7 +220,7 @@ struct QiblaPage: View {
                     Paragraph(Say.text("qibla_note")).multilineTextAlignment(.center)
                         .onAppear { follow(bearing, settings.city) }
                 } else {
-                    Paragraph(Say.text("qibla_no_compass"))
+                    Paragraph(Say.text("qibla_no_compass")).multilineTextAlignment(.center)
                 }
             }
         }

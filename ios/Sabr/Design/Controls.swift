@@ -161,7 +161,8 @@ struct Lines: Layout {
             var x = bounds.minX + (alignment == .center ? (bounds.width - line.width) / 2 : 0)
             for (index, size) in line.items {
                 let place = CGPoint(x: x, y: y + (line.height - size.height) / 2)
-                subviews[index].place(at: place, proposal: ProposedViewSize(size))
+                // Its own size, unless it needs the whole line: a rounding must not break a word.
+                subviews[index].place(at: place, proposal: size.width < bounds.width ? .unspecified : ProposedViewSize(size))
                 x += size.width + spacing
             }
             y += line.height + spacing

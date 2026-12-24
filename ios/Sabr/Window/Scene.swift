@@ -91,6 +91,8 @@ struct ScenePlace: Equatable {
     var scroll: Float = 0
     /// Height of the part of the page that is left free for the object.
     var stage: Float = 460
+    /// What the object must stay below, for a page that has something of its own at the top.
+    var top: Float = 0
     /// Where the top of the horizon is, or nil when it is not shown.
     var horizon: Float?
 }

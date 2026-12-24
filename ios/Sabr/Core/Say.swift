@@ -5,8 +5,17 @@ import Foundation
 enum Say {
     static func text(_ key: String, _ arguments: [CVarArg] = []) -> String {
         let format = Bundle.main.localizedString(forKey: key, value: nil, table: nil)
-        return arguments.isEmpty ? format : String(format: format, locale: .current, arguments: arguments)
+        guard !arguments.isEmpty else { return format }
+        let text = String(format: format, locale: .current, arguments: arguments)
+        return isRightToLeft ? rightToLeft + text : text
     }
+
+    /// iPhone closes every inserted word off from the rest. A text of nothing else, such as a sura and its
+    /// ayah, then no longer says by itself that it runs from the right, so this mark says it.
+    private static let rightToLeft = "\u{200F}"
+    private static let isRightToLeft = ["ar", "ur"].contains(
+        Bundle.main.localizedString(forKey: "content_language", value: nil, table: nil)
+    )
 
     /// A text that depends on how many there are. `arguments` begins with the count unless given.
     static func count(_ key: String, _ count: Int, _ arguments: [CVarArg]? = nil) -> String {

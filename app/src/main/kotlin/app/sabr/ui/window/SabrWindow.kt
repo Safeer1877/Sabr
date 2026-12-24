@@ -132,7 +132,7 @@ private fun DrawScope.paintWindow(scene: Scene, colors: WindowColors, measurer: 
     )
     glow(Offset(size.width * 0.12f, size.height * 0.3f), size.width, light.cloudOne.color.copy(alpha = 0.5f))
     glow(Offset(size.width * 0.9f, size.height * 0.62f), size.width, light.cloudTwo.color.copy(alpha = 0.4f))
-    val centre = Offset(size.width / 2, (scene.place.stage * 0.545f - scene.place.scroll * 0.55f) * density)
+    val centre = Offset(size.width / 2, (scene.place.middle - scene.place.scroll * 0.55f) * density)
     val shown = (1f - scene.place.scroll / (scene.place.stage * 0.62f)).coerceIn(0f, 1f)
     val strength = if (scene.subject is Subject.Nothing) 0.15f else 0.85f
     if (scene.isOn) glow(centre, size.width * 0.5f, light.light.color.copy(alpha = strength * shown))

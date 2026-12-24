@@ -180,7 +180,9 @@ fun HadithRow(hadith: Hadith, onOpen: () -> Unit) {
 }
 
 private const val NOTE_SIZE = 0.62f
-private const val LINE = 1.95f
+
+/** What the font was drawn for. Any closer, and a sign where to pause hangs below a word of the line above. */
+private const val LINE = 2.45f
 private const val ROOMY = 1.3f
 private const val LIST_SIZE = 23
 private const val MEANING_LINES = 3

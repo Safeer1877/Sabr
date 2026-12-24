@@ -16,7 +16,7 @@ final class PictureTests: XCTestCase {
         let language = Say.text("content_language")
         let light = ["ar": Light.maghrib, "ur": .isha][language] ?? .fajr
         try await walk(language, light)
-        guard language == "en" else { return }
+        guard language == "en", UIDevice.current.userInterfaceIdiom == .phone else { return }
         try await places("duha", try phone(.duha))
         for other in [Light.asr, .maghrib, .isha, .ward, .lulu] { try await picture("home-\(other.rawValue)", try phone(other)) }
     }
@@ -35,7 +35,9 @@ final class PictureTests: XCTestCase {
             ("moment", .moment), ("reader", .reader(nil)), ("find", .find(.ayah)), ("hadith", .find(.hadith)), ("kept", .kept),
             ("translations", .translations), ("reciters", .reciters), ("calm", .calm),
         ]
-        for (index, page) in pages.enumerated() {
+        // A simulated iPad paints so slowly that a few pages have to stand for all.
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        for (index, page) in pages.enumerated() where !isPad || index % 5 == 0 {
             all.router.goHome()
             all.router.open(page.1)
             try await picture("\(language)-3-\(String(format: "%02d", index))-\(page.0)", all)

@@ -10,6 +10,7 @@ struct DiaryPage: View {
     /// Once open it stays behind the lock when Sabr is left for a while, so nothing half written is lost.
     @State private var wasOpen = false
     @State private var wasAway = false
+    @State private var isCovered = false
 
     var body: some View {
         let isShut = journeys.journey.isLocked && !isOpen
@@ -18,9 +19,10 @@ struct DiaryPage: View {
             if isShut { door }
         }
         // iPhone keeps a picture of the app for the list of open apps, taken right after this.
-        .opacity(phase == .active ? 1 : 0)
+        .opacity(isCovered ? 0 : 1)
         .onAppear { if journeys.journey.isLocked { Task { await unlock() } } else { open() } }
         .onChange(of: phase) { phase in
+            isCovered = phase != .active
             if phase == .background, journeys.journey.isLocked {
                 isOpen = false
                 wasAway = true

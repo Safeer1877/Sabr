@@ -50,7 +50,7 @@ struct PageView: View {
         case .journey: DiaryPage()
         case .moment: MomentPage()
         case .reader(let ayah): ReaderPage(startAt: ayah)
-        case .find(let kind): FindPage(kind: kind)
+        case .find(let kind): FindPage(kind: kind).id(kind)
         case .kept: KeptPage()
         case .translations: TranslationsPage()
         case .reciters: RecitersPage()

@@ -1,8 +1,11 @@
 package app.sabr.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -120,7 +123,12 @@ private fun BreathWord() {
     val dusk = with(LocalDensity.current) {
         if (colors.isDark) Shadow(colors.ground, blurRadius = DUSK.dp.toPx()) else null
     }
-    Crossfade(step, animationSpec = tween(FADE_MILLIS), label = "breath") { shown ->
+    // One word goes before the next one comes.
+    AnimatedContent(
+        step,
+        transitionSpec = { fadeIn(tween(FADE_MILLIS, FADE_MILLIS)) togetherWith fadeOut(tween(FADE_MILLIS)) },
+        label = "breath",
+    ) { shown ->
         Text(
             text = stringResource(
                 when (shown) {
@@ -151,5 +159,5 @@ private fun OwnWords(intention: String) {
 /** A little of what comes next is in view, so it is plain that the page goes on. */
 private const val OPENING = 0.86f
 private const val LOOK_MILLIS = 100L
-private const val FADE_MILLIS = 500
+private const val FADE_MILLIS = 350
 private const val DUSK = 14

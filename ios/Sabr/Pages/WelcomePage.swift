@@ -4,6 +4,7 @@ import SwiftUI
 /// reach leads on.
 struct WelcomePage: View {
     static let headerHeight: CGFloat = 56
+    private static let wishesHeight: CGFloat = 530, lights: CGFloat = 20
 
     enum Step: Int { case hello, wishes, wait, reminders, turnOn }
 
@@ -197,7 +198,8 @@ struct WelcomePage: View {
     private var share: CGFloat {
         switch step {
         case .hello: return 0.58
-        case .wishes: return 0.3
+        // As much as the three hopes and the button leave over.
+        case .wishes: return min(0.42, 1 - Self.wishesHeight / max(1, room.size.height))
         default: return 0.5
         }
     }
@@ -205,6 +207,7 @@ struct WelcomePage: View {
     /// The name of Sabr greets, and the time of the wait can be seen while it is chosen.
     private func showInWindow() {
         stage.greetingHeight = Float(room.size.height * share)
+        stage.greetingTop = step == .wishes ? Float(room.top + Self.lights) : 0
         // The websites are guarded in any case. The other two arches can be added later.
         stage.greetingLayers = [true, false, false]
         if isPickingCity { return stage.greeting = .nothing }

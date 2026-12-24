@@ -18,8 +18,7 @@ struct SettingsPage: View {
                 Task { await model.change { $0.cooldownMinutes = minutes } }
             }
             Paragraph(Say.text("strength_weakening_note"))
-            SectionTitle(Say.text("reminders_title"))
-            RemindersRow()
+            RemindersRow().padding(.top, Spacing.sm)
             SectionTitle(Say.text("look"))
             SettingRow(title: Say.text("look_title"), detail: Say.text("look_detail")) { router.openLook() }
             SettingRow(title: Say.text("language_title"), detail: Say.text("language_where")) { openSabrInSettings() }

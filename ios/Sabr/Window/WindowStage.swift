@@ -38,6 +38,7 @@ final class WindowStage: ObservableObject {
     /// What the welcome shows, on which of the places, and with which arches lit.
     var greeting = Subject.word { didSet { if greeting != oldValue { wake() } } }
     var greetingHeight: Float? { didSet { if greetingHeight != oldValue { wake() } } }
+    var greetingTop: Float = 0 { didSet { if greetingTop != oldValue { wake() } } }
     var greetingPage: Float = 0 { didSet { if greetingPage != oldValue { wake() } } }
     var greetingLayers: [Bool] = [] { didSet { if greetingLayers != oldValue { wake() } } }
 
@@ -101,6 +102,7 @@ final class WindowStage: ObservableObject {
             page: outlook.isWelcome ? greetingPage : page, isRightToLeft: outlook.isRightToLeft,
             scroll: outlook.isAtPlaces ? placesScroll : pageScroll,
             stage: outlook.isAtPlaces ? placesHeight : outlook.isWelcome ? greetingHeight ?? outlook.stageHeight : outlook.stageHeight,
+            top: outlook.isWelcome ? greetingTop : 0,
             horizon: away.value >= 0.999 ? nil : outlook.horizon + away.value * Self.gone
         )
         return whole
