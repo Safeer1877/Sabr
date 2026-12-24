@@ -68,6 +68,9 @@ data class ScreenRegion(val left: Int, val top: Int, val right: Int, val bottom:
         return shared.toFloat() / (area + other.area - shared)
     }
 
+    /** How much of [other] lies inside this one, from 0 to 1. */
+    fun shareOf(other: ScreenRegion): Float = (intersect(other)?.area ?: 0L).toFloat() / other.area.coerceAtLeast(1)
+
     fun intersect(other: ScreenRegion): ScreenRegion? {
         val result = ScreenRegion(
             maxOf(left, other.left),
@@ -90,6 +93,7 @@ object RegionPlanner {
     private const val VERY_TALL = 0.8f
     private const val MAX_SQUARES = 3
     private const val LARGE_SHARE = 0.4f
+    private const val NEARLY_ALL = 0.9f
 
     /**
      * Pictures large enough to matter, biggest first and without duplicates. When an app draws its
@@ -112,10 +116,33 @@ object RegionPlanner {
 
     /**
      * What the app said and what was [seen] on the screen, together. A picture that was seen has exact
-     * edges, so it takes the place of one the app named at the same spot.
+     * edges, so it takes the place of one the app named at the same spot. Pictures that touch look like a
+     * single one; there the app knows better, and a harmless picture is not covered because of its neighbour.
      */
-    fun combine(named: List<ScreenRegion>, seen: List<ScreenRegion>): List<ScreenRegion> =
-        seen + named.filter { region -> seen.none { it.overlapWith(region) >= SAME } }
+    fun combine(named: List<ScreenRegion>, seen: List<ScreenRegion>, minimumSide: Int): List<ScreenRegion> {
+        // Only as long as every part is sure to be looked at itself.
+        val canSplit = named.size + seen.size <= MAX_REGIONS
+        val single = seen.filterNot { canSplit && isMadeOf(it, named, minimumSide) }
+        return single + named.filter { region -> single.none { it.overlapWith(region) >= SAME } }
+    }
+
+    /**
+     * The [regions] that are not hidden yet. Asking about Sabr's own [covers] says nothing about what is under
+     * them, and covering them anew would change the screen, and so the next answer, again and again.
+     */
+    fun open(regions: List<ScreenRegion>, covers: List<ScreenRegion>): List<ScreenRegion> =
+        regions.filter { region -> covers.none { it.shareOf(region) >= NEARLY_ALL } }
+
+    /** Whether at least two of the [named] pictures lie side by side in [seen] and fill it. */
+    private fun isMadeOf(seen: ScreenRegion, named: List<ScreenRegion>, minimumSide: Int): Boolean {
+        val parts = mutableListOf<ScreenRegion>()
+        for (part in named) {
+            val isPart = part.width >= minimumSide && part.height >= minimumSide &&
+                seen.shareOf(part) >= NEARLY_ALL && seen.overlapWith(part) < SAME
+            if (isPart && parts.none { it.intersect(part) != null }) parts += part
+        }
+        return parts.size > 1 && parts.sumOf { it.area } >= seen.area * NEARLY_ALL
+    }
 
     /**
      * The parts of a picture that are looked at: all of it, and if it is large and far from square also squares

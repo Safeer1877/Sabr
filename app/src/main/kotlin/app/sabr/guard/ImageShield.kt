@@ -20,7 +20,7 @@ import app.sabr.system.summary
  * Finds the pictures on the screen, asks the model about them and covers the explicit ones.
  *
  * Before Android 14 a screenshot also contains Sabr's own covers, so a covered place looks harmless.
- * There a cover stays until the content moves or the screen changes, instead of being asked about again.
+ * There a cover stays until the content moves away or the screen changes, instead of being asked about again.
  */
 class ImageShield(
     private val service: AccessibilityService,
@@ -92,6 +92,7 @@ class ImageShield(
         val readingCost = SystemClock.uptimeMillis() - startedAt
         val scrolledBefore = scrolled
         val screenBefore = screens
+        val hidden = hiddenPlaces()
         val question = ++asked
         worker.postDelayed({ if (answered < question) onFailed() }, LONGEST_ANSWER)
         capture.take(root.windowId, window) { result ->
@@ -100,7 +101,7 @@ class ImageShield(
             when (result) {
                 is CaptureResult.Taken -> if (screens == screenBefore) {
                     val judgedAt = SystemClock.uptimeMillis()
-                    judge(result.capture, Look(window, pictures, level, scrolledBefore, screenBefore))
+                    judge(result.capture, Look(window, pictures, hidden, level, scrolledBefore, screenBefore))
                     val now = SystemClock.uptimeMillis()
                     val rests = now + CheckPace.restAfter(readingCost + now - judgedAt, strain.isHigh)
                     // A screen that opened meanwhile is looked at without waiting.
@@ -112,6 +113,9 @@ class ImageShield(
             }
         }
     }
+
+    /** The places where a screenshot would only show Sabr's own covers. */
+    private fun hiddenPlaces() = if (ScreenCapture.seesUnderCovers) emptyList() else overlay.covers.map { it.region }
 
     /** Android gave no picture, or no answer at all, which it now and then forgets to give. */
     private fun onFailed() {
@@ -131,8 +135,8 @@ class ImageShield(
 
     private fun judge(capture: Capture, look: Look) {
         val checker = loadChecker() ?: return
-        val named = RegionPlanner.combine(look.named, checker.find(capture, minimumSide))
-        val regions = RegionPlanner.plan(look.window, named, minimumSide)
+        val named = RegionPlanner.combine(look.named, checker.find(capture, minimumSide), minimumSide)
+        val regions = RegionPlanner.open(RegionPlanner.plan(look.window, named, minimumSide), look.hidden)
         val covers = mutableListOf<Cover>()
         checker.judge(capture, regions, look.level) { cover ->
             covers += cover
@@ -166,6 +170,7 @@ class ImageShield(
     private class Look(
         val window: ScreenRegion,
         val named: List<ScreenRegion>,
+        val hidden: List<ScreenRegion>,
         val level: ShieldLevel,
         val scrolledBefore: Int,
         val screen: Int,

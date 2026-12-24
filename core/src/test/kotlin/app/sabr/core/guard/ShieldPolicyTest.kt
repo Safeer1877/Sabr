@@ -81,7 +81,32 @@ class ShieldPolicyTest {
         val seen = ScreenRegion(0, 100, 1_000, 900)
         val named = ScreenRegion(0, 90, 1_000, 910)
         val elsewhere = ScreenRegion(0, 1_200, 400, 1_600)
-        assertEquals(listOf(seen, elsewhere), RegionPlanner.combine(listOf(named, elsewhere), listOf(seen)))
+        assertEquals(listOf(seen, elsewhere), RegionPlanner.combine(listOf(named, elsewhere), listOf(seen), 100))
+    }
+
+    @Test
+    fun `pictures that touch are judged one by one`() {
+        val both = ScreenRegion(0, 100, 500, 1_100)
+        val upper = ScreenRegion(0, 100, 500, 600)
+        val lower = ScreenRegion(0, 600, 500, 1_100)
+        val parts = listOf(upper, lower)
+        assertEquals(parts, RegionPlanner.combine(parts, listOf(both), 100))
+        // A part that is not known, or too small to be looked at, must not slip through.
+        assertEquals(listOf(both, upper), RegionPlanner.combine(listOf(upper), listOf(both), 100))
+        assertEquals(listOf(both, upper, upper), RegionPlanner.combine(listOf(upper, upper), listOf(both), 100))
+        assertEquals(listOf(both) + parts, RegionPlanner.combine(parts, listOf(both), 501))
+        val many = parts + List(RegionPlanner.MAX_REGIONS) { ScreenRegion(500, it * 100, 600, it * 100 + 100) }
+        assertTrue(both in RegionPlanner.combine(many, listOf(both), 100))
+    }
+
+    @Test
+    fun `what is hidden already is not asked about again`() {
+        val cover = ScreenRegion(0, 100, 500, 600)
+        val within = ScreenRegion(20, 120, 480, 580)
+        val larger = ScreenRegion(0, 100, 500, 1_100)
+        val open = ScreenRegion(0, 1_200, 500, 1_700)
+        assertEquals(listOf(larger, open), RegionPlanner.open(listOf(cover, within, larger, open), listOf(cover)))
+        assertEquals(listOf(cover), RegionPlanner.open(listOf(cover), emptyList()))
     }
 
     @Test

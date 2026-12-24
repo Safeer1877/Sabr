@@ -21,7 +21,10 @@ class ShieldOverlay(private val service: AccessibilityService) {
     private val windows = service.getSystemService<WindowManager>()
     private var view: CoverView? = null
 
-    val covers: List<Cover> get() = view?.covers.orEmpty()
+    /** What is covered now. Changed on the main thread and read from any. */
+    @Volatile
+    var covers: List<Cover> = emptyList()
+        private set
 
     fun show(covers: List<Cover>) {
         if (covers.isEmpty()) return clear()
@@ -29,6 +32,7 @@ class ShieldOverlay(private val service: AccessibilityService) {
             if (runCatching { windows?.addView(created, fullScreen()) }.isFailure) return
             view = created
         }
+        this.covers = covers
         shown.covers = covers
     }
 
@@ -37,12 +41,15 @@ class ShieldOverlay(private val service: AccessibilityService) {
 
     /** Moves the covers with the content, so a cover stays on its picture until the next check. */
     fun scrollBy(deltaY: Int) {
-        view?.let { shown -> shown.covers = shown.covers.map { it.movedBy(-deltaY) } }
+        val shown = view ?: return
+        covers = covers.map { it.movedBy(-deltaY) }
+        shown.covers = covers
     }
 
     fun clear() {
         view?.let { runCatching { windows?.removeViewImmediate(it) } }
         view = null
+        covers = emptyList()
     }
 
     private fun fullScreen() = LayoutParams(

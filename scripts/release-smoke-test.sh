@@ -52,9 +52,13 @@ adb shell appops set "$PACKAGE" ACTIVATE_VPN allow
 adb shell pm grant "$PACKAGE" android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n "$PACKAGE/app.sabr.ui.MainActivity"
 sleep 5
-tap "I understand what Sabr does and I choose to turn it on."
-tap "Turn on"
-tap "I'll finish this later"
+# The welcome: hello, what the user hopes for, how long to wait, and turning on.
+tap "Begin"
+tap "Continue"
+tap "Continue"
+tap "I understand, turn it on"
+# Leaves what Android still has to allow for later.
+tap "Back"
 tap "Guard"
 
 # Every choice comes before Guard is allowed. Reading the screen pauses Guard for a moment, Sabr then
