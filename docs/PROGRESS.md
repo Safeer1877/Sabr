@@ -1,10 +1,11 @@
 # Progress log
 
-## After preview 5
+## 1.0.0, preview 6
 
 **Fixed**
 - The diary and the record of worship can no longer be lost when the phone does not hand over the key for a moment. Sabr took a file it could not read for an empty one, and the next change wrote over it. Now the changes wait, are added to what the file holds, and a file that stays closed is put aside, never written over.
 - iPhone: what Sabr remembers is read when there is something to show, not while the phone may still be locked. A running countdown no longer starts again when iPhone corrects its clock.
+- Android: a key that the phone refuses for a moment is asked for again, and no longer shown as tampering.
 - On the smallest phones the object in the window no longer reaches into the row at the top.
 
 ## 1.0.0, preview 5
