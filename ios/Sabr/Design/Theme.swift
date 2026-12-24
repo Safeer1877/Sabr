@@ -200,7 +200,11 @@ private struct Scripture: ViewModifier {
     @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
 
     func body(content: Content) -> some View {
-        content.font(Font(Typeface.quran(size * min(unit, 1.7)))).environment(\.layoutDirection, .rightToLeft)
+        content
+            .font(Font(Typeface.quran(size * min(unit, 1.7))))
+            .environment(\.layoutDirection, .rightToLeft)
+            // Never shortened, however little room there is.
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 

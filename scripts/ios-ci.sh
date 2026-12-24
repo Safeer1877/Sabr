@@ -26,6 +26,15 @@ report() {
   grep -E "error:|warning: .*Sabr/|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test|\*\* " "$1" | sort -u | tail -"${2:-60}"
 }
 
+# Takes picture $2 of device $1. On a busy runner simctl can hang for minutes, longer than the walk waits.
+take() {
+  local try
+  for try in 1 2 3; do
+    perl -e 'alarm shift; exec @ARGV' 25 xcrun simctl io "$1" screenshot "$2" > /dev/null 2>&1 && return
+    echo "The camera was stuck or failed (try $try): $2"
+  done
+}
+
 # Runs the picture walk on device $1 in language $2 and region $3; pictures get the prefix $4.
 photograph() {
   local device=$1 language=$2 region=$3 prefix=$4 log="build-logs/ios-pictures-$4$2.txt"
@@ -40,7 +49,7 @@ photograph() {
       [ -e "$wanted" ] || continue
       local name
       name=$(basename "$wanted" .wanted)
-      xcrun simctl io "$device" screenshot "build-logs/screenshots/$prefix$name.png" > /dev/null 2>&1
+      take "$device" "build-logs/screenshots/$prefix$name.png"
       rm "$wanted" && touch "$PICTURES/$name.done"
     done
     sleep 0.1

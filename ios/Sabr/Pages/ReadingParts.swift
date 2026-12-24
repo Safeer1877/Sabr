@@ -52,6 +52,8 @@ struct Written: View {
     var body: some View {
         (hasNotes ? withQuietNotes : Text(text))
             .multilineTextAlignment(alignment)
+            // Where a page lacks a hair of height iPhone would leave out the end of the text.
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
             .environment(\.layoutDirection, text.isRightToLeft ? .rightToLeft : .leftToRight)
     }
