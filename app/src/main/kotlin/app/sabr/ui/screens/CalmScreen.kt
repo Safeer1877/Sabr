@@ -20,12 +20,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
 import app.sabr.core.window.Breathing
@@ -112,6 +115,11 @@ private fun BreathWord() {
             delay(LOOK_MILLIS)
         }
     }
+    val colors = LocalWindowColors.current
+    // The light behind the word is almost white at its fullest, so white words carry their own dusk.
+    val dusk = with(LocalDensity.current) {
+        if (colors.isDark) Shadow(colors.ground, blurRadius = DUSK.dp.toPx()) else null
+    }
     Crossfade(step, animationSpec = tween(FADE_MILLIS), label = "breath") { shown ->
         Text(
             text = stringResource(
@@ -121,7 +129,7 @@ private fun BreathWord() {
                     Breathing.Step.OUT -> R.string.calm_breathe_out
                 },
             ),
-            style = MaterialTheme.typography.headlineLarge,
+            style = MaterialTheme.typography.headlineLarge.copy(shadow = dusk),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -144,3 +152,4 @@ private fun OwnWords(intention: String) {
 private const val OPENING = 0.86f
 private const val LOOK_MILLIS = 100L
 private const val FADE_MILLIS = 500
+private const val DUSK = 14

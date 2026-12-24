@@ -60,7 +60,7 @@ import app.sabr.ui.TestTags
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.window.FollowScroll
 
-/** The four places side by side, to swipe between. Every page keeps its own scroll. */
+/** The five places side by side, to swipe between. Every page keeps its own scroll. */
 @Composable
 fun Places(
     pager: PagerState,
@@ -142,7 +142,7 @@ private fun DrawScope.drawSunrise(ink: Color) {
     )
 }
 
-/** A page below one of the four objects. Its text melts away under the title and above the horizon. */
+/** A page below one of the objects. Its text melts away under the title and above the horizon. */
 @Composable
 fun PlacePage(scroll: ScrollState, content: @Composable ColumnScope.() -> Unit) = Column(
     modifier = Modifier
@@ -165,7 +165,7 @@ fun Modifier.aboveHorizon(): Modifier {
     return padding(top = placeTop(), bottom = navigation + HORIZON_HEIGHT.dp)
 }
 
-/** Where the four places begin, just below the title. */
+/** Where the places begin, just below the title. */
 @Composable
 fun placeTop(): Dp = with(LocalDensity.current) { WindowInsets.statusBars.getTop(this).toDp() } + HEADER.dp
 

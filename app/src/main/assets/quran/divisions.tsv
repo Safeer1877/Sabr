@@ -1,0 +1,764 @@
+# Names and divisions of the Qur'an. (C) 2008-2009 Tanzil.info, CC BY 3.0, https://tanzil.net
+S	7	الفاتحة	Al-Faatiha	The Opening	Meccan
+S	286	البقرة	Al-Baqara	The Cow	Medinan
+S	200	آل عمران	Aal-i-Imraan	The Family of Imraan	Medinan
+S	176	النساء	An-Nisaa	The Women	Medinan
+S	120	المائدة	Al-Maaida	The Table	Medinan
+S	165	الأنعام	Al-An'aam	The Cattle	Meccan
+S	206	الأعراف	Al-A'raaf	The Heights	Meccan
+S	75	الأنفال	Al-Anfaal	The Spoils of War	Medinan
+S	129	التوبة	At-Tawba	The Repentance	Medinan
+S	109	يونس	Yunus	Jonas	Meccan
+S	123	هود	Hud	Hud	Meccan
+S	111	يوسف	Yusuf	Joseph	Meccan
+S	43	الرعد	Ar-Ra'd	The Thunder	Medinan
+S	52	ابراهيم	Ibrahim	Abraham	Meccan
+S	99	الحجر	Al-Hijr	The Rock	Meccan
+S	128	النحل	An-Nahl	The Bee	Meccan
+S	111	الإسراء	Al-Israa	The Night Journey	Meccan
+S	110	الكهف	Al-Kahf	The Cave	Meccan
+S	98	مريم	Maryam	Mary	Meccan
+S	135	طه	Taa-Haa	Taa-Haa	Meccan
+S	112	الأنبياء	Al-Anbiyaa	The Prophets	Meccan
+S	78	الحج	Al-Hajj	The Pilgrimage	Medinan
+S	118	المؤمنون	Al-Muminoon	The Believers	Meccan
+S	64	النور	An-Noor	The Light	Medinan
+S	77	الفرقان	Al-Furqaan	The Criterion	Meccan
+S	227	الشعراء	Ash-Shu'araa	The Poets	Meccan
+S	93	النمل	An-Naml	The Ant	Meccan
+S	88	القصص	Al-Qasas	The Stories	Meccan
+S	69	العنكبوت	Al-Ankaboot	The Spider	Meccan
+S	60	الروم	Ar-Room	The Romans	Meccan
+S	34	لقمان	Luqman	Luqman	Meccan
+S	30	السجدة	As-Sajda	The Prostration	Meccan
+S	73	الأحزاب	Al-Ahzaab	The Clans	Medinan
+S	54	سبإ	Saba	Sheba	Meccan
+S	45	فاطر	Faatir	The Originator	Meccan
+S	83	يس	Yaseen	Yaseen	Meccan
+S	182	الصافات	As-Saaffaat	Those drawn up in Ranks	Meccan
+S	88	ص	Saad	The letter Saad	Meccan
+S	75	الزمر	Az-Zumar	The Groups	Meccan
+S	85	غافر	Al-Ghaafir	The Forgiver	Meccan
+S	54	فصلت	Fussilat	Explained in detail	Meccan
+S	53	الشورى	Ash-Shura	Consultation	Meccan
+S	89	الزخرف	Az-Zukhruf	Ornaments of gold	Meccan
+S	59	الدخان	Ad-Dukhaan	The Smoke	Meccan
+S	37	الجاثية	Al-Jaathiya	Crouching	Meccan
+S	35	الأحقاف	Al-Ahqaf	The Dunes	Meccan
+S	38	محمد	Muhammad	Muhammad	Medinan
+S	29	الفتح	Al-Fath	The Victory	Medinan
+S	18	الحجرات	Al-Hujuraat	The Inner Apartments	Medinan
+S	45	ق	Qaaf	The letter Qaaf	Meccan
+S	60	الذاريات	Adh-Dhaariyat	The Winnowing Winds	Meccan
+S	49	الطور	At-Tur	The Mount	Meccan
+S	62	النجم	An-Najm	The Star	Meccan
+S	55	القمر	Al-Qamar	The Moon	Meccan
+S	78	الرحمن	Ar-Rahmaan	The Beneficent	Medinan
+S	96	الواقعة	Al-Waaqia	The Inevitable	Meccan
+S	29	الحديد	Al-Hadid	The Iron	Medinan
+S	22	المجادلة	Al-Mujaadila	The Pleading Woman	Medinan
+S	24	الحشر	Al-Hashr	The Exile	Medinan
+S	13	الممتحنة	Al-Mumtahana	She that is to be examined	Medinan
+S	14	الصف	As-Saff	The Ranks	Medinan
+S	11	الجمعة	Al-Jumu'a	Friday	Medinan
+S	11	المنافقون	Al-Munaafiqoon	The Hypocrites	Medinan
+S	18	التغابن	At-Taghaabun	Mutual Disillusion	Medinan
+S	12	الطلاق	At-Talaaq	Divorce	Medinan
+S	12	التحريم	At-Tahrim	The Prohibition	Medinan
+S	30	الملك	Al-Mulk	The Sovereignty	Meccan
+S	52	القلم	Al-Qalam	The Pen	Meccan
+S	52	الحاقة	Al-Haaqqa	The Reality	Meccan
+S	44	المعارج	Al-Ma'aarij	The Ascending Stairways	Meccan
+S	28	نوح	Nooh	Noah	Meccan
+S	28	الجن	Al-Jinn	The Jinn	Meccan
+S	20	المزمل	Al-Muzzammil	The Enshrouded One	Meccan
+S	56	المدثر	Al-Muddaththir	The Cloaked One	Meccan
+S	40	القيامة	Al-Qiyaama	The Resurrection	Meccan
+S	31	الانسان	Al-Insaan	Man	Medinan
+S	50	المرسلات	Al-Mursalaat	The Emissaries	Meccan
+S	40	النبإ	An-Naba	The Announcement	Meccan
+S	46	النازعات	An-Naazi'aat	Those who drag forth	Meccan
+S	42	عبس	Abasa	He frowned	Meccan
+S	29	التكوير	At-Takwir	The Overthrowing	Meccan
+S	19	الإنفطار	Al-Infitaar	The Cleaving	Meccan
+S	36	المطففين	Al-Mutaffifin	Defrauding	Meccan
+S	25	الإنشقاق	Al-Inshiqaaq	The Splitting Open	Meccan
+S	22	البروج	Al-Burooj	The Constellations	Meccan
+S	17	الطارق	At-Taariq	The Morning Star	Meccan
+S	19	الأعلى	Al-A'laa	The Most High	Meccan
+S	26	الغاشية	Al-Ghaashiya	The Overwhelming	Meccan
+S	30	الفجر	Al-Fajr	The Dawn	Meccan
+S	20	البلد	Al-Balad	The City	Meccan
+S	15	الشمس	Ash-Shams	The Sun	Meccan
+S	21	الليل	Al-Lail	The Night	Meccan
+S	11	الضحى	Ad-Dhuhaa	The Morning Hours	Meccan
+S	8	الشرح	Ash-Sharh	The Consolation	Meccan
+S	8	التين	At-Tin	The Fig	Meccan
+S	19	العلق	Al-Alaq	The Clot	Meccan
+S	5	القدر	Al-Qadr	The Power, Fate	Meccan
+S	8	البينة	Al-Bayyina	The Evidence	Medinan
+S	8	الزلزلة	Az-Zalzala	The Earthquake	Medinan
+S	11	العاديات	Al-Aadiyaat	The Chargers	Meccan
+S	11	القارعة	Al-Qaari'a	The Calamity	Meccan
+S	8	التكاثر	At-Takaathur	Competition	Meccan
+S	3	العصر	Al-Asr	The Declining Day, Epoch	Meccan
+S	9	الهمزة	Al-Humaza	The Traducer	Meccan
+S	5	الفيل	Al-Fil	The Elephant	Meccan
+S	4	قريش	Quraish	Quraysh	Meccan
+S	7	الماعون	Al-Maa'un	Almsgiving	Meccan
+S	3	الكوثر	Al-Kawthar	Abundance	Meccan
+S	6	الكافرون	Al-Kaafiroon	The Disbelievers	Meccan
+S	3	النصر	An-Nasr	Divine Support	Medinan
+S	5	المسد	Al-Masad	The Palm Fibre	Meccan
+S	4	الإخلاص	Al-Ikhlaas	Sincerity	Meccan
+S	5	الفلق	Al-Falaq	The Dawn	Meccan
+S	6	الناس	An-Naas	Mankind	Meccan
+J	1	1
+J	2	142
+J	2	253
+J	3	93
+J	4	24
+J	4	148
+J	5	82
+J	6	111
+J	7	88
+J	8	41
+J	9	93
+J	11	6
+J	12	53
+J	15	1
+J	17	1
+J	18	75
+J	21	1
+J	23	1
+J	25	21
+J	27	56
+J	29	46
+J	33	31
+J	36	28
+J	39	32
+J	41	47
+J	46	1
+J	51	31
+J	58	1
+J	67	1
+J	78	1
+P	1	1
+P	2	1
+P	2	6
+P	2	17
+P	2	25
+P	2	30
+P	2	38
+P	2	49
+P	2	58
+P	2	62
+P	2	70
+P	2	77
+P	2	84
+P	2	89
+P	2	94
+P	2	102
+P	2	106
+P	2	113
+P	2	120
+P	2	127
+P	2	135
+P	2	142
+P	2	146
+P	2	154
+P	2	164
+P	2	170
+P	2	177
+P	2	182
+P	2	187
+P	2	191
+P	2	197
+P	2	203
+P	2	211
+P	2	216
+P	2	220
+P	2	225
+P	2	231
+P	2	234
+P	2	238
+P	2	246
+P	2	249
+P	2	253
+P	2	257
+P	2	260
+P	2	265
+P	2	270
+P	2	275
+P	2	282
+P	2	283
+P	3	1
+P	3	10
+P	3	16
+P	3	23
+P	3	30
+P	3	38
+P	3	46
+P	3	53
+P	3	62
+P	3	71
+P	3	78
+P	3	84
+P	3	92
+P	3	101
+P	3	109
+P	3	116
+P	3	122
+P	3	133
+P	3	141
+P	3	149
+P	3	154
+P	3	158
+P	3	166
+P	3	174
+P	3	181
+P	3	187
+P	3	195
+P	4	1
+P	4	7
+P	4	12
+P	4	15
+P	4	20
+P	4	24
+P	4	27
+P	4	34
+P	4	38
+P	4	45
+P	4	52
+P	4	60
+P	4	66
+P	4	75
+P	4	80
+P	4	87
+P	4	92
+P	4	95
+P	4	102
+P	4	106
+P	4	114
+P	4	122
+P	4	128
+P	4	135
+P	4	141
+P	4	148
+P	4	155
+P	4	163
+P	4	171
+P	4	176
+P	5	3
+P	5	6
+P	5	10
+P	5	14
+P	5	18
+P	5	24
+P	5	32
+P	5	37
+P	5	42
+P	5	46
+P	5	51
+P	5	58
+P	5	65
+P	5	71
+P	5	77
+P	5	83
+P	5	90
+P	5	96
+P	5	104
+P	5	109
+P	5	114
+P	6	1
+P	6	9
+P	6	19
+P	6	28
+P	6	36
+P	6	45
+P	6	53
+P	6	60
+P	6	69
+P	6	74
+P	6	82
+P	6	91
+P	6	95
+P	6	102
+P	6	111
+P	6	119
+P	6	125
+P	6	132
+P	6	138
+P	6	143
+P	6	147
+P	6	152
+P	6	158
+P	7	1
+P	7	12
+P	7	23
+P	7	31
+P	7	38
+P	7	44
+P	7	52
+P	7	58
+P	7	68
+P	7	74
+P	7	82
+P	7	88
+P	7	96
+P	7	105
+P	7	121
+P	7	131
+P	7	138
+P	7	144
+P	7	150
+P	7	156
+P	7	160
+P	7	164
+P	7	171
+P	7	179
+P	7	188
+P	7	196
+P	8	1
+P	8	9
+P	8	17
+P	8	26
+P	8	34
+P	8	41
+P	8	46
+P	8	53
+P	8	62
+P	8	70
+P	9	1
+P	9	7
+P	9	14
+P	9	21
+P	9	27
+P	9	32
+P	9	37
+P	9	41
+P	9	48
+P	9	55
+P	9	62
+P	9	69
+P	9	73
+P	9	80
+P	9	87
+P	9	94
+P	9	100
+P	9	107
+P	9	112
+P	9	118
+P	9	123
+P	10	1
+P	10	7
+P	10	15
+P	10	21
+P	10	26
+P	10	34
+P	10	43
+P	10	54
+P	10	62
+P	10	71
+P	10	79
+P	10	89
+P	10	98
+P	10	107
+P	11	6
+P	11	13
+P	11	20
+P	11	29
+P	11	38
+P	11	46
+P	11	54
+P	11	63
+P	11	72
+P	11	82
+P	11	89
+P	11	98
+P	11	109
+P	11	118
+P	12	5
+P	12	15
+P	12	23
+P	12	31
+P	12	38
+P	12	44
+P	12	53
+P	12	64
+P	12	70
+P	12	79
+P	12	87
+P	12	96
+P	12	104
+P	13	1
+P	13	6
+P	13	14
+P	13	19
+P	13	29
+P	13	35
+P	13	43
+P	14	6
+P	14	11
+P	14	19
+P	14	25
+P	14	34
+P	14	43
+P	15	1
+P	15	16
+P	15	32
+P	15	52
+P	15	71
+P	15	91
+P	16	7
+P	16	15
+P	16	27
+P	16	35
+P	16	43
+P	16	55
+P	16	65
+P	16	73
+P	16	80
+P	16	88
+P	16	94
+P	16	103
+P	16	111
+P	16	119
+P	17	1
+P	17	8
+P	17	18
+P	17	28
+P	17	39
+P	17	50
+P	17	59
+P	17	67
+P	17	76
+P	17	87
+P	17	97
+P	17	105
+P	18	5
+P	18	16
+P	18	21
+P	18	28
+P	18	35
+P	18	46
+P	18	54
+P	18	62
+P	18	75
+P	18	84
+P	18	98
+P	19	1
+P	19	12
+P	19	26
+P	19	39
+P	19	52
+P	19	65
+P	19	77
+P	19	96
+P	20	13
+P	20	38
+P	20	52
+P	20	65
+P	20	77
+P	20	88
+P	20	99
+P	20	114
+P	20	126
+P	21	1
+P	21	11
+P	21	25
+P	21	36
+P	21	45
+P	21	58
+P	21	73
+P	21	82
+P	21	91
+P	21	102
+P	22	1
+P	22	6
+P	22	16
+P	22	24
+P	22	31
+P	22	39
+P	22	47
+P	22	56
+P	22	65
+P	22	73
+P	23	1
+P	23	18
+P	23	28
+P	23	43
+P	23	60
+P	23	75
+P	23	90
+P	23	105
+P	24	1
+P	24	11
+P	24	21
+P	24	28
+P	24	32
+P	24	37
+P	24	44
+P	24	54
+P	24	59
+P	24	62
+P	25	3
+P	25	12
+P	25	21
+P	25	33
+P	25	44
+P	25	56
+P	25	68
+P	26	1
+P	26	20
+P	26	40
+P	26	61
+P	26	84
+P	26	112
+P	26	137
+P	26	160
+P	26	184
+P	26	207
+P	27	1
+P	27	14
+P	27	23
+P	27	36
+P	27	45
+P	27	56
+P	27	64
+P	27	77
+P	27	89
+P	28	6
+P	28	14
+P	28	22
+P	28	29
+P	28	36
+P	28	44
+P	28	51
+P	28	60
+P	28	71
+P	28	78
+P	28	85
+P	29	7
+P	29	15
+P	29	24
+P	29	31
+P	29	39
+P	29	46
+P	29	53
+P	29	64
+P	30	6
+P	30	16
+P	30	25
+P	30	33
+P	30	42
+P	30	51
+P	31	1
+P	31	12
+P	31	20
+P	31	29
+P	32	1
+P	32	12
+P	32	21
+P	33	1
+P	33	7
+P	33	16
+P	33	23
+P	33	31
+P	33	36
+P	33	44
+P	33	51
+P	33	55
+P	33	63
+P	34	1
+P	34	8
+P	34	15
+P	34	23
+P	34	32
+P	34	40
+P	34	49
+P	35	4
+P	35	12
+P	35	19
+P	35	31
+P	35	39
+P	35	45
+P	36	13
+P	36	28
+P	36	41
+P	36	55
+P	36	71
+P	37	1
+P	37	25
+P	37	52
+P	37	77
+P	37	103
+P	37	127
+P	37	154
+P	38	1
+P	38	17
+P	38	27
+P	38	43
+P	38	62
+P	38	84
+P	39	6
+P	39	11
+P	39	22
+P	39	32
+P	39	41
+P	39	48
+P	39	57
+P	39	68
+P	39	75
+P	40	8
+P	40	17
+P	40	26
+P	40	34
+P	40	41
+P	40	50
+P	40	59
+P	40	67
+P	40	78
+P	41	1
+P	41	12
+P	41	21
+P	41	30
+P	41	39
+P	41	47
+P	42	1
+P	42	11
+P	42	16
+P	42	23
+P	42	32
+P	42	45
+P	42	52
+P	43	11
+P	43	23
+P	43	34
+P	43	48
+P	43	61
+P	43	74
+P	44	1
+P	44	19
+P	44	40
+P	45	1
+P	45	14
+P	45	23
+P	45	33
+P	46	6
+P	46	15
+P	46	21
+P	46	29
+P	47	1
+P	47	12
+P	47	20
+P	47	30
+P	48	1
+P	48	10
+P	48	16
+P	48	24
+P	48	29
+P	49	5
+P	49	12
+P	50	1
+P	50	16
+P	50	36
+P	51	7
+P	51	31
+P	51	52
+P	52	15
+P	52	32
+P	53	1
+P	53	27
+P	53	45
+P	54	7
+P	54	28
+P	54	50
+P	55	17
+P	55	41
+P	55	68
+P	56	17
+P	56	51
+P	56	77
+P	57	4
+P	57	12
+P	57	19
+P	57	25
+P	58	1
+P	58	7
+P	58	12
+P	58	22
+P	59	4
+P	59	10
+P	59	17
+P	60	1
+P	60	6
+P	60	12
+P	61	6
+P	62	1
+P	62	9
+P	63	5
+P	64	1
+P	64	10
+P	65	1
+P	65	6
+P	66	1
+P	66	8
+P	67	1
+P	67	13
+P	67	27
+P	68	16
+P	68	43
+P	69	9
+P	69	35
+P	70	11
+P	70	40
+P	71	11
+P	72	1
+P	72	14
+P	73	1
+P	73	20
+P	74	18
+P	74	48
+P	75	20
+P	76	6
+P	76	26
+P	77	20
+P	78	1
+P	78	31
+P	79	16
+P	80	1
+P	81	1
+P	82	1
+P	83	7
+P	83	35
+P	85	1
+P	86	1
+P	87	16
+P	89	1
+P	89	24
+P	91	1
+P	92	15
+P	95	1
+P	97	1
+P	98	8
+P	100	10
+P	103	1
+P	106	1
+P	109	1
+P	112	1
+D	7	206
+D	13	15
+D	16	50
+D	17	109
+D	19	58
+D	22	18
+D	22	77
+D	25	60
+D	27	26
+D	32	15
+D	38	24
+D	41	38
+D	53	62
+D	84	21
+D	96	19

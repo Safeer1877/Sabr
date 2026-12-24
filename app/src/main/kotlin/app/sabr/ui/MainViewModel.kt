@@ -37,6 +37,7 @@ enum class Destination {
     HOME,
     GUARD,
     PRAYER,
+    QURAN,
     HEART,
     COOLDOWN,
     CALM,
@@ -58,6 +59,12 @@ enum class Destination {
     ADHKAR,
     DHIKR,
     JOURNEY,
+    READER,
+    TRANSLATIONS,
+    RECITERS,
+    FIND,
+    KEPT,
+    MOMENT,
 }
 
 data class CooldownUi(

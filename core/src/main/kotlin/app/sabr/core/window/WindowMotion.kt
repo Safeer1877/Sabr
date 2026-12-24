@@ -32,11 +32,12 @@ class WindowMotion(shapes: Map<String, Shape>) {
     private val string = Spring(0f, 90f, 13f)
     private val beadsLit = Spring(0f, 40f, 12f)
     private val stars = Spring(0f, 9f, 6f)
+    private val read = Spring(0f, 22f, 8f)
     private val layers = List(LAYERS) { Spring(0f, 60f, 9f) }
     private val day = Wheels()
     private val number = Wheels()
     private val beads = Wheels()
-    private val springs = listOf(presence, lift, power, glow, spin, nudge, look, string, beadsLit, stars) + layers
+    private val springs = listOf(presence, lift, power, glow, spin, nudge, look, string, beadsLit, stars, read) + layers
 
     /** A hand is never quite still, so only a real lean asks for every frame. */
     private val isLeaning: Boolean get() = listOf(tiltX, tiltY).any { abs(it.target - it.value) > 0.03f }
@@ -78,6 +79,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
         string.target = scene.beadSteps * TURN / Arrangement.BEADS
         beadsLit.target = scene.beadsLit.toFloat()
         stars.target = scene.stars.toFloat()
+        read.target = scene.read.coerceIn(0f, 1f)
         layers.forEachIndexed { index, spring -> spring.target = scene.layerAt(index) }
         if (scene.moves) {
             val taps = (scene.nudges - seenNudges).coerceIn(0, 2) + (scene.spins - seenSpins).coerceIn(0, 1)
@@ -137,6 +139,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
             spin = spin.value,
             string = string.value,
             beadsLit = beadsLit.value,
+            read = read.value.coerceIn(0f, 1f),
             layers = layers.map { it.value },
             direction = if (place.isRightToLeft) -1f else 1f,
             day = day.all,
@@ -183,7 +186,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
     }
 
     private fun dawnAt(place: ScenePlace, width: Float): Float {
-        val x = (place.page + 0.5f) * width / 4
+        val x = (place.page + 0.5f) * width / PLACES
         return if (place.isRightToLeft) width - x else x
     }
 
@@ -230,7 +233,7 @@ object Breathing {
     private fun seconds(sinceNanos: Long): Float = (sinceNanos.coerceAtLeast(0) / SECOND) % ROUND
 }
 
-/** The curve the four places stand on: a wide hill whose middle is the highest point. */
+/** The curve the places stand on: a wide hill whose middle is the highest point. */
 object Horizon {
     const val TOP = 32f
     const val SAG = 15f
@@ -259,6 +262,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         val spin: Float,
         val string: Float,
         val beadsLit: Float,
+        val read: Float,
         val layers: List<Float>,
         val direction: Float,
         val day: List<Wheels.Wheel>,
@@ -299,7 +303,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         else -> emptyList()
     }
 
-    private fun places(now: Moment): List<Placed> = (0 until 4).flatMap { index ->
+    private fun places(now: Moment): List<Placed> = (0 until PLACES).flatMap { index ->
         val aside = (index - now.scene.place.page) * now.direction
         val alpha = now.alpha * smooth((1f - abs(aside)) * 1.7f)
         if (abs(aside) > 0.98f || alpha < 0.01f) return@flatMap emptyList()
@@ -307,6 +311,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
             0 -> line(now, now.base(aside, now.spin), now.day, now.size, now.width * 0.85f, alpha)
             1 -> arches(now, now.base(aside), alpha, now.layers)
             2 -> now.scene.sun?.let { sun(now, now.base(aside), alpha, it) } ?: moonAside(now, aside, alpha)
+            3 -> book(now, now.base(aside), alpha)
             else -> string(now, now.base(aside), alpha)
         }
     }
@@ -397,6 +402,46 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         }
     }
 
+    /**
+     * An open book on its stand. As the Qur'an is read its leaves go over from the left to the right, so
+     * that the book itself shows how far the reader has come. There is always one leaf on either side.
+     */
+    private fun book(now: Moment, base: FloatArray, alpha: Float): List<Placed> {
+        val stand = Matrix.chain(
+            base,
+            Matrix.move(0f, now.size * -0.06f),
+            Matrix.turnX(-0.56f),
+            Matrix.scale(now.width * 0.33f / 330f),
+        )
+        val turned = 1f + now.read * (LEAVES - 2)
+        val leaves = (0 until LEAVES).map { index ->
+            val over = smooth(turned - index)
+            // The leaves that were turned last lie on top of their side, as in a real book.
+            val right = REST + (index + 1f) * FAN
+            val left = PI.toFloat() - REST - (LEAVES - index) * FAN
+            val isTop = index == turned.toInt() || index == turned.toInt() - 1
+            val height = mix(-(LEAVES - index) * PAPER, (index + 1) * PAPER, over)
+            leaf(
+                "leaf",
+                Matrix.chain(stand, Matrix.turnY(-mix(left, right, over))),
+                height,
+                alpha,
+                now,
+                if (isTop) TOP else UNDER,
+            )
+        }
+        val covers = listOf(
+            REST,
+            PI.toFloat() - REST,
+        ).map { leaf("cover", Matrix.chain(stand, Matrix.turnY(-it)), 0f, alpha, now, COVER) }
+        return covers + leaves
+    }
+
+    /** One leaf of the book, lifted by [height] so that it lies on those beneath it. */
+    @Suppress("LongParameterList")
+    private fun leaf(name: String, side: FloatArray, height: Float, alpha: Float, now: Moment, lit: Float) =
+        Placed(name, Matrix.chain(side, Matrix.move(0f, 0f, height)), alpha, 220f, now.material, lit)
+
     /** A string of 33 beads round the count. The bead at the top has just been counted. */
     private fun string(now: Moment, base: FloatArray, alpha: Float): List<Placed> {
         val radius = now.width * 0.262f
@@ -452,6 +497,15 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
 
         /** How strongly a bead shines that has not been counted yet. */
         private const val UNCOUNTED = 0.12f
+
+        /** The leaves of the book, how far apart they stand, and how steeply they rise from the spine. */
+        private const val LEAVES = 9
+        private const val FAN = 0.022f
+        private const val PAPER = 10f
+        private const val TOP = 0.8f
+        private const val REST = 0.16f
+        private const val UNDER = 0.62f
+        private const val COVER = 0.35f
         private const val GAP = 58f
         private const val LETTER = 720f
         private const val AXLE = 300f

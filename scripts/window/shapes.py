@@ -25,7 +25,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from shapely.affinity import scale, translate
-from shapely.geometry import MultiPolygon, Point, Polygon
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
 
 WEIGHT = 800
@@ -120,6 +120,21 @@ def arch(width, height, thickness):
     return outside.difference(outside.buffer(-thickness, quad_segs=32).union(foot))
 
 
+def leaf(width, height, lines):
+    """One leaf of an open book, from the spine at the left to its rounded outer corners. The lines of
+    writing are cut out of it."""
+    corner = 26
+    sheet = box(corner, -height / 2 + corner, width - corner, height / 2 - corner).buffer(corner, quad_segs=24)
+    sheet = sheet.union(box(0, -height / 2, corner * 2, height / 2))
+    room = height - 150
+    cuts = []
+    for line in range(lines):
+        y = room / 2 - line * room / (lines - 1)
+        short = 74 if line == lines - 1 else 0
+        cuts.append(LineString([(66 + short, y), (width - 62 - short, y)]).buffer(11, quad_segs=12))
+    return sheet.difference(unary_union(cuts)) if cuts else sheet
+
+
 def word(font_bytes, text, glyph_set, order):
     """Arabic letters joined the way the font joins them."""
     font = hb.Font(hb.Face(font_bytes))
@@ -151,6 +166,8 @@ def main(font_path, target):
     shapes["moon"] = build(moon, 40, 60, 6, 0, 10)
     needle = Polygon([(0, 360), (232, -270), (0, -150), (-232, -270)])
     shapes["needle"] = build(needle, 40, 60, 14, 30, 10)
+    shapes["leaf"] = build(leaf(330, 440, 6), 5, 7, 0, 0, 9)
+    shapes["cover"] = build(leaf(350, 466, 0), 9, 13, 0, 0, 10)
 
     with open(target, "wb") as out:
         out.write(b"SWS1" + struct.pack("<H", len(shapes)))

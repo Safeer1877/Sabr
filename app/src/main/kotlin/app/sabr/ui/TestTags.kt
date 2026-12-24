@@ -21,6 +21,15 @@ object TestTags {
     const val DIARY_SAVE = "diary_save"
     const val LOOK_OPEN = "look_open"
 
+    const val QURAN_READ = "quran_read"
+    const val HADITH_OPEN = "hadith_open"
+    const val READER = "reader"
+    const val READER_LOOK = "reader_look"
+    const val PAGE_READ = "page_read"
+    const val FIND_FIELD = "find_field"
+    const val MOMENT = "moment"
+    const val MOMENT_OPEN = "moment_open"
+
     fun light(name: String): String = "light_$name"
 
     fun tab(name: String): String = "tab_$name"

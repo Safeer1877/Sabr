@@ -26,6 +26,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalView
@@ -34,6 +36,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -44,6 +47,7 @@ import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.WindowColors
 import app.sabr.ui.color
 import app.sabr.ui.design.rememberMotionEnabled
+import app.sabr.ui.screens.Tab
 
 /**
  * The window every screen is seen through, with the screen's own content on top. [scene] is read
@@ -137,10 +141,19 @@ private fun DrawScope.paintWindow(scene: Scene, colors: WindowColors, measurer: 
             scene.day,
             "",
             scene.sun?.time.orEmpty(),
+            "",
             scene.beads,
-        )[scene.place.page.toInt().coerceIn(0, 3)]
+        )[scene.place.page.toInt().coerceIn(0, 4)]
         is Subject.Number -> subject.text
         else -> ""
+    }
+    if (scene.subject is Subject.Places && scene.place.page.toInt() == Tab.QURAN.ordinal) {
+        val leaf = 6.5.dp.toPx()
+        withTransform({
+            translate(centre.x, centre.y)
+            scale(leaf, leaf, Offset.Zero)
+            translate(-12f, -14f)
+        }) { drawPath(PathParser().parsePathString(Tab.QURAN.silhouette).toPath(), colors.solid, alpha = shown) }
     }
     if (text.isNotEmpty()) number(text, centre, colors.solid.copy(alpha = shown), measurer)
 }

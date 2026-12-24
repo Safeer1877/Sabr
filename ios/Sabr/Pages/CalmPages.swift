@@ -52,6 +52,7 @@ struct CalmPage: View {
 /// Follows the same breath as the light. The words also guide it on a phone with reduced motion.
 private struct BreathWord: View {
     let since: Double
+    @Environment(\.windowColors) private var colors
     @State private var step = Breathing.Step.breatheIn
 
     var body: some View {
@@ -59,6 +60,8 @@ private struct BreathWord: View {
             Text(words)
                 .type(.headlineLarge)
                 .multilineTextAlignment(.center)
+                .shadow(color: colors.isDark ? colors.ground.opacity(0.9) : .clear, radius: 5)
+                .shadow(color: colors.isDark ? colors.ground.opacity(0.7) : .clear, radius: 14)
                 .id(step)
                 .transition(.opacity)
         }

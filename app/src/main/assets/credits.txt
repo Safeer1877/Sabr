@@ -3,7 +3,14 @@ Sabr is free software under the GNU General Public License, version 3. Its sourc
 It stands on the work of others. May Allah reward everyone who shared theirs.
 
 QUR'AN
-Text from Tanzil (tanzil.net), through github.com/fawazahmed0/quran-api. English translation by Marmaduke Pickthall. Urdu translation by Fateh Muhammad Jalandhry.
+Tanzil Quran Text (Uthmani, version 1.1). Copyright (C) 2007-2026 Tanzil Project, tanzil.net, CC BY 3.0. The text is unchanged. Names, parts and pages also come from Tanzil.
+Translations are published by QuranEnc.com, the Encyclopedia of the Noble Qur'an, and shown unchanged. With Sabr come English, Saheeh International (version 1.1.2), Urdu, Muhammad Junagarhi (version 1.1.3), and the explanation At-Tafsir Al-Muyassar of the King Fahd Complex in Madinah.
+Recitations are downloaded from everyayah.com when you listen to them.
+The verses in the hard moments use the English translation by Marmaduke Pickthall and the Urdu translation by Fateh Muhammad Jalandhry, through github.com/fawazahmed0/quran-api.
+Amiri Quran typeface by Khaled Hosny and the Amiri Project, SIL Open Font License 1.1.
+
+HADITH
+HadeethEnc.com, the Encyclopedia of Translated Prophetic Hadiths. Texts, sources, grades and explanations are shown unchanged. Sabr leaves out those that are not graded authentic or good. The hadiths and ayahs suggested for a topic were chosen for Sabr.
 
 ADHKAR
 Morning-And-Evening-Adhkar-DB. Copyright (c) 2024 Seen Arabic. MIT License.

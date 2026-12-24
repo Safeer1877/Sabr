@@ -14,6 +14,8 @@ You choose to turn it on. Once you do, it stays on. Turning it off isn't instant
 - **Patience by design.** Strengthening is instant; weakening waits through a countdown of 7 to 60 minutes. While you wait, Sabr shows a Qur'anic verse, a dhikr counter and your streak.
 - **Fails closed.** If the blocklist is damaged or the settings are tampered with, Sabr blocks rather than allows.
 - **Sabr Guard, if you choose it.** Closes Reels and Shorts while the rest of the app keeps working, covers explicit pictures, checks the address in your browser, and lets the apps you pick rest at prayer time and at night. It uses Android's accessibility permission, decides everything on the phone and keeps nothing it sees.
+- **Qur'an.** The whole Qur'an on the pages of the Madinah mushaf, with translations in more than seventy languages, thirteen reciters, a record of every page you have read, and search by name, words or need.
+- **Hadith.** About 2,300 hadiths graded authentic or good, with source, grade and explanation. Ask in everyday words.
 - **Prayer.** Prayer times for about 31,800 cities, qibla, the Hijri date and reminders, without internet and without your location.
 - **Heart.** A calm screen for hard moments, a way back after a slip, morning and evening adhkar with their sources, and a private encrypted journal.
 - **Someone you trust.** A friend can hold a code that is needed before Sabr can be weakened. Without it, the change waits 24 hours, so nobody is ever locked in.
@@ -23,9 +25,9 @@ You choose to turn it on. Once you do, it stays on. Turning it off isn't instant
 
 ## Private by design
 
-- Works fully offline. Nothing you browse is sent anywhere by Sabr.
+- Works offline. Nothing you browse is sent anywhere by Sabr. It goes online only when you ask for a file: another translation of the Qur'an (from quranenc.com) or a recitation (from everyayah.com). Afterwards that works offline too.
 - Guard reads the open app and its pictures in memory only. It never saves, logs or sends them.
-- No accounts, analytics, ads or crash reporting. The app contains no network libraries; the only sockets it opens forward your own DNS lookups to the resolver your phone would have used anyway.
+- No accounts, analytics, ads or crash reporting. The app contains no network libraries; the only connections it opens forward your own DNS lookups to the resolver your phone would have used anyway, and fetch the files above when you tap for them.
 - Settings are signed with a key that lives inside the Android Keystore and cannot be read out, even by Sabr.
 - 100% open source under GPL-3.0, so anyone can check these promises.
 

@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.sabr.R
 import app.sabr.core.protection.Milestones
+import app.sabr.core.quran.Quran
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
 import app.sabr.ui.design.rememberMotionEnabled
@@ -108,6 +109,7 @@ fun SabrApp(
         stars = state.stars,
         layers = state.guardLayers(),
         sun = day.sun(LocalContext.current),
+        read = practice.pages.size.toFloat() / Quran.PAGES,
         isLookOpen = isLookOpen,
     )
     val isAtHorizon = screen.tab != null
@@ -196,7 +198,7 @@ private fun rememberShownDay(state: SabrUiState, appearance: AppearanceStore, on
 
 /** What hangs in the window on each screen. Pages that are read have only the air. */
 private fun Screen.subject(state: SabrUiState, stage: WindowStage): Subject = when (this) {
-    Screen.HOME, Screen.GUARD, Screen.PRAYER, Screen.HEART -> Subject.Places
+    Screen.HOME, Screen.GUARD, Screen.PRAYER, Screen.QURAN, Screen.HEART -> Subject.Places
     Screen.ONBOARDING -> Subject.Word
     Screen.COOLDOWN -> Subject.Number(countdownText(state.cooldown))
     Screen.CALM -> Subject.Breath(stage.breathSince)
@@ -284,7 +286,7 @@ private fun SabrUiState.title(pager: PagerState): String = when (val tab = Tab.e
     else -> stringResource(tab.label)
 }
 
-/** The four places count as one screen here, because the finger moves between them. */
+/** The five places count as one screen here, because the finger moves between them. */
 @Composable
 private fun ScreenTransitions(
     state: SabrUiState,

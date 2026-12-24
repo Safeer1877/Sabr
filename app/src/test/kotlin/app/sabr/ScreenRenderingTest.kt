@@ -3,6 +3,7 @@ package app.sabr
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.ScrollState
@@ -19,7 +20,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
+import app.sabr.content.BookLibrary
+import app.sabr.content.ReaderLook
 import app.sabr.content.ReflectionLibrary
+import app.sabr.core.feed.DailyCards
 import app.sabr.core.filter.Allowlist
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
@@ -32,6 +36,8 @@ import app.sabr.core.journey.Mood
 import app.sabr.core.journey.Trigger
 import app.sabr.core.practice.BeadPlace
 import app.sabr.core.practice.Practice
+import app.sabr.core.practice.Saved
+import app.sabr.core.practice.SavedKind
 import app.sabr.core.prayer.City
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
@@ -40,6 +46,9 @@ import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.window.Light
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
+import app.sabr.recitation.Recitation
+import app.sabr.recitation.RecitationStore
+import app.sabr.recitation.Reciter
 import app.sabr.system.DeviceHealth
 import app.sabr.system.SetupStep
 import app.sabr.ui.CooldownUi
@@ -49,6 +58,21 @@ import app.sabr.ui.Look
 import app.sabr.ui.PrayerDay
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.SabrUiState
+import app.sabr.ui.reading.AyahSheet
+import app.sabr.ui.reading.FindActions
+import app.sabr.ui.reading.FindPlace
+import app.sabr.ui.reading.FindScreen
+import app.sabr.ui.reading.HadithSheet
+import app.sabr.ui.reading.KeptScreen
+import app.sabr.ui.reading.MomentActions
+import app.sabr.ui.reading.MomentScreen
+import app.sabr.ui.reading.OpenBook
+import app.sabr.ui.reading.QuranActions
+import app.sabr.ui.reading.QuranScreen
+import app.sabr.ui.reading.ReaderActions
+import app.sabr.ui.reading.ReaderScreen
+import app.sabr.ui.reading.RecitersScreen
+import app.sabr.ui.reading.TranslationsScreen
 import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
@@ -79,12 +103,16 @@ import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.File
 import java.time.Instant
@@ -182,6 +210,97 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     @Test
     fun heart() = drawPlace("heart", Tab.HEART) { HeartScreen(journey, practice, reflections, {}, {}, it) }
 
+    private val books by lazy {
+        BookLibrary(ApplicationProvider.getApplicationContext(), CoroutineScope(Dispatchers.Default))
+    }
+    private val quran by lazy { runBlocking { books.quran() } }
+    private val meaningKey by lazy { BookLibrary.usual(language) }
+    private val meaning by lazy { meaningKey?.let { key -> runBlocking { books.translation(key) } } }
+    private val credit by lazy { books.translations.find { it.key == meaningKey }?.title }
+    private val place by lazy { FindPlace(books, quran, meaningKey ?: BookLibrary.EXPLANATION, meaning, language) }
+    private val reader by lazy {
+        practice.copy(
+            pages = ((1..31) + (582..604)).toSet(),
+            lastAyah = 262,
+            saved = listOf(Saved(SavedKind.AYAH, 262, 0), Saved(SavedKind.HADITH, 3298, 1)),
+        )
+    }
+
+    @Test
+    fun quran() = drawPlace("quran", Tab.QURAN) { QuranScreen(quran, reader, QuranActions(), it) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1800dp-xhdpi")
+    fun wholeQuran() = drawPlace("quran-whole", Tab.QURAN) { QuranScreen(quran, reader, QuranActions(), it) }
+
+    @Test
+    fun reader() = draw(
+        "reader",
+    ) { Reader(OpenBook(quran, meaning, credit = credit), Recitation(262, isPlaying = true)) }
+
+    @Test
+    fun readerFlowing() = draw("reader-flowing") { Reader(OpenBook(quran), Recitation(), startAt = 6225) }
+
+    @Test
+    fun readerFull() = draw(
+        "reader-full",
+    ) { Reader(OpenBook(quran), Recitation(ayah = 57, hasFailed = true), startAt = 50) }
+
+    @Composable
+    private fun Reader(book: OpenBook, recitation: Recitation, startAt: Int = 262) =
+        ReaderScreen(book, startAt, reader, ReaderLook(), recitation, ReaderActions())
+
+    @Test
+    fun ayah() = draw("ayah") {
+        val explanation = runBlocking { books.translation(BookLibrary.EXPLANATION) }.takeIf { language == "ar" }
+        Box { AyahSheet(OpenBook(quran, meaning, credit = credit, explanation = explanation), 262, true, {}, {}, {}) }
+    }
+
+    @Test
+    fun findSura() = draw("find", needsBooks = true) { FindScreen(place, "", isHadith = false, FindActions()) }
+
+    @Test
+    fun askHadith() = draw("find-hadith", needsBooks = true) { FindScreen(place, "", isHadith = true, FindActions()) }
+
+    @Test
+    fun hadithFound() = draw("find-found", needsBooks = true) {
+        FindScreen(
+            place,
+            mapOf("ar" to "الحزن", "ur" to "غم")[language] ?: "I feel sad",
+            isHadith = true,
+            FindActions(),
+        )
+    }
+
+    @Test
+    fun hadith() = draw("hadith", needsBooks = true) { Box { HadithSheet(place, 3298, FindActions()) {} } }
+
+    @Test
+    fun kept() = draw("kept", needsBooks = true) { KeptScreen(place, reader, { _, _ -> }, FindActions()) }
+
+    @Test
+    fun translations() = draw("translations") { TranslationsScreen(books, meaningKey, {}, {}) }
+
+    @Test
+    fun reciters() = draw("reciters") {
+        RecitersScreen(Reciter.HUSARY, RecitationStore(LocalContext.current), {}, {})
+    }
+
+    @Test
+    fun moment() = drawMoment("moment", 0)
+
+    @Test
+    fun momentHadith() = drawMoment("moment-hadith", 3)
+
+    @Test
+    fun momentEnd() = drawMoment("moment-end", DailyCards.COUNT)
+
+    private fun drawMoment(name: String, card: Int) = draw(name) {
+        val hadiths = remember { runBlocking { books.hadiths(language) } }
+        val cards = remember { DailyCards.of(20_000, Trigger.ALONE, runBlocking { books.topics() }, quran, hadiths) }
+        MomentScreen(place, hadiths, cards, reader, credit, MomentActions(), card)
+    }
+
     @Test
     fun tawbah() = draw("tawbah") { TawbahScreen(reflections, {}, {}) }
 
@@ -199,7 +318,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun pause() = draw("pause") { PauseScreen(PrayerName.ASR, "15:42", reflections, {}, {}) }
 
     @Test
-    fun look() = drawPlace("look", Tab.HOME, isLookOpen = true) { HomeScreen(state(), HomeActions(), it) }
+    fun look() = drawPlace("look", Tab.HOME, isLookOpen = true) { HomeScreen(state(), HomeActions(), visited, it) }
 
     @Test
     fun calm() = draw("calm") { CalmScreen(reflections, "For my children.", {}, {}, {}) }
@@ -212,7 +331,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         var scroll: ScrollState? = null
         drawPlace(name, Tab.HOME) {
             scroll = it
-            HomeScreen(state, HomeActions(), it)
+            HomeScreen(state, HomeActions(), visited, it)
         }
         assertEquals("Home scrolls", 0, scroll?.maxValue)
     }
@@ -221,6 +340,11 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         val key = reflections.remembrances.first().key
         val today = LocalDate.now().toEpochDay()
         (1..80).fold(Practice().copy(beads = BeadPlace(0, 14))) { all, _ -> all.count(today, key, seconds = 3) }
+    }
+
+    private val visited by lazy {
+        val today = LocalDate.now().toEpochDay()
+        listOf(6, 5, 3, 2, 1, 0).fold(Practice()) { all, ago -> all.visit(today - ago) }
     }
 
     private val day by lazy {
@@ -255,7 +379,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
             }
         }
 
-    private fun draw(name: String, tab: Tab? = null, screen: @Composable () -> Unit) {
+    private fun draw(name: String, tab: Tab? = null, needsBooks: Boolean = false, screen: @Composable () -> Unit) {
         RuntimeEnvironment.setQualifiers("+$language")
         compose.activityRule.scenario.recreate()
         compose.mainClock.autoAdvance = false
@@ -273,6 +397,12 @@ class ScreenRenderingTest(private val language: String, private val light: Light
                     }
                 }
             }
+        }
+        // Texts are read in the background, on the real clock.
+        repeat(if (needsBooks) BOOK_ROUNDS else 0) {
+            Thread.sleep(BOOK_MILLIS)
+            compose.runOnUiThread { shadowOf(Looper.getMainLooper()).idle() }
+            compose.mainClock.advanceTimeBy(BOOK_MILLIS)
         }
         compose.mainClock.advanceTimeBy(SETTLE_MILLIS)
         val folder = File("build/screens/$language-${light.name.lowercase()}").apply { mkdirs() }
@@ -315,6 +445,8 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     companion object {
         const val SMALL_PHONE = "w360dp-h640dp-xhdpi"
 
+        private const val BOOK_ROUNDS = 25
+        private const val BOOK_MILLIS = 60L
         private const val SETTLE_MILLIS = 2_000L
 
         @JvmStatic

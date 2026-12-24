@@ -3,6 +3,8 @@ package app.sabr
 import android.content.Context
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
+import app.sabr.content.BookLibrary
+import app.sabr.content.ReaderStore
 import app.sabr.content.ReflectionLibrary
 import app.sabr.core.filter.SelfHealingFilterRules
 import app.sabr.core.network.IpRoute
@@ -23,6 +25,8 @@ import app.sabr.protection.KeystoreStateSigner
 import app.sabr.protection.ProtectionRepository
 import app.sabr.protection.SharedPreferencesStateStore
 import app.sabr.protection.StarStore
+import app.sabr.recitation.RecitationPlayer
+import app.sabr.recitation.RecitationStore
 import app.sabr.system.BlockCounter
 import app.sabr.system.BypassAppDetector
 import app.sabr.system.DeviceHealthInspector
@@ -89,6 +93,12 @@ class AppContainer(private val context: Context) {
     val hardenedMode = HardenedModeController(context, bypassApps)
     val health = DeviceHealthInspector(context, bypassApps, guardStatus)
     val reflections = ReflectionLibrary(context.assets)
+    val books = BookLibrary(context, applicationScope)
+    val reader = ReaderStore(context)
+    val recitations = RecitationStore(context)
+    val recitation: RecitationPlayer by lazy {
+        RecitationPlayer(context, books, recitations, applicationScope) { reader.look.value.reciter }
+    }
 
     fun onApplicationStarted() {
         recordCrashes()

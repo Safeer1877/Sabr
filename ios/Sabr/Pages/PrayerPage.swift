@@ -53,7 +53,8 @@ struct PrayerPage: View {
 
     private func hijri(_ now: Date) -> String {
         let date = HijriDate(now)
-        return Say.text("prayer_hijri", [date.day, Say.text("hijri_month_\(date.month)"), date.year])
+        let plain = IntegerFormatStyle<Int>(locale: .current).grouping(.never)
+        return "\(date.day.formatted(plain)) \(Say.text("hijri_month_\(date.month)")) \(date.year.formatted(plain))"
     }
 
     /// The phone's clock and the chosen city's clock differ, so the user has probably travelled.

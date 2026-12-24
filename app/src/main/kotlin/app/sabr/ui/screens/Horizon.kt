@@ -51,7 +51,7 @@ import app.sabr.ui.WindowColors
 import app.sabr.ui.design.rememberTapFeedback
 import kotlin.math.abs
 
-/** The four places in Sabr. Everything else is one step inside one of them. */
+/** The five places in Sabr. Everything else is one step inside one of them. */
 enum class Tab(val destination: Destination, val label: Int, internal val silhouette: String) {
     HOME(
         Destination.HOME,
@@ -69,6 +69,11 @@ enum class Tab(val destination: Destination, val label: Int, internal val silhou
         "M1.5 24V6.5L3.5 2.5l2 4V15h1.3c-.3-3.7 2.7-5.7 5.9-8.5 3.2 2.8 6.2 4.8 5.9 8.5H22.5v9h-7v-3.2" +
             "a2.8 2.8 0 0 0-5.6 0V24Z",
     ),
+    QURAN(
+        Destination.QURAN,
+        R.string.tab_quran,
+        "M11 7.2C8.6 5.2 5.2 4.4 1.2 4.6V20.4c4-.2 7.4.7 9.8 3.2ZM13 7.2c2.4-2 5.8-2.8 9.8-2.6V20.4c-4-.2-7.4.7-9.8 3.2Z",
+    ),
     HEART(
         Destination.HEART,
         R.string.tab_heart,
@@ -77,11 +82,11 @@ enum class Tab(val destination: Destination, val label: Int, internal val silhou
     ),
 }
 
-/** What the horizon does when it is touched. [onDrag] gets the place under the finger, from 0 to 3. */
+/** What the horizon does when it is touched. [onDrag] gets the place under the finger, from 0 to 4. */
 class HorizonActions(val onOpen: (Tab) -> Unit, val onDrag: (Float) -> Unit = {}, val onDragEnd: () -> Unit = {})
 
 /**
- * The four places stand on the horizon, and the dawn is behind the one the user is in. It moves with
+ * The five places stand on the horizon, and the dawn is behind the one the user is in. It moves with
  * [position] as the pages do, and a finger can also be drawn along the ground from place to place.
  */
 @Composable

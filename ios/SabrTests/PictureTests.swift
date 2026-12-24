@@ -85,7 +85,7 @@ final class PictureTests: XCTestCase {
         try await Task.sleep(nanoseconds: 2_000_000_000)
         let wanted = Self.folder.appending(path: "\(name).wanted"), done = Self.folder.appending(path: "\(name).done")
         try Data().write(to: wanted)
-        for _ in 0..<150 where !FileManager.default.fileExists(atPath: done.path) { try await Task.sleep(nanoseconds: 100_000_000) }
+        for _ in 0..<900 where !FileManager.default.fileExists(atPath: done.path) { try await Task.sleep(nanoseconds: 100_000_000) }
         XCTAssertTrue(FileManager.default.fileExists(atPath: done.path), "\(name) was not photographed")
     }
 }

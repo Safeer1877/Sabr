@@ -30,7 +30,7 @@ Check every change against these. If a change weakens one, stop and tell the own
 | S3 | **No silent unfiltered state that the user can't see** | If protection isn't running, the app must say so and offer a one-tap restart. |
 | L1 | **Liveness: never break the internet** | Sabr must never block ordinary websites as a side effect. (The v0.1.0 lockdown outage broke this. See §5.) |
 | N1 | **Never trap the user** | Normal mode: uninstall always works. Hardened mode: the countdown exit must always be reachable, and a recovery-mode factory reset can never be blocked. |
-| P1 | **Privacy** | No network calls except forwarding the user's own DNS. No logs, lists or tests that record which sites a user visited or tried to visit. A local list of adult domains the user tried is a relapse trigger as well as a privacy leak. Diagnostics record event types only. |
+| P1 | **Privacy** | No network calls except forwarding the user's own DNS and, since preview 4, files the user asks for by tapping: a translation (`quranenc.com`) or a recitation (`everyayah.com`). Only `content/Web.kt` may open such a connection. It asks only those two hosts, over HTTPS, and sends nothing about the user. Nothing is ever fetched or sent by itself. No logs, lists or tests that record which sites a user visited or tried to visit. A local list of adult domains the user tried is a relapse trigger as well as a privacy leak. Diagnostics record event types only. |
 | H1 | **Honesty** | Release notes, README and in-app text claim only what CI proved. |
 
 ---

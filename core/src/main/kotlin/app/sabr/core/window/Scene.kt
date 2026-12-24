@@ -2,7 +2,7 @@ package app.sabr.core.window
 
 /** What hangs in the window. */
 sealed interface Subject {
-    /** One object for each of the four places, side by side. */
+    /** One object for each of the five places, side by side. */
     data object Places : Subject
 
     /** Only the air, for pages that are read. */
@@ -28,6 +28,9 @@ sealed interface Subject {
 /** The next prayer's time, and where each of the day's times stands between the first and the last. */
 data class SunPath(val time: String, val places: List<Float>, val next: Int)
 
+/** How many places there are to go to. */
+const val PLACES = 5
+
 /** Everything the window shows. The app replaces it whenever something changes; the window moves there by itself. */
 data class Scene(
     val light: Light = Light.FAJR,
@@ -47,6 +50,8 @@ data class Scene(
     val beads: String = "0",
     /** How many beads of this round have been counted. They stay lit until the round is over. */
     val beadsLit: Int = 0,
+    /** How much of the Qur'an has been read in this round, from 0 to 1. The leaves of the book lie accordingly. */
+    val read: Float = 0f,
     /** How many beads have moved along the string since the app opened. */
     val beadSteps: Int = 0,
     /** Counts up each time the number should spin, or the object should jump a little. */
@@ -65,7 +70,7 @@ data class Scene(
 
 /** Where the user is, in dp and in pages. */
 data class ScenePlace(
-    /** 0 is Home, 3 is Heart; between them while a finger swipes. */
+    /** 0 is Home, 4 is Heart; between them while a finger swipes. */
     val page: Float = 0f,
     val isRightToLeft: Boolean = false,
     /** How far the page has been scrolled up. */

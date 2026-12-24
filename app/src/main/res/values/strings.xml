@@ -165,7 +165,7 @@
     <string name="device_guide_detail">Some phones close apps to save battery. Tap here and allow Sabr to run in the background and start by itself.</string>
 
     <string name="about_privacy">Private by design</string>
-    <string name="about_privacy_detail">Works offline. No accounts, analytics or ads. Nothing you browse leaves your phone through Sabr.</string>
+    <string name="about_privacy_detail">Works offline. No accounts, analytics or ads. Nothing you browse leaves your phone through Sabr. It goes online only when you tap to download a translation or a recitation.</string>
     <string name="about_source">Open source</string>
     <string name="about_source_detail">Anyone can read the code and check these promises.</string>
     <string name="credits_title">Credits and licences</string>
@@ -559,6 +559,130 @@
     <string name="diary_locked">Your diary is locked.</string>
     <string name="diary_unlock">Open my diary</string>
 
+
+
+
+    <string name="tab_quran">Qur\'an</string>
+    <string name="quran_open">Open the Qur\'an</string>
+    <string name="quran_begin">Begin with one page</string>
+    <string name="quran_begin_detail">The book remembers where you stopped, and turns with you as you read.</string>
+    <string name="quran_start">Start reading</string>
+    <string name="quran_continue">Continue reading</string>
+    <string name="quran_place">%1$s %2$s</string>
+    <string name="quran_page_part">Page %1$d, part %2$d</string>
+    <string name="quran_find">Find a sura or an ayah</string>
+    <string name="quran_find_detail">By name, number, or what it is about</string>
+    <string name="hadith_find">Ask the hadith</string>
+    <string name="hadith_find_detail">What the Prophet ﷺ said about what is on your mind</string>
+    <string name="kept_title">Kept for later</string>
+    <string name="kept_none">Tap the heart on an ayah or a hadith to keep it</string>
+    <string name="kept_empty">Nothing here yet. Tap the heart on an ayah or a hadith, and it waits for you here.</string>
+    <plurals name="kept_count">
+        <item quantity="one">%d ayah or hadith</item>
+        <item quantity="other">%d ayahs and hadiths</item>
+    </plurals>
+    <string name="quran_journey">Your way through the Qur\'an</string>
+    <string name="quran_journey_empty">Each light is one page, each row one of the thirty parts. Tap one to open it. It lights up when you have read it.</string>
+    <plurals name="quran_pages_read">
+        <item quantity="one">You have read %1$d page of %2$d.</item>
+        <item quantity="other">You have read %1$d pages of %2$d.</item>
+    </plurals>
+    <plurals name="quran_rounds">
+        <item quantity="one">You have read the whole Qur\'an, alhamdulillah. A new round has begun.</item>
+        <item quantity="other">You have read the whole Qur\'an %d times, alhamdulillah. A new round has begun.</item>
+    </plurals>
+    <plurals name="sura_ayahs">
+        <item quantity="one">%d ayah</item>
+        <item quantity="other">%d ayahs</item>
+    </plurals>
+    <string name="sura_detail">%1$s, %2$s</string>
+    <string name="ayah_open">Open this ayah</string>
+    <string name="ayah_notes">Notes of the translator</string>
+    <string name="ayah_explanation">Explanation</string>
+    <string name="page_read">Read</string>
+    <string name="page_mark">Mark as read</string>
+    <string name="reader_look">How you read and listen</string>
+    <string name="reader_size">Size of the Arabic</string>
+    <string name="reader_size_step">Size %1$d of %2$d</string>
+    <string name="reader_meaning">Meaning</string>
+    <string name="reader_voice">Voice</string>
+    <string name="translation_none">Arabic only</string>
+    <string name="translation_none_detail">The text flows as on a printed page</string>
+    <string name="translation_intro">All of these are published by QuranEnc.com. One tap brings a language to your phone, and from then on it works without internet.</string>
+    <string name="translation_search">Search a language</string>
+    <string name="translation_here">On your phone</string>
+    <string name="translation_get">Tap to download</string>
+    <string name="translation_coming">Downloading, %d%%</string>
+    <string name="translation_failed">It did not arrive. Check the internet and tap again.</string>
+    <string name="translation_remove">Remove from the phone</string>
+    <string name="voice_intro">Each ayah is downloaded from everyayah.com the first time you hear it, and then stays on your phone.</string>
+    <string name="voice_storage">Room on your phone</string>
+    <string name="voice_clear">Remove the recitations</string>
+    <string name="voice_clear_detail">They take %d MB. You can always download them again.</string>
+    <string name="listen_channel">Recitation</string>
+    <string name="listen_play">Listen</string>
+    <string name="listen_from_here">Listen from here</string>
+    <string name="listen_pause">Pause</string>
+    <string name="listen_next">Next ayah</string>
+    <string name="listen_back">Ayah before</string>
+    <string name="listen_stop">Stop listening</string>
+    <string name="listen_failed">No internet for this ayah</string>
+    <string name="listen_again">Try again</string>
+    <string name="listen_times">Each ayah is said %d×. Tap to change.</string>
+    <string name="listen_times_short">%d×</string>
+    <string name="keep">Keep for later</string>
+    <string name="keep_undo">Do not keep any more</string>
+    <string name="share">Share</string>
+    <string name="find_title">What are you looking for?</string>
+    <string name="find_hint_quran">Yasin, 2:255, patience</string>
+    <string name="find_hint_hadith">I feel alone</string>
+    <string name="find_topics">What people often need</string>
+    <string name="find_suras">All suras</string>
+    <string name="find_nothing">Nothing found for this. Try one simple word, such as patience.</string>
+    <string name="hadith_name">Hadith</string>
+    <string name="hadith_note">Only hadiths that scholars graded authentic or good. They are here to guide and comfort you. For a ruling, ask a scholar you trust.</string>
+    <string name="hadith_source">%1$s (%2$s)</string>
+    <string name="hadith_explained">What it means</string>
+    <string name="hadith_teaches">What it teaches</string>
+    <string name="hadith_credit">From HadeethEnc.com, number %d</string>
+    <string name="moment_title">A moment for today</string>
+    <string name="moment_new">A few words chosen for you</string>
+    <string name="moment_seen">Seen today. New ones come tomorrow.</string>
+    <string name="moment_next">Next</string>
+    <string name="moment_open">Read in the Qur\'an</string>
+    <string name="moment_enough">That is enough for today</string>
+    <string name="moment_enough_detail">Take one of them with you into your day. New ones are here tomorrow, in sha Allah.</string>
+    <string name="moment_done">Alhamdulillah</string>
+    <string name="moment_step">Card %1$d of %2$d</string>
+    <string name="topic_desire">Desire</string>
+    <string name="topic_repentance">Repentance</string>
+    <string name="topic_patience">Patience</string>
+    <string name="topic_sadness">Sadness</string>
+    <string name="topic_worry">Worry</string>
+    <string name="topic_anger">Anger</string>
+    <string name="topic_loneliness">Loneliness</string>
+    <string name="topic_gratitude">Gratitude</string>
+    <string name="topic_trust">Trust</string>
+    <string name="topic_money">Money</string>
+    <string name="topic_parents">Parents</string>
+    <string name="topic_marriage">Marriage</string>
+    <string name="topic_prayer">Prayer</string>
+    <string name="topic_envy">Envy</string>
+    <string name="topic_speech">Speech</string>
+    <string name="topic_friends">Friends</string>
+    <string name="topic_heart">Heart</string>
+    <string name="topic_death">Death</string>
+    <string name="topic_sickness">Sickness</string>
+    <string name="topic_kindness">Kindness</string>
+    <string name="topic_time">Time</string>
+    <string name="topic_quran">Qur\'an</string>
+    <string name="topic_alcohol">Alcohol</string>
+    <string name="topic_fasting">Fasting</string>
+
+    <plurals name="visits_in_a_row">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
 
 
 </resources>

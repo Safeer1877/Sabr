@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.sabr.R
+import app.sabr.core.practice.Practice
 import app.sabr.core.protection.Milestones
 import app.sabr.ui.CooldownUi
 import app.sabr.ui.Destination
@@ -64,7 +65,12 @@ class HomeActions(
  * hard moment; and, quietly, the way to turn focus off.
  */
 @Composable
-fun HomeScreen(state: SabrUiState, actions: HomeActions, scroll: ScrollState = rememberScrollState()) {
+fun HomeScreen(
+    state: SabrUiState,
+    actions: HomeActions,
+    practice: Practice = Practice(),
+    scroll: ScrollState = rememberScrollState(),
+) {
     BoxWithConstraints(Modifier.fillMaxSize().aboveHorizon()) {
         Column(
             modifier = Modifier
@@ -81,7 +87,10 @@ fun HomeScreen(state: SabrUiState, actions: HomeActions, scroll: ScrollState = r
                     DaysText(state)
                     HomeNotices(state, actions)
                 }
-                HomeButtons(state, actions)
+                Column {
+                    DailyRow(practice) { actions.onNavigate(Destination.MOMENT) }
+                    HomeButtons(state, actions)
+                }
             }
         }
     }
@@ -145,7 +154,7 @@ private fun HomeButtons(state: SabrUiState, actions: HomeActions) {
     val density = LocalDensity.current.density
     val wide = Modifier.fillMaxWidth()
     Column(
-        modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.md, bottom = Spacing.sm),
+        modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.sm, bottom = Spacing.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {

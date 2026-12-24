@@ -76,6 +76,12 @@ fun HeartScreen(
                 trailing = { Chevron() },
             )
             SettingRow(
+                title = stringResource(R.string.moment_title),
+                detail = stringResource(if (today.hadMoment) R.string.moment_seen else R.string.moment_new),
+                onClick = { onNavigate(Destination.MOMENT) },
+                trailing = { Chevron() },
+            )
+            SettingRow(
                 title = stringResource(R.string.diary_title),
                 detail = journey.summary(),
                 onClick = { onNavigate(Destination.JOURNEY) },

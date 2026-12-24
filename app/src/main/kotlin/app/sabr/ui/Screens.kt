@@ -14,6 +14,7 @@ import app.sabr.core.journey.MomentKind
 import app.sabr.core.journey.Suggestion
 import app.sabr.core.journey.Trigger
 import app.sabr.core.prayer.PrayerCalculator
+import app.sabr.ui.reading.ReadingViewModel
 import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
@@ -56,6 +57,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     HOME(TAB, tab = Tab.HOME),
     GUARD(TAB, tab = Tab.GUARD),
     PRAYER(TAB, tab = Tab.PRAYER),
+    QURAN(TAB, tab = Tab.QURAN),
     HEART(TAB, tab = Tab.HEART),
     COOLDOWN(PAGE, isCalm = true),
     CALM(PAGE, isCalm = true),
@@ -77,11 +79,18 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     DIAGNOSTICS(SUBPAGE),
     CREDITS(SUBPAGE),
     ALLOWLIST(SUBPAGE),
+    FIND(PAGE),
+    KEPT(PAGE),
+    MOMENT(PAGE, isCalm = true),
+    READER(SUBPAGE),
+    TRANSLATIONS(DEEPEST),
+    RECITERS(DEEPEST),
 }
 
 private const val TAB = 1
 private const val PAGE = 2
 private const val SUBPAGE = 3
+private const val DEEPEST = 4
 private const val LONGER_WAIT_MINUTES = 15
 
 internal fun SabrUiState.screen(): Screen = when {
@@ -91,7 +100,7 @@ internal fun SabrUiState.screen(): Screen = when {
     else -> Screen.valueOf(destination.name)
 }
 
-/** One of the four places, with its own [scroll]. */
+/** One of the five places, with its own [scroll]. */
 @Composable
 internal fun Place(
     tab: Tab,
@@ -101,12 +110,14 @@ internal fun Place(
     day: PrayerDay,
     scroll: ScrollState,
     companion: CompanionViewModel = viewModel(),
+    reading: ReadingViewModel = viewModel(),
 ) {
     val context = LocalContext.current
     val go = viewModel::navigate
     when (tab) {
         Tab.HOME -> HomeScreen(
             state = state,
+            practice = companion.practice.collectAsStateWithLifecycle().value,
             actions = HomeActions(
                 onTurnOn = activation.begin,
                 onTurnOff = viewModel::requestTurnOff,
@@ -114,7 +125,10 @@ internal fun Place(
                     if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin()
                 },
                 onCancelChange = viewModel::cancelCooldown,
-                onNavigate = go,
+                onNavigate = {
+                    if (it == Destination.MOMENT) reading.openMoment(Destination.HOME)
+                    go(it)
+                },
             ),
             scroll = scroll,
         )
@@ -129,15 +143,19 @@ internal fun Place(
             val settings by companion.prayers.settings.collectAsStateWithLifecycle()
             PrayerScreen(settings, day, onRemind = companion::remind, onNavigate = go, scroll = scroll)
         }
+        Tab.QURAN -> QuranPlace(viewModel, scroll)
         Tab.HEART -> {
             val journey by companion.journey.collectAsStateWithLifecycle()
             val practice by companion.practice.collectAsStateWithLifecycle()
-            HeartScreen(journey, practice, companion.reflections, companion::nextBead, onNavigate = go, scroll = scroll)
+            HeartScreen(journey, practice, companion.reflections, companion::nextBead, onNavigate = {
+                if (it == Destination.MOMENT) reading.openMoment(Destination.HEART)
+                go(it)
+            }, scroll = scroll)
         }
     }
 }
 
-/** Every screen that is not one of the four places. */
+/** Every screen that is not one of the five places. */
 @Composable
 internal fun CurrentScreen(
     screen: Screen,
@@ -182,6 +200,8 @@ internal fun CurrentScreen(
         Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
             GuardScreens(screen, state, viewModel)
         Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY -> PrayerScreens(screen, viewModel)
+        Screen.READER, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.KEPT, Screen.MOMENT ->
+            ReadingScreens(screen, viewModel, companion)
         else -> HeartScreens(screen, viewModel)
     }
 }
@@ -226,7 +246,7 @@ private fun cooldownActions(viewModel: MainViewModel, companion: CompanionViewMo
                 HelpAction.TALK -> context.shareText(context.getString(R.string.calm_message_text))
                 HelpAction.REST_AT_NIGHT -> viewModel.accept(Suggestion.NIGHT_GUARD)
                 HelpAction.HIDE_SHORT_VIDEOS -> viewModel.accept(Suggestion.HIDE_SHORT_VIDEOS)
-                HelpAction.READ -> viewModel.navigate(Destination.ADHKAR)
+                HelpAction.READ -> viewModel.navigate(Destination.QURAN)
                 HelpAction.BREATHE -> viewModel.navigate(Destination.CALM)
                 HelpAction.WRITE -> viewModel.navigate(Destination.JOURNEY)
                 HelpAction.UNLOCK_SITE -> viewModel.navigate(Destination.ALLOWLIST)
