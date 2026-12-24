@@ -32,7 +32,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -40,6 +39,7 @@ import app.sabr.R
 import app.sabr.core.hadith.Hadith
 import app.sabr.core.quran.Quran
 import app.sabr.core.quran.Sura
+import app.sabr.core.quran.beginning
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.rememberTapFeedback
@@ -128,19 +128,15 @@ fun AyahRow(quran: Quran, ayah: Int, meaning: String?, onOpen: () -> Unit) {
     ) {
         Text(placeOf(quran, ayah), style = MaterialTheme.typography.titleMedium)
         Text(
-            quran.words(ayah).keepingMarks(),
+            quran.beginning(ayah).keepingMarks(),
             style = quranStyle(LIST_SIZE),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth(),
         )
         meaning?.let {
             Text(
-                withQuietNotes(it),
+                withQuietNotes(it.beginning(MEANING_LETTERS)),
                 style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
                 color = LocalWindowColors.current.inkSoft,
-                maxLines = MEANING_LINES,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -166,10 +162,8 @@ fun HadithRow(hadith: Hadith, onOpen: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Text(
-            hadith.text,
+            hadith.text.beginning(HADITH_LETTERS),
             style = MaterialTheme.typography.bodyLarge.forHadith(),
-            maxLines = HADITH_LINES,
-            overflow = TextOverflow.Ellipsis,
         )
         Text(
             sourceOf(hadith),
@@ -185,5 +179,5 @@ private const val NOTE_SIZE = 0.62f
 private const val LINE = 2.45f
 private const val ROOMY = 1.3f
 private const val LIST_SIZE = 23
-private const val MEANING_LINES = 3
-private const val HADITH_LINES = 4
+private const val MEANING_LETTERS = 130
+private const val HADITH_LETTERS = 260

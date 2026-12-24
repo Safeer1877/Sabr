@@ -560,9 +560,9 @@
         <item quantity="many">%d صفحة</item>
         <item quantity="other">%d صفحة</item>
     </plurals>
-    <string name="diary_mood">كم هو خفيف قلبك اليوم؟</string>
+    <string name="diary_mood">كيف حال قلبك اليوم؟</string>
     <string name="mood_heavy">ثقيل</string>
-    <string name="mood_low">منخفض</string>
+    <string name="mood_low">حزين</string>
     <string name="mood_calm">هادئ</string>
     <string name="mood_good">طيب</string>
     <string name="mood_light">خفيف</string>

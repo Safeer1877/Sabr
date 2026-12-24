@@ -45,6 +45,29 @@ final class QuranTests: XCTestCase {
         }
     }
 
+    func testAListEndsAnAyahOnlyWhereTheReaderMayPause() throws {
+        let quran = try quran(), pauses: Set<Unicode.Scalar> = ["\u{06D8}", "\u{06D6}", "\u{06DA}", "\u{06D7}"]
+        for ayah in 1...6236 {
+            let whole = Array(quran.words(ayah).unicodeScalars), shown = Array(quran.beginning(ayah).unicodeScalars)
+            if shown == whole { continue }
+            let kept = shown.dropLast(2)
+            XCTAssertTrue(whole.starts(with: kept + [" "]), "\(ayah) was changed")
+            XCTAssertTrue(kept.last.map(pauses.contains) == true, "\(ayah) is broken off")
+        }
+    }
+
+    func testAListNeverBreaksOffASentence() {
+        XCTAssertEqual("He said: \"Be patient.\" There is no god but Allah.".beginning(30), "He said: \"Be patient.\" …")
+        XCTAssertEqual(
+            "The Self-Sustaining.[99] Neither drowsiness overtakes Him nor sleep.".beginning(40), "The Self-Sustaining.[99] …"
+        )
+        let thorn = "No distress befalls a Muslim, even if it were a thorn, but Allah forgives some of his sins."
+        XCTAssertEqual(thorn.beginning(40), thorn)
+        let text = "There is no god but Allah the Most Great the Forbearing. He is the Lord."
+        XCTAssertEqual(text.beginning(18), "There is no god but Allah the Most Great the Forbearing. …")
+        XCTAssertEqual("There is no god but Allah".beginning(15), "There is no god but Allah")
+    }
+
     func testEverySuraButTwoBeginsWithTheNameOfAllahOnItsOwnLine() throws {
         let quran = try quran()
         let openings = quran.suras.filter { quran.opening($0.first) != nil }.map(\.number)

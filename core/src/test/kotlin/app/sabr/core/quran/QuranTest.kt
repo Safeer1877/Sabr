@@ -52,6 +52,19 @@ class QuranTest {
     }
 
     @Test
+    fun `a list ends an ayah only where the reader may pause`() {
+        for (ayah in 1..Quran.AYAHS) {
+            val whole = quran.words(ayah)
+            val shown = quran.beginning(ayah)
+            if (shown == whole) continue
+            val kept = shown.removeSuffix(" …")
+            assertTrue("$ayah was changed", whole.startsWith("$kept "))
+            assertTrue("$ayah is broken off", kept.last() in "\u06D8\u06D6\u06DA\u06D7")
+        }
+        assertTrue(quran.beginning(262).endsWith(quran.words(262).split(' ')[13] + " …"))
+    }
+
+    @Test
     fun `every sura but two begins with the name of Allah on its own line`() {
         val openings = quran.suras.filter { quran.opening(it.first) != null }
         assertEquals((1..114).toList() - listOf(1, 9), openings.map { it.number })

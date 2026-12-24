@@ -86,7 +86,7 @@
 "diary_lock_none" = "عيّن قفل شاشة لهاتفك أولًا.";
 "diary_locked" = "يومياتك مقفلة.";
 "diary_memory" = "كتبت في مثل هذا اليوم";
-"diary_mood" = "كم هو خفيف قلبك اليوم؟";
+"diary_mood" = "كيف حال قلبك اليوم؟";
 "diary_more" = "عرض المزيد";
 "diary_pages#few" = "%lld صفحات";
 "diary_pages#many" = "%lld صفحة";
@@ -269,7 +269,7 @@
 "mood_good" = "طيب";
 "mood_heavy" = "ثقيل";
 "mood_light" = "خفيف";
-"mood_low" = "منخفض";
+"mood_low" = "حزين";
 "notification_adhkar_text" = "دقائق هادئة تحفظ يومك";
 "notification_before_title" = "%1$@: بقي %2$lld د";
 "notification_moment_text" = "كلمات قليلة تنتظرك";

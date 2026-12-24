@@ -211,13 +211,12 @@ struct AyahRow: View {
         } label: {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text(quran.place(ayah)).type(.titleMedium)
-                Text(quran.words(ayah).keepingMarks)
-                    .lineLimit(2)
+                Text(quran.beginning(ayah).keepingMarks)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .scripture(22)
                 if let meaning {
-                    Written(meaning, hasNotes: true).type(.bodyMedium).foregroundColor(colors.inkSoft).lineLimit(3)
+                    Written(meaning.beginning(130), hasNotes: true).type(.bodyMedium).foregroundColor(colors.inkSoft)
                 }
             }
             .padding(.horizontal, Spacing.lg)
@@ -238,7 +237,7 @@ struct HadithRow: View {
             onOpen()
         } label: {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                HadithWords(hadith.text, style: .bodyLarge).lineLimit(4)
+                HadithWords(hadith.text.beginning(260), style: .bodyLarge)
                 Text(hadith.origin).type(.labelSmall).foregroundColor(colors.inkSoft).multilineTextAlignment(.leading)
             }
             .padding(.horizontal, Spacing.lg)

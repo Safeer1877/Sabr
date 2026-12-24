@@ -113,6 +113,22 @@ struct Quran {
     }
 
     /// How many of `starts` are not after `ayah`.
+    /// An ayah of so many words and signs is always shown in full.
+    private static let short = 14
+    /// The signs that allow the reader to pause: must, may as well not, may, and may as well.
+    private static let pauses: Set<Unicode.Scalar> = ["\u{06D8}", "\u{06D6}", "\u{06DA}", "\u{06D7}"]
+
+    /// How an ayah begins, for a list. A long one ends only where the signs of the text allow a pause, so
+    /// that no word is cut and no meaning is broken off. If there is no such place the whole ayah is shown.
+    func beginning(_ ayah: Int) -> String {
+        let parts = words(ayah).cut(" ")
+        if parts.count <= Self.short { return parts.joined(separator: " ") }
+        let pauses = parts.indices.filter { parts[$0].unicodeScalars.contains(where: Self.pauses.contains) }
+        let end = pauses.last { $0 < Self.short } ?? pauses.first
+        guard let end, end != parts.count - 1 else { return parts.joined(separator: " ") }
+        return parts.prefix(end + 1).joined(separator: " ") + " …"
+    }
+
     private static func count(_ starts: [Int], upTo ayah: Int) -> Int {
         var low = 0, high = starts.count
         while low < high {
@@ -120,6 +136,27 @@ struct Quran {
             if starts[middle] <= ayah { low = middle + 1 } else { high = middle }
         }
         return low
+    }
+}
+
+extension String {
+    /// How a hadith or a meaning begins, for a list: the sentences that fit into about `most` letters. It never
+    /// stops within a sentence, not even at a comma, because "there is no god" with the rest left out would say
+    /// the opposite. A sentence that is longer is shown to its end.
+    func beginning(_ most: Int) -> String {
+        let signs = Array(unicodeScalars), marks = Set(".!?؟۔".unicodeScalars)
+        // For the last few words it is not worth leaving anything out.
+        guard signs.count > most + most / 3 else { return self }
+        // Right before the space that follows a mark, behind any quotation mark or note.
+        let ends = signs.indices.filter { marks.contains(signs[$0]) }.compactMap { mark -> Int? in
+            var after = mark + 1
+            while after < signs.count, !signs[after].properties.isAlphabetic, !signs[after].properties.isWhitespace { after += 1 }
+            return after == signs.count || signs[after].properties.isWhitespace ? after : nil
+        }
+        guard let end = ends.last(where: { $0 <= most }) ?? ends.first, end < signs.count else { return self }
+        var short = UnicodeScalarView()
+        short.append(contentsOf: signs[..<end])
+        return String(short) + " …"
     }
 }
 

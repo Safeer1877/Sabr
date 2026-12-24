@@ -92,9 +92,28 @@ class Quran(text: String, divisions: String) {
         return opening(ayah)?.let { whole.drop(it.length + 1) } ?: whole
     }
 
+    /**
+     * How an ayah begins, for a list. A long one ends only where the signs of the text allow a pause, so
+     * that no word is cut and no meaning is broken off. If there is no such place the whole ayah is shown.
+     */
+    fun beginning(ayah: Int): String {
+        val parts = words(ayah).split(' ')
+        if (parts.size <= SHORT) return parts.joinToString(" ")
+        val pauses = parts.indices.filter { index -> parts[index].any(PAUSES::contains) }
+        val end = pauses.lastOrNull { it < SHORT } ?: pauses.firstOrNull()
+        if (end == null || end == parts.lastIndex) return parts.joinToString(" ")
+        return parts.take(end + 1).joinToString(" ") + " …"
+    }
+
     private fun IntArray.countUpTo(ayah: Int): Int = binarySearch(ayah).let { if (it < 0) -it - 1 else it + 1 }
 
     companion object {
+        /** An ayah of so many words and signs is always shown in full. */
+        private const val SHORT = 14
+
+        /** The signs that allow the reader to pause: must, may as well not, may, and may as well. */
+        private const val PAUSES = "\u06D8\u06D6\u06DA\u06D7"
+
         const val AYAHS = 6236
         const val PAGES = 604
         const val PARTS = 30

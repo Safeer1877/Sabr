@@ -1,5 +1,11 @@
 # Progress log
 
+## 1.0.0, preview 7
+
+**Fixed**
+- In lists a long ayah was cut wherever the line ended, even within a word. It now ends only where the signs of the mushaf allow a pause, checked for all 6236 ayahs. A hadith or a translation is never broken off within a sentence.
+- Arabic: two words of the diary were too literal.
+
 ## 1.0.0, preview 6
 
 **Fixed**
