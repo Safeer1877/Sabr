@@ -23,8 +23,9 @@
 - Lookups cut short by the DNS server were passed on as they were. Sabr now asks again over TCP.
 
 **Proven in CI** (first full pass: [run 51466142316](https://github.com/Safeer1877/Sabr/actions/runs/51466142316), commit fedb73c)
-- 162 `core` tests, 27 blocklist tests, 50 app tests on the JVM, and 34 device tests on an Android 14 emulator with a phone-sized screen.
-- `GuardTest`: the real service, over a second app, closes short-video screens, found by view name and by selected tab, and leaves an ordinary one alone, covers a blocked page and keeps the address bar free, covers one picture and not the other, and rests an app at night. The short-video rule and the picture scorer are stand-ins.
+- 167 `core` tests, 27 blocklist tests and 74 app tests on the JVM.
+- 34 device tests on emulators with Android 8, 9, 11, 13, 14, 15 and 16. Android 8 runs on a small screen with little memory ([run 51513550123](https://github.com/Safeer1877/Sabr/actions/runs/51513550123), commit bfd6974).
+- `GuardTest`: the real service, over a second app, closes short-video screens, found by view name and by selected tab, and leaves an ordinary one alone, covers a blocked page and keeps the address bar free, covers one picture and not the other, and rests an app at night. It leaves an app out of the picture check when asked, "This is a mistake" only opens the unlock page, and the model does not keep running on a screen that is still. The short-video rule and the picture scorer are stand-ins.
 - `ImageClassifierTest`: the shipped model gives the reference scores on a device.
 - `scripts/release-smoke-test.sh`: the shrunken build sets up, starts the picture model, and lets the real Chrome rest at night.
 - The iPhone app builds and passes its tests with the new verse file.
@@ -33,7 +34,9 @@
 **Not proven**
 - The Reels and Shorts rules on the real Instagram, YouTube, Facebook and Snapchat apps.
 - How many explicit pictures the model catches, see [IMAGE-SHIELD.md](IMAGE-SHIELD.md).
-- Any real phone, battery use, and Android versions other than 14.
+- Any real phone and real battery use. The pace of the picture check is tested, its effect on a battery is not.
+- Reboot, Always-on, Private DNS and the release build on Android versions other than 14.
+- Apps that do their own lookups on Android 9, see [HANDOFF.md](HANDOFF.md).
 - The iPhone app on a real iPhone.
 - Arabic and Urdu interface texts and the Urdu meanings of the short dhikr. A native speaker and a person of knowledge should read them.
 

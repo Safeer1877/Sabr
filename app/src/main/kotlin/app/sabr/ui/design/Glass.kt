@@ -1,6 +1,7 @@
 package app.sabr.ui.design
 
 import android.graphics.Bitmap
+import android.os.Build
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.Animatable
@@ -33,14 +34,14 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageShader
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
@@ -160,39 +161,53 @@ fun Modifier.depthShadow(
 ): Modifier = drawBehind {
     val pressed = press?.value ?: 0f
     val ambient = lift * (1f - pressed * PRESS_TIGHTEN)
-    val shadows: DrawScope.() -> Unit = {
+    val shadows: DrawScope.(Path?) -> Unit = { hole ->
         softLayers(
             shape,
             glass.ambientShadow,
-            AMBIENT_DROP.dp.toPx() * ambient,
-            AMBIENT_INSET.dp.toPx(),
-            AMBIENT_BLUR.dp.toPx() * ambient,
+            SoftEdge(AMBIENT_DROP.dp.toPx() * ambient, AMBIENT_INSET.dp.toPx(), AMBIENT_BLUR.dp.toPx() * ambient),
+            hole,
         )
-        softLayers(shape, glass.contactShadow, CONTACT_DROP.dp.toPx() * (1f - pressed / 2), 0f, CONTACT_BLUR.dp.toPx())
+        softLayers(
+            shape,
+            glass.contactShadow,
+            SoftEdge(CONTACT_DROP.dp.toPx() * (1f - pressed / 2), 0f, CONTACT_BLUR.dp.toPx()),
+            hole,
+        )
     }
     if (outsideOnly) {
-        // A frame around the shape. Cutting the shape out with ClipOp.Difference looks the same on newer
-        // phones, but Android 8 then also cuts the shadow off at the edges of the control.
-        val frame = Path().apply {
-            fillType = PathFillType.EvenOdd
-            addRect(size.toRect().inflate(SHADOW_REACH.dp.toPx()))
-            addOutline(shape.createOutline(size, layoutDirection, this@drawBehind))
+        val cutout = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawBehind)) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            clipPath(cutout, ClipOp.Difference) { shadows(null) }
+        } else {
+            // Inside a layer that moves, such as a button's, Android 8 also cuts whatever is drawn with a
+            // clip at the edges of the button. There the hole is taken out of each shadow layer instead.
+            shadows(cutout)
         }
-        clipPath(frame) { shadows() }
     } else {
-        shadows()
+        shadows(null)
     }
 }
 
-private fun DrawScope.softLayers(shape: Shape, color: Color, offsetY: Float, inset: Float, blur: Float) {
+private class SoftEdge(val offsetY: Float, val inset: Float, val blur: Float)
+
+private fun DrawScope.softLayers(shape: Shape, color: Color, edge: SoftEdge, hole: Path?) {
     for (layer in 1..SHADOW_LAYERS) {
         val fraction = layer / SHADOW_LAYERS.toFloat()
-        val grow = -inset + blur * fraction
+        val grow = -edge.inset + edge.blur * fraction
         val width = (size.width + grow * 2).coerceAtLeast(1f)
         val height = (size.height + grow * 2).coerceAtLeast(1f)
         val outline = shape.createOutline(Size(width, height), layoutDirection, this)
-        translate(left = (size.width - width) / 2, top = (size.height - height) / 2 + offsetY) {
-            drawOutline(outline, color.copy(alpha = color.alpha * (LAYER_FALLOFF - fraction) * LAYER_WEIGHT))
+        val place = Offset((size.width - width) / 2, (size.height - height) / 2 + edge.offsetY)
+        val shade = color.copy(alpha = color.alpha * (LAYER_FALLOFF - fraction) * LAYER_WEIGHT)
+        if (hole == null) {
+            translate(place.x, place.y) { drawOutline(outline, shade) }
+        } else {
+            val whole = Path().apply {
+                addOutline(outline)
+                translate(place)
+            }
+            drawPath(Path.combine(PathOperation.Difference, whole, hole), shade)
         }
     }
 }
@@ -374,9 +389,6 @@ private const val LAYER_FALLOFF = 1.15f
 private const val AMBIENT_DROP = 22
 private const val AMBIENT_INSET = 12
 private const val AMBIENT_BLUR = 40
-
-/** Farther than any shadow reaches. */
-private const val SHADOW_REACH = 72
 private const val CONTACT_DROP = 2
 private const val CONTACT_BLUR = 4
 private const val PRESS_TIGHTEN = 0.6f
