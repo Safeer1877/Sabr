@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.core.protection.Milestones
 import app.sabr.ui.CooldownUi
@@ -43,6 +44,7 @@ import app.sabr.ui.design.HoldAction
 import app.sabr.ui.design.HoldToTurnOff
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.SoftButton
+import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberTapFeedback
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
@@ -62,11 +64,11 @@ class HomeActions(
  */
 @Composable
 fun HomeScreen(state: SabrUiState, actions: HomeActions, scroll: ScrollState = rememberScrollState()) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize().aboveHorizon()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .placeFade(bottom = Spacing.sm)
+                .edgeFade(top = PLACE_FADE_TOP.dp, bottom = Spacing.sm)
                 .verticalScroll(scroll)
                 .heightIn(min = maxHeight),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -88,7 +90,7 @@ private fun NumberSpace() {
     val stage = LocalWindowStage.current
     val feedback = rememberTapFeedback()
     StageSpace(
-        fromTop = true,
+        above = placeTop(),
         modifier = Modifier.pointerInput(stage) {
             detectTapGestures {
                 feedback()
@@ -141,7 +143,7 @@ private fun HomeButtons(state: SabrUiState, actions: HomeActions) {
     val stage = LocalWindowStage.current
     val wide = Modifier.fillMaxWidth()
     Column(
-        modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg),
+        modifier = Modifier.padding(Spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
@@ -163,7 +165,6 @@ private fun HomeButtons(state: SabrUiState, actions: HomeActions) {
             PrimaryButton(stringResource(R.string.home_turn_on), actions.onTurnOn, wide)
             SoftButton(struggling, onStruggling, wide)
         }
-        HorizonSpace()
     }
 }
 

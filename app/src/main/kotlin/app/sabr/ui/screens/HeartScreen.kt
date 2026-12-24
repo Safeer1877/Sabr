@@ -96,7 +96,6 @@ fun HeartScreen(
             )
         }
         Paragraph(stringResource(R.string.heart_intro), Modifier.padding(top = Spacing.md))
-        HorizonSpace()
     }
 }
 
@@ -107,7 +106,7 @@ private fun BeadSpace() {
     val view = LocalView.current
     val count = stringResource(R.string.tasbih_count, stage.beads.count)
     StageSpace(
-        fromTop = true,
+        above = placeTop(),
         modifier = Modifier
             .clickable(
                 interactionSource = null,

@@ -39,7 +39,7 @@ fun GuardScreen(
     val guard = state.settings.guard
     val layers = state.guardLayers()
     PlacePage(scroll) {
-        StageSpace(fromTop = true)
+        StageSpace(above = placeTop())
         UnderStage(
             stringResource(R.string.guard_layers, layers.count { it }, layers.size),
             stringResource(R.string.guard_layers_detail),
@@ -75,7 +75,6 @@ fun GuardScreen(
         SectionTitle(stringResource(R.string.guard_section_ally))
         AllyRow(state.settings.allyLock != null, onNavigate)
         Paragraph(stringResource(R.string.guard_limits), Modifier.padding(top = Spacing.md))
-        HorizonSpace()
     }
 }
 

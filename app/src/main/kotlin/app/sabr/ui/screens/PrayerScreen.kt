@@ -41,7 +41,7 @@ fun PrayerScreen(
     scroll: ScrollState = rememberScrollState(),
 ) {
     PlacePage(scroll) {
-        StageSpace(fromTop = true)
+        StageSpace(above = placeTop())
         if (settings == null) {
             UnderStage(stringResource(R.string.tab_prayer), stringResource(R.string.prayer_intro))
             PrimaryButton(
@@ -63,7 +63,6 @@ fun PrayerScreen(
             PrayerOptions(settings, onRemind, onNavigate)
             Paragraph(stringResource(R.string.prayer_note), Modifier.padding(top = Spacing.md))
         }
-        HorizonSpace()
     }
 }
 

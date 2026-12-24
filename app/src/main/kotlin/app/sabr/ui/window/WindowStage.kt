@@ -21,6 +21,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.get
 import app.sabr.core.window.Scene
@@ -113,17 +114,20 @@ val LocalWindowStage = staticCompositionLocalOf { WindowStage() }
 
 /**
  * Room at the top of a page for what floats in the window. [share] is its part of the screen's height,
- * and [fromTop] says that the page begins at the very top, under the status bar.
+ * and [above] is how far below the top of the screen the page begins.
  */
 @Composable
-fun StageSpace(modifier: Modifier = Modifier, fromTop: Boolean = false, share: Float = stageShare()) {
+fun StageSpace(modifier: Modifier = Modifier, above: Dp = safeTop(), share: Float = stageShare()) {
     val stage = LocalWindowStage.current
     val density = LocalDensity.current
     val height = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } * share
-    val above = with(density) { WindowInsets.safeDrawing.getTop(density).toDp() }
     SideEffect { stage.height = height.value }
-    Spacer(modifier.fillMaxWidth().height(if (fromTop) height else (height - above).coerceAtLeast(0.dp)))
+    Spacer(modifier.fillMaxWidth().height((height - above).coerceAtLeast(0.dp)))
 }
+
+/** Where a page clear of the status bar and the notch begins. */
+@Composable
+private fun safeTop(): Dp = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this).toDp() }
 
 /** The number sits a little higher on a small phone, so that the words below it are still in view. */
 @Composable

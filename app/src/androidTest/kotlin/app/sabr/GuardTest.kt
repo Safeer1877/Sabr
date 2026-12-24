@@ -122,7 +122,8 @@ class GuardTest {
         }
         Thread.sleep(SETTLE_MILLIS)
         val screen = automation.takeScreenshot()
-        assertTrue("The cover did not stay", screen.sharpEdges(Color::red) == 0)
+        val uncovered = screen.sharpEdges(Color::red)
+        assertTrue("The cover did not stay: $uncovered edges. ${describeScreen()}", uncovered == 0)
         assertTrue("A harmless picture was covered", screen.sharpEdges(Color::green) > MANY_EDGES)
 
         val before = RedIsExplicit.runs.get()

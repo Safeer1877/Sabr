@@ -142,29 +142,33 @@ private fun DrawScope.drawSunrise(ink: Color) {
     )
 }
 
-/** A page below one of the four objects. */
+/** A page below one of the four objects. Its text melts away under the title and above the horizon. */
 @Composable
 fun PlacePage(scroll: ScrollState, content: @Composable ColumnScope.() -> Unit) = Column(
     modifier = Modifier
         .fillMaxSize()
-        .placeFade()
-        .verticalScroll(scroll),
+        .aboveHorizon()
+        .edgeFade(top = PLACE_FADE_TOP.dp, bottom = PLACE_FADE_BOTTOM.dp)
+        .verticalScroll(scroll)
+        .padding(bottom = PLACE_FADE_BOTTOM.dp),
     content = content,
 )
 
-/** Text on a page melts away under the title and above the horizon. */
+/**
+ * The part of the screen between the title and the horizon. A page must end there, not run on behind
+ * them: whoever jumps to a button, with TalkBack or a keyboard, would otherwise find it covered.
+ */
 @Composable
-fun Modifier.placeFade(bottom: Dp = 60.dp): Modifier {
+fun Modifier.aboveHorizon(): Modifier {
     val density = LocalDensity.current
-    val status = with(density) { WindowInsets.statusBars.getTop(density).toDp() }
     val navigation = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
-    return edgeFade(
-        top = status + HEADER.dp,
-        clearTop = status + HEADER_CLEAR.dp,
-        bottom = bottom,
-        bottomInset = navigation + HORIZON_HEIGHT.dp,
-    )
+    return padding(top = placeTop(), bottom = navigation + HORIZON_HEIGHT.dp)
 }
 
-private const val HEADER = 88
-private const val HEADER_CLEAR = 46
+/** Where the four places begin, just below the title. */
+@Composable
+fun placeTop(): Dp = with(LocalDensity.current) { WindowInsets.statusBars.getTop(this).toDp() } + HEADER.dp
+
+private const val HEADER = 46
+internal const val PLACE_FADE_TOP = 42
+private const val PLACE_FADE_BOTTOM = 60

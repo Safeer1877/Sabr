@@ -76,27 +76,18 @@ fun Modifier.focusDepth(amount: Float): Modifier = if (amount <= 0f) {
     }.blur((amount * RECEDE_BLUR).dp, BlurredEdgeTreatment.Unbounded)
 }
 
-/**
- * Lets a page melt away at its top and bottom edge instead of being cut off. It is whole below [top]
- * and gone above [clearTop], and likewise gone within [bottomInset] of the bottom.
- */
-fun Modifier.edgeFade(
-    top: Dp = 24.dp,
-    clearTop: Dp = 0.dp,
-    bottom: Dp = 40.dp,
-    bottomInset: Dp = 0.dp,
-): Modifier = graphicsLayer {
+/** Lets a page melt away at its top and bottom edge instead of being cut off. */
+fun Modifier.edgeFade(top: Dp = 24.dp, bottom: Dp = 40.dp): Modifier = graphicsLayer {
     compositingStrategy = CompositingStrategy.Offscreen
 }.drawWithContent {
     drawContent()
     val height = size.height.coerceAtLeast(1f)
-    val end = 1f - bottomInset.toPx() / height
     drawRect(
         Brush.verticalGradient(
-            (clearTop.toPx() / height).coerceIn(0f, HALF) to Color.Transparent,
+            0f to Color.Transparent,
             (top.toPx() / height).coerceIn(0f, HALF) to Color.Black,
-            (end - bottom.toPx() / height).coerceIn(HALF, 1f) to Color.Black,
-            end.coerceIn(HALF, 1f) to Color.Transparent,
+            (1f - bottom.toPx() / height).coerceIn(HALF, 1f) to Color.Black,
+            1f to Color.Transparent,
         ),
         blendMode = BlendMode.DstIn,
     )

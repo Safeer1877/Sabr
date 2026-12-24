@@ -7,6 +7,7 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import app.sabr.AppContainer
 import app.sabr.core.guard.CheckPace
+import app.sabr.core.guard.Hiccups
 import app.sabr.core.guard.RegionPlanner
 import app.sabr.core.guard.ScreenRegion
 import app.sabr.core.guard.ShieldLevel
@@ -35,6 +36,9 @@ class ImageShield(
     private var checked: Set<ScreenRegion> = emptySet()
     private val strain = PhoneStrain(service)
     private var stillChecks = 0
+    private val hiccups = Hiccups()
+    private var asked = 0
+    private var answered = 0
 
     /** The picture check rests until then, so that it never keeps a slow phone busy. A new screen ends the rest. */
     @Volatile
@@ -83,7 +87,11 @@ class ImageShield(
         val readingCost = SystemClock.uptimeMillis() - startedAt
         val scrolledBefore = scrolled
         val screenBefore = screens
+        val question = ++asked
+        worker.postDelayed({ if (answered < question) onFailed() }, LONGEST_ANSWER)
         capture.take(root.windowId, window) { result ->
+            answered = question
+            if (result is CaptureResult.Taken) hiccups.end()
             when (result) {
                 is CaptureResult.Taken -> if (screens == screenBefore) {
                     val judgedAt = SystemClock.uptimeMillis()
@@ -94,9 +102,15 @@ class ImageShield(
                     if (screens == screenBefore) restsUntil = rests
                 }
                 CaptureResult.TooSoon -> requestCheck(RETRY_DELAY)
+                CaptureResult.Failed -> onFailed()
                 CaptureResult.NotAllowed -> clear()
             }
         }
+    }
+
+    /** Android gave no picture, or no answer at all, which it now and then forgets to give. */
+    private fun onFailed() {
+        if (hiccups.isPassing()) requestCheck(RETRY_DELAY) else clear()
     }
 
     override fun close() {
@@ -143,5 +157,6 @@ class ImageShield(
     companion object {
         private const val MINIMUM_SIDE_DP = 72
         private const val RETRY_DELAY = 350L
+        private const val LONGEST_ANSWER = 1_000L
     }
 }

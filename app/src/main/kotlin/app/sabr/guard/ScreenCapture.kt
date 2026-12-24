@@ -19,6 +19,9 @@ sealed interface CaptureResult {
     /** Asked too soon; Android limits how often it allows this. */
     data object TooSoon : CaptureResult
 
+    /** Android could not do it this time. That says nothing about what is on the screen. */
+    data object Failed : CaptureResult
+
     /** The app forbids it, as banking apps do. Sabr respects that and sees nothing. */
     data object NotAllowed : CaptureResult
 }
@@ -44,14 +47,24 @@ class ScreenCapture(private val service: AccessibilityService, private val execu
                     hardware.copy(Bitmap.Config.ARGB_8888, false).also { hardware.recycle() }
                 }
             }
-            onResult(copy?.let { CaptureResult.Taken(Capture(it, left, top)) } ?: CaptureResult.NotAllowed)
+            onResult(copy?.let { CaptureResult.Taken(Capture(it, left, top)) } ?: CaptureResult.Failed)
         }
 
         override fun onFailure(errorCode: Int) {
-            val isTooSoon = errorCode == AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT
-            onResult(if (isTooSoon) CaptureResult.TooSoon else CaptureResult.NotAllowed)
+            val result = when {
+                errorCode == AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT -> CaptureResult.TooSoon
+                isRefusal(errorCode) -> CaptureResult.NotAllowed
+                else -> CaptureResult.Failed
+            }
+            onResult(result)
         }
     }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    private fun isRefusal(errorCode: Int): Boolean =
+        errorCode == AccessibilityService.ERROR_TAKE_SCREENSHOT_NO_ACCESSIBILITY_ACCESS ||
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+            errorCode == AccessibilityService.ERROR_TAKE_SCREENSHOT_SECURE_WINDOW
 
     companion object {
         /** From Android 14 one window can be captured without Sabr's own covers on top of it. */

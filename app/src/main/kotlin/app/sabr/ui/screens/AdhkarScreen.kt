@@ -85,7 +85,7 @@ private fun DhikrCard(dhikr: Dhikr, count: Int, onCount: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         Text(
-            text = dhikr.arabic,
+            text = dhikr.arabic.keepingMarks(),
             style = MaterialTheme.typography.headlineSmall.copy(
                 fontFamily = FontFamily.Default,
                 textDirection = TextDirection.Rtl,

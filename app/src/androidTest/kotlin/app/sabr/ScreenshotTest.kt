@@ -80,6 +80,9 @@ class ScreenshotTest {
     }
 
     private fun capture(name: String) {
+        // What the app itself changes reaches the screen a moment later, and only then is there anything to wait for.
+        compose.waitForIdle()
+        SystemClock.sleep(STATE_ARRIVES_MILLIS)
         compose.waitForIdle()
         val bitmap = screenshot()
         storage.openOutputFile("screenshots/$name.png").use { output ->
@@ -94,6 +97,7 @@ class ScreenshotTest {
     }
 
     private companion object {
+        const val STATE_ARRIVES_MILLIS = 300L
         const val WINDOW_SETTLES_MILLIS = 700L
         const val PNG_QUALITY = 100
     }

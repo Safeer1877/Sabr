@@ -80,7 +80,7 @@ fun VersePassage(library: ReflectionLibrary, modifier: Modifier = Modifier, star
             val verse = verses[shown % verses.size]
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
                 Text(
-                    text = verse.arabic,
+                    text = verse.arabic.keepingMarks(),
                     style = MaterialTheme.typography.headlineSmall.copy(
                         textDirection = TextDirection.Rtl,
                         textAlign = TextAlign.Right,
@@ -101,6 +101,12 @@ fun VersePassage(library: ReflectionLibrary, modifier: Modifier = Modifier, star
         )
     }
 }
+
+/** A sign where to pause belongs to the word before it, so a line must never begin with one. The text itself is not touched. */
+internal fun String.keepingMarks(): String = replace(PAUSE_MARK, NO_BREAK_SPACE)
+
+private val PAUSE_MARK = Regex(" (?=[\u06D6-\u06DC])")
+private const val NO_BREAK_SPACE = "\u00A0"
 
 /** The meaning in the reader's language. Arabic readers see only the original. */
 @Composable

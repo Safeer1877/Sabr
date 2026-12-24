@@ -15,6 +15,7 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.content.getSystemService
 import app.sabr.AppContainer
 import app.sabr.core.guard.GuardSettings
+import app.sabr.core.guard.Hiccups
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.system.ServiceEvent
 import app.sabr.system.summary
@@ -42,6 +43,7 @@ class GuardEngine(private val service: AccessibilityService, private val contain
     private val ignoredPackages = setOfNotNull(service.packageName, SYSTEM_UI, homePackage(service))
     private val check = Runnable(::runCheck)
     private var nextCheckAt = Long.MAX_VALUE
+    private val hiccups = Hiccups()
 
     @Volatile
     private var isStopped = false
@@ -82,6 +84,8 @@ class GuardEngine(private val service: AccessibilityService, private val contain
     private fun checkScreen() {
         val settings = settings()
         val root = service.rootInActiveWindow
+        if (settings.isGuarding && root == null) return onNothingSeen()
+        hiccups.end()
         val packageName = root?.packageName?.toString()?.takeIf { it !in ignoredPackages }
         // Touching a cover makes Sabr's own overlay the active window. The page under it has not changed.
         if (root?.window?.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) return
@@ -101,6 +105,14 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         if (power?.isInteractive == true && settings.guard.needsRegularChecks(packageName)) {
             schedule(shield?.takeIf { checksPictures }?.nextLook() ?: QUIET_DELAY)
         }
+    }
+
+    /** Android names no window for a moment while one opens, or when the phone is very busy. */
+    private fun onNothingSeen() {
+        if (power?.isInteractive != true) return clear()
+        if (hiccups.isPassing()) return schedule(CHANGE_DELAY)
+        clear()
+        schedule(QUIET_DELAY)
     }
 
     private fun closeShortVideo(root: AccessibilityNodeInfo, packageName: String, guard: GuardSettings): Boolean =
