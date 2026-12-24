@@ -15,6 +15,7 @@ import app.sabr.guard.GuardStatusRegistry
 import app.sabr.guard.PauseController
 import app.sabr.hardened.HardenedModeController
 import app.sabr.journey.JourneyStore
+import app.sabr.journey.PracticeStore
 import app.sabr.prayer.PrayerReminder
 import app.sabr.prayer.PrayerStore
 import app.sabr.protection.AndroidMonotonicClock
@@ -79,6 +80,9 @@ class AppContainer(private val context: Context) {
     val pauses = PauseController(prayers, Instant::now)
     val journeys: JourneyStore by lazy {
         JourneyStore(context, diskWriter) { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) }
+    }
+    val practice: PracticeStore by lazy {
+        PracticeStore(context, diskWriter) { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) }
     }
     val starter = ProtectionStarter(context)
     val bypassApps = BypassAppDetector(context.packageManager)

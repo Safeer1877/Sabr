@@ -74,7 +74,7 @@ fun SabrWindow(
             } else {
                 PaintedWindow(whole)
             }
-            content()
+            Box(Modifier.fillMaxSize().underWater(stage, moves), content = content)
         }
     }
 }

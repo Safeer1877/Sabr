@@ -2,6 +2,8 @@ package app.sabr.ui.screens
 
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -25,12 +27,14 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -38,6 +42,9 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -56,6 +63,10 @@ import app.sabr.ui.TestTags
 import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.pressDepth
 import app.sabr.ui.design.rememberPress
+import app.sabr.ui.window.LocalWindowStage
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun VersePassage(library: ReflectionLibrary, modifier: Modifier = Modifier, startAt: String? = null) {
@@ -139,7 +150,7 @@ private fun VerseSource(reference: String) {
 }
 
 @Composable
-fun TasbihCounter(library: ReflectionLibrary, modifier: Modifier = Modifier) {
+fun TasbihCounter(library: ReflectionLibrary, onDhikr: (String) -> Unit, modifier: Modifier = Modifier) {
     val remembrances = library.remembrances
     if (remembrances.isEmpty()) return
     var index by rememberSaveable { mutableIntStateOf(0) }
@@ -167,7 +178,10 @@ fun TasbihCounter(library: ReflectionLibrary, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
             color = LocalWindowColors.current.inkSoft,
         )
-        TasbihBead(count = count, onCount = { count += 1 })
+        TasbihBead(count = count, onCount = {
+            count += 1
+            onDhikr(remembrance.key)
+        })
         QuietButton(
             text = stringResource(R.string.tasbih_next),
             onClick = {
@@ -179,11 +193,58 @@ fun TasbihCounter(library: ReflectionLibrary, modifier: Modifier = Modifier) {
 }
 
 /**
- * A large bead to press, like one bead of a misbaha. Every press sinks it, ripples and
- * taps the finger; every 33rd gives a firmer tap, the length of one round of dhikr.
+ * A large bead to press, like one bead of a misbaha, inside a ring of 33 lights. Every press sinks it,
+ * lights one more and lets a ring run over the glass; the last of a round gives a firmer tap.
  */
 @Composable
 private fun TasbihBead(count: Int, onCount: () -> Unit) {
+    val stage = LocalWindowStage.current
+    val density = LocalDensity.current.density
+    var middle by remember { mutableStateOf(Offset.Zero) }
+    val lit by animateFloatAsState(
+        if (count == 0) 0f else ((count - 1) % ROUND + 1).toFloat(),
+        spring(dampingRatio = 1f, stiffness = 180f),
+        label = "ring",
+    )
+    val colors = LocalWindowColors.current
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .padding(vertical = Spacing.sm)
+            .size(RING_SIZE.dp)
+            .onGloballyPositioned { middle = it.boundsInRoot().center }
+            .drawBehind { drawRing(lit, colors.light, colors.ink) },
+    ) {
+        PressedBead(count) {
+            val weight = if ((count + 1) % ROUND == 0) ROUND_DROP else BEAD_DROP
+            stage.drop(middle.x / density, middle.y / density, weight)
+            onCount()
+        }
+    }
+}
+
+/** One light for each bead of the round. Those that were counted glow, and the last one is still warming up. */
+private fun DrawScope.drawRing(lit: Float, light: Color, ink: Color) {
+    val around = size.minDimension / 2 - 6.dp.toPx()
+    repeat(ROUND) { index ->
+        val angle = (index * 2 * PI / ROUND - PI / 2).toFloat()
+        val place = center + Offset(cos(angle), sin(angle)) * around
+        val on = (lit - index).coerceIn(0f, 1f)
+        if (on > 0f) {
+            val halo = 9.dp.toPx() * on
+            drawCircle(
+                Brush.radialGradient(listOf(light.copy(alpha = 0.8f * on), light.copy(alpha = 0f)), place, halo),
+                halo,
+                place,
+            )
+        }
+        val colour = lerp(ink.copy(alpha = REST_INK), lerp(light, ink, LIT_INK), on)
+        drawCircle(colour, (REST_DOT + LIT_DOT * on).dp.toPx(), place)
+    }
+}
+
+@Composable
+private fun PressedBead(count: Int, onCount: () -> Unit) {
     val colors = LocalWindowColors.current
     val onBead = when {
         colors.solid.luminance() < HALF_BRIGHT -> Color.White
@@ -196,7 +257,6 @@ private fun TasbihBead(count: Int, onCount: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .padding(vertical = Spacing.sm)
             .size(TASBIH_SIZE.dp)
             .pressDepth(press)
             .clip(CircleShape)
@@ -263,7 +323,14 @@ private fun DrawScope.drawBead(hue: Color, deep: Color) {
     )
 }
 
-private const val TASBIH_SIZE = 156
+private const val TASBIH_SIZE = 148
+private const val RING_SIZE = 196
+private const val REST_INK = 0.24f
+private const val LIT_INK = 0.25f
+private const val REST_DOT = 2f
+private const val LIT_DOT = 1.6f
+private const val BEAD_DROP = 0.4f
+private const val ROUND_DROP = 1.3f
 private const val ROUND = 33
 private const val HALF_BRIGHT = 0.4f
 private const val FADE_MILLIS = 400

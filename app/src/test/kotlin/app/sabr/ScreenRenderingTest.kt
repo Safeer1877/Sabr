@@ -24,10 +24,14 @@ import app.sabr.core.filter.Allowlist
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
 import app.sabr.core.guard.ShieldLevel
+import app.sabr.core.journey.Entry
 import app.sabr.core.journey.Journey
 import app.sabr.core.journey.Moment
 import app.sabr.core.journey.MomentKind
+import app.sabr.core.journey.Mood
 import app.sabr.core.journey.Trigger
+import app.sabr.core.practice.BeadPlace
+import app.sabr.core.practice.Practice
 import app.sabr.core.prayer.City
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
@@ -37,6 +41,7 @@ import app.sabr.core.window.Light
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
 import app.sabr.system.DeviceHealth
+import app.sabr.system.SetupStep
 import app.sabr.ui.CooldownUi
 import app.sabr.ui.Destination
 import app.sabr.ui.LocalWindowColors
@@ -49,7 +54,11 @@ import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
 import app.sabr.ui.screens.AllyScreen
 import app.sabr.ui.screens.CalmScreen
+import app.sabr.ui.screens.CooldownActions
 import app.sabr.ui.screens.CooldownScreen
+import app.sabr.ui.screens.DhikrScreen
+import app.sabr.ui.screens.DiaryActions
+import app.sabr.ui.screens.DiaryScreen
 import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HeartScreen
@@ -57,7 +66,6 @@ import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.HorizonActions
 import app.sabr.ui.screens.HorizonBar
-import app.sabr.ui.screens.JourneyScreen
 import app.sabr.ui.screens.LookChoice
 import app.sabr.ui.screens.LookSheet
 import app.sabr.ui.screens.OnboardingScreen
@@ -71,6 +79,7 @@ import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -113,18 +122,32 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     private val journey = Journey("For my children, and to stand before Allah with a clean heart.").withWins()
 
     @Test
-    fun home() = drawPlace("home", Tab.HOME) { HomeScreen(state(), HomeActions(), it) }
+    fun home() = drawHome("home", state())
+
+    @Test
+    fun homeWithSetupLeft() = drawHome(
+        "home-setup",
+        state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.GUARD, SetupStep.NOTIFICATIONS))),
+    )
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun homeOnASmallPhone() = drawPlace("home-small", Tab.HOME) { HomeScreen(state(), HomeActions(), it) }
+    fun homeOnASmallPhone() = drawHome("home-small", state())
 
     @Test
-    fun countdown() = draw("countdown") { CooldownScreen(waiting, 12, reflections, {}, {}, {}) }
+    fun countdown() = draw("countdown") { Countdown() }
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun countdownOnASmallPhone() = draw("countdown-small") { CooldownScreen(waiting, 12, reflections, {}, {}, {}) }
+    fun countdownOnASmallPhone() = draw("countdown-small") { Countdown() }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1800dp-xhdpi")
+    fun wholeCountdown() = draw("countdown-whole") { Countdown() }
+
+    @Composable
+    private fun Countdown() =
+        CooldownScreen(waiting, 12, guard, reflections, CooldownActions({}, {}, {}, { _, _ -> }, {}))
 
     @Test
     fun guard() = drawPlace("guard", Tab.GUARD) { GuardScreen(state(), {}, {}, it) }
@@ -157,16 +180,20 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun prayerSettings() = draw("prayer-settings") { PrayerSettingsScreen(prayer, {}, {}) }
 
     @Test
-    fun heart() = drawPlace("heart", Tab.HEART) { HeartScreen(journey, reflections, {}, it) }
+    fun heart() = drawPlace("heart", Tab.HEART) { HeartScreen(journey, practice, reflections, {}, {}, it) }
 
     @Test
     fun tawbah() = draw("tawbah") { TawbahScreen(reflections, {}, {}) }
 
     @Test
-    fun adhkar() = draw("adhkar") { AdhkarScreen(reflections) {} }
+    fun adhkar() = draw("adhkar") { AdhkarScreen(reflections, {}, {}) {} }
 
     @Test
-    fun journey() = draw("journey") { JourneyScreen(journey, {}, {}, {}) }
+    @Config(qualifiers = "w411dp-h1800dp-xhdpi")
+    fun diary() = draw("diary") { DiaryScreen(journey, DiaryActions({}, {}, {}, {}, {}, {})) }
+
+    @Test
+    fun dhikr() = draw("dhikr") { DhikrScreen(practice, reflections, {}, {}) }
 
     @Test
     fun pause() = draw("pause") { PauseScreen(PrayerName.ASR, "15:42", reflections, {}, {}) }
@@ -175,11 +202,25 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun look() = drawPlace("look", Tab.HOME, isLookOpen = true) { HomeScreen(state(), HomeActions(), it) }
 
     @Test
-    fun calm() = draw("calm") { CalmScreen(reflections, "For my children.", {}, {}) }
+    fun calm() = draw("calm") { CalmScreen(reflections, "For my children.", {}, {}, {}) }
 
     @Test
-    fun homeWhenOff() = drawPlace("home-off", Tab.HOME) {
-        HomeScreen(state().copy(settings = state().settings.copy(isOn = false)), HomeActions(), it)
+    fun homeWhenOff() = drawHome("home-off", state().copy(settings = state().settings.copy(isOn = false)))
+
+    /** Home must fit the screen: what is below the fold, such as the way to turn focus off, would not be found. */
+    private fun drawHome(name: String, state: SabrUiState) {
+        var scroll: ScrollState? = null
+        drawPlace(name, Tab.HOME) {
+            scroll = it
+            HomeScreen(state, HomeActions(), it)
+        }
+        assertEquals("Home scrolls", 0, scroll?.maxValue)
+    }
+
+    private val practice by lazy {
+        val key = reflections.remembrances.first().key
+        val today = LocalDate.now().toEpochDay()
+        (1..80).fold(Practice().copy(beads = BeadPlace(0, 14))) { all, _ -> all.count(today, key, seconds = 3) }
     }
 
     private val day by lazy {
@@ -225,7 +266,10 @@ class ScreenRenderingTest(private val language: String, private val light: Light
                     val subject = if (tab == null) Subject.Nothing else Subject.Places
                     stage.scene = Scene(light, subject = subject, day = "23", stars = 23, sun = day.sun(LocalContext.current))
                     CompositionLocalProvider(LocalContentColor provides LocalWindowColors.current.ink) {
-                        SabrWindow(stage, { stage.compose((tab?.ordinal ?: 0).toFloat(), false, null) }) { screen() }
+                        SabrWindow(
+                            stage,
+                            { stage.compose((tab?.ordinal ?: 0).toFloat(), false, null, isAtPlaces = tab != null) },
+                        ) { screen() }
                     }
                 }
             }
@@ -241,7 +285,11 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     }
 
     private fun Journey.withWins(): Journey = (1L..5L).fold(this) { journey, day ->
-        journey.with(Moment(Instant.ofEpochSecond(day * 86_400), MomentKind.OVERCAME, Trigger.ALONE))
+        val at = Instant.now().minusSeconds(day * 2 * 86_400)
+        journey.with(Moment(at, MomentKind.OVERCAME, Trigger.ALONE))
+            .write(
+                Entry(at, Mood.entries[day.toInt() % Mood.entries.size], "Prayed fajr in the masjid with my father."),
+            )
     }
 
     private fun state() = SabrUiState(

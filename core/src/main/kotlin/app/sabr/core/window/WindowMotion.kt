@@ -30,12 +30,13 @@ class WindowMotion(shapes: Map<String, Shape>) {
     private val nudge = Spring(0f, 150f, 9f)
     private val look = Spring(0f, 60f, 15f)
     private val string = Spring(0f, 90f, 13f)
+    private val beadsLit = Spring(0f, 40f, 12f)
     private val stars = Spring(0f, 9f, 6f)
     private val layers = List(LAYERS) { Spring(0f, 60f, 9f) }
     private val day = Wheels()
     private val number = Wheels()
     private val beads = Wheels()
-    private val springs = listOf(presence, lift, power, glow, spin, nudge, look, string, stars) + layers
+    private val springs = listOf(presence, lift, power, glow, spin, nudge, look, string, beadsLit, stars) + layers
 
     /** A hand is never quite still, so only a real lean asks for every frame. */
     private val isLeaning: Boolean get() = listOf(tiltX, tiltY).any { abs(it.target - it.value) > 0.03f }
@@ -48,16 +49,21 @@ class WindowMotion(shapes: Map<String, Shape>) {
         val colours = palette ?: Palette(scene.light).also { palette = it }
         colours.goTo(scene.light)
         aim(scene)
-        (springs + tiltX + tiltY).forEach { if (scene.moves) it.step(seconds) else it.settle() }
+        stepSprings(scene.moves, seconds)
         val wheels = listOf(day, number, beads)
         wheels.forEach { it.step(seconds) }
         colours.step(seconds, atOnce = !scene.moves)
         if (scene.moves && scene.drifts) time += seconds
         val isBreathing = scene.subject is Subject.Breath && scene.moves
-        isMoving = isBreathing || shown != scene.subject || !colours.isResting ||
-            springs.any { !it.isResting } || wheels.any { !it.isResting } || isLeaning
+        val isResting = colours.isResting && springs.all { it.isResting } && wheels.all { it.isResting } && !isLeaning
+        isMoving = !isResting || isBreathing || shown != scene.subject || scene.hasRings(nowNanos)
         return pose(scene, colours, Room(width, height), nowNanos)
     }
+
+    private fun stepSprings(moves: Boolean, seconds: Float) =
+        (springs + tiltX + tiltY).forEach { if (moves) it.step(seconds) else it.settle() }
+
+    private fun Scene.hasRings(nowNanos: Long): Boolean = moves && Water.alive(drops, nowNanos).isNotEmpty()
 
     /** Where every spring should come to rest. */
     private fun aim(scene: Scene) {
@@ -70,6 +76,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
         look.target = if (scene.isLookOpen) 1f else 0f
         spin.target = scene.spins * TURN
         string.target = scene.beadSteps * TURN / Arrangement.BEADS
+        beadsLit.target = scene.beadsLit.toFloat()
         stars.target = scene.stars.toFloat()
         layers.forEachIndexed { index, spring -> spring.target = scene.layerAt(index) }
         if (scene.moves) {
@@ -108,7 +115,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
         val scrolled = smooth(place.scroll / (place.stage * 0.62f))
         val sway = if (scene.moves) 1f else 0f
         val isNumberTall = shown is Subject.Places || shown is Subject.Number
-        val size = min(height * 0.235f, width * 0.56f) * mix(1f, 0.68f, look.value) * if (isNumberTall) 1f else 0.94f
+        val size = minOf(height * 0.235f, width * 0.56f, place.stage * 0.5f) * mix(1f, 0.68f, look.value) * if (isNumberTall) 1f else 0.94f
         val centre = mix(place.stage * 0.545f - place.scroll * 0.55f, height * 0.155f, look.value)
         val breath = breath(nowNanos)
         val page = place.page
@@ -129,6 +136,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
             pitch = -tiltY.value * 0.5f + 0.05f * sin(time * 0.61f + 1f) * sway,
             spin = spin.value,
             string = string.value,
+            beadsLit = beadsLit.value,
             layers = layers.map { it.value },
             direction = if (place.isRightToLeft) -1f else 1f,
             day = day.all,
@@ -159,6 +167,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
             starStrength = mix(0.25f, 1f, nearHome) * (1f - scrolled) * if (shown is Subject.Nothing) 0.35f else 1f,
             starSlide = if (shown is Subject.Places) page * moment.direction else 0f,
             solids = if (hold <= 0.02f) emptyList() else arrangement.of(moment),
+            water = Water.numbers(if (scene.moves) scene.drops else emptyList(), nowNanos),
         )
     }
 
@@ -249,6 +258,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         val pitch: Float,
         val spin: Float,
         val string: Float,
+        val beadsLit: Float,
         val layers: List<Float>,
         val direction: Float,
         val day: List<Wheels.Wheel>,
@@ -383,7 +393,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
                 Matrix.scale(now.width * 0.0225f * if (isNext) 1.9f else 1f),
             )
             val lit = if (index <= path.next) 1f else 0f
-            Placed(BEAD, model, alpha, 1f, Material.PORCELAIN, lit, isSun = isNext)
+            Placed(BEAD, model, alpha, 1f, Material.PORCELAIN, lit, warmth = if (isNext) 1f else 0f)
         }
     }
 
@@ -391,6 +401,8 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
     private fun string(now: Moment, base: FloatArray, alpha: Float): List<Placed> {
         val radius = now.width * 0.262f
         val leaning = Matrix.chain(base, Matrix.turnX(-0.5f))
+        // The more of the round is said, the warmer every counted bead becomes.
+        val warmth = mix(0.12f, 0.75f, (now.beadsLit / BEADS).coerceIn(0f, 1f))
         val beads = (0 until BEADS).map { index ->
             val along = index * TURN / BEADS - now.string
             val fromTop = ((along + PI.toFloat()).mod(TURN)) - PI.toFloat()
@@ -401,7 +413,10 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
                 Matrix.move(cos(angle) * radius, sin(angle) * radius + near * 4f, near * 16f),
                 Matrix.scale(now.width * 0.0232f * (1f + near * 0.28f)),
             )
-            Placed(BEAD, model, alpha, 1f, now.material)
+            // The bead at the top was counted last, and those before it lie behind it along the string.
+            val behind = (now.string * BEADS / TURN - index).mod(BEADS.toFloat())
+            val lit = (now.beadsLit - behind).coerceIn(0f, 1f)
+            Placed(BEAD, model, alpha, 1f, now.material, lit = mix(UNCOUNTED, 1f, lit), warmth = warmth * lit)
         }
         val count = Matrix.chain(base, Matrix.turnX(-0.1f), Matrix.move(0f, 0f, 26f))
         return beads + line(now, count, now.beads, now.size * 0.34f, radius * 1.3f, alpha)
@@ -434,6 +449,9 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
     companion object {
         const val BEADS = 33
         const val BEAD = "bead"
+
+        /** How strongly a bead shines that has not been counted yet. */
+        private const val UNCOUNTED = 0.12f
         private const val GAP = 58f
         private const val LETTER = 720f
         private const val AXLE = 300f

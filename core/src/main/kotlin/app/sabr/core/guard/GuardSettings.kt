@@ -27,6 +27,9 @@ data class NightWindow(val startMinute: Int, val endMinute: Int) {
 
     companion object {
         const val MINUTES_PER_DAY = 1_440
+
+        /** From half past ten until half past four. */
+        val USUAL = NightWindow(startMinute = 1_350, endMinute = 270)
     }
 }
 

@@ -52,13 +52,13 @@ class CompanionFlowTest {
 
     @Test
     fun comingBackAfterASlipIsKeptOnlyInThePrivateJournal() {
-        val before = TestEnvironment.container.journeys.journey.value.moments.size
+        val before = TestEnvironment.container.journeys.value.value.moments.size
         open(Tab.HEART)
         compose.onNodeWithText(string(R.string.tawbah_row)).performScrollTo().performClick()
         compose.onNodeWithText(string(R.string.trigger_tired)).performScrollTo().performClick()
         compose.onNodeWithText(string(R.string.tawbah_done)).performScrollTo().performClick()
-        compose.onNodeWithText(string(R.string.journey_title)).performScrollTo().assertIsDisplayed()
-        assertEquals(before + 1, TestEnvironment.container.journeys.journey.value.moments.size)
+        compose.onNodeWithText(string(R.string.diary_title)).performScrollTo().assertIsDisplayed()
+        assertEquals(before + 1, TestEnvironment.container.journeys.value.value.moments.size)
 
         TestEnvironment.waitUntil("the journal to be saved") { storedJournal().isNotEmpty() }
         assertFalse("The journal must not be readable on disk", storedJournal().contains("TIRED", ignoreCase = true))

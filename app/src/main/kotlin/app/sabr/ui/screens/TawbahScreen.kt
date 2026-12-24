@@ -43,7 +43,7 @@ fun TawbahScreen(reflections: ReflectionLibrary, onDone: (Trigger?) -> Unit, onB
         SectionTitle(stringResource(R.string.tawbah_trigger_title))
         Paragraph(stringResource(R.string.tawbah_trigger_detail))
         ChoicePills(
-            options = Trigger.entries,
+            options = Trigger.feelings,
             selected = trigger,
             label = { choice -> choice?.let { stringResource(it.label()) }.orEmpty() },
             onSelect = { trigger = if (trigger == it) null else it },

@@ -4,6 +4,7 @@ precision highp float;
 varying vec3 normal;
 varying vec3 seen;          // the eye is at the origin
 varying float up;
+varying float wave;
 
 uniform vec3 colour, deep, light, rimOne, rimTwo, skyTop;
 uniform vec3 lamp;
@@ -24,7 +25,7 @@ vec3 room(vec3 r) {
 }
 
 void main() {
-    vec3 n = normalize(normal);
+    vec3 n = normalize(normal + vec3(0.0, wave * 0.9, 0.0));
     vec3 v = normalize(-seen);
     float facing = clamp(dot(n, v), 0.0, 1.0);
     vec3 r = reflect(-v, n);
@@ -51,5 +52,6 @@ void main() {
     k += light * wrap * mix(0.55, 1.1, dark) * power * lit;
     vec3 unlit = mix(vec3(dot(k, vec3(0.3, 0.59, 0.11))), deep, 0.3) * 0.72;
     k = mix(unlit, k, mix(0.35, 1.0, power) * lit + (1.0 - lit) * 0.35);
+    k = clamp(k + mix(vec3(1.0), light, 0.4) * wave * 0.28, 0.0, 1.0);
     gl_FragColor = vec4(k * alpha, alpha);
 }

@@ -442,8 +442,6 @@
     <string name="adhkar_skip">Skip</string>
     <string name="adhkar_source">Source: %s</string>
     <string name="adhkar_complete">You have finished. May Allah accept it from you.</string>
-    <string name="journey_title">My journey</string>
-    <string name="journey_row_empty">Write why you started</string>
     <string name="journey_intro">In a hard moment, Sabr shows you your own words.</string>
     <string name="journey_intention">Why I started</string>
     <string name="journey_wins_title">Moments you overcame</string>
@@ -459,8 +457,7 @@
     <string name="part_afternoon">in the afternoon</string>
     <string name="part_evening">in the evening</string>
     <string name="journey_privacy">This is encrypted on your phone. Nobody else can read it, and Sabr never sends it anywhere.</string>
-    <string name="journey_erase">Erase my journey</string>
-    <string name="journey_erase_confirm">Tap again to erase everything</string>
+    <string name="journey_erase">Erase my diary</string>
     <string name="calm_breathe_in">Breathe in</string>
     <string name="calm_hold">Hold</string>
     <string name="calm_breathe_out">Breathe out</string>
@@ -473,4 +470,95 @@
     <string name="event_guard_disconnected">Guard stopped</string>
     <string name="event_guard_check_failed">Guard could not check a screen</string>
     <string name="event_shield_failed">Picture check could not start</string>
+
+    <string name="cancel">Cancel</string>
+    <string name="wait_own">Your own</string>
+    <string name="wait_own_minutes">Your own: %d min</string>
+    <string name="wait_own_title">How long do you want to wait?</string>
+    <string name="wait_own_detail">An urge usually passes sooner than the shortest time here. A longer wait counts at once, a shorter one only after the wait you have now.</string>
+    <string name="reason_title">What is happening right now?</string>
+    <string name="reason_private">Pick what fits. Sabr has one thing that may help. Your answer stays on this phone.</string>
+    <string name="trigger_needs_site">I need a site or app</string>
+    <string name="help_alone">Being alone makes it louder. One message to someone you trust can change the whole evening.</string>
+    <string name="help_tired">You need rest, not a screen. Put the phone in another room and lie down.</string>
+    <string name="help_tired_do">Let apps rest at night</string>
+    <string name="help_bored">Boredom passes as soon as you do one real thing. Stand up, or read a little.</string>
+    <string name="help_read_do">Stay and read a little</string>
+    <string name="help_stressed">Your body is asking for calm. Three slow breaths help more than what you were about to open.</string>
+    <string name="help_breathe_do">Stay and breathe with me</string>
+    <string name="help_sad">What weighs on you may be said. Tell Allah in your own words, and write it down if that helps.</string>
+    <string name="help_write_do">Stay and write it down</string>
+    <string name="help_scrolling">Endless videos are made to pull you further. Sabr can take them out of your apps, and the rest keeps working.</string>
+    <string name="help_scrolling_do">Hide Reels and Shorts</string>
+    <string name="help_site">You do not have to turn everything off for that. Unlock only the one site you need.</string>
+    <string name="help_site_do">Unlock one site</string>
+    <string name="suggest_night">Your notes show that evenings and nights are hardest. Do you want the apps that pull at you to rest at night?</string>
+    <string name="suggest_short_videos">Your notes show that it often begins with scrolling. Do you want to hide Reels and Shorts?</string>
+    <string name="suggest_ally">Your notes show that it often happens when you are alone. Someone you trust can hold the key with you.</string>
+    <string name="suggest_ally_do">Choose someone</string>
+    <string name="suggest_longer">Focus was turned off a few times lately. A wait of 15 minutes gives you more room.</string>
+    <string name="suggest_longer_do">Wait 15 minutes from now on</string>
+    <string name="dhikr_title">Your dhikr</string>
+    <string name="dhikr_open">Your record and other remembrances</string>
+    <plurals name="dhikr_today">
+        <item quantity="one">%d time today</item>
+        <item quantity="other">%d times today</item>
+    </plurals>
+    <plurals name="dhikr_minutes">
+        <item quantity="one">About %d minute with Allah\'s name on your tongue</item>
+        <item quantity="other">About %d minutes with Allah\'s name on your tongue</item>
+    </plurals>
+    <string name="dhikr_none_today">Nothing yet today. One bead is a beginning.</string>
+    <string name="dhikr_choose">What do you want on the beads?</string>
+    <string name="dhikr_after_prayer">After the prayer</string>
+    <string name="dhikr_after_prayer_detail">SubhanAllah, alhamdulillah and Allahu akbar, 33 each (Muslim 597)</string>
+    <string name="dhikr_counts">Today %1$d, in all %2$d</string>
+    <string name="dhikr_not_yet">Not yet</string>
+    <string name="dhikr_private">This record is only for you. It is encrypted on this phone.</string>
+    <string name="adhkar_both_done">Morning and evening said today</string>
+    <string name="adhkar_morning_done">Morning said today</string>
+    <string name="adhkar_evening_done">Evening said today</string>
+    <string name="diary_title">My diary</string>
+    <string name="diary_row_empty">A few lines a day, only for you</string>
+    <plurals name="diary_pages">
+        <item quantity="one">%d page written</item>
+        <item quantity="other">%d pages written</item>
+    </plurals>
+    <string name="diary_mood">How light is your heart today?</string>
+    <string name="mood_heavy">Heavy</string>
+    <string name="mood_low">Low</string>
+    <string name="mood_calm">Calm</string>
+    <string name="mood_good">Good</string>
+    <string name="mood_light">Light</string>
+    <string name="diary_keep">Keep this day</string>
+    <string name="diary_prompt_1">What are you thankful for today?</string>
+    <string name="diary_prompt_2">What went better than yesterday?</string>
+    <string name="diary_prompt_3">Which prayer felt closest today?</string>
+    <string name="diary_prompt_4">Who did you make happy today?</string>
+    <string name="diary_prompt_5">What do you want to ask Allah for?</string>
+    <string name="diary_prompt_6">What made you strong today?</string>
+    <string name="diary_prompt_7">What do you want to remember of this day?</string>
+    <string name="diary_memory">You wrote on this day</string>
+    <string name="diary_sky">Your last five weeks</string>
+    <plurals name="diary_sky_days">
+        <item quantity="one">%d day with a page in the last five weeks</item>
+        <item quantity="other">%d days with a page in the last five weeks</item>
+    </plurals>
+    <string name="diary_earlier">Earlier pages</string>
+    <string name="diary_more">Show more</string>
+    <string name="diary_remove">Remove</string>
+    <string name="diary_remove_title">Remove this page?</string>
+    <string name="diary_remove_detail">It cannot be brought back.</string>
+    <string name="diary_erase_title">Erase the whole diary?</string>
+    <string name="diary_erase_detail">Every page, your reason and your notes will be gone for good. Nobody can bring them back, not even Sabr.</string>
+    <string name="diary_erase_yes">Erase everything</string>
+    <string name="diary_erase_no">Keep it</string>
+    <string name="diary_lock">Lock my diary</string>
+    <string name="diary_lock_detail">It opens with your fingerprint, face or phone code.</string>
+    <string name="diary_lock_none">Set a screen lock on your phone first.</string>
+    <string name="diary_locked">Your diary is locked.</string>
+    <string name="diary_unlock">Open my diary</string>
+
+
+
 </resources>

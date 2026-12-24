@@ -47,6 +47,7 @@ import app.sabr.ui.Spacing
 import app.sabr.ui.design.SabrSwitch
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.window.FollowPage
 
 /**
  * The scrolling page every screen sits in, clear of the status bar, notch and gesture bar. [sideMargin]
@@ -61,6 +62,7 @@ fun ScreenColumn(
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(Spacing.xs),
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    FollowPage(scroll)
     Column(
         modifier = modifier
             .fillMaxSize()

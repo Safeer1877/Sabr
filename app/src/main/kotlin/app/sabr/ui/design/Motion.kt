@@ -9,7 +9,9 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
@@ -19,8 +21,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -98,3 +103,26 @@ private const val RECEDE_SHRINK = 0.05f
 private const val RECEDE_FADE = 0.4f
 private const val RECEDE_BLUR = 6f
 private const val HALF = 0.5f
+
+/**
+ * A part of a page comes forward out of the glass as it is scrolled into view: from faint and a little
+ * smaller to its full size, once it stands a [REVEALED_AT] of the screen above the bottom.
+ */
+@Composable
+fun Modifier.comesForward(): Modifier {
+    if (!rememberMotionEnabled()) return this
+    val screen = LocalWindowInfo.current.containerSize.height
+    var top by remember { mutableFloatStateOf(0f) }
+    return onGloballyPositioned { top = it.positionInRoot().y }.graphicsLayer {
+        val near = ((screen - top) / (screen * REVEALED_AT)).coerceIn(0f, 1f)
+        val eased = near * near * (3 - 2 * near)
+        alpha = eased
+        scaleX = 1f - (1f - eased) * REVEAL_SHRINK
+        scaleY = scaleX
+        translationY = (1f - eased) * REVEAL_RISE.dp.toPx()
+    }
+}
+
+private const val REVEALED_AT = 0.26f
+private const val REVEAL_SHRINK = 0.14f
+private const val REVEAL_RISE = 28

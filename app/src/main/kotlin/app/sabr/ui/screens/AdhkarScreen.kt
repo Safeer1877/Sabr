@@ -34,7 +34,12 @@ import java.time.LocalTime
 
 /** Morning and evening remembrances, one at a time. Tap the card to count; the next one follows by itself. */
 @Composable
-fun AdhkarScreen(library: ReflectionLibrary, onBack: () -> Unit) {
+fun AdhkarScreen(
+    library: ReflectionLibrary,
+    onDhikr: (String) -> Unit,
+    onFinished: (Boolean) -> Unit,
+    onBack: () -> Unit,
+) {
     var isMorning by rememberSaveable { mutableStateOf(LocalTime.now().hour in MORNING_HOURS) }
     var index by rememberSaveable(isMorning) { mutableIntStateOf(0) }
     var count by rememberSaveable(isMorning, index) { mutableIntStateOf(0) }
@@ -69,7 +74,9 @@ fun AdhkarScreen(library: ReflectionLibrary, onBack: () -> Unit) {
         }
         DhikrCard(dhikr, count) {
             feedback()
+            library.remembranceIn(dhikr)?.let { onDhikr(it.key) }
             if (count + 1 >= dhikr.times) index += 1 else count += 1
+            if (index == adhkar.size) onFinished(isMorning)
         }
         SoftButton(stringResource(R.string.adhkar_skip), onClick = { index += 1 }, modifier = wide)
         Paragraph(stringResource(R.string.adhkar_source, dhikr.source))

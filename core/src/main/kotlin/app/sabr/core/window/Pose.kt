@@ -68,8 +68,8 @@ internal class Placed(
     val height: Float,
     val material: Material,
     val lit: Float = 1f,
-    /** The sun among the beads glows in the colour of the light. */
-    val isSun: Boolean = false,
+    /** How much of its colour comes from the light. The sun among the beads is all light. */
+    val warmth: Float = 0f,
 )
 
 /** One moment of the window, worked out and ready to paint. Lengths are in dp. */
@@ -93,4 +93,6 @@ internal class Pose(
     val starStrength: Float,
     val starSlide: Float,
     val solids: List<Placed>,
+    /** The rings on the glass, as the shaders read them. */
+    val water: FloatArray,
 )

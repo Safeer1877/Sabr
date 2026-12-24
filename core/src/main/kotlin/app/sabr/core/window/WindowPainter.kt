@@ -40,7 +40,11 @@ interface Graphics {
 }
 
 /** The programs the graphics chip runs, by name. They are plain files beside the shapes. */
-class Programs(private val load: (String) -> String) {
+class Programs(private val read: (String) -> String) {
+    private val water by lazy { read("water.glsl") }
+
+    private fun load(name: String): String = read(name).replace("#water", water)
+
     val fullscreen get() = load("fullscreen.vert")
     val sky get() = load("sky.frag")
     val paste get() = load("paste.frag")
@@ -60,6 +64,10 @@ class WindowPainter(private val graphics: Graphics, programs: Programs, private 
         operator fun set(name: String, value: Float) = graphics.set(place(name), floatArrayOf(value))
 
         operator fun set(name: String, values: FloatArray) = graphics.set(place(name), values)
+
+        fun bend(water: FloatArray) = DROPS.forEachIndexed { index, name ->
+            set(name, water.copyOfRange(index * DROP, (index + 1) * DROP))
+        }
 
         private fun place(name: String) = places.getOrPut(name) { graphics.place(id, name) }
     }
@@ -106,6 +114,7 @@ class WindowPainter(private val graphics: Graphics, programs: Programs, private 
             sky["floorPool"] = floorPool
             sky["dawn"] = dawn
             sky["lift"] = lift
+            sky.bend(water)
         }
         with(pose.palette) {
             sky["skyTop"] = skyTop
@@ -137,6 +146,7 @@ class WindowPainter(private val graphics: Graphics, programs: Programs, private 
         star["slide"] = pose.starSlide
         star["colour"] = pose.palette.star
         star["strength"] = pose.starStrength
+        star.bend(pose.water)
         graphics.read(star.id, starField, mapOf("star" to STAR))
         graphics.drawPoints(ceil(pose.stars).toInt().coerceAtMost(STARS))
     }
@@ -153,6 +163,8 @@ class WindowPainter(private val graphics: Graphics, programs: Programs, private 
         solid["lamp"] = floatArrayOf(0f, pose.height / 2 - pose.lampY, -EYE - LAMP_BEHIND)
         solid["power"] = pose.power
         solid["dark"] = palette.dark
+        solid["size"] = floatArrayOf(pose.width, pose.height)
+        solid.bend(pose.water)
         var read: Buffers? = null
         for (placed in pose.solids) {
             val shape = buffers.getOrPut(placed.shape) { upload(placed.shape) }
@@ -160,8 +172,9 @@ class WindowPainter(private val graphics: Graphics, programs: Programs, private 
             read = shape
             val model = Matrix.times(toRoom(pose), placed.model)
             val scale = sqrt(model[0] * model[0] + model[1] * model[1] + model[2] * model[2])
-            solid["colour"] = if (placed.isSun) towards(palette.light, WHITE, SUN_PALE) else palette.solid
-            solid["deep"] = if (placed.isSun) towards(palette.light, palette.rimTwo, SUN_WARM) else palette.solidDeep
+            solid["colour"] = towards(palette.solid, towards(palette.light, WHITE, SUN_PALE), placed.warmth)
+            solid["deep"] =
+                towards(palette.solidDeep, towards(palette.light, palette.rimTwo, SUN_WARM), placed.warmth)
             solid["model"] = model
             solid["turn"] = FloatArray(TURN_CELLS) { model[it / SIDE * (SIDE + 1) + it % SIDE] / scale }
             solid["height"] = placed.height
@@ -174,7 +187,7 @@ class WindowPainter(private val graphics: Graphics, programs: Programs, private 
     }
 
     private fun upload(name: String): Buffers {
-        val mesh = if (name == Arrangement.BEAD) Shapes.bead() else shapes.getValue(name).solid()
+        val mesh = if (name == Arrangement.BEAD) Shapes.bead() else shapes.getValue(name).solid().fine(LONGEST_EDGE)
         return Buffers(graphics.corners(mesh.corners), graphics.triangles(mesh.triangles), mesh.triangles.size)
     }
 
@@ -217,6 +230,11 @@ class WindowPainter(private val graphics: Graphics, programs: Programs, private 
         const val TURN_CELLS = 9
         const val STAR = 4
         const val STARS = 1_000
+        const val DROP = 4
+
+        /** Of a shape, in its own units. Short enough for the rings on the glass to bend it. */
+        const val LONGEST_EDGE = 70f
+        val DROPS = List(Water.MOST) { "drops[$it]" }
         const val SUN_PALE = 0.3f
         const val SUN_WARM = 0.45f
         val WHITE = floatArrayOf(1f, 1f, 1f)

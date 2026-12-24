@@ -34,6 +34,7 @@ import app.sabr.ui.Spacing
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.SoftButton
+import app.sabr.ui.design.comesForward
 import app.sabr.ui.window.LocalWindowStage
 import kotlinx.coroutines.delay
 
@@ -42,7 +43,13 @@ import kotlinx.coroutines.delay
  * all that is seen at first. Whoever wants to stay longer finds words and remembrance further down.
  */
 @Composable
-fun CalmScreen(reflections: ReflectionLibrary, intention: String, onOvercame: () -> Unit, onDone: () -> Unit) {
+fun CalmScreen(
+    reflections: ReflectionLibrary,
+    intention: String,
+    onDhikr: (String) -> Unit,
+    onOvercame: () -> Unit,
+    onDone: () -> Unit,
+) {
     val context = LocalContext.current
     BackHandler(onBack = onDone)
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -54,8 +61,8 @@ fun CalmScreen(reflections: ReflectionLibrary, intention: String, onOvercame: ()
         ) {
             BreathingSpace(opening, onOvercame)
             if (intention.isNotEmpty()) OwnWords(intention)
-            VersePassage(reflections)
-            TasbihCounter(reflections)
+            VersePassage(reflections, Modifier.comesForward())
+            TasbihCounter(reflections, onDhikr, Modifier.comesForward())
             SoftButton(
                 text = stringResource(R.string.calm_message_friend),
                 onClick = { context.shareText(context.getString(R.string.calm_message_text)) },

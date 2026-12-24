@@ -14,6 +14,7 @@ import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.protection.ProtectionState
 import app.sabr.core.protection.StoredState
 import app.sabr.core.protection.Streak
+import app.sabr.protection.ProtectionRepository
 import app.sabr.system.DeviceHealth
 import app.sabr.system.OemBackgroundGuide
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -55,6 +56,7 @@ enum class Destination {
     QIBLA,
     TAWBAH,
     ADHKAR,
+    DHIKR,
     JOURNEY,
 }
 
@@ -104,6 +106,39 @@ private data class LocalUiState(
     val siteToUnlock: String = "",
 )
 
+private fun cooldownUi(state: ProtectionState, progress: CooldownProgress?): CooldownUi? {
+    val pending = state.pendingChange ?: return null
+    val turnsOff = state.settings.isOn && !pending.target.isOn
+    val isLongWait = pending.session.isLongWait
+    return when (progress) {
+        null, CooldownProgress.Invalid -> null
+        CooldownProgress.Complete -> CooldownUi(0, 1f, isComplete = true, turnsOff, isLongWait)
+        is CooldownProgress.Running ->
+            CooldownUi(
+                progress.remainingMillis,
+                progress.completedFraction,
+                isComplete = false,
+                turnsOff,
+                isLongWait,
+            )
+    }
+}
+
+private const val TICK_MILLIS = 1_000L
+
+private fun everySecond() = flow {
+    while (true) {
+        emit(Unit)
+        delay(TICK_MILLIS)
+    }
+}
+
+private fun ProtectionRepository.hasShortWait(): Boolean =
+    progress() != null && currentProtection().pendingChange?.session?.isLongWait == false
+
+private fun visibleDestination(requested: Destination, cooldown: CooldownUi?): Destination =
+    if (requested == Destination.COOLDOWN && cooldown == null) Destination.HOME else requested
+
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val container = application.appContainer
@@ -137,7 +172,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     ) { stored, vpn, blocked, localState, _ ->
         val now = System.currentTimeMillis()
         val protection = container.protection.currentProtection()
-        val cooldown = cooldownUi(protection)
+        val cooldown = cooldownUi(protection, container.protection.progress())
         SabrUiState(
             isOnboarded = stored !is StoredState.Missing,
             isTampered = stored is StoredState.Tampered,
@@ -161,13 +196,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), initialState())
 
-    private fun everySecond() = flow {
-        while (true) {
-            emit(Unit)
-            delay(TICK_MILLIS)
-        }
-    }
-
     private fun refreshHealth() {
         local.value = local.value.copy(
             health = container.health.inspect(
@@ -186,7 +214,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         local.value = local.value.copy(
             resumedAt = System.currentTimeMillis(),
             isDeviceOwner = container.hardenedMode.isDeviceOwner,
-            destination = if (hasShortWait()) Destination.COOLDOWN else local.value.destination,
+            destination = if (container.protection.hasShortWait()) Destination.COOLDOWN else local.value.destination,
         )
     }
 
@@ -287,9 +315,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun leaveCityPicker() = navigate(local.value.cityReturnsTo)
 
-    private fun hasShortWait(): Boolean =
-        container.protection.progress() != null && container.protection.currentProtection().pendingChange?.session?.isLongWait == false
-
     private fun applyHardening(before: ProtectionSettings, after: ProtectionSettings) {
         val wasHardened = before.isOn && before.hardenedMode
         val isHardened = after.isOn && after.hardenedMode
@@ -298,27 +323,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             wasHardened -> container.hardenedMode.release()
         }
         local.value = local.value.copy(isDeviceOwner = container.hardenedMode.isDeviceOwner)
-    }
-
-    private fun visibleDestination(requested: Destination, cooldown: CooldownUi?): Destination =
-        if (requested == Destination.COOLDOWN && cooldown == null) Destination.HOME else requested
-
-    private fun cooldownUi(state: ProtectionState): CooldownUi? {
-        val pending = state.pendingChange ?: return null
-        val turnsOff = state.settings.isOn && !pending.target.isOn
-        val isLongWait = pending.session.isLongWait
-        return when (val progress = container.protection.progress()) {
-            null, CooldownProgress.Invalid -> null
-            CooldownProgress.Complete -> CooldownUi(0, 1f, isComplete = true, turnsOff, isLongWait)
-            is CooldownProgress.Running ->
-                CooldownUi(
-                    progress.remainingMillis,
-                    progress.completedFraction,
-                    isComplete = false,
-                    turnsOff,
-                    isLongWait,
-                )
-        }
     }
 
     private fun initialState(): SabrUiState {
@@ -344,7 +348,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private companion object {
-        const val TICK_MILLIS = 1_000L
         const val MAX_HOST_LENGTH = 253
         const val STOP_TIMEOUT_MILLIS = 5_000L
     }

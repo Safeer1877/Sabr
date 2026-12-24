@@ -1,80 +1,60 @@
 package app.sabr.ui.screens
 
 import android.view.HapticFeedbackConstants
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
-import app.sabr.core.journey.DayPart
 import app.sabr.core.journey.Journey
-import app.sabr.core.journey.Pattern
-import app.sabr.core.journey.Trigger
+import app.sabr.core.practice.BeadPlace
+import app.sabr.core.practice.Practice
 import app.sabr.ui.Destination
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.design.QuietButton
-import app.sabr.ui.design.fieldColors
+import app.sabr.ui.today
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
-import java.time.ZoneId
 
-/** Help for the heart: beads to count on, the way back after a slip, daily remembrance and the user's reason. */
+/** Help for the heart: beads to count on, the way back after a slip, daily remembrance and the diary. */
 @Composable
 fun HeartScreen(
     journey: Journey,
+    practice: Practice,
     reflections: ReflectionLibrary,
+    onBead: () -> Unit,
     onNavigate: (Destination) -> Unit,
     scroll: ScrollState = rememberScrollState(),
 ) {
+    val today = practice.on(today())
     PlacePage(scroll) {
-        BeadSpace()
-        val remembrances = reflections.remembrances
-        val remembrance = remembrances[LocalWindowStage.current.beads.remembrance % remembrances.size]
-        Text(
-            remembrance.arabic,
-            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Default),
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.lg),
-        )
-        val hint = stringResource(R.string.heart_beads)
-        Text(
-            if (needsTransliteration()) "${remembrance.transliteration}\n$hint" else hint,
-            style = MaterialTheme.typography.bodyMedium,
-            color = LocalWindowColors.current.inkSoft,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
-        )
+        BeadSpace(practice.beads, onBead)
+        BeadWords(practice, reflections) { onNavigate(Destination.DHIKR) }
         RowGroup(Modifier.padding(top = Spacing.md)) {
             SettingRow(
                 title = stringResource(R.string.tawbah_row),
@@ -84,12 +64,19 @@ fun HeartScreen(
             )
             SettingRow(
                 title = stringResource(R.string.adhkar_title),
-                detail = stringResource(R.string.adhkar_row),
+                detail = stringResource(
+                    when {
+                        today.hadMorning && today.hadEvening -> R.string.adhkar_both_done
+                        today.hadMorning -> R.string.adhkar_morning_done
+                        today.hadEvening -> R.string.adhkar_evening_done
+                        else -> R.string.adhkar_row
+                    },
+                ),
                 onClick = { onNavigate(Destination.ADHKAR) },
                 trailing = { Chevron() },
             )
             SettingRow(
-                title = stringResource(R.string.journey_title),
+                title = stringResource(R.string.diary_title),
                 detail = journey.summary(),
                 onClick = { onNavigate(Destination.JOURNEY) },
                 trailing = { Chevron() },
@@ -99,108 +86,103 @@ fun HeartScreen(
     }
 }
 
-/** The string of beads floats here. Each tap anywhere on it moves one bead along. */
+/** What is being said, how much of it today, and the way to the record and the other remembrances. */
 @Composable
-private fun BeadSpace() {
+private fun BeadWords(practice: Practice, reflections: ReflectionLibrary, onOpen: () -> Unit) {
+    val remembrance = reflections.at(practice.beads)
+    val today = practice.on(today())
+    val soft = LocalWindowColors.current.inkSoft
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onOpen)
+            .testTag(TestTags.DHIKR_OPEN)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        Text(
+            remembrance.arabic,
+            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Default),
+            textAlign = TextAlign.Center,
+        )
+        if (needsTransliteration()) {
+            Text(
+                remembrance.transliteration,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+        }
+        val said = today.dhikr[remembrance.key] ?: 0
+        Text(
+            if (said == 0) {
+                stringResource(R.string.heart_beads)
+            } else {
+                pluralStringResource(R.plurals.dhikr_today, said, said)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = soft,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.dhikr_open),
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = Spacing.xs),
+        )
+    }
+}
+
+/** The string of beads floats here. Each tap anywhere on it moves one bead along and lets it light up. */
+@Composable
+private fun BeadSpace(place: BeadPlace, onBead: () -> Unit) {
     val stage = LocalWindowStage.current
     val view = LocalView.current
-    val count = stringResource(R.string.tasbih_count, stage.beads.count)
+    val top = placeTop()
+    val count = stringResource(R.string.tasbih_count, place.count)
+    val label = stringResource(R.string.tasbih_tap)
+    val now by rememberUpdatedState(place)
+    val next by rememberUpdatedState(onBead)
+    val move = {
+        val isLast = now.next().isRoundDone
+        next()
+        stage.nudges++
+        view.performHapticFeedback(
+            if (isLast) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.KEYBOARD_TAP,
+        )
+        isLast
+    }
     StageSpace(
-        above = placeTop(),
+        above = top,
         modifier = Modifier
-            .clickable(
-                interactionSource = null,
-                indication = null,
-                onClickLabel = stringResource(R.string.tasbih_tap),
-                role = Role.Button,
-            ) {
-                stage.beads.next()
-                stage.nudges++
-                view.performHapticFeedback(
-                    if (stage.beads.isRoundDone) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.KEYBOARD_TAP,
-                )
+            .pointerInput(stage, top) {
+                detectTapGestures { finger ->
+                    val isLast = move()
+                    stage.drop(
+                        finger.x / density,
+                        finger.y / density + top.value,
+                        if (isLast) ROUND_DROP else BEAD_DROP,
+                    )
+                }
             }
-            .semantics { contentDescription = count }
+            .semantics {
+                contentDescription = count
+                role = Role.Button
+                onClick(label) {
+                    move()
+                    true
+                }
+            }
             .testTag(TestTags.BEADS),
     )
 }
 
 @Composable
 private fun Journey.summary(): String = when {
+    entries.isNotEmpty() -> pluralStringResource(R.plurals.diary_pages, entries.size, entries.size)
     overcame > 0 -> pluralStringResource(R.plurals.journey_overcame, overcame, overcame)
-    intention.isNotEmpty() -> intention
-    else -> stringResource(R.string.journey_row_empty)
+    else -> stringResource(R.string.diary_row_empty)
 }
 
-/** The user's own reason, what their notes show, and a way to erase it all. Slips are never counted here. */
-@Composable
-fun JourneyScreen(journey: Journey, onIntention: (String) -> Unit, onErase: () -> Unit, onBack: () -> Unit) {
-    var intention by rememberSaveable(journey.intention) { mutableStateOf(journey.intention) }
-    var confirmErase by rememberSaveable { mutableStateOf(false) }
-    BackHandler(onBack = onBack)
-    ScreenColumn {
-        ScreenHeader(stringResource(R.string.journey_title), onBack)
-        Paragraph(stringResource(R.string.journey_intro))
-        TextField(
-            value = intention,
-            onValueChange = { intention = it.take(Journey.MAX_INTENTION) },
-            label = { Text(stringResource(R.string.journey_intention)) },
-            // The user may write in another language than the app speaks.
-            textStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
-            minLines = 2,
-            shape = MaterialTheme.shapes.medium,
-            colors = fieldColors(),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
-        )
-        PrimaryButton(
-            text = stringResource(R.string.save),
-            onClick = { onIntention(intention) },
-            enabled = intention.trim() != journey.intention,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.lg),
-        )
-        if (journey.overcame > 0) {
-            SectionTitle(stringResource(R.string.journey_wins_title))
-            Paragraph(pluralStringResource(R.plurals.journey_overcame, journey.overcame, journey.overcame))
-        }
-        PatternSection(journey.pattern(ZoneId.systemDefault()))
-        SectionTitle(stringResource(R.string.about_privacy))
-        Paragraph(stringResource(R.string.journey_privacy))
-        QuietButton(
-            text = stringResource(if (confirmErase) R.string.journey_erase_confirm else R.string.journey_erase),
-            onClick = {
-                if (confirmErase) onErase()
-                confirmErase = !confirmErase
-            },
-            color = LocalWindowColors.current.alarm,
-            modifier = Modifier.padding(horizontal = Spacing.lg),
-        )
-    }
-}
-
-@Composable
-private fun PatternSection(pattern: Pattern) {
-    if (pattern.dayPart == null && pattern.trigger == null) return
-    SectionTitle(stringResource(R.string.journey_pattern_title))
-    pattern.dayPart?.let { Paragraph(stringResource(R.string.journey_pattern_time, stringResource(it.label()))) }
-    pattern.trigger?.let { Paragraph(stringResource(R.string.journey_pattern_trigger, stringResource(it.label()))) }
-}
-
-private fun DayPart.label(): Int = when (this) {
-    DayPart.LATE_NIGHT -> R.string.part_late_night
-    DayPart.MORNING -> R.string.part_morning
-    DayPart.AFTERNOON -> R.string.part_afternoon
-    DayPart.EVENING -> R.string.part_evening
-}
-
-fun Trigger.label(): Int = when (this) {
-    Trigger.ALONE -> R.string.trigger_alone
-    Trigger.TIRED -> R.string.trigger_tired
-    Trigger.BORED -> R.string.trigger_bored
-    Trigger.STRESSED -> R.string.trigger_stressed
-    Trigger.SAD -> R.string.trigger_sad
-    Trigger.SCROLLING -> R.string.trigger_scrolling
-}
+private const val BEAD_DROP = 0.35f
+private const val ROUND_DROP = 1.4f

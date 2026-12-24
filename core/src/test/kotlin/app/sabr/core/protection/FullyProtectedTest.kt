@@ -13,13 +13,13 @@ class FullyProtectedTest {
     @Test
     fun `unverified settings are on with the longest countdown`() {
         assertTrue(unverified.isOn)
-        assertEquals(Cooldown.ALLOWED_MINUTES.max(), unverified.cooldownMinutes)
+        assertEquals(Cooldown.USUAL_MINUTES.max(), unverified.cooldownMinutes)
         assertEquals(5, unverified.protectedSinceEpochMillis)
     }
 
     @Test
     fun `no allowed countdown is longer, and every shorter one must wait`() {
-        Cooldown.ALLOWED_MINUTES.forEach { minutes ->
+        (Cooldown.MINIMUM_MINUTES..Cooldown.MAXIMUM_MINUTES).forEach { minutes ->
             val chosen = unverified.copy(cooldownMinutes = minutes)
             assertFalse("$chosen", minutes > unverified.cooldownMinutes)
             assertEquals(minutes < unverified.cooldownMinutes, ProtectionPolicy.weakens(unverified, chosen))

@@ -16,6 +16,8 @@ uniform vec3 dawn;          // place on the horizon, and strength
 uniform float lift;         // 1 while the number floats, 0 when it rests
 uniform vec3 skyTop, skyMiddle, skyBottom, cloudOne, cloudTwo, light, rimOne, rimTwo, ground;
 
+#water
+
 float noise(vec2 q) {
     return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453);
 }
@@ -67,7 +69,9 @@ vec3 frame(vec3 k, vec2 q) {
 }
 
 void main() {
-    vec2 q = vec2(gl_FragCoord.x / pixels, size.y - gl_FragCoord.y / pixels);
+    vec2 at = vec2(gl_FragCoord.x / pixels, size.y - gl_FragCoord.y / pixels);
+    vec3 wave = water(at);
+    vec2 q = at + wave.xy;
     vec2 u = q / size;
     vec3 k = air(u, vec2(u.x, u.y * size.y / size.x));
 
@@ -80,6 +84,8 @@ void main() {
     vec2 n = (q - dawn.xy) / size.x;
     vec2 near = n * vec2(1.0, 1.75);
     k = shine(k, light, dawn.z * (0.9 * exp(-dot(near, near) * 30.0) + 0.3 * exp(-abs(n.y) * 16.0) * exp(-n.x * n.x * 5.0)));
-    k = frame(k, q);
+    k = shine(k, mix(vec3(1.0), light, 0.55), max(wave.z, 0.0) * 0.42);
+    k *= 1.0 - clamp(-wave.z, 0.0, 1.0) * mix(0.2, 0.32, dark);
+    k = frame(k, at + wave.xy * 0.5);
     gl_FragColor = vec4(k + (noise(gl_FragCoord.xy + fract(time)) - 0.5) / 160.0, 1.0);
 }

@@ -4,10 +4,8 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -15,13 +13,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.core.net.toUri
 import app.sabr.R
-import app.sabr.core.cooldown.Cooldown
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.system.OemBackgroundGuide
 import app.sabr.ui.Destination
 import app.sabr.ui.SabrUiState
-import app.sabr.ui.Spacing
-import app.sabr.ui.design.ChoicePills
 
 /**
  * Everything that is not the streak and the switch: how strong protection is, the device's
@@ -84,13 +79,7 @@ private fun StrengthSettings(
         title = stringResource(R.string.strength_cooldown),
         detail = stringResource(R.string.strength_cooldown_detail),
     )
-    ChoicePills(
-        options = Cooldown.ALLOWED_MINUTES.toList(),
-        selected = settings.cooldownMinutes,
-        label = { stringResource(R.string.strength_cooldown_minutes, it) },
-        onSelect = { onChange(settings.copy(cooldownMinutes = it)) },
-        modifier = Modifier.padding(bottom = Spacing.sm),
-    )
+    WaitChoice(settings.cooldownMinutes) { onChange(settings.copy(cooldownMinutes = it)) }
     SettingRow(
         title = stringResource(R.string.strength_hardened),
         detail = stringResource(

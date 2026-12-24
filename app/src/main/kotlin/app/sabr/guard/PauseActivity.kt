@@ -44,7 +44,10 @@ class PauseActivity : ComponentActivity() {
             SabrTheme(light) {
                 BackHandler(onBack = ::goHome)
                 stage.scene = Scene(light, subject = if (prayer != null) Subject.Doorway else Subject.Moon)
-                SabrWindow(stage, { stage.compose(page = 0f, isRightToLeft = false, horizon = null) }) {
+                SabrWindow(
+                    stage,
+                    { stage.compose(page = 0f, isRightToLeft = false, horizon = null, isAtPlaces = false) },
+                ) {
                     PauseScreen(
                         prayer = prayer,
                         until = until,

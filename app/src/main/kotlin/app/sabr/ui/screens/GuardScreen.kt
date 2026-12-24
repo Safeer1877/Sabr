@@ -35,6 +35,7 @@ fun GuardScreen(
     onChange: (GuardSettings) -> Unit,
     onNavigate: (Destination) -> Unit,
     scroll: ScrollState = rememberScrollState(),
+    suggestion: @Composable () -> Unit = {},
 ) {
     val guard = state.settings.guard
     val layers = state.guardLayers()
@@ -55,6 +56,7 @@ fun GuardScreen(
             )
             Problem.SHIELD_FAILED in state.health.problems -> Notice(stringResource(R.string.problem_shield_detail))
         }
+        if (state.settings.isOn) suggestion()
         SettingRow(stringResource(R.string.guard_websites), stringResource(R.string.guard_websites_detail))
         PictureGroup(guard, onChange, onNavigate)
         SwitchRow(
@@ -177,7 +179,7 @@ private fun RestGroup(
             title = stringResource(R.string.guard_night),
             detail = stringResource(R.string.guard_night_detail),
             checked = guard.night != null,
-            onCheckedChange = { onChange(guard.copy(night = if (it) defaultNight else null)) },
+            onCheckedChange = { onChange(guard.copy(night = if (it) NightWindow.USUAL else null)) },
         )
         guard.night?.let { night ->
             TimeRow(stringResource(R.string.guard_night_from), night.startMinute) {
@@ -224,4 +226,3 @@ private fun AllyRow(hasAlly: Boolean, onNavigate: (Destination) -> Unit) {
 }
 
 private const val MINUTES_PER_HOUR = 60
-private val defaultNight = NightWindow(startMinute = 22 * MINUTES_PER_HOUR + 30, endMinute = 4 * MINUTES_PER_HOUR + 30)

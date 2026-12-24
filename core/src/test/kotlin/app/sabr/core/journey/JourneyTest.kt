@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneOffset
 
 class JourneyTest {
@@ -48,5 +49,39 @@ class JourneyTest {
         ) { journey, second -> journey.with(Moment(Instant.ofEpochSecond(second), MomentKind.OVERCAME)) }
         assertEquals(Journey.MAX_MOMENTS, journey.moments.size)
         assertEquals(600L, journey.moments.last().at.epochSecond)
+    }
+
+    @Test
+    fun `a diary survives storage, and an empty page keeps its mood`() {
+        val journey = Journey()
+            .write(Entry(lateNight, Mood.LIGHT, " Prayed fajr\nwith my father | الحمد لله "))
+            .write(Entry(lateNight.plusSeconds(5), Mood.HEAVY, ""))
+            .with(Moment(lateNight, MomentKind.LOOSENED, Trigger.BORED))
+        assertEquals(journey, Journey.decode(journey.encode()))
+        assertEquals("Prayed fajr\nwith my father | الحمد لله", journey.entries.first().text)
+    }
+
+    @Test
+    fun `a journey from before the diary is still read`() {
+        val old = Journey().withIntention("For Allah").with(Moment(lateNight, MomentKind.OVERCAME))
+        val text = old.encode().replaceFirst("sabr-journey-2", "sabr-journey-1")
+        assertEquals(old, Journey.decode(text))
+    }
+
+    @Test
+    fun `writing a page again replaces it, and removing it leaves the others`() {
+        val first = Entry(lateNight, Mood.LOW, "one")
+        val second = Entry(lateNight.plusSeconds(60), Mood.GOOD, "two")
+        val journey = Journey().write(second).write(first).write(first.copy(text = "one more"))
+        assertEquals(listOf("one more", "two"), journey.entries.map { it.text })
+        assertEquals(listOf(second), journey.remove(journey.entries.first()).entries)
+    }
+
+    @Test
+    fun `a memory is a page with words from exactly some time ago`() {
+        val journey = Journey().write(Entry(lateNight, Mood.CALM, "a year ago"))
+            .write(Entry(Instant.parse("2027-02-22T10:00:00Z"), Mood.CALM, ""))
+        assertEquals("a year ago", journey.memory(LocalDate.parse("2027-03-01"), ZoneOffset.UTC)?.text)
+        assertNull(journey.memory(LocalDate.parse("2027-03-02"), ZoneOffset.UTC))
     }
 }

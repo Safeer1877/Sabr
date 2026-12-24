@@ -7,7 +7,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.sabr.R
+import app.sabr.core.guard.NightWindow
+import app.sabr.core.journey.Guidance
 import app.sabr.core.journey.MomentKind
+import app.sabr.core.journey.Suggestion
+import app.sabr.core.journey.Trigger
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
@@ -15,16 +20,20 @@ import app.sabr.ui.screens.AllyGateScreen
 import app.sabr.ui.screens.AllyScreen
 import app.sabr.ui.screens.CalmScreen
 import app.sabr.ui.screens.CityScreen
+import app.sabr.ui.screens.CooldownActions
 import app.sabr.ui.screens.CooldownScreen
 import app.sabr.ui.screens.CreditsScreen
+import app.sabr.ui.screens.DhikrScreen
 import app.sabr.ui.screens.DiagnosticsScreen
+import app.sabr.ui.screens.DiaryActions
+import app.sabr.ui.screens.DiaryScreen
 import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HardenedScreen
 import app.sabr.ui.screens.HeartScreen
+import app.sabr.ui.screens.HelpAction
 import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
-import app.sabr.ui.screens.JourneyScreen
 import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PausedAppsScreen
 import app.sabr.ui.screens.PictureAppsScreen
@@ -33,8 +42,11 @@ import app.sabr.ui.screens.PrayerSettingsScreen
 import app.sabr.ui.screens.QiblaScreen
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.SetupScreen
+import app.sabr.ui.screens.SuggestionNotice
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
+import app.sabr.ui.screens.shareText
+import java.time.ZoneId
 
 internal class Activation(val wasDeclined: Boolean, val begin: () -> Unit)
 
@@ -59,6 +71,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     CITY(SUBPAGE),
     TAWBAH(PAGE),
     ADHKAR(PAGE),
+    DHIKR(PAGE),
     JOURNEY(PAGE),
     HARDENED(SUBPAGE),
     DIAGNOSTICS(SUBPAGE),
@@ -69,6 +82,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
 private const val TAB = 1
 private const val PAGE = 2
 private const val SUBPAGE = 3
+private const val LONGER_WAIT_MINUTES = 15
 
 internal fun SabrUiState.screen(): Screen = when {
     !isOnboarded -> Screen.ONBOARDING
@@ -104,14 +118,21 @@ internal fun Place(
             ),
             scroll = scroll,
         )
-        Tab.GUARD -> GuardScreen(state, onChange = viewModel::changeGuard, onNavigate = go, scroll = scroll)
+        Tab.GUARD -> {
+            val journey by companion.journey.collectAsStateWithLifecycle()
+            val suggestion = Guidance.suggest(journey, state.settings, ZoneId.systemDefault())
+            GuardScreen(state, onChange = viewModel::changeGuard, onNavigate = go, scroll = scroll) {
+                suggestion?.let { SuggestionNotice(it) { viewModel.accept(it) } }
+            }
+        }
         Tab.PRAYER -> {
             val settings by companion.prayers.settings.collectAsStateWithLifecycle()
             PrayerScreen(settings, day, onRemind = companion::remind, onNavigate = go, scroll = scroll)
         }
         Tab.HEART -> {
             val journey by companion.journey.collectAsStateWithLifecycle()
-            HeartScreen(journey, companion.reflections, onNavigate = go, scroll = scroll)
+            val practice by companion.practice.collectAsStateWithLifecycle()
+            HeartScreen(journey, practice, companion.reflections, companion::nextBead, onNavigate = go, scroll = scroll)
         }
     }
 }
@@ -124,6 +145,7 @@ internal fun CurrentScreen(
     viewModel: MainViewModel,
     activation: Activation,
     onLook: () -> Unit,
+    companion: CompanionViewModel = viewModel(),
 ) {
     val go = viewModel::navigate
     when (screen) {
@@ -132,10 +154,9 @@ internal fun CurrentScreen(
             CooldownScreen(
                 cooldown = cooldown,
                 dayNumber = state.dayNumber,
+                guard = state.settings.guard,
                 reflections = viewModel.reflections,
-                onConfirm = viewModel::confirmCooldown,
-                onStay = viewModel::cancelCooldown,
-                onLeave = { go(Destination.HOME) },
+                actions = cooldownActions(viewModel, companion),
             )
         }
         Screen.SETTINGS -> SettingsScreen(state, viewModel::requestChange, go, onLook)
@@ -163,6 +184,56 @@ internal fun CurrentScreen(
         Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY -> PrayerScreens(screen, viewModel)
         else -> HeartScreens(screen, viewModel)
     }
+}
+
+/** Turns on what was suggested. All of it makes protection stronger, so none of it has to wait. */
+private fun MainViewModel.accept(suggestion: Suggestion) {
+    val settings = uiState.value.settings
+    val guard = settings.guard
+    when (suggestion) {
+        Suggestion.NIGHT_GUARD -> {
+            navigate(Destination.GUARD)
+            changeGuard(guard.copy(night = guard.night ?: NightWindow.USUAL))
+            if (guard.pausedApps.isEmpty()) navigate(Destination.PAUSED_APPS)
+        }
+        Suggestion.HIDE_SHORT_VIDEOS -> {
+            navigate(Destination.GUARD)
+            changeGuard(guard.copy(hideShortVideos = true))
+        }
+        Suggestion.ALLY -> navigate(Destination.ALLY)
+        Suggestion.LONGER_WAIT -> requestChange(settings.copy(cooldownMinutes = LONGER_WAIT_MINUTES))
+    }
+}
+
+/** What the user says about the wait goes into their private notes, whichever way it ends. */
+@Composable
+private fun cooldownActions(viewModel: MainViewModel, companion: CompanionViewModel): CooldownActions {
+    val context = LocalContext.current
+    val onStay = { reason: Trigger? ->
+        if (reason != null && reason != Trigger.NEEDS_SITE) companion.record(MomentKind.OVERCAME, reason)
+        viewModel.cancelCooldown()
+    }
+    return CooldownActions(
+        onConfirm = {
+            companion.record(MomentKind.LOOSENED, it)
+            viewModel.confirmCooldown()
+        },
+        onStay = onStay,
+        onLeave = { viewModel.navigate(Destination.HOME) },
+        onHelp = { reason, help ->
+            onStay(reason)
+            when (help) {
+                HelpAction.TALK -> context.shareText(context.getString(R.string.calm_message_text))
+                HelpAction.REST_AT_NIGHT -> viewModel.accept(Suggestion.NIGHT_GUARD)
+                HelpAction.HIDE_SHORT_VIDEOS -> viewModel.accept(Suggestion.HIDE_SHORT_VIDEOS)
+                HelpAction.READ -> viewModel.navigate(Destination.ADHKAR)
+                HelpAction.BREATHE -> viewModel.navigate(Destination.CALM)
+                HelpAction.WRITE -> viewModel.navigate(Destination.JOURNEY)
+                HelpAction.UNLOCK_SITE -> viewModel.navigate(Destination.ALLOWLIST)
+            }
+        },
+        onDhikr = companion::countDhikr,
+    )
 }
 
 @Composable
@@ -235,6 +306,7 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
         Screen.CALM -> CalmScreen(
             reflections = companion.reflections,
             intention = journey.intention,
+            onDhikr = companion::countDhikr,
             onOvercame = {
                 companion.record(MomentKind.OVERCAME)
                 viewModel.navigate(Destination.HOME)
@@ -245,7 +317,28 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
             companion.record(MomentKind.SLIPPED, trigger)
             onBack()
         }, onBack = onBack)
-        Screen.ADHKAR -> AdhkarScreen(companion.reflections, onBack = onBack)
-        else -> JourneyScreen(journey, companion::saveIntention, companion::eraseJourney, onBack = onBack)
+        Screen.ADHKAR -> AdhkarScreen(
+            companion.reflections,
+            onDhikr = companion::countDhikr,
+            onFinished = { isMorning ->
+                companion.changeToday { if (isMorning) copy(hadMorning = true) else copy(hadEvening = true) }
+            },
+            onBack = onBack,
+        )
+        Screen.DHIKR -> {
+            val practice by companion.practice.collectAsStateWithLifecycle()
+            DhikrScreen(practice, companion.reflections, companion::chooseDhikr, onBack)
+        }
+        else -> DiaryScreen(
+            journey,
+            DiaryActions(
+                onWrite = companion::write,
+                onRemove = { companion.changeJourney { remove(it) } },
+                onIntention = { companion.changeJourney { withIntention(it) } },
+                onLock = { companion.changeJourney { copy(isLocked = it) } },
+                onErase = companion::eraseJourney,
+                onBack = onBack,
+            ),
+        )
     }
 }

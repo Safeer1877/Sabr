@@ -7,7 +7,54 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** A solid, ready to draw: place and outward direction of every corner (6 numbers), and its triangles. */
-class Mesh(val corners: FloatArray, val triangles: ShortArray)
+class Mesh(val corners: FloatArray, val triangles: ShortArray) {
+
+    /**
+     * The same solid without an edge longer than [longest], so that a wave can run through it. Two
+     * triangles that share an edge also share its new middle, so nothing tears.
+     */
+    fun fine(longest: Float): Mesh {
+        val corners = corners.toMutableList()
+        val middles = HashMap<Long, Int>()
+        fun middle(a: Int, b: Int): Int? {
+            val sides = (0 until SPACE).map { corners[a * Shape.CORNER + it] - corners[b * Shape.CORNER + it] }
+            if (sides.sumOf { (it * it).toDouble() } <= longest * longest) return null
+            return middles.getOrPut(minOf(a, b).toLong() shl Int.SIZE_BITS or maxOf(a, b).toLong()) {
+                repeat(
+                    Shape.CORNER,
+                ) { corners += (corners[a * Shape.CORNER + it] + corners[b * Shape.CORNER + it]) / 2 }
+                corners.size / Shape.CORNER - 1
+            }
+        }
+        val waiting = ArrayDeque(triangles.map { it.toInt() and Shape.UNSIGNED }.chunked(Shape.TRIANGLE))
+        val done = ArrayList<Short>()
+        while (waiting.isNotEmpty()) {
+            val (a, b, c) = waiting.removeLast()
+            val parts = split(a, b, c, middle(a, b), middle(b, c), middle(c, a))
+            if (parts.size == 1) parts[0].mapTo(done) { it.toShort() } else waiting += parts
+        }
+        check(corners.size / Shape.CORNER <= Shape.UNSIGNED) { "Too fine to draw" }
+        return Mesh(corners.toFloatArray(), done.toShortArray())
+    }
+
+    /** The parts of a triangle whose edges have the middles [ab], [bc] and [ca], where they are long. */
+    @Suppress("LongParameterList") // Three corners, and the middle of each side.
+    private fun split(a: Int, b: Int, c: Int, ab: Int?, bc: Int?, ca: Int?): List<List<Int>> = when {
+        ab != null && bc != null && ca != null ->
+            listOf(listOf(a, ab, ca), listOf(ab, b, bc), listOf(ca, bc, c), listOf(ab, bc, ca))
+        ab != null && bc != null -> listOf(listOf(ab, b, bc), listOf(a, ab, bc), listOf(a, bc, c))
+        ab != null && ca != null -> listOf(listOf(a, ab, ca), listOf(ab, b, c), listOf(ab, c, ca))
+        bc != null && ca != null -> listOf(listOf(c, ca, bc), listOf(ca, a, b), listOf(ca, b, bc))
+        ab != null -> listOf(listOf(a, ab, c), listOf(ab, b, c))
+        bc != null -> listOf(listOf(a, b, bc), listOf(a, bc, c))
+        ca != null -> listOf(listOf(a, b, ca), listOf(ca, b, c))
+        else -> listOf(listOf(a, b, c))
+    }
+
+    private companion object {
+        const val SPACE = 3
+    }
+}
 
 /** The flat outline a solid is made from. Units are thousandths of a letter's height. */
 @Suppress("LongParameterList") // Exactly what the file holds, in its order.

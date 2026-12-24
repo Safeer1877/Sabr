@@ -21,6 +21,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,8 +40,10 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,6 +58,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -66,11 +71,13 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import app.sabr.core.window.Water
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.WindowColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -170,6 +177,29 @@ fun <T> ChoicePills(
     }
 }
 
+/** The same choices on as many lines as they need, for a question whose answers should all be in view. */
+@Composable
+fun <T> ChoiceLines(
+    options: List<T>,
+    selected: T?,
+    label: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FlowRow(
+        modifier = modifier
+            .fillMaxWidth()
+            .selectableGroup()
+            .padding(vertical = Spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        options.forEach { option ->
+            ChoicePill(text = label(option), isSelected = option == selected, onClick = { onSelect(option) })
+        }
+    }
+}
+
 @Composable
 private fun ChoicePill(text: String, isSelected: Boolean, onClick: () -> Unit) {
     val colors = LocalWindowColors.current
@@ -251,7 +281,7 @@ private fun DrawScope.drawSwitch(on: Float, colors: WindowColors) {
 
 /** The ball itself, dull while it rests and lit from within while it floats. */
 @Suppress("MagicNumber")
-private fun DrawScope.drawBall(centre: Offset, radius: Float, lit: Float, colors: WindowColors) {
+internal fun DrawScope.drawBall(centre: Offset, radius: Float, lit: Float, colors: WindowColors) {
     val halo = radius * 2f
     drawCircle(
         Brush.radialGradient(
@@ -278,10 +308,18 @@ private fun DrawScope.drawBall(centre: Offset, radius: Float, lit: Float, colors
 }
 
 /** What the way to turning focus off needs to know. */
-class HoldAction(val stateText: String, val actionLabel: String, val onHeld: (Float) -> Unit, val onDone: () -> Unit)
+class HoldAction(
+    val stateText: String,
+    val actionLabel: String,
+    val onHeld: (Float) -> Unit,
+    val onDone: () -> Unit,
+    /** Called again and again while the finger stays down, with its place in the window and how far the hold is. */
+    val onPulse: (Offset, Float) -> Unit = { _, _ -> },
+)
 
 /**
- * Turning focus off needs the finger held down, and the number sinks while it is, so it cannot be done
+ * Turning focus off needs the finger held down. The number sinks while it is, and rings run out from the
+ * finger over the whole window, so it cannot be done
  * by accident or in a weak second; even then the countdown still follows. TalkBack users get the same
  * from a double tap, because the countdown is the real safeguard.
  */
@@ -291,6 +329,7 @@ fun HoldToTurnOff(text: String, action: HoldAction, modifier: Modifier = Modifie
     val view = LocalView.current
     val scope = rememberCoroutineScope()
     val hold = remember { Animatable(0f) }
+    var corner by remember { mutableStateOf(Offset.Zero) }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -303,7 +342,8 @@ fun HoldToTurnOff(text: String, action: HoldAction, modifier: Modifier = Modifie
                     true
                 }
             }
-            .holdGesture(HoldGesture(scope, hold, view, action))
+            .onGloballyPositioned { corner = it.positionInRoot() }
+            .holdGesture(HoldGesture(scope, hold, view, action) { corner })
             .drawBehind { drawHold(hold.value, colors.ink) }
             .padding(horizontal = Spacing.md),
     ) {
@@ -330,22 +370,30 @@ private class HoldGesture(
     val hold: Animatable<Float, AnimationVector1D>,
     val view: View,
     val action: HoldAction,
+    val corner: () -> Offset,
 )
 
 private fun Modifier.holdGesture(gesture: HoldGesture): Modifier = pointerInput(Unit) {
     awaitEachGesture {
-        awaitFirstDown()
+        val finger = awaitFirstDown().position
         gesture.view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
         var finished = false
         val job: Job = gesture.scope.launch {
             launch {
                 gesture.hold.animateTo(1f, tween(HOLD_MILLIS, easing = LinearEasing)) { gesture.action.onHeld(value) }
             }
+            launch {
+                while (true) {
+                    gesture.action.onPulse(gesture.corner() + finger, gesture.hold.value)
+                    delay(Water.EVERY_MILLIS)
+                }
+            }
             // The animation ends at once on a phone with animations off, but the hold must still be a hold.
             delay(HOLD_MILLIS.toLong())
             finished = true
             gesture.view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             gesture.action.onDone()
+            coroutineContext.cancelChildren()
         }
         waitForUpOrCancellation()
         if (!finished) job.cancel()

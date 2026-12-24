@@ -15,6 +15,10 @@ object TestTags {
     const val CITY_FIELD = "city_field"
     const val GUARD_SHORT_VIDEOS = "guard_short_videos"
     const val BEADS = "beads"
+    const val DHIKR_OPEN = "dhikr_open"
+    const val REASONS = "reasons"
+    const val DIARY_TEXT = "diary_text"
+    const val DIARY_SAVE = "diary_save"
     const val LOOK_OPEN = "look_open"
 
     fun light(name: String): String = "light_$name"

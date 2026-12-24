@@ -29,12 +29,12 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -48,7 +48,9 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import app.sabr.R
 import app.sabr.core.protection.Milestones
 import app.sabr.core.window.Scene
@@ -63,8 +65,8 @@ import app.sabr.ui.screens.LookSheet
 import app.sabr.ui.screens.Places
 import app.sabr.ui.screens.PlacesHeader
 import app.sabr.ui.screens.Tab
+import app.sabr.ui.screens.countdownText
 import app.sabr.ui.screens.guardLayers
-import app.sabr.ui.screens.secondsLeft
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
 import app.sabr.ui.window.sculpted
@@ -74,12 +76,24 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 @Composable
-fun SabrApp(viewModel: MainViewModel, day: PrayerDay, look: LookChoice, appearance: AppearanceStore) {
+fun SabrApp(
+    viewModel: MainViewModel,
+    day: PrayerDay,
+    look: LookChoice,
+    appearance: AppearanceStore,
+    companion: CompanionViewModel = viewModel(),
+) {
+    val practice by companion.practice.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(companion) {
+        companion.visit()
+        onPauseOrDispose { }
+    }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val activation = rememberActivation(state, viewModel)
-    val stage = rememberSaveable(saver = WindowStage.Saver) { WindowStage() }
+    val stage = remember { WindowStage() }
     var isLookOpen by rememberSaveable { mutableStateOf(false) }
     val screen = state.screen()
+    stage.beads.show(practice.beads)
     val shownDay = rememberShownDay(state, appearance, onMilestone = { stage.spins++ })
     val pager = rememberPagerState(initialPage = (screen.tab ?: Tab.HOME).ordinal) { Tab.entries.size }
     KeepPageAndTabTogether(pager, screen.tab, viewModel::navigate)
@@ -190,12 +204,6 @@ private fun Screen.subject(state: SabrUiState, stage: WindowStage): Subject = wh
     else -> Subject.Nothing
 }
 
-private fun countdownText(cooldown: CooldownUi?): String {
-    val seconds = cooldown?.secondsLeft ?: 0
-    val rest = seconds % SECONDS_PER_MINUTE
-    return "${sculpted(seconds / SECONDS_PER_MINUTE)}:${sculpted(rest / DECIMAL)}${sculpted(rest % DECIMAL)}"
-}
-
 @Composable
 private fun rememberScene(stage: WindowStage, pager: PagerState, isAtHorizon: Boolean): () -> Scene {
     val isRightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -203,12 +211,13 @@ private fun rememberScene(stage: WindowStage, pager: PagerState, isAtHorizon: Bo
     val height = with(density) { LocalWindowInfo.current.containerSize.height.toDp().value }
     val bar = with(density) { WindowInsets.navigationBars.getBottom(density).toDp().value }
     val away by animateFloatAsState(if (isAtHorizon) 0f else 1f, horizonSpring, label = "horizon")
-    SideEffect { if (!isAtHorizon) stage.scroll = 0f }
+    val isAtPlaces by rememberUpdatedState(isAtHorizon)
     return remember(stage, pager, isRightToLeft, height, bar) {
         {
             stage.compose(
                 page = pager.currentPage + pager.currentPageOffsetFraction,
                 isRightToLeft = isRightToLeft,
+                isAtPlaces = isAtPlaces,
                 horizon = if (away >= 1f) null else height - bar - HORIZON_HEIGHT * (1f - away * GONE),
             )
         }
@@ -327,8 +336,6 @@ private val horizonSpring = spring<Float>(dampingRatio = 0.85f, stiffness = 260f
 /** How far the horizon sinks when it leaves, as a part of its height. */
 private const val GONE = 1.25f
 private const val ROLL_AFTER_MILLIS = 700L
-private const val SECONDS_PER_MINUTE = 60
-private const val DECIMAL = 10
 private const val ENTER_MILLIS = 360
 private const val EXIT_MILLIS = 180
 private const val SLIDE_DIVISOR = 5

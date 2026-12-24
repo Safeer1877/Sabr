@@ -45,11 +45,15 @@ data class Scene(
     val layers: List<Boolean> = emptyList(),
     val sun: SunPath? = null,
     val beads: String = "0",
+    /** How many beads of this round have been counted. They stay lit until the round is over. */
+    val beadsLit: Int = 0,
     /** How many beads have moved along the string since the app opened. */
     val beadSteps: Int = 0,
     /** Counts up each time the number should spin, or the object should jump a little. */
     val spins: Int = 0,
     val nudges: Int = 0,
+    /** What has fallen on the glass. Its rings bend everything that is seen. */
+    val drops: List<Drop> = emptyList(),
     val place: ScenePlace = ScenePlace(),
     val tiltX: Float = 0f,
     val tiltY: Float = 0f,

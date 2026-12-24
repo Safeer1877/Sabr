@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -26,12 +25,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.core.protection.Milestones
@@ -47,7 +48,7 @@ import app.sabr.ui.design.SoftButton
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberTapFeedback
 import app.sabr.ui.window.LocalWindowStage
-import app.sabr.ui.window.StageSpace
+import app.sabr.ui.window.StageAbove
 import kotlinx.coroutines.delay
 
 class HomeActions(
@@ -69,35 +70,35 @@ fun HomeScreen(state: SabrUiState, actions: HomeActions, scroll: ScrollState = r
             modifier = Modifier
                 .fillMaxSize()
                 .edgeFade(top = PLACE_FADE_TOP.dp, bottom = Spacing.sm)
-                .verticalScroll(scroll)
-                .heightIn(min = maxHeight),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
+                .verticalScroll(scroll),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                NumberSpace()
-                DaysText(state)
-                HomeNotices(state, actions)
+            StageAbove(
+                available = this@BoxWithConstraints.maxHeight,
+                above = placeTop(),
+                modifier = Modifier.spinOnTap(placeTop()),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    DaysText(state)
+                    HomeNotices(state, actions)
+                }
+                HomeButtons(state, actions)
             }
-            HomeButtons(state, actions)
         }
     }
 }
 
-/** Where the number floats. A tap spins it, only because it is lovely to touch. */
+/** A tap on the number spins it and sends a ring over the glass, only because it is lovely to touch. */
 @Composable
-private fun NumberSpace() {
+private fun Modifier.spinOnTap(top: Dp): Modifier {
     val stage = LocalWindowStage.current
     val feedback = rememberTapFeedback()
-    StageSpace(
-        above = placeTop(),
-        modifier = Modifier.pointerInput(stage) {
-            detectTapGestures {
-                feedback()
-                stage.spins++
-            }
-        },
-    )
+    return pointerInput(stage, top) {
+        detectTapGestures { place ->
+            feedback()
+            stage.spins++
+            stage.drop(place.x / density, place.y / density + top.value, TAP_WEIGHT)
+        }
+    }
 }
 
 @Composable
@@ -141,9 +142,10 @@ private fun starsText(stars: Int, day: Int): String {
 @Composable
 private fun HomeButtons(state: SabrUiState, actions: HomeActions) {
     val stage = LocalWindowStage.current
+    val density = LocalDensity.current.density
     val wide = Modifier.fillMaxWidth()
     Column(
-        modifier = Modifier.padding(Spacing.lg),
+        modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.md, bottom = Spacing.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
@@ -158,6 +160,7 @@ private fun HomeButtons(state: SabrUiState, actions: HomeActions) {
                     actionLabel = stringResource(R.string.turn_off),
                     onHeld = { stage.held = it },
                     onDone = actions.onTurnOff,
+                    onPulse = { place, held -> stage.drop(place.x / density, place.y / density, HOLD_WEIGHT + held) },
                 ),
                 modifier = wide.testTag(TestTags.HOME_TURN_OFF),
             )
@@ -222,5 +225,7 @@ private fun WaitingChange(cooldown: CooldownUi, actions: HomeActions) {
     }
 }
 
+private const val TAP_WEIGHT = 0.55f
+private const val HOLD_WEIGHT = 0.6f
 private const val STALL_GRACE_MILLIS = 3_000L
 private const val MILLIS_PER_HOUR = 3_600_000L
