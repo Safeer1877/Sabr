@@ -12,20 +12,23 @@
 **Fixed**
 - The block counter wrote to storage on every blocked lookup. It now writes in batches.
 - With the phone's animations off, the hold on the off switch lasted no time, and the breathing circle looped without pause.
+- On a slow phone, Guard closed its own rest screen by pressing Home a second time.
+- Tab labels in apps drawn with Compose and similar toolkits could never match a short-video rule.
 - Lookups cut short by the DNS server were passed on as they were. Sabr now asks again over TCP.
 
-**Proven in CI** (run @@RUN@@)
+**Proven in CI** (first full pass: [run 51466142316](https://github.com/Safeer1877/Sabr/actions/runs/51466142316), commit fedb73c)
 - 162 `core` tests, 27 blocklist tests, 50 app tests on the JVM, and 34 device tests on an Android 14 emulator with a phone-sized screen.
-- `GuardTest`: the real service, over a second app, closes a short-video screen and leaves an ordinary one alone, covers a blocked page and keeps the address bar free, covers one picture and not the other, and rests an app at night. The short-video rule and the picture scorer are stand-ins.
+- `GuardTest`: the real service, over a second app, closes short-video screens, found by view name and by selected tab, and leaves an ordinary one alone, covers a blocked page and keeps the address bar free, covers one picture and not the other, and rests an app at night. The short-video rule and the picture scorer are stand-ins.
 - `ImageClassifierTest`: the shipped model gives the reference scores on a device.
-- `scripts/release-smoke-test.sh`: the shrunken build sets up, turns on the picture check and starts the model.
+- `scripts/release-smoke-test.sh`: the shrunken build sets up, starts the picture model, and lets the real Chrome rest at night.
+- The iPhone app builds and passes its tests with the new verse file.
 - Reboot, Always-on and Private DNS results are unchanged from 0.1.3.
 
 **Not proven**
 - The Reels and Shorts rules on the real Instagram, YouTube, Facebook and Snapchat apps.
 - How many explicit pictures the model catches, see [IMAGE-SHIELD.md](IMAGE-SHIELD.md).
 - Any real phone, battery use, and Android versions other than 14.
-- The iPhone app after its verse reader changed: GitHub had no Mac to run the job on.
+- The iPhone app on a real iPhone.
 - Arabic and Urdu interface texts and the Urdu meanings of the short dhikr. A native speaker and a person of knowledge should read them.
 
 **Next**
