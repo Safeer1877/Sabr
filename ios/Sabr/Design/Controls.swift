@@ -70,9 +70,10 @@ struct QuietButton: View {
             Touch.tap()
             action()
         } label: {
-            // A short word is sometimes measured a hair too narrow and then breaks in two.
+            // iPhone measures some short Urdu words a hair too narrow and would then break them in two.
+            // On one line they shrink by that hair instead. Only a text that is truly too long gets more lines.
             ViewThatFits(in: .horizontal) {
-                words.fixedSize()
+                words.lineLimit(1).minimumScaleFactor(0.9).fixedSize()
                 words
             }
             .padding(.horizontal, Spacing.sm)

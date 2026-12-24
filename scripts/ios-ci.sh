@@ -79,6 +79,11 @@ sleep 8
 xcrun simctl io "$SIMULATOR" screenshot build-logs/screenshots/first-launch.png || true
 xcrun simctl terminate "$SIMULATOR" app.sabr.ios || true
 
+# Before the pictures: they take longest, and on a slow day the runner's time may end during them.
+xcodebuild -project "$PROJECT" -scheme Sabr -sdk iphoneos -configuration Release -derivedDataPath "$DERIVED" \
+  CODE_SIGNING_ALLOWED=NO build > build-logs/ios-device-build.txt 2>&1 || status=1
+report build-logs/ios-device-build.txt 30
+
 photograph "$SIMULATOR" en US ""
 photograph "$SIMULATOR" ar SA ""
 photograph "$SIMULATOR" ur PK ""
@@ -89,7 +94,4 @@ for picture in build-logs/screenshots/*.png; do
   sips -Z 1400 "$picture" > /dev/null
 done
 
-xcodebuild -project "$PROJECT" -scheme Sabr -sdk iphoneos -configuration Release -derivedDataPath "$DERIVED" \
-  CODE_SIGNING_ALLOWED=NO build > build-logs/ios-device-build.txt 2>&1 || status=1
-report build-logs/ios-device-build.txt 30
 exit $status

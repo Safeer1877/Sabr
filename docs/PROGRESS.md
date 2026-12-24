@@ -8,6 +8,8 @@
 - Android: a key that the phone refuses for a moment is asked for again, and no longer shown as tampering.
 - On the smallest phones the object in the window no longer reaches into the row at the top.
 
+**Proven in CI** ([run 51654711088](https://github.com/Safeer1877/Sabr/actions/runs/51654711088), commit d44eade): everything listed for preview 4, and that a file which cannot be read is never written over.
+
 ## 1.0.0, preview 5
 
 **Fixed**
