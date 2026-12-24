@@ -6,6 +6,10 @@
 - In lists a long ayah was cut wherever the line ended, even within a word. It now ends only where the signs of the mushaf allow a pause, checked for all 6236 ayahs. A hadith or a translation is never broken off within a sentence.
 - Arabic: two words of the diary were too literal.
 
+**Proven in CI** ([run 51669629496](https://github.com/Safeer1877/Sabr/actions/runs/51669629496), commit 9c8f9d4): everything listed for preview 4, and that a file which cannot be read is never written over.
+
+iPhone ([run 51665933858](https://github.com/Safeer1877/Sabr/actions/runs/51665933858), commit 8341b37): the unit tests, every page in English, Arabic and Urdu, on a small iPhone and an iPad, and the Release build for a real iPhone. It has not run on a real iPhone.
+
 ## 1.0.0, preview 6
 
 **Fixed**
