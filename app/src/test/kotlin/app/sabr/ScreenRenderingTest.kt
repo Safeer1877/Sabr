@@ -95,6 +95,7 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
     fun guard() = draw("guard", Tab.GUARD) { GuardScreen(state(), {}, {}) }
 
     @Test
+    @Config(qualifiers = "w411dp-h1800dp-xhdpi")
     fun settings() = draw("settings") { SettingsScreen(state(), mode, {}, {}, {}) }
 
     @Test

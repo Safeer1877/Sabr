@@ -43,12 +43,12 @@ Everything in "v0.1.3" below still holds. Added on top, see [PROGRESS.md](PROGRE
 
 ```
 core/
-  guard/             GuardSettings, ShortVideoRules, WebAddress, SearchTerms, ShieldPolicy, RegionPlanner, PauseSchedule
+  guard/             GuardSettings, ShortVideoRules, WebAddress, SearchTerms, ShieldPolicy, RegionPlanner, CheckPace, PauseSchedule
   prayer/            PrayerSettings, PrayerCalculator (adhan-java), CityDirectory, HijriDate
   journey/           The private journal's model
   protection/        AllyLock (PBKDF2 code of a trusted person), 24-hour wait without it
 app/
-  guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, ImageShield, PauseController
+  guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, ImageShield (PhoneStrain), PauseController
   prayer/            PrayerStore, PrayerReminder (exact alarms, no location)
   journey/           JourneyStore (AES-GCM, key in AndroidKeyStore)
   content/           Verses, adhkar and their sources, from TSV assets
@@ -59,6 +59,9 @@ tools/image-model/   Rebuilds and measures the picture model, see IMAGE-SHIELD.m
 Rules for this part:
 - **Guard keeps nothing.** Screen text and pictures live in memory for one check. Never log an address, a text or an app name.
 - **Guard never holds anyone.** A resting app sends the user Home. Calls, messages, alarms, settings and Sabr itself can never be chosen to rest.
+- **The picture check follows the phone.** `CheckPace` makes it rest after each check in proportion to the check's cost, and longer when `PhoneStrain` says the phone is saving, low or hot. Never start a check around it.
+- **Leaving an app out of the picture check is a weakening**, and it waits. The "This is a mistake" button only fills in the unlock page. It never unlocks.
+- **A new settings field needs a new state format** in `SignedStateCodec`, a decoder for the old one and a test with the old text. The current one is `sabr-state-4`.
 - **Tests only strengthen settings.** There is no way around the countdown in the code, not even for tests.
 - **Never use an explicit picture in a test.** `GuardTest` uses a stand-in scorer that calls red stripes explicit.
 - **Compose animations finish at once when the phone's animations are off.** Never use one as a timer.

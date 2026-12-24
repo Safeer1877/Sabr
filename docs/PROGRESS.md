@@ -8,8 +8,12 @@
 - Heart: a way back after a slip, morning and evening adhkar with sources, an encrypted journal.
 - A trusted person's code. Without it, weakening Sabr takes 24 hours.
 - Arabic and Urdu, four tabs, a home screen widget.
+- "This is a mistake" on a covered page, and a choice of apps the picture check leaves alone. Both wait through the countdown.
+- The key icon is explained at setup and in Settings, with one tap to where Sabr's own icon can be hidden.
 
 **Fixed**
+- The picture check had no limit on busy screens. It now takes at most about a fifth of the time, and a tenth on battery saver, a low battery or a hot phone.
+- Hiding the lasting notice also hid the warnings, because they shared a channel.
 - The block counter wrote to storage on every blocked lookup. It now writes in batches.
 - With the phone's animations off, the hold on the off switch lasted no time, and the breathing circle looped without pause.
 - On a slow phone, Guard closed its own rest screen by pressing Home a second time.

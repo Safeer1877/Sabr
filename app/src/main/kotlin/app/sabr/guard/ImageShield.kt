@@ -89,7 +89,9 @@ class ImageShield(
                     val judgedAt = SystemClock.uptimeMillis()
                     judge(result.capture, regions, level, scrolledBefore)
                     val now = SystemClock.uptimeMillis()
-                    restsUntil = now + CheckPace.restAfter(readingCost + now - judgedAt, strain.isHigh)
+                    val rests = now + CheckPace.restAfter(readingCost + now - judgedAt, strain.isHigh)
+                    // A screen that opened meanwhile is looked at without waiting.
+                    if (screens == screenBefore) restsUntil = rests
                 }
                 CaptureResult.TooSoon -> requestCheck(RETRY_DELAY)
                 CaptureResult.NotAllowed -> clear()

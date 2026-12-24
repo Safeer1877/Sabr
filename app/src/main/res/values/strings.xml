@@ -261,8 +261,8 @@
     <string name="guard_picture_apps">Where to check</string>
     <string name="guard_picture_apps_all">In every app</string>
     <plurals name="guard_picture_apps_count">
-        <item quantity="one">In every app but %d</item>
-        <item quantity="other">In every app but %d</item>
+        <item quantity="one">In every app except %d</item>
+        <item quantity="other">In every app except %d</item>
     </plurals>
     <string name="guard_picture_apps_intro">Turn off an app that Sabr should leave alone, such as your own photos or your work. This waits through the countdown.</string>
     <string name="guard_app_unchecked">Left alone</string>
