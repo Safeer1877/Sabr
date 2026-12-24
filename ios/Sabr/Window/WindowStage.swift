@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import QuartzCore
 
 /// Everything about the window that follows from which screen is open.
 struct Outlook: Equatable {
@@ -8,6 +9,8 @@ struct Outlook: Equatable {
     var horizon: Float = 0
     var isRightToLeft = false
     var isAtPlaces = false
+    /// The welcome chooses what floats in the window.
+    var isWelcome = false
 }
 
 /// What the screens tell the window. A screen says how far it has scrolled or that the number should
@@ -16,10 +19,12 @@ final class WindowStage: ObservableObject {
     /// Set as a whole, whenever the app's own state changes.
     var outlook = Outlook() { didSet { if outlook != oldValue { wake() } } }
     var page: Float = 0 { didSet { if page != oldValue { wake() } } }
-    /// How far each of the four places has been scrolled up.
-    var scrolls: [Float] = [0, 0, 0, 0] { didSet { if scrolls != oldValue { wake() } } }
+    /// How far each of the places has been scrolled up.
+    var scrolls: [Float] = Array(repeating: 0, count: placeCount) { didSet { if scrolls != oldValue { wake() } } }
     /// How far any other page has been scrolled up.
     var pageScroll: Float = 0 { didSet { if pageScroll != oldValue { wake() } } }
+    /// The room for the number on Home, which gives way so that Home fits the screen without scrolling.
+    var homeHeight: Float? { didSet { if homeHeight != oldValue { wake() } } }
     var held: Float = 0 { didSet { if held != oldValue { wake() } } }
     var spins = 0 { didSet { wake() } }
     var nudges = 0 { didSet { wake() } }
@@ -30,7 +35,14 @@ final class WindowStage: ObservableObject {
     /// The arrow of the qibla while that page is open, in a scene that has nothing else in it.
     var needle: Subject? { didSet { if needle != oldValue { wake() } } }
 
+    /// What the welcome shows, on which of the places, and with which arches lit.
+    var greeting = Subject.word { didSet { if greeting != oldValue { wake() } } }
+    var greetingHeight: Float? { didSet { if greetingHeight != oldValue { wake() } } }
+    var greetingPage: Float = 0 { didSet { if greetingPage != oldValue { wake() } } }
+    var greetingLayers: [Bool] = [] { didSet { if greetingLayers != oldValue { wake() } } }
+
     let beads = Beads()
+    let water = Rings()
     /// Set by the view that draws the window.
     var onWake: () -> Void = {}
 
@@ -52,6 +64,17 @@ final class WindowStage: ObservableObject {
         }
     }
 
+    /// Lets a drop fall where a finger is. Every place is as wide as the screen, so only that part counts.
+    func drop(_ finger: CGPoint, weight: Float, in room: Room) {
+        drop(CGPoint(x: finger.x.truncatingRemainder(dividingBy: max(1, room.size.width)), y: finger.y), weight: weight)
+    }
+
+    /// Lets a drop fall on the glass at a place in points from the top left corner of the window.
+    func drop(_ place: CGPoint, weight: Float = 1) {
+        water.fall(Drop(x: Float(place.x), y: Float(place.y), at: CACurrentMediaTime(), weight: weight))
+        wake()
+    }
+
     func step(_ seconds: Float) {
         away.target = outlook.isAtPlaces ? 0 : 1
         if scene.moves { away.step(seconds) } else { away.settle() }
@@ -62,15 +85,22 @@ final class WindowStage: ObservableObject {
         var whole = scene
         if scene.subject == .nothing, let needle { whole.subject = needle }
         whole.held = held
-        whole.beads = Numerals.sculpted(beads.count)
+        whole.beads = Numerals.sculpted(beads.place.count)
+        whole.beadsLit = beads.place.count
         whole.beadSteps = beads.steps
         whole.spins = spins
         whole.nudges = nudges
+        whole.drops = water.drops
         whole.tiltX = tilt.x + lean.x
         whole.tiltY = tilt.y + lean.y
+        if outlook.isWelcome {
+            whole.subject = greeting
+            whole.layers = greetingLayers
+        }
         whole.place = ScenePlace(
-            page: page, isRightToLeft: outlook.isRightToLeft, scroll: outlook.isAtPlaces ? placesScroll : pageScroll,
-            stage: outlook.stageHeight,
+            page: outlook.isWelcome ? greetingPage : page, isRightToLeft: outlook.isRightToLeft,
+            scroll: outlook.isAtPlaces ? placesScroll : pageScroll,
+            stage: outlook.isAtPlaces ? placesHeight : outlook.isWelcome ? greetingHeight ?? outlook.stageHeight : outlook.stageHeight,
             horizon: away.value >= 0.999 ? nil : outlook.horizon + away.value * Self.gone
         )
         return whole
@@ -83,28 +113,43 @@ final class WindowStage: ObservableObject {
         return mix(scrolls[before], scrolls[after], at - Float(before))
     }
 
+    private var placesHeight: Float {
+        mix(homeHeight ?? outlook.stageHeight, outlook.stageHeight, min(1, max(0, page)))
+    }
+
     /// How far the horizon sinks when it leaves.
     private static let gone: Float = 140
 }
 
-/// A string of 33. After the last bead the next remembrance begins, the way tasbih is made by hand.
-final class Beads: ObservableObject {
-    private static let round = 33
-
-    @Published private(set) var count = 0
-    @Published private(set) var remembrance = 0
+/// The string of beads as the window shows it. The place itself is part of the user's record.
+final class Beads {
+    private(set) var place = BeadPlace()
     /// How far the string has moved since the window opened.
     private(set) var steps = 0
 
-    var isRoundDone: Bool { count == Self.round }
+    func show(_ next: BeadPlace) {
+        guard next != place else { return }
+        if next == place.next() { steps += 1 }
+        place = next
+    }
+}
 
-    func next() {
-        if isRoundDone {
-            count = 0
-            remembrance += 1
-        }
-        count += 1
-        steps += 1
+/// The drops that are on the glass now, for the window and for the words in front of it.
+final class Rings: ObservableObject {
+    private(set) var drops: [Drop] = []
+    /// While the water moves, whatever is seen through it is drawn anew in every frame.
+    @Published private(set) var isMoving = false
+
+    func fall(_ drop: Drop) {
+        drops = Water.fall(drops, drop)
+        if !isMoving { isMoving = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Water.life + 0.1) { [weak self] in self?.rest() }
+    }
+
+    private func rest() {
+        guard isMoving, Water.alive(drops, now: CACurrentMediaTime()).isEmpty else { return }
+        drops = []
+        isMoving = false
     }
 }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One of the four places.
+/// One of the five places.
 struct PlaceView: View {
     let tab: Tab
 
@@ -9,6 +9,7 @@ struct PlaceView: View {
         case .home: HomePage()
         case .guarding: GuardPage()
         case .prayer: PrayerPage()
+        case .quran: QuranPage()
         case .heart: HeartPage()
         }
     }
@@ -37,14 +38,22 @@ struct PageView: View {
     @ViewBuilder private var content: some View {
         switch page {
         case .settings: SettingsPage()
-        case .prayerSettings: PrayerSettingsPage()
-        case .qibla: QiblaPage()
-        case .city: CityPage()
-        case .tawbah: TawbahPage()
-        case .adhkar: AdhkarPage()
-        case .journey: JourneyPage()
         case .credits: CreditsPage()
         case .calm: CalmPage()
+        case .reminders: RemindersPage()
+        case .prayerSettings: PrayerSettingsPage()
+        case .qibla: QiblaPage()
+        case .city(let forReminders): CityPage(isForReminders: forReminders)
+        case .tawbah: TawbahPage()
+        case .adhkar: AdhkarPage()
+        case .dhikr: DhikrPage()
+        case .journey: DiaryPage()
+        case .moment: MomentPage()
+        case .reader(let ayah): ReaderPage(startAt: ayah)
+        case .find(let kind): FindPage(kind: kind)
+        case .kept: KeptPage()
+        case .translations: TranslationsPage()
+        case .reciters: RecitersPage()
         }
     }
 
@@ -135,7 +144,7 @@ private struct Sunrise: View {
     }
 }
 
-/// A page below one of the four objects, between the title and the horizon. It must end there, not run
+/// A page below one of the five objects, between the title and the horizon. It must end there, not run
 /// on behind them: whoever jumps to a button with VoiceOver would otherwise find it covered.
 struct PlacePage<Content: View>: View {
     private static var fadeBottom: CGFloat { 60 }
@@ -157,6 +166,7 @@ struct PlacePage<Content: View>: View {
                 .onScroll { [stage, tab] in stage.scrolls[tab.rawValue] = $0 }
         }
         .coordinateSpace(name: "page")
+        .stillIfItFits()
         .mask(EdgeFade(top: 42, bottom: fills ? Spacing.sm : Self.fadeBottom))
         .frame(height: height)
         .padding(.top, room.placeTop)

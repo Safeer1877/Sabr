@@ -1,114 +1,187 @@
 import SwiftUI
 
-/// Help for the heart: beads to count on, the way back after a slip, daily remembrance and the user's reason.
+/// Help for the heart: beads to count on, the way back after a slip, daily remembrance and the diary.
 struct HeartPage: View {
-    @EnvironmentObject private var stage: WindowStage
     @EnvironmentObject private var journeys: JourneyStore
+    @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
+    @EnvironmentObject private var stage: WindowStage
 
     var body: some View {
+        let today = practices.today
         PlacePage(tab: .heart) {
-            BeadSpace(beads: stage.beads)
-            SettingRow(title: Say.text("tawbah_row"), detail: Say.text("tawbah_row_detail")) { router.open(.tawbah) }
-                .padding(.top, Spacing.md)
-            SettingRow(title: Say.text("adhkar_title"), detail: Say.text("adhkar_row")) { router.open(.adhkar) }
-            SettingRow(title: Say.text("journey_title"), detail: summary) { router.open(.journey) }
-            Paragraph(Say.text("heart_intro")).padding(.top, Spacing.md)
+            BeadSpace()
+            VStack(alignment: .leading, spacing: 0) {
+                BeadWords()
+                SettingRow(title: Say.text("tawbah_row"), detail: Say.text("tawbah_row_detail")) { router.open(.tawbah) }
+                    .padding(.top, Spacing.md)
+                SettingRow(title: Say.text("adhkar_title"), detail: Say.text(adhkar(today))) { router.open(.adhkar) }
+                SettingRow(title: Say.text("moment_title"), detail: Say.text(today.hadMoment ? "moment_seen" : "moment_new")) {
+                    router.open(.moment)
+                }
+                SettingRow(title: Say.text("diary_title"), detail: diary) { router.open(.journey) }
+                Paragraph(Say.text("heart_intro")).padding(.top, Spacing.md)
+            }
+            .underWater(stage)
         }
     }
 
-    private var summary: String {
+    private func adhkar(_ today: PracticeDay) -> String {
+        switch (today.hadMorning, today.hadEvening) {
+        case (true, true): return "adhkar_both_done"
+        case (true, false): return "adhkar_morning_done"
+        case (false, true): return "adhkar_evening_done"
+        case (false, false): return "adhkar_row"
+        }
+    }
+
+    private var diary: String {
         let journey = journeys.journey
-        if journey.overcame > 0 { return Say.count("journey_overcame", journey.overcame) }
-        return journey.intention.isEmpty ? Say.text("journey_row_empty") : journey.intention
+        if !journey.entries.isEmpty { return Say.count("diary_pages", journey.entries.count) }
+        return journey.overcame > 0 ? Say.count("journey_overcame", journey.overcame) : Say.text("diary_row_empty")
     }
 }
 
-/// The string of beads floats here. Each tap anywhere on it moves one bead along.
+/// The string of beads floats here. Each tap anywhere on it moves one bead along and lets it light up.
 private struct BeadSpace: View {
-    @ObservedObject var beads: Beads
+    @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var stage: WindowStage
-    @Environment(\.windowColors) private var colors
     @Environment(\.room) private var room
 
     var body: some View {
         StageSpace(above: room.placeTop)
-            .onTapGesture(perform: count)
+            .onTapGesture(coordinateSpace: .global) { finger in
+                stage.drop(finger, weight: count() ? 1.4 : 0.35, in: room)
+            }
             .accessibilityElement()
             .accessibilityLabel(Say.text("tasbih_tap"))
-            .accessibilityValue(Say.text("tasbih_count", [beads.count]))
+            .accessibilityValue(Say.text("tasbih_count", [practices.practice.beads.count]))
             .accessibilityAddTraits([.isButton, .updatesFrequently])
-            .accessibilityAction { count() }
-        let all = ReflectionLibrary.bundled.remembrances
-        if !all.isEmpty {
-            let remembrance = all[beads.remembrance % all.count], hint = Say.text("heart_beads")
+            .accessibilityAction { _ = count() }
+    }
+
+    /// True for the last bead of a round.
+    private func count() -> Bool {
+        practices.nextBead(.bundled)
+        stage.nudges += 1
+        let isDone = practices.practice.beads.isRoundDone
+        if isDone { Touch.done() } else { Touch.tap() }
+        return isDone
+    }
+}
+
+/// What is being said, how much of it today, and the way to the record and the other remembrances.
+private struct BeadWords: View {
+    @EnvironmentObject private var practices: PracticeStore
+    @EnvironmentObject private var router: Router
+    @Environment(\.windowColors) private var colors
+
+    var body: some View {
+        let remembrance = ReflectionLibrary.bundled.at(practices.practice.beads)
+        let said = practices.today.dhikr[remembrance.key] ?? 0
+        Button {
+            Touch.tap()
+            router.open(.dhikr)
+        } label: {
             VStack(spacing: Spacing.xs) {
                 Text(remembrance.arabic).scripture(27)
-                Text(needsTransliteration ? "\(remembrance.transliteration)\n\(hint)" : hint)
+                if needsTransliteration { Text(remembrance.transliteration).type(.titleMedium) }
+                Text(said == 0 ? Say.text("heart_beads") : Say.count("dhikr_today", said))
                     .type(.bodyMedium)
                     .foregroundColor(colors.inkSoft)
+                Text(Say.text("dhikr_open")).type(.label).padding(.top, Spacing.xs)
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .padding(.horizontal, Spacing.lg)
+            .padding(.vertical, Spacing.sm)
         }
-    }
-
-    private func count() {
-        stage.beads.next()
-        stage.nudges += 1
-        if stage.beads.isRoundDone { Touch.done() } else { Touch.tap() }
+        .buttonStyle(RowPress())
     }
 }
 
-/// The user's own reason, what their notes show, and a way to erase it all. Slips are never counted here.
-struct JourneyPage: View {
-    @EnvironmentObject private var journeys: JourneyStore
+/// The record of every remembrance: today, for how long, and ever. A tap puts one on the beads.
+struct DhikrPage: View {
+    @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
-    @Environment(\.windowColors) private var colors
-    @State private var intention = ""
-    @State private var asksToErase = false
 
     var body: some View {
-        let journey = journeys.journey
+        let practice = practices.practice, today = practices.today
         ScreenColumn {
-            ScreenHeader(title: Say.text("journey_title")) { router.back() }
-            Paragraph(Say.text("journey_intro"))
-            WritingField(label: Say.text("journey_intention"), text: $intention, lines: 2)
-                .onChange(of: intention) { if $0.count > Journey.maxIntention { intention = String($0.prefix(Journey.maxIntention)) } }
-            PrimaryButton(
-                text: Say.text("save"),
-                isEnabled: intention.trimmingCharacters(in: .whitespacesAndNewlines) != journey.intention
-            ) {
-                journeys.saveIntention(intention)
-                intention = journeys.journey.intention
-                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            ScreenHeader(title: Say.text("dhikr_title")) { router.back() }
+            Paragraph(summary(today))
+            SectionTitle(Say.text("dhikr_choose"))
+            DhikrRow(
+                title: Say.text("dhikr_after_prayer"), detail: Say.text("dhikr_after_prayer_detail"), isSelected: !practice.beads.isOwn
+            ) { practices.chooseDhikr(nil) }
+            ForEach(Array(ReflectionLibrary.bundled.remembrances.enumerated()), id: \.offset) { index, remembrance in
+                let ever = practice.total(of: remembrance.key)
+                DhikrRow(
+                    title: remembrance.arabic,
+                    detail: ever == 0
+                        ? remembrance.meaning.inLanguage(Say.text("content_language")) ?? Say.text("dhikr_not_yet")
+                        : Say.text("dhikr_counts", [today.dhikr[remembrance.key] ?? 0, ever]),
+                    latin: needsTransliteration ? remembrance.transliteration : nil, isArabic: true,
+                    isSelected: practice.beads.isOwn && practice.beads.remembrance == index
+                ) { practices.chooseDhikr(index) }
             }
-            .padding(.horizontal, Spacing.lg)
-            if journey.overcame > 0 {
-                SectionTitle(Say.text("journey_wins_title"))
-                Paragraph(Say.count("journey_overcame", journey.overcame))
-            }
-            pattern(journey)
-            SectionTitle(Say.text("about_privacy"))
-            Paragraph(Say.text("journey_privacy"))
-            QuietButton(text: Say.text(asksToErase ? "journey_erase_confirm" : "journey_erase"), color: colors.alarm) {
-                if asksToErase {
-                    journeys.erase()
-                    intention = ""
-                }
-                asksToErase.toggle()
-            }
-            .padding(.horizontal, Spacing.md)
+            Paragraph(Say.text("dhikr_private")).padding(.top, Spacing.md)
         }
-        .onAppear { intention = journey.intention }
     }
 
-    @ViewBuilder private func pattern(_ journey: Journey) -> some View {
-        let time = journey.hardestTime(in: .current), trigger = journey.usualTrigger
-        if time != nil || trigger != nil { SectionTitle(Say.text("journey_pattern_title")) }
-        if let time { Paragraph(Say.text("journey_pattern_time", [Say.text(time.textKey)])) }
-        if let trigger { Paragraph(Say.text("journey_pattern_trigger", [Say.text(trigger.textKey)])) }
+    private func summary(_ today: PracticeDay) -> String {
+        if today.dhikrCount == 0 { return Say.text("dhikr_none_today") }
+        let count = Say.count("dhikr_today", today.dhikrCount), minutes = (today.dhikrSeconds + 30) / 60
+        return minutes == 0 ? count : count + "\n" + Say.count("dhikr_minutes", minutes)
+    }
+}
+
+private struct DhikrRow: View {
+    let title: String
+    let detail: String
+    var latin: String?
+    var isArabic = false
+    let isSelected: Bool
+    let onSelect: () -> Void
+    @Environment(\.windowColors) private var colors
+
+    var body: some View {
+        Button {
+            Touch.tap()
+            onSelect()
+        } label: {
+            HStack(spacing: Spacing.md) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    if isArabic { Text(title).scripture(22) } else { Text(title).type(.titleLarge) }
+                    if let latin { Text(latin).type(.titleMedium) }
+                    Text(detail).type(.bodyMedium).foregroundColor(colors.inkSoft)
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Chosen(isSelected: isSelected)
+            }
+            .padding(.horizontal, Spacing.lg)
+            .padding(.vertical, 13)
+        }
+        .buttonStyle(RowPress())
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// The one of several rows that is chosen has the light in its ring.
+struct Chosen: View {
+    let isSelected: Bool
+    @Environment(\.windowColors) private var colors
+
+    var body: some View {
+        Canvas { context, size in
+            let centre = CGPoint(x: size.width / 2, y: size.height / 2)
+            if isSelected { Ball.draw(in: context, at: centre, radius: 9, lit: 1, colors: colors) }
+            context.stroke(Path(centre: centre, radius: 11), with: .color(isSelected ? colors.ink : colors.inkSoft), lineWidth: 2)
+        }
+        .frame(width: 36, height: 36)
+        .animation(.easeOut(duration: 0.2), value: isSelected)
+        .accessibilityHidden(true)
     }
 }
 
@@ -132,9 +205,11 @@ struct TawbahPage: View {
             FactRow(icon: "lock.fill", text: Say.text("tawbah_step_conceal"))
             SectionTitle(Say.text("tawbah_trigger_title"))
             Paragraph(Say.text("tawbah_trigger_detail"))
-            ChoicePills(options: Trigger.allCases, selected: trigger, label: { Say.text($0.textKey) }) {
+            ChoiceLines(options: Trigger.allCases, selected: trigger, alignment: .leading, label: { Say.text($0.textKey) }) {
                 trigger = trigger == $0 ? nil : $0
             }
+            .padding(.horizontal, Spacing.lg)
+            .padding(.vertical, Spacing.sm)
             PrimaryButton(text: Say.text("tawbah_done")) {
                 journeys.record(.slipped, trigger: trigger)
                 router.back()
@@ -147,6 +222,7 @@ struct TawbahPage: View {
 
 /// Morning and evening remembrances, one at a time. Tap the words to count; the next one follows by itself.
 struct AdhkarPage: View {
+    @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
     @Environment(\.windowColors) private var colors
     @State private var isMorning = Calendar.current.component(.hour, from: Date()) <= 12
@@ -168,8 +244,8 @@ struct AdhkarPage: View {
             progress(Double(index) / Double(max(1, adhkar.count)))
             if adhkar.indices.contains(index) {
                 let dhikr = adhkar[index]
-                words(dhikr)
-                SoftButton(text: Say.text("adhkar_skip")) { next() }
+                words(dhikr, isLast: index == adhkar.count - 1)
+                SoftButton(text: Say.text("adhkar_skip")) { next(isLast: false) }
                     .padding(.horizontal, Spacing.lg)
                     .padding(.vertical, Spacing.sm)
                 Paragraph(Say.text("adhkar_source", [dhikr.source]))
@@ -192,11 +268,12 @@ struct AdhkarPage: View {
         .accessibilityHidden(true)
     }
 
-    private func words(_ dhikr: Dhikr) -> some View {
+    private func words(_ dhikr: Dhikr, isLast: Bool) -> some View {
         Button {
+            if let known = ReflectionLibrary.bundled.remembrance(in: dhikr) { practices.countDhikr(known.key) }
             if count + 1 >= dhikr.times {
                 Touch.done()
-                next()
+                next(isLast: isLast)
             } else {
                 Touch.tap()
                 count += 1
@@ -218,8 +295,11 @@ struct AdhkarPage: View {
         .accessibilityHint(Say.text("tasbih_tap"))
     }
 
-    private func next() {
+    /// Only the last one that was said to its end finishes them, not a last one that was skipped.
+    private func next(isLast: Bool) {
         index += 1
         count = 0
+        guard isLast else { return }
+        practices.changeToday { if isMorning { $0.hadMorning = true } else { $0.hadEvening = true } }
     }
 }

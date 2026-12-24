@@ -66,6 +66,18 @@ final class ProtectionModelTests: XCTestCase {
         XCTAssertEqual(memory.shields.applied.last?.isOn, true)
     }
 
+    func testTheWelcomeSetsTheWaitAndNothingElseCanShortenIt() async {
+        let memory = Memory()
+        let model = memory.open()
+        await model.turnOn(waiting: 23)
+        XCTAssertEqual(model.settings.cooldownMinutes, 23)
+        await model.turnOn(waiting: 7)
+        XCTAssertEqual(model.settings.cooldownMinutes, 23)
+        await model.change { $0.cooldownMinutes = 7 }
+        XCTAssertTrue(model.isCoolingDown)
+        XCTAssertEqual(model.settings.cooldownMinutes, 23)
+    }
+
     func testAskingForAccessAgainKeepsTheDays() async throws {
         let memory = Memory()
         try memory.saveFocus(days: 22.5)
@@ -83,19 +95,71 @@ final class JourneyStoreTests: XCTestCase {
     func testTheJournalIsKeptAndCannotBeReadWithoutTheKey() throws {
         let file = FileManager.default.temporaryDirectory.appending(path: "journey-\(UUID().uuidString)")
         let keys = MemoryKeys()
-        let store = JourneyStore(file: file, keys: keys)
-        store.saveIntention("For the sake of Allah")
+        let store = JourneyStore(SealedFile(file: file, keys: keys))
+        store.change { $0.begin(with: "For the sake of Allah") }
         store.record(.slipped, trigger: .tired)
         let onDisk = String(decoding: try Data(contentsOf: file), as: UTF8.self)
         XCTAssertFalse(onDisk.contains("Allah") || onDisk.contains("tired"))
 
-        let reopened = JourneyStore(file: file, keys: keys)
+        let reopened = JourneyStore(SealedFile(file: file, keys: keys))
         XCTAssertEqual(reopened.journey.intention, "For the sake of Allah")
         XCTAssertEqual(reopened.journey.moments.count, 1)
-        XCTAssertEqual(JourneyStore(file: file, keys: MemoryKeys()).journey, Journey())
+        XCTAssertEqual(JourneyStore(SealedFile(file: file, keys: MemoryKeys())).journey, Journey())
 
         reopened.erase()
         XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+    }
+}
+
+@MainActor
+final class PracticeStoreTests: XCTestCase {
+    func testBeadsAreCountedAndKept() {
+        let file = FileManager.default.temporaryDirectory.appending(path: "practice-\(UUID().uuidString)")
+        let keys = MemoryKeys()
+        let store = PracticeStore(SealedFile(file: file, keys: keys))
+        for _ in 0..<33 { store.nextBead(.bundled) }
+        XCTAssertTrue(store.practice.beads.isRoundDone)
+        XCTAssertEqual(store.today.dhikrCount, 33)
+        store.nextBead(.bundled)
+        XCTAssertEqual(store.practice.beads.remembrance, 1)
+        store.save()
+        XCTAssertEqual(PracticeStore(SealedFile(file: file, keys: keys)).today.dhikrCount, 34)
+    }
+}
+
+/// Every book is read from the app itself, just as on the user's phone.
+@MainActor
+final class LibraryTests: XCTestCase {
+    func testTheBooksAreAllThere() async throws {
+        let books = BookLibrary()
+        let opened = await books.quran()
+        let quran = try XCTUnwrap(opened)
+        XCTAssertEqual(quran.reference(262), "2:255")
+        for key in ["english_saheeh", "urdu_junagarhi", BookLibrary.explanation] {
+            let translation = await books.translation(key)
+            XCTAssertNotNil(translation, key)
+        }
+        for language in ["en", "ar", "ur"] {
+            let found = await books.hadiths(language).all
+            XCTAssertGreaterThan(found.count, 1_000, language)
+            let lesson = await books.lesson(language, id: try XCTUnwrap(found.first).id)
+            XCTAssertNotNil(lesson, language)
+            let cards = await books.cards(20_000, hardest: .alone, language)
+            XCTAssertEqual(cards.count, DailyCards.count, language)
+        }
+        XCTAssertGreaterThan(BookLibrary.offered.count, 50)
+    }
+
+    func testTheReaderRemembersHowTheUserLikesToRead() async {
+        let memory = Memory()
+        let reader = ReaderStore(defaults: memory.defaults)
+        await reader.open()
+        XCTAssertNotNil(reader.book)
+        reader.look.size = 3
+        reader.look.translation = ReaderLook.none
+        await reader.open()
+        XCTAssertNil(reader.book?.translation)
+        XCTAssertEqual(ReaderStore(defaults: memory.defaults).look, reader.look)
     }
 }
 
@@ -125,7 +189,14 @@ final class BundleTests: XCTestCase {
         }
     }
 
-    func testTheTypefaceIsThere() { XCTAssertNotNil(UIFont(name: "Alexandria-Regular", size: 16)) }
+    func testTheTypefacesAreThere() {
+        XCTAssertNotNil(UIFont(name: "Alexandria-Regular", size: 16))
+        XCTAssertNotNil(UIFont(name: "AmiriQuran-Regular", size: 16))
+    }
+
+    func testTheSoundsAreThere() {
+        for sound in ["chime", "adhan"] { XCTAssertNotNil(Bundle.main.url(forResource: sound, withExtension: "caf"), sound) }
+    }
 
     func testTheWindowCanBePainted() throws {
         let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())

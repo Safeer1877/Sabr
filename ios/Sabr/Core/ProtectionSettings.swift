@@ -20,7 +20,7 @@ struct ProtectionSettings: Codable, Equatable {
     /// What Sabr falls back to when its saved settings cannot be trusted.
     static func strongest(now: Date) -> ProtectionSettings {
         var settings = protectedDefaults(now: now)
-        settings.cooldownMinutes = Cooldown.allowedMinutes.last ?? Cooldown.minimumMinutes
+        settings.cooldownMinutes = Cooldown.maximumMinutes
         return settings
     }
 
@@ -47,7 +47,7 @@ enum ProtectionPolicy {
 
     static func sanitized(_ settings: ProtectionSettings) -> ProtectionSettings {
         var copy = settings
-        copy.cooldownMinutes = max(settings.cooldownMinutes, Cooldown.minimumMinutes)
+        copy.cooldownMinutes = min(max(settings.cooldownMinutes, Cooldown.minimumMinutes), Cooldown.maximumMinutes)
         return copy
     }
 }

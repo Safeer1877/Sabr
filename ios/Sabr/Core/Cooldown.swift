@@ -37,7 +37,9 @@ enum CooldownProgress: Equatable {
 
 enum Cooldown {
     static let minimumMinutes = 7
-    static let allowedMinutes = [minimumMinutes, 15, 30, 60]
+    static let maximumMinutes = 60
+    /// Offered as they are. The user may also choose any other minute between the shortest and the longest.
+    static let usualMinutes = [minimumMinutes, 15, 30, maximumMinutes]
     private static let secondsPerMinute = 60.0
     private static let nanosecondsPerSecond = 1_000_000_000.0
 

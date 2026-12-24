@@ -2,7 +2,7 @@ import Foundation
 
 /// What hangs in the window.
 enum Subject: Equatable {
-    /// One object for each of the four places, side by side.
+    /// One object for each of the five places, side by side.
     case places
     /// Only the air, for pages that are read.
     case nothing
@@ -42,6 +42,9 @@ struct SunPath: Equatable {
     let next: Int
 }
 
+/// How many places there are to go to.
+let placeCount = 5
+
 /// Everything the window shows. The app replaces it whenever something changes; the window moves there by itself.
 struct Scene: Equatable {
     var light: Light = .fajr
@@ -59,11 +62,17 @@ struct Scene: Equatable {
     var layers: [Bool] = []
     var sun: SunPath?
     var beads = "0"
+    /// How many beads of this round have been counted. They stay lit until the round is over.
+    var beadsLit = 0
+    /// How much of the Qur'an has been read in this round, from 0 to 1. The leaves of the book lie accordingly.
+    var read: Float = 0
     /// How many beads have moved along the string since the app opened.
     var beadSteps = 0
     /// Counts up each time the number should spin, or the object should jump a little.
     var spins = 0
     var nudges = 0
+    /// What has fallen on the glass. Its rings bend everything that is seen.
+    var drops: [Drop] = []
     var place = ScenePlace()
     var tiltX: Float = 0
     var tiltY: Float = 0
@@ -75,7 +84,7 @@ struct Scene: Equatable {
 
 /// Where the user is, in points and in pages.
 struct ScenePlace: Equatable {
-    /// 0 is Home, 3 is Heart; between them while a finger swipes.
+    /// 0 is Home, 4 is Heart; between them while a finger swipes.
     var page: Float = 0
     var isRightToLeft = false
     /// How far the page has been scrolled up.
@@ -110,7 +119,7 @@ enum Breathing {
     }
 }
 
-/// The curve the four places stand on: a wide hill whose middle is the highest point.
+/// The curve the places stand on: a wide hill whose middle is the highest point.
 enum Horizon {
     static let top: Float = 32
     static let sag: Float = 15

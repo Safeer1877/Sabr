@@ -5,6 +5,8 @@ struct ScreenColumn<Content: View>: View {
     var alignment: HorizontalAlignment = .leading
     var spacing: CGFloat = Spacing.xs
     var sideMargin: CGFloat = 0
+    /// Hears how far the page has been scrolled.
+    var onScroll: (Float) -> Void = { _ in }
     @ViewBuilder let content: () -> Content
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.isOnTop) private var isOnTop
@@ -21,6 +23,7 @@ struct ScreenColumn<Content: View>: View {
                 .onScroll {
                     scrolled.by = $0
                     if isOnTop { stage.pageScroll = $0 }
+                    onScroll($0)
                 }
         }
         .coordinateSpace(name: "page")
@@ -154,6 +157,26 @@ private struct RowLayout<Trailing: View>: View {
         .padding(.horizontal, Spacing.lg)
         .padding(.vertical, 13)
         .frame(minHeight: 74)
+    }
+}
+
+/// A time of day the user can change. `minute` counts from midnight.
+struct TimeRow: View {
+    let title: String
+    let minute: Int
+    let onPick: (Int) -> Void
+
+    var body: some View {
+        let calendar = Calendar.current
+        let time = Binding {
+            calendar.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: Date()) ?? Date()
+        } set: { picked in
+            let parts = calendar.dateComponents([.hour, .minute], from: picked)
+            onPick((parts.hour ?? 0) * 60 + (parts.minute ?? 0))
+        }
+        DatePicker(selection: time, displayedComponents: .hourAndMinute) { Text(title).type(.titleMedium) }
+            .padding(.horizontal, Spacing.lg)
+            .padding(.vertical, Spacing.sm)
     }
 }
 

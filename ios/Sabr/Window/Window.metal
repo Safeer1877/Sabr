@@ -11,19 +11,22 @@ struct SkyInput {
     float4 floorPool;     // centre, width and height of the pool of light under the number
     float4 dawn;          // place on the horizon, strength, and 1 while the number floats
     float4 skyTop, skyMiddle, skyBottom, cloudOne, cloudTwo, light, rimOne, rimTwo, ground;
+    float4 drops[8];      // place, age, and weight: 0 for no drop
 };
 
 struct StarInput {
     float4 size;          // width, height, pixels for one point, time
     float4 moment;        // how the phone leans, days, slide
     float4 colour;        // and strength
+    float4 drops[8];
 };
 
 struct RoomInput {
     float4x4 lens;
     float4 light, rimOne, rimTwo, skyTop;
     float4 lamp;          // place, power
-    float4 moment;        // 1 for a dark theme
+    float4 moment;        // 1 for a dark theme, width and height of the window
+    float4 drops[8];
 };
 
 struct SolidInput {
@@ -32,6 +35,40 @@ struct SolidInput {
     float4 deep;          // and how strongly it is lit
     float4 shape;         // height, material, 1 / scale
 };
+
+// The rings of one drop.
+static float3 rings(float4 drop, float2 q) {
+    float2 away = q - drop.xy;
+    float far = max(length(away), 0.001);
+    float behind = drop.z * 250.0 - far;
+    float body = behind / 58.0 - 0.9;
+    float fade = exp(-drop.z) * (1.0 - smoothstep(1.9, 2.6, drop.z)) * smoothstep(0.0, 14.0, far);
+    float height = drop.w * exp(-body * body) * fade;
+    float phase = behind * 0.165;
+    return float3(away / far * sin(phase) * height * 11.0, cos(phase) * height * -away.y / far);
+}
+
+// All drops on the glass: how far the picture at q is shifted, and in z how much the surface
+// there leans towards the light.
+static float3 water(constant float4 *drops, float2 q) {
+    float3 sum = float3(0.0);
+    for (int i = 0; i < 8; i++) {
+        if (drops[i].w > 0.0) { sum += rings(drops[i], q); }
+    }
+    return sum;
+}
+
+// The words and buttons in front of the window, bent by the same rings.
+[[ stitchable ]] float2 underWater(
+    float2 place, float2 corner, device const float *numbers, int count
+) {
+    float2 sum = float2(0.0);
+    for (int i = 0; i + 3 < count; i += 4) {
+        float4 drop = float4(numbers[i], numbers[i + 1], numbers[i + 2], numbers[i + 3]);
+        if (drop.w > 0.0) { sum += rings(drop, place + corner).xy; }
+    }
+    return place + sum;
+}
 
 static float noise(float2 q) {
     return fract(sin(dot(q, float2(12.9898, 78.233))) * 43758.5453);
@@ -94,7 +131,9 @@ static float3 frame(constant SkyInput &in, float3 k, float2 q) {
 fragment float4 skyColour(float4 place [[position]], constant SkyInput &in [[buffer(0)]]) {
     float power = in.moment.y, glow = in.moment.z, dark = in.moment.w;
     float2 size = in.size.xy;
-    float2 q = place.xy / in.size.z;
+    float2 at = place.xy / in.size.z;
+    float3 wave = water(in.drops, at);
+    float2 q = at + wave.xy;
     float2 u = q / size;
     float3 k = air(in, u, float2(u.x, u.y * size.y / size.x));
 
@@ -108,7 +147,9 @@ fragment float4 skyColour(float4 place [[position]], constant SkyInput &in [[buf
     float2 near = n * float2(1.0, 1.75);
     float morning = 0.9 * exp(-dot(near, near) * 30.0) + 0.3 * exp(-abs(n.y) * 16.0) * exp(-n.x * n.x * 5.0);
     k = shine(k, in.light.rgb, in.dawn.z * morning, dark);
-    k = frame(in, k, q);
+    k = shine(k, mix(float3(1.0), in.light.rgb, 0.55), max(wave.z, 0.0) * 0.42, dark);
+    k *= 1.0 - saturate(-wave.z) * mix(0.2, 0.32, dark);
+    k = frame(in, k, at + wave.xy * 0.5);
     return float4(k + (noise(place.xy + fract(in.moment.x)) - 0.5) / 160.0, 1.0);
 }
 
@@ -135,6 +176,7 @@ vertex StarSpot starCorner(
     float near = 0.4 + star.z * 0.6;
     float2 q = star.xy * in.size.xy - in.moment.xy * 26.0 * near;
     q.x -= in.moment.w * 60.0 * near;
+    q -= water(in.drops, q).xy;
     float born = saturate(in.moment.z - star.w);
     StarSpot out;
     out.place = float4(q.x / in.size.x * 2.0 - 1.0, 1.0 - q.y / in.size.y * 2.0, 0.0, 1.0);
@@ -157,6 +199,7 @@ struct SolidSpot {
     float3 normal;
     float3 seen;          // the eye is at the origin
     float up;
+    float wave;           // how much the water before it leans towards the light
 };
 
 vertex SolidSpot solidCorner(
@@ -165,11 +208,16 @@ vertex SolidSpot solidCorner(
 ) {
     float3 place = corners[index * 2], outward = corners[index * 2 + 1];
     float4 world = solid.model * float4(place, 1.0);
+    // The rings lie on the glass, at the distance where one step in the room is one point.
+    float2 glass = room.moment.yz * 0.5 + float2(world.x, -world.y) * 1500.0 / -world.z;
+    float3 bend = water(room.drops, glass);
+    world.xy += float2(-bend.x, bend.y);
     SolidSpot out;
     out.place = room.lens * world;
     out.seen = world.xyz;
     out.normal = (solid.model * float4(outward, 0.0)).xyz * solid.shape.z;
     out.up = place.y;
+    out.wave = bend.z;
     return out;
 }
 
@@ -190,7 +238,7 @@ fragment float4 solidColour(
     float3 colour = solid.colour.rgb, deep = solid.deep.rgb, light = room.light.rgb;
     float alpha = solid.colour.w, lit = solid.deep.w, material = solid.shape.y;
     float power = room.lamp.w, dark = room.moment.x;
-    float3 n = normalize(spot.normal);
+    float3 n = normalize(spot.normal + float3(0.0, spot.wave * 0.9, 0.0));
     float3 v = normalize(-spot.seen);
     float facing = saturate(dot(n, v));
     float3 r = reflect(-v, n);
@@ -217,5 +265,6 @@ fragment float4 solidColour(
     k += light * wrap * mix(0.55, 1.1, dark) * power * lit;
     float3 unlit = mix(float3(dot(k, float3(0.3, 0.59, 0.11))), deep, 0.3) * 0.72;
     k = mix(unlit, k, mix(0.35, 1.0, power) * lit + (1.0 - lit) * 0.35);
+    k = saturate(k + mix(float3(1.0), light, 0.4) * spot.wave * 0.28);
     return float4(k * alpha, alpha);
 }

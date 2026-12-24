@@ -14,11 +14,12 @@ struct SettingsPage: View {
             ScreenHeader(title: Say.text("settings_title")) { router.back() }
             SectionTitle(Say.text("section_strength"))
             SettingRow(title: Say.text("strength_cooldown"), detail: Say.text("strength_cooldown_detail"))
-            ChoicePills(
-                options: Cooldown.allowedMinutes, selected: model.settings.cooldownMinutes,
-                label: { Say.text("strength_cooldown_minutes", [$0]) }
-            ) { minutes in Task { await model.change { $0.cooldownMinutes = minutes } } }
+            WaitChoice(minutes: model.settings.cooldownMinutes) { minutes in
+                Task { await model.change { $0.cooldownMinutes = minutes } }
+            }
             Paragraph(Say.text("strength_weakening_note"))
+            SectionTitle(Say.text("reminders_title"))
+            RemindersRow()
             SectionTitle(Say.text("look"))
             SettingRow(title: Say.text("look_title"), detail: Say.text("look_detail")) { router.openLook() }
             SettingRow(title: Say.text("language_title"), detail: Say.text("language_where")) { openSabrInSettings() }

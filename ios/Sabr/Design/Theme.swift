@@ -67,7 +67,7 @@ struct Room: Equatable {
     var top: CGFloat = 47
     var bottom: CGFloat = 34
 
-    /// Where the four places begin, just below the title.
+    /// Where the five places begin, just below the title.
     var placeTop: CGFloat { top + 46 }
     /// The number sits a little higher on a small phone, so that the words below it are still in view.
     var stageShare: CGFloat { size.height < 700 ? 0.47 : 0.56 }
@@ -139,6 +139,11 @@ enum Typeface {
         kept.setObject(made, forKey: key)
         return made
     }
+
+    /// The hand of the mushaf, with every sign that the Qur'an is written with.
+    static func quran(_ size: CGFloat) -> UIFont {
+        UIFont(name: "AmiriQuran-Regular", size: size) ?? .systemFont(ofSize: size)
+    }
 }
 
 /// The sizes of the type.
@@ -166,6 +171,8 @@ enum TypeStyle {
 private struct Typed: ViewModifier {
     let style: TypeStyle
     let weight: Int?
+    /// More air between the lines, for Arabic with its vowel signs.
+    let isRoomy: Bool
     /// Follows the text size the user chose for the phone.
     @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
 
@@ -177,27 +184,26 @@ private struct Typed: ViewModifier {
         content
             .font(Font(font))
             .tracking(isJoined ? 0 : measures.tracking)
-            .lineSpacing(max(0, measures.line * grown - font.lineHeight))
+            .lineSpacing(max(0, measures.line * (isRoomy ? 1.3 : 1) * grown - font.lineHeight))
     }
 
     /// Arabic and Urdu letters hold hands, and tracking would pull them apart.
     private var isJoined: Bool { Say.text("content_language") != "en" }
 }
 
-/// The words of the Qur'an and of dhikr, in the phone's own Arabic type, which has every mark.
+/// A few words of the Qur'an or of dhikr on one line. Longer ones are an `ArabicText`.
 private struct Scripture: ViewModifier {
     let size: CGFloat
     @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
 
     func body(content: Content) -> some View {
-        content
-            .font(.system(size: size * min(unit, 2)))
-            .lineSpacing(size * min(unit, 2) * 0.45)
-            .environment(\.layoutDirection, .rightToLeft)
+        content.font(Font(Typeface.quran(size * min(unit, 1.7)))).environment(\.layoutDirection, .rightToLeft)
     }
 }
 
 extension View {
-    func type(_ style: TypeStyle, weight: Int? = nil) -> some View { modifier(Typed(style: style, weight: weight)) }
+    func type(_ style: TypeStyle, weight: Int? = nil, isRoomy: Bool = false) -> some View {
+        modifier(Typed(style: style, weight: weight, isRoomy: isRoomy))
+    }
     func scripture(_ size: CGFloat = 25) -> some View { modifier(Scripture(size: size)) }
 }

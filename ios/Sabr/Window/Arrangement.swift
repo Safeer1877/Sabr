@@ -7,6 +7,15 @@ struct Arrangement {
     private static let gap: Float = 58
     private static let letter: Float = 720
     private static let axle: Float = 300
+    /// How strongly a bead shines that has not been counted yet.
+    private static let uncounted: Float = 0.12
+
+    /// The leaves of the book, how far apart they stand, and how steeply they rise from the spine.
+    private enum Book {
+        static let leaves = 9
+        static let fan: Float = 0.022, paper: Float = 10, rest: Float = 0.16
+        static let top: Float = 0.8, under: Float = 0.62, cover: Float = 0.35
+    }
 
     let shapes: [String: Shape]
 
@@ -17,6 +26,7 @@ struct Arrangement {
         let size: Float, width: Float, centre: Float
         let alpha: Float, scale: Float
         let yaw: Float, pitch: Float, spin: Float, string: Float
+        let beadsLit: Float, read: Float
         let layers: [Float]
         let direction: Float
         let day: [Wheels.Wheel], number: [Wheels.Wheel], beads: [Wheels.Wheel]
@@ -51,7 +61,7 @@ struct Arrangement {
     }
 
     private func places(_ now: Moment) -> [Placed] {
-        (0..<4).flatMap { index -> [Placed] in
+        (0..<placeCount).flatMap { index -> [Placed] in
             let aside = (Float(index) - now.scene.place.page) * now.direction
             let alpha = now.alpha * smooth((1 - abs(aside)) * 1.7)
             guard abs(aside) <= 0.98, alpha >= 0.01 else { return [] }
@@ -63,6 +73,8 @@ struct Arrangement {
             case 2:
                 if let sun = now.scene.sun { return self.sun(now, now.base(aside: aside), alpha: alpha, sun) }
                 return [fitted(now, "moon", now.base(aside: aside), width: now.size * 0.92, alpha: alpha)].compactMap { $0 }
+            case 3:
+                return book(now, now.base(aside: aside), alpha: alpha)
             default:
                 return string(now, now.base(aside: aside), alpha: alpha)
             }
@@ -138,17 +150,48 @@ struct Arrangement {
             )
             return Placed(
                 shape: Self.bead, model: model, alpha: alpha, height: 1, material: .porcelain,
-                lit: index <= path.next ? 1 : 0, isSun: isNext
+                lit: index <= path.next ? 1 : 0, warmth: isNext ? 1 : 0
             )
         }
+    }
+
+    /// An open book on its stand. As the Qur'an is read its leaves go over from the left to the right, so
+    /// that the book itself shows how far the reader has come. There is always one leaf on either side.
+    private func book(_ now: Moment, _ base: Matrix, alpha: Float) -> [Placed] {
+        let stand = Matrix.chain(base, .move(0, now.size * -0.06), .turnX(-0.56), .scale(now.width * 0.33 / 330))
+        let turned = 1 + now.read * Float(Book.leaves - 2)
+        let leaves = (0..<Book.leaves).map { index -> Placed in
+            let over = smooth(turned - Float(index)), below = Float(Book.leaves - index)
+            // The leaves that were turned last lie on top of their side, as in a real book.
+            let right = Book.rest + Float(index + 1) * Book.fan
+            let left = Float.pi - Book.rest - below * Book.fan
+            let isTop = index == Int(turned) || index == Int(turned) - 1
+            return leaf(
+                "leaf", stand * .turnY(-mix(left, right, over)),
+                lift: mix(-below * Book.paper, Float(index + 1) * Book.paper, over),
+                now, alpha: alpha, lit: isTop ? Book.top : Book.under
+            )
+        }
+        let covers = [Book.rest, Float.pi - Book.rest].map { angle in
+            leaf("cover", stand * .turnY(-angle), lift: 0, now, alpha: alpha, lit: Book.cover)
+        }
+        return covers + leaves
+    }
+
+    /// One leaf of the book, lifted so that it lies on those beneath it.
+    private func leaf(_ name: String, _ side: Matrix, lift: Float, _ now: Moment, alpha: Float, lit: Float) -> Placed {
+        Placed(shape: name, model: side * .move(0, 0, lift), alpha: alpha, height: 220, material: now.material, lit: lit)
     }
 
     /// A string of 33 beads round the count. The bead at the top has just been counted.
     private func string(_ now: Moment, _ base: Matrix, alpha: Float) -> [Placed] {
         let radius = now.width * 0.262
         let leaning = base * .turnX(-0.5)
+        let count = Float(Self.beadCount)
+        // The more of the round is said, the warmer every counted bead becomes.
+        let warmth = mix(0.12, 0.75, min(1, max(0, now.beadsLit / count)))
         let beads = (0..<Self.beadCount).map { index -> Placed in
-            let along = Float(index) * fullTurn / Float(Self.beadCount) - now.string
+            let along = Float(index) * fullTurn / count - now.string
             let fromTop = along - (along / fullTurn).rounded() * fullTurn
             let near = exp(-fromTop * fromTop * 60)
             let angle = Float.pi / 2 + along
@@ -157,10 +200,17 @@ struct Arrangement {
                 .move(cos(angle) * radius, sin(angle) * radius + near * 4, near * 16),
                 .scale(now.width * 0.0232 * (1 + near * 0.28))
             )
-            return Placed(shape: Self.bead, model: model, alpha: alpha, height: 1, material: now.material)
+            // The bead at the top was counted last, and those before it lie behind it along the string.
+            let steps = now.string * count / fullTurn - Float(index)
+            let behind = steps - (steps / count).rounded(.down) * count
+            let lit = min(1, max(0, now.beadsLit - behind))
+            return Placed(
+                shape: Self.bead, model: model, alpha: alpha, height: 1, material: now.material,
+                lit: mix(Self.uncounted, 1, lit), warmth: warmth * lit
+            )
         }
-        let count = Matrix.chain(base, .turnX(-0.1), .move(0, 0, 26))
-        return beads + line(now, count, now.beads, size: now.size * 0.34, widest: radius * 1.3, alpha: alpha)
+        let middle = Matrix.chain(base, .turnX(-0.1), .move(0, 0, 26))
+        return beads + line(now, middle, now.beads, size: now.size * 0.34, widest: radius * 1.3, alpha: alpha)
     }
 
     private func needle(_ now: Moment, turn: Float, isFacing: Bool) -> Placed? {

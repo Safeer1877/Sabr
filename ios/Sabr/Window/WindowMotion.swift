@@ -23,6 +23,8 @@ final class WindowMotion {
     private var nudge = Spring(0, stiffness: 150, damping: 9)
     private var look = Spring(0, stiffness: 60, damping: 15)
     private var string = Spring(0, stiffness: 90, damping: 13)
+    private var beadsLit = Spring(0, stiffness: 40, damping: 12)
+    private var read = Spring(0, stiffness: 22, damping: 8)
     private var stars = Spring(0, stiffness: 9, damping: 6)
     private var layers = Array(repeating: Spring(0, stiffness: 60, damping: 9), count: layerCount)
     private var day = Wheels()
@@ -47,7 +49,7 @@ final class WindowMotion {
         colours.step(seconds, atOnce: !scene.moves)
         palette = colours
         if scene.moves && scene.drifts { time += seconds }
-        isMoving = isAnythingMoving(scene, colours)
+        isMoving = isAnythingMoving(scene, colours) || (scene.moves && !Water.alive(scene.drops, now: now).isEmpty)
         return pose(scene, colours, width: width, height: height, now: now)
     }
 
@@ -58,12 +60,13 @@ final class WindowMotion {
         }
         move(&presence); move(&lift); move(&power); move(&glow); move(&tiltX); move(&tiltY)
         move(&spin); move(&nudge); move(&look); move(&string); move(&stars)
+        move(&beadsLit); move(&read)
         for index in layers.indices { move(&layers[index]) }
     }
 
     private func isAnythingMoving(_ scene: Scene, _ colours: Palette) -> Bool {
         if case .breath = scene.subject, scene.moves { return true }
-        let springs = [presence, lift, power, glow, spin, nudge, look, string, stars] + layers
+        let springs = [presence, lift, power, glow, spin, nudge, look, string, beadsLit, read, stars] + layers
         // A hand is never quite still, so only a real lean asks for every frame.
         let isLeaning = [tiltX, tiltY].contains { abs($0.target - $0.value) > 0.03 }
         return shown != scene.subject || !colours.isResting || isLeaning || springs.contains { !$0.isResting }
@@ -81,6 +84,8 @@ final class WindowMotion {
         look.target = scene.isLookOpen ? 1 : 0
         spin.target = Float(scene.spins) * fullTurn
         string.target = Float(scene.beadSteps) * fullTurn / Float(Arrangement.beadCount)
+        beadsLit.target = Float(scene.beadsLit)
+        read.target = min(1, max(0, scene.read))
         stars.target = Float(scene.stars)
         for index in layers.indices {
             // 1 for a layer that works, 0 for one that is off, and -1 for one this phone does not have.
@@ -112,7 +117,7 @@ final class WindowMotion {
         let scrolled = smooth(place.scroll / (place.stage * 0.62))
         let sway: Float = scene.moves ? 1 : 0
         let isTall = isPlaces || shown.kind == Subject.number("").kind
-        let size = min(height * 0.235, width * 0.56) * mix(1, 0.68, look.value) * (isTall ? 1 : 0.94)
+        let size = min(height * 0.235, width * 0.56, place.stage * 0.5) * mix(1, 0.68, look.value) * (isTall ? 1 : 0.94)
         let centre = mix(place.stage * 0.545 - place.scroll * 0.55, height * 0.155, look.value)
         let nearHome = isPlaces ? 1 - min(1, abs(place.page)) : 1
         let between = isPlaces ? abs(place.page - place.page.rounded()) * 2 : 0
@@ -126,7 +131,8 @@ final class WindowMotion {
             scale: mix(0.72, 1, presence.value) * (1 + nudge.value * 0.05),
             yaw: tiltX.value * 0.62 + 0.09 * sin(time * 0.47) * sway,
             pitch: -tiltY.value * 0.5 + 0.05 * sin(time * 0.61 + 1) * sway,
-            spin: spin.value, string: string.value, layers: layers.map(\.value),
+            spin: spin.value, string: string.value, beadsLit: beadsLit.value, read: min(1, max(0, read.value)),
+            layers: layers.map(\.value),
             direction: place.isRightToLeft ? -1 : 1,
             day: day.all, number: number.all, beads: beads.all
         )
@@ -149,7 +155,8 @@ final class WindowMotion {
             stars: stars.value,
             starStrength: mix(0.25, 1, nearHome) * (1 - scrolled) * (shown == .nothing ? 0.35 : 1),
             starSlide: isPlaces ? place.page * moment.direction : 0,
-            solids: hold <= 0.02 ? [] : arrangement.solids(moment)
+            solids: hold <= 0.02 ? [] : arrangement.solids(moment),
+            water: Water.numbers(scene.moves ? scene.drops : [], now: now)
         )
     }
 
@@ -164,7 +171,7 @@ final class WindowMotion {
 
     private func dawn(_ place: ScenePlace, width: Float, height: Float) -> SIMD3<Float> {
         guard let horizon = place.horizon else { return SIMD3(0, height * 2, 0) }
-        let along = (place.page + 0.5) * width / 4
+        let along = (place.page + 0.5) * width / Float(placeCount)
         let x = place.isRightToLeft ? width - along : along
         return SIMD3(x, horizon + Horizon.line(at: x, width: width), mix(0.12, 1, min(1, max(0, power.value))))
     }

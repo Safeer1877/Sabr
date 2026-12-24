@@ -1,6 +1,4 @@
-import CryptoKit
 import Foundation
-import UserNotifications
 
 /// How the user wants Sabr to look. Never part of the signed protection settings.
 struct Look: Codable, Equatable {
@@ -33,22 +31,26 @@ final class AppearanceStore: ObservableObject {
 final class PrayerStore: ObservableObject {
     @Published private(set) var settings: PrayerSettings?
     @Published private(set) var day: PrayerDay
-    /// The user wants reminders, but iPhone does not let Sabr show them.
-    @Published private(set) var isRemindingBlocked = false
     private let defaults: UserDefaults
-    private let reminders: Reminders?
 
-    init(defaults: UserDefaults = .standard, reminders: Reminders? = Reminders()) {
+    init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        self.reminders = reminders
         let kept = defaults.data(forKey: "prayer").flatMap { try? JSONDecoder().decode(PrayerSettings.self, from: $0) }
         settings = kept
         day = PrayerDay(kept, now: Date())
     }
 
+    var isReminding: Bool { settings?.remind == true }
+
     func pick(_ city: City) {
         var next = PrayerSettings(city: city)
-        next.remind = settings?.remind ?? false
+        next.remind = isReminding
+        save(next)
+    }
+
+    func remind(_ isOn: Bool) {
+        guard var next = settings else { return }
+        next.remind = isOn
         save(next)
     }
 
@@ -56,88 +58,96 @@ final class PrayerStore: ObservableObject {
         settings = next
         defaults.set(try? JSONEncoder().encode(next), forKey: "prayer")
         refresh()
-        Task { await remind() }
     }
 
     func refresh() { day = PrayerDay(settings, now: Date()) }
-
-    /// iPhone keeps only a few reminders at a time, so they are filled up again whenever Sabr is opened.
-    func remind() async {
-        guard let reminders, let settings else { return }
-        isRemindingBlocked = !(await reminders.plan(settings, now: Date())) && settings.remind
-    }
 }
 
-/// Plans a notification for the beginning of each of the next prayers.
-struct Reminders {
-    /// iPhone keeps at most 64 for one app.
-    private static let most = 60
-    private static let days = 13
-
-    /// False if iPhone does not allow Sabr to show them.
-    func plan(_ settings: PrayerSettings, now: Date) async -> Bool {
-        let centre = UNUserNotificationCenter.current()
-        centre.removeAllPendingNotificationRequests()
-        guard settings.remind else { return true }
-        guard (try? await centre.requestAuthorization(options: [.alert, .sound])) == true else { return false }
-        let times = PrayerCalculator(settings: settings).times(from: 0, to: Self.days, now: now, in: .current)
-        for time in times.filter({ $0.name.isPrayer && $0.at > now }).prefix(Self.most) {
-            let content = UNMutableNotificationContent()
-            content.title = Say.text("notification_prayer_title", [Say.text(time.name.textKey)])
-            content.body = Clock.text(time.at)
-            content.sound = .default
-            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: time.at.timeIntervalSince(now), repeats: false)
-            let request = UNNotificationRequest(
-                identifier: "prayer-\(Int(time.at.timeIntervalSince1970))", content: content, trigger: trigger
-            )
-            try? await centre.add(request)
-        }
-        return true
-    }
-}
-
-/// The user's own words and moments, encrypted with a key that never leaves this phone.
+/// The user's own words and moments.
 @MainActor
 final class JourneyStore: ObservableObject {
     @Published private(set) var journey: Journey
-    private let file: URL
-    private let keys: SigningKeyProvider
+    private let file: SealedFile<Journey>
 
-    init(
-        file: URL = URL.applicationSupportDirectory.appending(path: "journey"),
-        keys: SigningKeyProvider = KeychainSigningKeyProvider(service: "app.sabr.journey", account: "aes")
-    ) {
+    init(_ file: SealedFile<Journey>? = nil) {
+        let file = file ?? SealedFile("journey", keys: KeychainSigningKeyProvider(service: "app.sabr.journey", account: "aes"))
         self.file = file
-        self.keys = keys
-        journey = Self.open(file, keys.existingKey()) ?? Journey()
+        journey = file.load() ?? Journey()
     }
 
     func record(_ kind: Moment.Kind, trigger: Trigger? = nil) {
-        save(journey.with(Moment(at: Date(), kind: kind, trigger: trigger)))
+        change { $0.note(Moment(at: Date(), kind: kind, trigger: trigger)) }
     }
 
-    func saveIntention(_ text: String) { save(journey.withIntention(text)) }
+    func change(_ edit: (inout Journey) -> Void) {
+        edit(&journey)
+        file.save(journey)
+    }
 
     func erase() {
-        try? FileManager.default.removeItem(at: file)
+        file.erase()
         journey = Journey()
     }
+}
 
-    private func save(_ next: Journey) {
-        journey = next
-        let key = keys.existingKey() ?? keys.createKey()
-        guard let plain = try? JSONEncoder().encode(next), let sealed = try? AES.GCM.seal(plain, using: key).combined else { return }
-        let folder = file.deletingLastPathComponent()
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try? sealed.write(to: file, options: [.atomic, .completeFileProtection])
-        // Private words do not belong in a backup, not even an encrypted one.
-        var values = URLResourceValues(), kept = file
-        values.isExcludedFromBackup = true
-        try? kept.setResourceValues(values)
+/// Days, dhikr and reading. It is written a moment after the last bead, not with every single one.
+@MainActor
+final class PracticeStore: ObservableObject {
+    private static let pause: UInt64 = 600_000_000
+
+    @Published private(set) var practice: Practice
+    private let file: SealedFile<Practice>
+    private var saving: Task<Void, Never>?
+    private var lastBead: Date?
+
+    init(_ file: SealedFile<Practice>? = nil) {
+        let file = file ?? SealedFile("practice", keys: KeychainSigningKeyProvider(service: "app.sabr.practice", account: "aes"))
+        self.file = file
+        practice = file.load() ?? Practice()
     }
 
-    private static func open(_ file: URL, _ key: SymmetricKey?) -> Journey? {
-        guard let key, let sealed = try? Data(contentsOf: file), let box = try? AES.GCM.SealedBox(combined: sealed) else { return nil }
-        return (try? AES.GCM.open(box, using: key)).flatMap { try? JSONDecoder().decode(Journey.self, from: $0) }
+    var today: PracticeDay { practice.on(Day.today) }
+
+    func change(_ edit: (inout Practice) -> Void) {
+        edit(&practice)
+        saving?.cancel()
+        saving = Task {
+            try? await Task.sleep(nanoseconds: Self.pause)
+            if !Task.isCancelled { save() }
+        }
+    }
+
+    /// Before Sabr is left, because iPhone may close it at any time after that.
+    func save() {
+        saving?.cancel()
+        saving = nil
+        file.save(practice)
+    }
+
+    func changeToday(_ edit: (inout PracticeDay) -> Void) { change { $0.change(Day.today, edit) } }
+
+    /// The next bead of the string on the Heart page.
+    func nextBead(_ library: ReflectionLibrary) {
+        let seconds = secondsSinceLastBead()
+        change {
+            $0.beads = $0.beads.next()
+            $0.count(Day.today, library.at($0.beads).key, seconds: seconds)
+        }
+    }
+
+    /// A remembrance said anywhere else, such as while waiting.
+    func countDhikr(_ key: String) {
+        let seconds = secondsSinceLastBead()
+        change { $0.count(Day.today, key, seconds: seconds) }
+    }
+
+    /// Stays with `index` from now on, or goes back to the three after the prayer when it is nil.
+    func chooseDhikr(_ index: Int?) { change { $0.beads = BeadPlace(remembrance: index ?? 0, isOwn: index != nil) } }
+
+    func toggleSaved(_ kind: Saved.Kind, _ id: Int) { change { $0.toggleSaved(kind, id, at: Date()) } }
+
+    private func secondsSinceLastBead() -> Int {
+        defer { lastBead = Date() }
+        return lastBead.map { max(0, Int(Date().timeIntervalSince($0))) } ?? 0
     }
 }

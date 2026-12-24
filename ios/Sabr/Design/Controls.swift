@@ -87,24 +87,49 @@ struct ChoicePills<Option: Hashable>: View {
     let selected: Option?
     let label: (Option) -> String
     let onSelect: (Option) -> Void
-    @Environment(\.windowColors) private var colors
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: Spacing.sm) {
-                ForEach(options, id: \.self) { option in pill(option, isSelected: option == selected) }
+                ForEach(options, id: \.self) { option in
+                    Pill(text: label(option), isSelected: option == selected) { onSelect(option) }
+                }
             }
             .padding(.horizontal, Spacing.lg)
             .padding(.vertical, Spacing.sm)
         }
     }
+}
 
-    private func pill(_ option: Option, isSelected: Bool) -> some View {
+/// Choices that are all in view at once, on as many lines as they need.
+struct ChoiceLines<Option: Hashable>: View {
+    let options: [Option]
+    let selected: Option?
+    var alignment = HorizontalAlignment.center
+    let label: (Option) -> String
+    let onSelect: (Option) -> Void
+
+    var body: some View {
+        Lines(alignment: alignment, spacing: Spacing.sm) {
+            ForEach(options, id: \.self) { option in
+                Pill(text: label(option), isSelected: option == selected) { onSelect(option) }
+            }
+        }
+    }
+}
+
+struct Pill: View {
+    let text: String
+    let isSelected: Bool
+    let action: () -> Void
+    @Environment(\.windowColors) private var colors
+
+    var body: some View {
         Button {
             Touch.tap()
-            onSelect(option)
+            action()
         } label: {
-            Text(label(option))
+            Text(text)
                 .type(.label)
                 .foregroundColor(isSelected ? colors.onInk : colors.ink)
                 .padding(.horizontal, 18)
@@ -116,6 +141,120 @@ struct ChoicePills<Option: Hashable>: View {
         .buttonStyle(PressDepth())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .animation(.easeOut(duration: 0.25), value: isSelected)
+    }
+}
+
+/// Lays things side by side, and begins a new line when one is full.
+struct Lines: Layout {
+    var alignment = HorizontalAlignment.center
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let lines = lines(proposal.width ?? .infinity, subviews)
+        let height = lines.reduce(0) { $0 + $1.height } + spacing * CGFloat(max(0, lines.count - 1))
+        return CGSize(width: proposal.width ?? lines.map(\.width).max() ?? 0, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for line in lines(bounds.width, subviews) {
+            var x = bounds.minX + (alignment == .center ? (bounds.width - line.width) / 2 : 0)
+            for (index, size) in line.items {
+                let place = CGPoint(x: x, y: y + (line.height - size.height) / 2)
+                subviews[index].place(at: place, proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += line.height + spacing
+        }
+    }
+
+    private struct Line {
+        var items: [(Int, CGSize)] = []
+        var width: CGFloat = 0, height: CGFloat = 0
+    }
+
+    private func lines(_ width: CGFloat, _ subviews: Subviews) -> [Line] {
+        var lines = [Line()]
+        for (index, view) in subviews.enumerated() {
+            let size = view.sizeThatFits(ProposedViewSize(width: width.isFinite ? width : nil, height: nil))
+            if !lines[lines.count - 1].items.isEmpty, lines[lines.count - 1].width + spacing + size.width > width { lines.append(Line()) }
+            var line = lines[lines.count - 1]
+            line.width += (line.items.isEmpty ? 0 : spacing) + size.width
+            line.height = max(line.height, size.height)
+            line.items.append((index, size))
+            lines[lines.count - 1] = line
+        }
+        return lines
+    }
+}
+
+/// Several of a few things can be chosen.
+struct TogglePills<Option: Hashable>: View {
+    let options: [Option]
+    let chosen: Set<Option>
+    let label: (Option) -> String
+    let onChange: (Set<Option>) -> Void
+
+    var body: some View {
+        Lines(alignment: .leading) {
+            ForEach(options, id: \.self) { option in
+                Pill(text: label(option), isSelected: chosen.contains(option)) { onChange(chosen.symmetricDifference([option])) }
+            }
+        }
+        .padding(.horizontal, Spacing.lg)
+        .padding(.vertical, Spacing.sm)
+    }
+}
+
+/// A few usual lengths for the wait, and any other the user likes.
+struct WaitChoice: View {
+    /// Stands for a length of the user's own.
+    private static let own = 0
+
+    let minutes: Int
+    var alignment = HorizontalAlignment.leading
+    let onSelect: (Int) -> Void
+    @Environment(\.windowColors) private var colors
+    @State private var isOwnOpen = false
+    @State private var chosen = 0.0
+
+    var body: some View {
+        let isOwn = !Cooldown.usualMinutes.contains(minutes)
+        VStack(alignment: alignment, spacing: Spacing.sm) {
+            ChoiceLines(options: Cooldown.usualMinutes + [Self.own], selected: isOwn ? Self.own : minutes, alignment: alignment) {
+                if $0 != Self.own { return Say.text("strength_cooldown_minutes", [$0]) }
+                return isOwn ? Say.text("wait_own_minutes", [minutes]) : Say.text("wait_own")
+            } onSelect: { choice in
+                if choice != Self.own { onSelect(choice) }
+                chosen = Double(minutes)
+                isOwnOpen = choice == Self.own && !isOwnOpen
+            }
+            if isOwnOpen { own }
+        }
+        .padding(.horizontal, Spacing.lg)
+        .padding(.vertical, Spacing.sm)
+        .animation(.easeOut(duration: 0.25), value: isOwnOpen)
+    }
+
+    private var own: some View {
+        VStack(spacing: Spacing.sm) {
+            Text(Say.text("wait_own_title")).type(.titleMedium)
+            Text(Say.text("strength_cooldown_minutes", [Int(chosen)])).type(.displaySmall)
+            Slider(value: $chosen, in: Double(Cooldown.minimumMinutes)...Double(Cooldown.maximumMinutes), step: 1) {
+                Text(Say.text("wait_own_title"))
+            }
+            .tint(colors.ink)
+            Text(Say.text("wait_own_detail")).type(.bodyMedium).foregroundColor(colors.inkSoft)
+            PrimaryButton(text: Say.text("save")) {
+                isOwnOpen = false
+                onSelect(Int(chosen))
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(18)
+        .background(colors.groove, in: RoundedRectangle(cornerRadius: 21, style: .continuous))
+        .transition(.opacity)
     }
 }
 
@@ -189,17 +328,21 @@ enum Ball {
 }
 
 /// Turning focus off needs the finger held down, and the number sinks while it is, so it cannot be done
-/// by accident or in a weak second; even then the countdown still follows. VoiceOver users get the same
+/// by accident or in a weak second; even then the countdown still follows. While it is held, drop after
+/// drop falls from the finger and runs through everything that is seen. VoiceOver users get the same
 /// from a double tap, because the countdown is the real safeguard.
 struct HoldToTurnOff: View {
     private static let seconds = 1.6
 
     let text: String
     let onHeld: (Float) -> Void
+    /// A drop falls: where on the screen, and for how much of the time the finger has held.
+    let onPulse: (CGPoint, Float) -> Void
     let onDone: () -> Void
     @Environment(\.windowColors) private var colors
     @State private var held = 0.0
     @State private var holding: Task<Void, Never>?
+    @State private var finger = Finger()
 
     var body: some View {
         Text(text)
@@ -214,6 +357,7 @@ struct HoldToTurnOff: View {
                 .frame(height: 3)
                 .padding(.bottom, 5)
             }
+            .onMiddle { finger.middle = $0 }
             .contentShape(Rectangle())
             .onLongPressGesture(minimumDuration: Self.seconds, maximumDistance: 40) {
                 Touch.done()
@@ -221,6 +365,9 @@ struct HoldToTurnOff: View {
             } onPressingChanged: { isPressing in
                 isPressing ? begin() : letGo()
             }
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .global).onChanged { finger.place = $0.location }
+            )
             .onDisappear(perform: letGo)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Say.text("home_status_on"))
@@ -234,9 +381,15 @@ struct HoldToTurnOff: View {
         holding?.cancel()
         holding = Task { @MainActor in
             let began = Date()
+            var drops = 0.0
             while !Task.isCancelled {
-                held = min(1, Date().timeIntervalSince(began) / Self.seconds)
+                let time = Date().timeIntervalSince(began)
+                held = min(1, time / Self.seconds)
                 onHeld(Float(held))
+                if time >= drops * Water.every {
+                    drops += 1
+                    onPulse(finger.place ?? finger.middle, Float(held))
+                }
                 try? await Task.sleep(nanoseconds: 16_000_000)
             }
         }
@@ -245,9 +398,16 @@ struct HoldToTurnOff: View {
     private func letGo() {
         holding?.cancel()
         holding = nil
+        finger.place = nil
         withAnimation(.spring(response: 0.3)) { held = 0 }
         onHeld(0)
     }
+}
+
+/// Where the finger is. Kept aside, so that nothing is laid out again when it moves.
+private final class Finger {
+    var place: CGPoint?
+    var middle = CGPoint.zero
 }
 
 /// The ball must be dragged across the whole groove. Letting go early springs it back. VoiceOver users
@@ -315,6 +475,8 @@ struct WritingField: View {
     let label: String
     @Binding var text: String
     var lines = 1
+    /// The most that lines grow to while the user writes.
+    var mostLines = 6
     @Environment(\.windowColors) private var colors
 
     var body: some View {
@@ -334,7 +496,7 @@ struct WritingField: View {
 
     @ViewBuilder private var field: some View {
         if lines > 1 {
-            TextField("", text: $text, axis: .vertical).lineLimit(lines...6)
+            TextField("", text: $text, axis: .vertical).lineLimit(lines...mostLines)
         } else {
             TextField("", text: $text).autocorrectionDisabled()
         }

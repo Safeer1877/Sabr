@@ -2,14 +2,16 @@ import SwiftUI
 
 /// The window, and in front of it whichever screen is open.
 struct RootView: View {
-    private static let onboardingShare: CGFloat = 0.46
     private static let needleShare: CGFloat = 0.4
     private static let rollAfter: UInt64 = 700_000_000
 
     private let all: Everything
+    private let firstStep: WelcomePage.Step
     @ObservedObject private var model: ProtectionModel
     @ObservedObject private var appearance: AppearanceStore
     @ObservedObject private var prayers: PrayerStore
+    @ObservedObject private var practices: PracticeStore
+    @ObservedObject private var reminders: ReminderStore
     @ObservedObject private var router: Router
     @Environment(\.scenePhase) private var phase
     @Environment(\.layoutDirection) private var direction
@@ -21,11 +23,14 @@ struct RootView: View {
     private let minute = Timer.publish(every: 10, on: .main, in: .common).autoconnect()
     private let power = NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)
 
-    init(_ all: Everything) {
+    init(_ all: Everything, welcome step: WelcomePage.Step = .hello) {
         self.all = all
+        firstStep = step
         model = all.model
         appearance = all.appearance
         prayers = all.prayers
+        practices = all.practices
+        reminders = all.reminders
         router = all.router
     }
 
@@ -44,7 +49,7 @@ struct RootView: View {
                 horizon
                 LookSheet(day: Numerals.sculpted(day))
             } else {
-                OnboardingPage().transition(.calm)
+                WelcomePage(startAt: firstStep).transition(.calm)
             }
         }
         .foregroundColor(colors.ink)
@@ -57,25 +62,46 @@ struct RootView: View {
         .background(RoomReader(room: $room))
         .preferredColorScheme(light.isDark ? .dark : .light)
         .task(id: model.isOnboarded ? today : 0) { await rollToToday() }
-        .onReceive(minute) { _ in prayers.refresh() }
+        .onReceive(minute) { _ in
+            prayers.refresh()
+            comeBy()
+        }
         .onReceive(power) { _ in
             Task { @MainActor in isSavingPower = ProcessInfo.processInfo.isLowPowerModeEnabled }
         }
         .onChange(of: phase) { phase in
             feelTheHand()
-            guard phase == .active else { return }
+            if phase == .background { practices.save() }
+            guard phase != .inactive else { return }
             prayers.refresh()
             Task {
-                await model.refresh()
-                await prayers.remind()
+                if phase == .active { await model.refresh() }
+                await all.planReminders()
             }
+            comeBy()
         }
+        // Whatever changes about the reminders counts at once.
+        .onChange(of: reminders.settings) { _ in Task { await all.planReminders() } }
+        .onChange(of: prayers.settings) { _ in Task { await all.planReminders() } }
+        .onChange(of: model.isOnboarded) { _ in
+            Task { await all.planReminders() }
+            comeBy()
+        }
+        .onChange(of: practices.practice.beads) { all.stage.beads.show($0) }
         .onChange(of: isStill) { _ in feelTheHand() }
         .onChange(of: isSavingPower) { _ in feelTheHand() }
         .task {
             feelTheHand()
+            all.stage.beads.show(practices.practice.beads)
+            comeBy()
             await model.refresh()
         }
+    }
+
+    /// Today has its light in the week as soon as Sabr is seen.
+    private func comeBy() {
+        guard phase != .background, model.isOnboarded, practices.practice.days[Day.today] == nil else { return }
+        practices.change { $0.visit(Day.today) }
     }
 
     // MARK: - The screens
@@ -98,6 +124,7 @@ struct RootView: View {
             }
             .ignoresSafeArea()
             TopBar(position: all.position)
+                .underWater(all.stage)
                 .opacity(router.isLookOpen ? 0 : 1)
                 .animation(.easeOut(duration: 0.2), value: router.isLookOpen)
         }
@@ -108,6 +135,7 @@ struct RootView: View {
         VStack {
             Spacer(minLength: 0)
             HorizonBar(position: all.position, isOn: isShining)
+                .underWater(all.stage)
                 .offset(y: isAtPlaces ? 0 : HorizonBar.height * 1.25 + room.bottom)
                 .animation(isStill ? nil : .spring(response: 0.39, dampingFraction: 0.85), value: isAtPlaces)
                 .allowsHitTesting(isAtPlaces)
@@ -131,14 +159,13 @@ struct RootView: View {
     private var isShining: Bool { model.isOn && !model.isAccessMissing }
 
     private var outlook: Outlook {
-        let share: CGFloat
-        if !model.isOnboarded { share = Self.onboardingShare } else { share = router.page == .qibla ? Self.needleShare : room.stageShare }
-        return Outlook(
+        Outlook(
             scene: scene,
-            stageHeight: Float(room.size.height * share),
+            stageHeight: Float(room.size.height * (router.page == .qibla ? Self.needleShare : room.stageShare)),
             horizon: Float(room.size.height - room.bottom - HorizonBar.height),
             isRightToLeft: isRightToLeft,
-            isAtPlaces: isAtPlaces
+            isAtPlaces: isAtPlaces,
+            isWelcome: !model.isOnboarded
         )
     }
 
@@ -154,24 +181,19 @@ struct RootView: View {
         scene.stars = model.isOnboarded ? model.starCount : 0
         scene.layers = GuardLayers(model).all
         scene.sun = prayers.day.sun
+        scene.read = Float(practices.practice.pages.count) / Float(Quran.pages)
         scene.isLookOpen = router.isLookOpen
         scene.corner = room.corner
         return scene
     }
 
     private var subject: Subject {
-        if !model.isOnboarded { return .word }
-        if model.isCoolingDown { return .number(countdown) }
+        if model.isCoolingDown { return .number(countdownText(model.secondsLeft)) }
         switch router.page {
         case nil: return .places
         case .calm: return .breath(since: router.breathSince)
         default: return .nothing
         }
-    }
-
-    private var countdown: String {
-        let seconds = model.secondsLeft
-        return "\(Numerals.sculpted(seconds / 60)):\(Numerals.sculpted(seconds % 60 / 10))\(Numerals.sculpted(seconds % 10))"
     }
 
     // MARK: - The day

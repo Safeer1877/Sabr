@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The four places in Sabr. Everything else is one step inside one of them.
+/// The five places in Sabr. Everything else is one step inside one of them.
 enum Tab: Int, CaseIterable, Identifiable {
-    case home, guarding, prayer, heart
+    case home, guarding, prayer, quran, heart
 
     var id: Int { rawValue }
     var textKey: String {
@@ -10,16 +10,24 @@ enum Tab: Int, CaseIterable, Identifiable {
         case .home: return "tab_home"
         case .guarding: return "tab_guard"
         case .prayer: return "tab_prayer"
+        case .quran: return "tab_quran"
         case .heart: return "tab_heart"
         }
     }
 }
 
 enum Page: Hashable {
-    case settings, prayerSettings, qibla, city, tawbah, adhkar, journey, credits, calm
+    case settings, credits, calm
+    case reminders, prayerSettings, qibla
+    /// Whoever switched prayer reminders on without a city chooses it first, and then they are on.
+    case city(forReminders: Bool)
+    case tawbah, adhkar, dhikr, journey, moment
+    /// At an ayah, or where the user stopped.
+    case reader(Int?)
+    case find(Saved.Kind), kept, translations, reciters
 }
 
-/// Where the user is: in one of the four places, or some steps further in.
+/// Where the user is: in one of the five places, or some steps further in.
 @MainActor
 final class Router: ObservableObject {
     @Published var tab: Tab = .home
@@ -37,14 +45,22 @@ final class Router: ObservableObject {
 
     func back() { if !pages.isEmpty { pages.removeLast() } }
 
-    func goHome() {
+    func go(to place: Tab) {
         pages = []
-        tab = .home
+        tab = place
     }
+
+    func goHome() { go(to: .home) }
 
     /// The light is chosen in front of the number it changes.
     func openLook() {
         goHome()
         isLookOpen = true
+    }
+
+    /// Where a reminder leads that was tapped.
+    func answer(_ reminder: DailyReminder) {
+        go(to: .heart)
+        open(reminder == .moment ? .moment : .adhkar)
     }
 }

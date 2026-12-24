@@ -8,7 +8,7 @@ options:
 settings:
   base:
     MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
 packages:
@@ -21,7 +21,7 @@ targets:
     platform: iOS
     sources:
       - path: Sabr
-      # The same files as on Android: verses, cities, shapes and typeface are never kept twice.
+      # The same files as on Android: the Qur'an, hadiths, cities, shapes and typefaces are never kept twice.
       - path: ../app/src/main/assets/reflections.tsv
         buildPhase: resources
       - path: ../app/src/main/assets/remembrances.tsv
@@ -32,9 +32,39 @@ targets:
         buildPhase: resources
       - path: ../app/src/main/assets/prayer/cities.tsv
         buildPhase: resources
+      - path: ../app/src/main/assets/quran/uthmani.txt
+        buildPhase: resources
+      - path: ../app/src/main/assets/quran/clean.txt
+        buildPhase: resources
+      - path: ../app/src/main/assets/quran/divisions.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/quran/translations.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/quran/english_saheeh.csv
+        buildPhase: resources
+      - path: ../app/src/main/assets/quran/urdu_junagarhi.csv
+        buildPhase: resources
+      - path: ../app/src/main/assets/quran/arabic_moyassar.csv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/en.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/ar.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/ur.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/en-more.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/ar-more.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/ur-more.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/topics.tsv
+        buildPhase: resources
       - path: ../app/src/main/assets/window/shapes.bin
         buildPhase: resources
       - path: ../app/src/main/res/font/alexandria.ttf
+        buildPhase: resources
+      - path: ../app/src/main/res/font/amiri_quran.ttf
         buildPhase: resources
     dependencies:
       - package: Adhan
@@ -47,7 +77,10 @@ targets:
         CFBundleLocalizations: [en, ar, ur]
         UILaunchScreen:
           UIColorName: LaunchColor
-        UIAppFonts: [alexandria.ttf]
+        UIAppFonts: [alexandria.ttf, amiri_quran.ttf]
+        # A recitation goes on when the screen is locked.
+        UIBackgroundModes: [audio]
+        NSFaceIDUsageDescription: Opens your diary, if you chose to lock it.
         CADisableMinimumFrameDurationOnPhone: true
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations:

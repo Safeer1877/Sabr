@@ -24,6 +24,9 @@ struct Remembrance: Equatable {
     let arabic: String
     let transliteration: String
     let meaning: Meaning
+
+    /// Its name in the user's record.
+    var key: String { Practice.key(transliteration) }
 }
 
 /// One morning or evening remembrance, said `times` times.
@@ -59,6 +62,22 @@ struct ReflectionLibrary {
                 arabic: row[2], transliteration: row[3], meaning: Meaning(english: row[4], urdu: row[4]), source: row[5]
             )
         }
+    }
+
+    func at(_ place: BeadPlace) -> Remembrance { remembrances[place.remembrance % remembrances.count] }
+
+    /// The remembrance that `dhikr` begins with, so that it counts in the same record. The longest one that fits.
+    func remembrance(in dhikr: Dhikr) -> Remembrance? {
+        let whole = Self.letters(dhikr.arabic)
+        return remembrances.filter { whole.hasPrefix(Self.letters($0.arabic)) }.max { $0.arabic.count < $1.arabic.count }
+    }
+
+    /// Only the letters, because sources mark vowels differently.
+    private static func letters(_ text: String) -> String {
+        let alifs: Set<Unicode.Scalar> = ["أ", "إ", "آ", "ٱ"]
+        return String(String.UnicodeScalarView(
+            text.unicodeScalars.filter { $0.properties.generalCategory == .otherLetter }.map { alifs.contains($0) ? "ا" : $0 }
+        ))
     }
 
     static func rows(_ text: String, fields: Int) -> [[String]] {

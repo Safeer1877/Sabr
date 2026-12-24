@@ -72,8 +72,8 @@ struct Placed {
     var height: Float
     var material: Material
     var lit: Float = 1
-    /// The sun among the beads glows in the colour of the light.
-    var isSun = false
+    /// How much of its colour comes from the light. The sun among the beads is all light.
+    var warmth: Float = 0
 }
 
 /// One moment of the window, worked out and ready to paint. Lengths are in points.
@@ -92,4 +92,6 @@ struct Pose {
     var lift: Float
     var stars: Float, starStrength: Float, starSlide: Float
     var solids: [Placed]
+    /// The rings on the glass, as the shaders read them.
+    var water: [SIMD4<Float>]
 }

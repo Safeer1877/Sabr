@@ -23,15 +23,28 @@ final class PictureTests: XCTestCase {
 
     private func walk(_ language: String, _ light: Light) async throws {
         let memory = Memory(isAuthorized: true)
-        try await picture("\(language)-1-welcome", everything(memory, light))
+        for step in [WelcomePage.Step.hello, .wishes, .wait, .reminders, .turnOn] {
+            try await picture("\(language)-1-\(step.rawValue)-\(step)", everything(memory, light), welcome: step)
+        }
 
         let all = try phone(light)
         try await places(language, all)
-        for (index, page) in [Page.settings, .prayerSettings, .city, .qibla, .tawbah, .adhkar, .journey, .calm].enumerated() {
+        let pages: [(String, Page)] = [
+            ("settings", .settings), ("prayers", .prayerSettings), ("city", .city(forReminders: false)), ("qibla", .qibla),
+            ("reminders", .reminders), ("tawbah", .tawbah), ("adhkar", .adhkar), ("dhikr", .dhikr), ("diary", .journey),
+            ("moment", .moment), ("reader", .reader(nil)), ("find", .find(.ayah)), ("hadith", .find(.hadith)), ("kept", .kept),
+            ("translations", .translations), ("reciters", .reciters), ("calm", .calm),
+        ]
+        for (index, page) in pages.enumerated() {
             all.router.goHome()
-            all.router.open(page)
-            try await picture("\(language)-3-\(index)-\(page)", all)
+            all.router.open(page.1)
+            try await picture("\(language)-3-\(String(format: "%02d", index))-\(page.0)", all)
         }
+        all.reader.look.translation = ReaderLook.none
+        all.router.goHome()
+        all.router.open(.reader(1))
+        try await picture("\(language)-3-reader-arabic", all)
+        all.router.goHome()
         all.router.openLook()
         try await picture("\(language)-4-look", all)
         all.router.isLookOpen = false
@@ -56,7 +69,20 @@ final class PictureTests: XCTestCase {
         all.appearance.lastSeenDay = 23
         let city = try XCTUnwrap(CityDirectory(bundledText("cities.tsv")).search("Karachi").first)
         all.prayers.pick(city)
-        all.journeys.saveIntention("To stand in prayer with a clean heart")
+        all.prayers.remind(true)
+        all.journeys.change {
+            $0.begin(with: "To stand in prayer with a clean heart")
+            for (days, mood) in [(9, Mood.heavy), (7, .calm), (5, .low), (3, .good), (1, .light)] {
+                $0.write(DiaryEntry(at: Date().addingTimeInterval(Double(-days) * 86_400), mood: mood, text: "I walked home and called my mother."))
+            }
+        }
+        all.practices.change { practice in
+            for day in [0, 1, 2, 4, 5] { practice.visit(Day.today - day) }
+            for page in 1...48 { practice.readPage(page, of: Quran.pages) }
+            practice.lastAyah = 262
+            practice.toggleSaved(.ayah, 262, at: Date())
+        }
+        for _ in 0..<12 { all.practices.nextBead(.bundled) }
         for trigger in [Trigger.alone, .alone, .tired, .scrolling, .alone] { all.journeys.record(.overcame, trigger: trigger) }
         return all
     }
@@ -64,21 +90,22 @@ final class PictureTests: XCTestCase {
     private func everything(_ memory: Memory, _ light: Light) -> Everything {
         let appearance = AppearanceStore(defaults: memory.defaults)
         appearance.look.light = light
-        let file = FileManager.default.temporaryDirectory.appending(path: "journey-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory
         return Everything(
-            model: memory.open(), appearance: appearance,
-            prayers: PrayerStore(defaults: memory.defaults, reminders: nil),
-            journeys: JourneyStore(file: file, keys: memory.keys)
+            model: memory.open(), appearance: appearance, prayers: PrayerStore(defaults: memory.defaults),
+            journeys: JourneyStore(SealedFile(file: folder.appending(path: "journey-\(UUID().uuidString)"), keys: memory.keys)),
+            practices: PracticeStore(SealedFile(file: folder.appending(path: "practice-\(UUID().uuidString)"), keys: memory.keys)),
+            reminders: ReminderStore(defaults: memory.defaults, centre: nil), reader: ReaderStore(defaults: memory.defaults)
         )
     }
 
-    private func picture(_ name: String, _ all: Everything) async throws {
+    private func picture(_ name: String, _ all: Everything, welcome step: WelcomePage.Step = .hello) async throws {
         if shown !== all {
             shown = all
             let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             for other in scene.windows { other.isHidden = true }
             let window = UIWindow(windowScene: scene)
-            window.rootViewController = UIHostingController(rootView: RootView(all))
+            window.rootViewController = UIHostingController(rootView: RootView(all, welcome: step))
             window.makeKeyAndVisible()
             self.window = window
         }

@@ -236,7 +236,7 @@ private struct PaintedWindow: View {
 
     private var text: String {
         switch scene.subject {
-        case .places: return scene.day
+        case .places: return scene.place.page < 0.5 ? scene.day : ""
         case .number(let text): return text
         default: return ""
         }

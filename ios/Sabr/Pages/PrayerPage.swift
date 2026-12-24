@@ -12,7 +12,7 @@ struct PrayerPage: View {
                 times(settings)
             } else {
                 UnderStage(title: Say.text("tab_prayer"), detail: Say.text("prayer_intro"))
-                PrimaryButton(text: Say.text("prayer_choose_city")) { router.open(.city) }.padding(Spacing.lg)
+                PrimaryButton(text: Say.text("prayer_choose_city")) { router.open(.city(forReminders: false)) }.padding(Spacing.lg)
             }
         }
     }
@@ -21,21 +21,14 @@ struct PrayerPage: View {
         let day = prayers.day
         UnderStage(title: nextPrayer(day), detail: hijri(day.now)).padding(.bottom, Spacing.md)
         if isAway(settings, day.now) {
-            Notice(Say.text("prayer_away", [settings.city.name])) { router.open(.city) }
+            Notice(Say.text("prayer_away", [settings.city.name])) { router.open(.city(forReminders: false)) }
         }
         ForEach(day.times, id: \.name) { time in
             TimeLine(time: time, isPast: time.at <= day.now, isNext: time.at == day.next?.at)
         }
         Spacer(minLength: Spacing.md)
         SettingRow(title: Say.text("qibla_title"), detail: Say.text("qibla_row")) { router.open(.qibla) }
-        SwitchRow(title: Say.text("prayer_remind"), detail: Say.text("remind_detail"), isOn: settings.remind) { isOn in
-            var next = settings
-            next.remind = isOn
-            prayers.save(next)
-        }
-        if prayers.isRemindingBlocked {
-            Notice(Say.text("remind_blocked")) { openSabrInSettings() }
-        }
+        RemindersRow()
         SettingRow(
             title: Say.text("prayer_settings"),
             detail: Say.text("prayer_settings_row", [settings.city.name, Say.text(settings.method.textKey)])
@@ -105,7 +98,7 @@ struct PrayerSettingsPage: View {
             ScreenHeader(title: Say.text("prayer_settings")) { router.back() }
             if let settings = prayers.settings {
                 SettingRow(title: Say.text("city_title"), detail: "\(settings.city.name), \(settings.city.country)") {
-                    router.open(.city)
+                    router.open(.city(forReminders: false))
                 }
                 SectionTitle(Say.text("prayer_method"))
                 Paragraph(Say.text("prayer_method_detail"))
@@ -153,23 +146,35 @@ struct PrayerSettingsPage: View {
     }
 }
 
-/// Finds the user's city by name, offline. Offers the big cities in the phone's time zone first.
 struct CityPage: View {
+    /// Whether reminders are to be on as soon as there is a city.
+    let isForReminders: Bool
     @EnvironmentObject private var prayers: PrayerStore
     @EnvironmentObject private var router: Router
+
+    var body: some View {
+        CityChoice { city in
+            prayers.pick(city)
+            if isForReminders { prayers.remind(true) }
+            router.back()
+        } onBack: { router.back() }
+    }
+}
+
+/// Finds the user's city by name, offline. Offers the big cities in the phone's time zone first.
+struct CityChoice: View {
+    let onPick: (City) -> Void
+    let onBack: () -> Void
     @State private var query = ""
     @State private var results: [City] = []
 
     var body: some View {
         ScreenColumn {
-            ScreenHeader(title: Say.text("city_title")) { router.back() }
+            ScreenHeader(title: Say.text("city_title"), onBack: onBack)
             Paragraph(Say.text("city_intro"))
             WritingField(label: Say.text("city_field"), text: $query)
             ForEach(Array(results.enumerated()), id: \.offset) { _, city in
-                SettingRow(title: city.name, detail: city.country) {
-                    prayers.pick(city)
-                    router.back()
-                }
+                SettingRow(title: city.name, detail: city.country) { onPick(city) }
             }
             Paragraph(Say.text("city_credit"))
         }

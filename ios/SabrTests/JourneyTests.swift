@@ -56,17 +56,22 @@ final class JourneyTests: XCTestCase {
         let night = Moment(at: Date(timeIntervalSince1970: 23 * 3_600), kind: .slipped, trigger: .alone)
         let three = Journey(moments: Array(repeating: night, count: 3))
         XCTAssertNil(three.hardestTime(in: try calendar()))
-        let four = three.with(night)
+        var four = three
+        four.note(night)
         XCTAssertEqual(four.hardestTime(in: try calendar()), .lateNight)
         XCTAssertEqual(four.usualTrigger, .alone)
         XCTAssertEqual(four.overcame, 0)
     }
 
     func testTheIntentionIsTrimmedAndTheNotesStayFew() {
-        XCTAssertEqual(Journey().withIntention("  For Allah \n").intention, "For Allah")
-        XCTAssertEqual(Journey().withIntention(String(repeating: "a", count: 900)).intention.count, Journey.maxIntention)
-        let moment = Moment(at: Date(), kind: .overcame)
-        XCTAssertEqual(Journey(moments: Array(repeating: moment, count: 500)).with(moment).moments.count, 500)
+        var journey = Journey(moments: Array(repeating: Moment(at: Date(), kind: .overcame), count: 500))
+        journey.begin(with: "  For Allah \n")
+        XCTAssertEqual(journey.intention, "For Allah")
+        journey.begin(with: String(repeating: "a", count: 900))
+        XCTAssertEqual(journey.intention.count, Journey.maxIntention)
+        journey.note(Moment(at: Date(), kind: .slipped))
+        XCTAssertEqual(journey.moments.count, 500)
+        XCTAssertEqual(journey.overcame, 499)
     }
 }
 

@@ -3,74 +3,17 @@ import SwiftUI
 /// Where the light is chosen. The window above the sheet changes at once, so there is nothing to
 /// imagine and nothing to confirm.
 struct LookSheet: View {
-    private static let far: CGFloat = 90
-
     let day: String
     @EnvironmentObject private var router: Router
-    @Environment(\.room) private var room
-    @Environment(\.windowLight) private var light
-    @Environment(\.accessibilityReduceMotion) private var isStill
-    @GestureState private var pulled: CGFloat = 0
 
     var body: some View {
-        let isOpen = router.isLookOpen
-        ZStack(alignment: .bottom) {
-            if isOpen {
-                Color.clear.contentShape(Rectangle()).onTapGesture { router.isLookOpen = false }.accessibilityHidden(true)
-                sheet.transition(isStill ? .opacity : .move(edge: .bottom))
-            }
-        }
-        .ignoresSafeArea()
-        .animation(.spring(response: 0.42, dampingFraction: 0.82), value: isOpen)
-    }
-
-    private var sheet: some View {
-        let colors = WindowColors(light, onGround: true)
-        return VStack(alignment: .leading, spacing: 0) {
-            Text(Say.text("look_title"))
-                .type(.headlineSmall)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.horizontal, Spacing.lg)
-                .padding(.top, Spacing.lg)
-                .padding(.bottom, Spacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-                .gesture(pull)
-            ViewThatFits(in: .vertical) {
-                choices
-                ScrollView(showsIndicators: false) { choices }
-            }
+        Sheet(isOpen: $router.isLookOpen, title: Say.text("look_title")) {
+            Lights(day: day)
+            Materials()
             PrimaryButton(text: Say.text("after_off_done")) { router.isLookOpen = false }
                 .padding(.horizontal, Spacing.lg)
                 .padding(.top, Spacing.lg)
-                .padding(.bottom, max(room.bottom, Spacing.md) + Spacing.sm)
         }
-        .foregroundColor(colors.ink)
-        .environment(\.windowColors, colors)
-        .frame(maxWidth: Spacing.widest)
-        .frame(maxHeight: room.size.height * 0.73)
-        .fixedSize(horizontal: false, vertical: true)
-        .background(alignment: .top) {
-            // Longer than the sheet itself, so that nothing shows below it when it springs.
-            RoundedRectangle(cornerRadius: 34, style: .continuous).fill(colors.ground).padding(.bottom, -120)
-        }
-        .offset(y: pulled)
-        .animation(.spring(response: 0.3), value: pulled == 0)
-        .accessibilityAddTraits(.isModal)
-        .accessibilityAction(.escape) { router.isLookOpen = false }
-    }
-
-    private var choices: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Lights(day: day)
-            Materials()
-        }
-    }
-
-    private var pull: some Gesture {
-        DragGesture(minimumDistance: 6, coordinateSpace: .global)
-            .updating($pulled) { finger, pulled, _ in pulled = max(0, finger.translation.height) }
-            .onEnded { if $0.predictedEndTranslation.height > Self.far { router.isLookOpen = false } }
     }
 }
 

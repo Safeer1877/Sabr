@@ -18,6 +18,7 @@ struct GuardLayers {
 
 /// The layers iPhone allows an app like Sabr to put around its user.
 struct GuardPage: View {
+    @EnvironmentObject private var journeys: JourneyStore
     @EnvironmentObject private var model: ProtectionModel
     @EnvironmentObject private var router: Router
     @Environment(\.room) private var room
@@ -32,6 +33,14 @@ struct GuardPage: View {
             .padding(.bottom, Spacing.md)
             if !model.isOn { Notice(Say.text("guard_needs_focus")) { router.goHome() } }
             if model.isAccessMissing { AccessNotice() }
+            if model.isOn, journeys.journey.needsLongerWait(than: settings.cooldownMinutes) {
+                // The user's own notes say that the wait is too short for them.
+                Notice(text: Say.text("suggest_longer")) {
+                    SoftButton(text: Say.text("suggest_longer_do")) {
+                        Task { await model.change { $0.cooldownMinutes = Journey.roomyWait } }
+                    }
+                }
+            }
             SettingRow(title: Say.text("guard_websites"), detail: Say.text("filter_detail"))
             SwitchRow(
                 title: Say.text("shield_title"), detail: Say.text("shield_detail"), isOn: settings.useFamilyDNS

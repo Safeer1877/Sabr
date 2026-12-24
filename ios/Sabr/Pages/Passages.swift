@@ -7,12 +7,7 @@ var needsTransliteration: Bool { Say.text("content_language") == "en" }
 struct Passage: View {
     let arabic: String
 
-    var body: some View {
-        Text(arabic.keepingMarks)
-            .multilineTextAlignment(.leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .scripture()
-    }
+    var body: some View { AyahText(words: arabic, size: 26) }
 }
 
 /// The meaning in the reader's language. Arabic readers see only the original.
@@ -63,13 +58,18 @@ struct VersePassage: View {
     }
 }
 
-/// Dhikr to count in a hard moment, on one large bead.
+/// Dhikr to count in a hard moment, on one large bead inside a ring of 33 lights. Every press lights one
+/// more and lets a ring run over the glass. What is said here counts in the record as well.
 struct TasbihCounter: View {
     private static let round = 33
 
+    @EnvironmentObject private var practices: PracticeStore
+    @EnvironmentObject private var stage: WindowStage
     @Environment(\.windowColors) private var colors
+    @Environment(\.room) private var room
     @State private var index = 0
     @State private var count = 0
+    @State private var bead = BeadMiddle()
 
     var body: some View {
         let all = ReflectionLibrary.bundled.remembrances
@@ -79,7 +79,7 @@ struct TasbihCounter: View {
                 Text(remembrance.arabic).scripture(27)
                 if needsTransliteration { Text(remembrance.transliteration).type(.titleMedium) }
                 MeaningText(remembrance.meaning).type(.bodyMedium).foregroundColor(colors.inkSoft)
-                bead
+                button(remembrance)
                 QuietButton(text: Say.text("tasbih_next")) {
                     index += 1
                     count = 0
@@ -90,10 +90,13 @@ struct TasbihCounter: View {
         }
     }
 
-    private var bead: some View {
+    private func button(_ remembrance: Remembrance) -> some View {
         Button {
             count += 1
-            if count % Self.round == 0 { Touch.done() } else { Touch.tap() }
+            let isDone = count % Self.round == 0
+            if isDone { Touch.done() } else { Touch.tap() }
+            stage.drop(bead.place, weight: isDone ? 1.3 : 0.4, in: room)
+            practices.countDhikr(remembrance.key)
         } label: {
             ZStack {
                 BeadFace(solid: colors.solid, deep: colors.solidDeep)
@@ -110,14 +113,51 @@ struct TasbihCounter: View {
                 .foregroundColor(colors.onSolid)
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             }
-            .frame(width: 156, height: 156)
+            .frame(width: 148, height: 148)
             .contentShape(Circle())
         }
         .buttonStyle(PressDepth())
         .animation(.easeOut(duration: 0.18), value: count)
+        .frame(width: 196, height: 196)
+        .background {
+            RingOfLights(lit: count == 0 ? 0 : Double((count - 1) % Self.round + 1), count: Self.round)
+                .animation(.spring(response: 0.47, dampingFraction: 1), value: count)
+        }
+        .onMiddle { bead.place = $0 }
         .padding(.vertical, Spacing.sm)
         .accessibilityLabel(Say.text("tasbih_tap"))
         .accessibilityValue(Say.text("tasbih_count", [count]))
+    }
+}
+
+/// Kept aside, so that scrolling does not lay the page out again.
+private final class BeadMiddle { var place = CGPoint.zero }
+
+/// One light for each bead of the round. Those that were counted glow, and the last one is still warming up.
+private struct RingOfLights: View, Animatable {
+    var lit: Double
+    let count: Int
+    @Environment(\.windowColors) private var colors
+
+    var animatableData: Double {
+        get { lit }
+        set { lit = newValue }
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            let around = min(size.width, size.height) / 2 - 8
+            for index in 0..<count {
+                let angle = Double(index) * 2 * .pi / Double(count) - .pi / 2
+                let place = CGPoint(x: size.width / 2 + cos(angle) * around, y: size.height / 2 + sin(angle) * around)
+                let on = min(1, max(0, lit - Double(index)))
+                if on > 0 { context.glow(place, 9 * on, colors.light, 0.8 * on) }
+                let dot = Path(centre: place, radius: 2 + 1.6 * on)
+                context.fill(dot, with: .color(colors.ink.opacity(0.24 + 0.1 * on)))
+                context.fill(dot, with: .color(colors.light.opacity(0.85 * on)))
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 

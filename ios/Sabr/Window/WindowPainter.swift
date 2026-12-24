@@ -20,6 +20,19 @@ final class WindowPainter {
     private static let near: Float = 200
     private static let far: Float = 4_000
     private static let lampBehind: Float = 190
+    /// Of a shape, in its own units. Short enough for the rings on the glass to bend it.
+    private static let longestEdge: Float = 70
+
+    /// Eight drops side by side, laid out as Metal reads an array of eight.
+    private struct Drops {
+        var one: SIMD4<Float>, two: SIMD4<Float>, three: SIMD4<Float>, four: SIMD4<Float>
+        var five: SIMD4<Float>, six: SIMD4<Float>, seven: SIMD4<Float>, eight: SIMD4<Float>
+
+        init(_ water: [SIMD4<Float>]) {
+            (one, two, three, four) = (water[0], water[1], water[2], water[3])
+            (five, six, seven, eight) = (water[4], water[5], water[6], water[7])
+        }
+    }
 
     private struct Buffers {
         let corners: MTLBuffer, triangles: MTLBuffer, count: Int
@@ -126,6 +139,7 @@ final class WindowPainter {
         var skyTop: SIMD4<Float>, skyMiddle: SIMD4<Float>, skyBottom: SIMD4<Float>
         var cloudOne: SIMD4<Float>, cloudTwo: SIMD4<Float>, light: SIMD4<Float>
         var rimOne: SIMD4<Float>, rimTwo: SIMD4<Float>, ground: SIMD4<Float>
+        var drops: Drops
     }
 
     private func paintSky(_ pose: Pose, _ frame: Frame, _ pixels: CGSize, _ commands: MTLCommandBuffer) -> MTLTexture? {
@@ -153,7 +167,8 @@ final class WindowPainter {
             dawn: SIMD4(pose.dawn, pose.lift),
             skyTop: SIMD4(palette.skyTop, 1), skyMiddle: SIMD4(palette.skyMiddle, 1), skyBottom: SIMD4(palette.skyBottom, 1),
             cloudOne: SIMD4(palette.cloudOne, 1), cloudTwo: SIMD4(palette.cloudTwo, 1), light: SIMD4(palette.light, 1),
-            rimOne: SIMD4(palette.rimOne, 1), rimTwo: SIMD4(palette.rimTwo, 1), ground: SIMD4(palette.ground, 1)
+            rimOne: SIMD4(palette.rimOne, 1), rimTwo: SIMD4(palette.rimTwo, 1), ground: SIMD4(palette.ground, 1),
+            drops: Drops(pose.water)
         )
         brush.setRenderPipelineState(sky)
         brush.setFragmentBytes(&input, length: MemoryLayout<SkyInput>.size, index: 0)
@@ -166,13 +181,15 @@ final class WindowPainter {
 
     private struct StarInput {
         var size: SIMD4<Float>, moment: SIMD4<Float>, colour: SIMD4<Float>
+        var drops: Drops
     }
 
     private func paintStars(_ pose: Pose, _ frame: Frame, _ brush: MTLRenderCommandEncoder) {
         var input = StarInput(
             size: SIMD4(pose.width, pose.height, frame.density, pose.time),
             moment: SIMD4(pose.tilt.x, pose.tilt.y, pose.stars, pose.starSlide),
-            colour: SIMD4(pose.palette.star, pose.starStrength)
+            colour: SIMD4(pose.palette.star, pose.starStrength),
+            drops: Drops(pose.water)
         )
         brush.setRenderPipelineState(star)
         brush.setVertexBuffer(starField, offset: 0, index: 0)
@@ -188,6 +205,7 @@ final class WindowPainter {
         var lens: Matrix
         var light: SIMD4<Float>, rimOne: SIMD4<Float>, rimTwo: SIMD4<Float>, skyTop: SIMD4<Float>
         var lamp: SIMD4<Float>, moment: SIMD4<Float>
+        var drops: Drops
     }
 
     private struct SolidInput {
@@ -202,7 +220,8 @@ final class WindowPainter {
             light: SIMD4(palette.light, 1), rimOne: SIMD4(palette.rimOne, 1),
             rimTwo: SIMD4(palette.rimTwo, 1), skyTop: SIMD4(palette.skyTop, 1),
             lamp: SIMD4(0, pose.height / 2 - pose.lamp.y, -Self.eye - Self.lampBehind, pose.power),
-            moment: SIMD4(palette.dark, 0, 0, 0)
+            moment: SIMD4(palette.dark, pose.width, pose.height, 0),
+            drops: Drops(pose.water)
         )
         brush.setRenderPipelineState(solid)
         brush.setDepthStencilState(deep)
@@ -215,8 +234,8 @@ final class WindowPainter {
             let model = toRoom * placed.model
             let along = model.x
             let scale = (along.x * along.x + along.y * along.y + along.z * along.z).squareRoot()
-            let colour = placed.isSun ? towards(palette.light, Colour(1, 1, 1), 0.3) : palette.solid
-            let shade = placed.isSun ? towards(palette.light, palette.rimTwo, 0.45) : palette.solidDeep
+            let colour = towards(palette.solid, towards(palette.light, Colour(1, 1, 1), 0.3), placed.warmth)
+            let shade = towards(palette.solidDeep, towards(palette.light, palette.rimTwo, 0.45), placed.warmth)
             var input = SolidInput(
                 model: model,
                 colour: SIMD4(colour, placed.alpha),
@@ -236,7 +255,7 @@ final class WindowPainter {
     private func upload(_ name: String) -> Buffers? {
         if let ready = buffers[name] { return ready }
         guard
-            let mesh = name == Arrangement.bead ? Shapes.bead() : shapes[name]?.solid(),
+            let mesh = name == Arrangement.bead ? Shapes.bead() : shapes[name]?.solid().fine(longest: Self.longestEdge),
             let corners = device.makeBuffer(bytes: mesh.corners, length: mesh.corners.count * MemoryLayout<Float>.stride),
             let triangles = device.makeBuffer(
                 bytes: mesh.triangles, length: mesh.triangles.count * MemoryLayout<UInt16>.stride

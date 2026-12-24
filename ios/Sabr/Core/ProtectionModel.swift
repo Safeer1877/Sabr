@@ -74,13 +74,15 @@ final class ProtectionModel: ObservableObject {
         isAccessMissing = isMissing()
     }
 
-    /// Asks iPhone for Screen Time access where that is missing, then turns focus on.
-    func turnOn() async {
+    /// Asks iPhone for Screen Time access where that is missing, then turns focus on. The welcome also says
+    /// how long the wait shall be; later that only changes through `change`.
+    func turnOn(waiting minutes: Int? = nil) async {
         let isAllowed = await shields.requestAuthorization()
         wasDeclined = !isAllowed
         isAuthorized = shields.isAuthorized
         guard isAllowed else { return }
         var settings = settings
+        if let minutes, !isOnboarded { settings.cooldownMinutes = minutes }
         if !settings.isOn || !isOnboarded {
             settings.isOn = true
             settings.protectedSince = Date()

@@ -30,8 +30,8 @@ struct CalmPage: View {
             .frame(maxWidth: .infinity)
             .frame(minHeight: (room.size.height - room.top - room.bottom) * Self.opening)
             if !journeys.journey.intention.isEmpty { ownWords }
-            VersePassage()
-            TasbihCounter()
+            VersePassage().comesForward()
+            TasbihCounter().comesForward()
             ShareLink(item: Say.text("calm_message_text")) {
                 ButtonLabel(text: Say.text("calm_message_friend"), fill: colors.groove, ink: colors.ink)
             }
@@ -84,50 +84,3 @@ private struct BreathWord: View {
     }
 }
 
-/// The time that is left floats in the window, between a word of calm and the reason for the wait.
-struct CooldownPage: View {
-    @EnvironmentObject private var model: ProtectionModel
-    @Environment(\.scenePhase) private var phase
-    @Environment(\.windowColors) private var colors
-
-    var body: some View {
-        ScrollViewReader { reader in
-            ScreenColumn(alignment: .center, spacing: Spacing.md, sideMargin: Spacing.lg) {
-                ZStack(alignment: .top) {
-                    StageSpace()
-                        .accessibilityElement()
-                        .accessibilityLabel(Say.text("cooldown_remaining_description", [model.secondsLeft / 60, model.secondsLeft % 60]))
-                        .accessibilityAddTraits(.updatesFrequently)
-                    Text(Say.text("cooldown_title")).type(.headlineMedium).padding(.top, Spacing.lg)
-                        .accessibilityAddTraits(.isHeader)
-                }
-                Text(Say.text(model.pendingTurnsOff ? "cooldown_change_off" : "cooldown_change_weaken") + "\n" + Say.text("cooldown_subtitle"))
-                    .type(.bodyLarge)
-                    .foregroundColor(colors.inkSoft)
-                if model.progress == .complete { confirm.id("confirm") }
-                PrimaryButton(text: Say.text("cooldown_stay")) { model.cancelCooldown() }
-                Text(Say.count("cooldown_streak", model.dayNumber)).type(.label).foregroundColor(colors.inkSoft)
-                VersePassage().padding(.top, Spacing.lg)
-                TasbihCounter().padding(.top, Spacing.lg)
-            }
-            .multilineTextAlignment(.center)
-            .onChange(of: model.progress == .complete) { isComplete in
-                if isComplete { withAnimation { reader.scrollTo("confirm", anchor: .center) } }
-            }
-        }
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-        .onChange(of: phase) { if $0 == .background { model.cancelCooldown() } }
-        .accessibilityAction(.escape) { model.cancelCooldown() }
-    }
-
-    private var confirm: some View {
-        VStack(spacing: Spacing.md) {
-            Text(Say.text("cooldown_ready")).type(.titleMedium)
-            SlideToConfirm(text: Say.text("cooldown_confirm")) { Task { await model.confirmCooldown() } }
-            Text(Say.text("cooldown_slide")).type(.bodySmall).foregroundColor(colors.inkSoft)
-        }
-        .padding(.vertical, Spacing.sm)
-        .transition(.opacity)
-    }
-}

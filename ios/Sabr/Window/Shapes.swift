@@ -4,6 +4,41 @@ import Foundation
 struct Mesh {
     var corners: [Float]
     var triangles: [UInt16]
+
+    /// The same solid without an edge longer than `longest`, so that a wave can run through it. Two
+    /// triangles that share an edge also share its new middle, so nothing tears.
+    func fine(longest: Float) -> Mesh {
+        var corners = corners
+        var middles: [Int: Int] = [:]
+        func middle(_ a: Int, _ b: Int) -> Int? {
+            let x = corners[a * 6] - corners[b * 6], y = corners[a * 6 + 1] - corners[b * 6 + 1]
+            let z = corners[a * 6 + 2] - corners[b * 6 + 2]
+            guard x * x + y * y + z * z > longest * longest else { return nil }
+            let edge = min(a, b) << 32 | max(a, b)
+            if let ready = middles[edge] { return ready }
+            for place in 0..<6 { corners.append((corners[a * 6 + place] + corners[b * 6 + place]) / 2) }
+            middles[edge] = corners.count / 6 - 1
+            return corners.count / 6 - 1
+        }
+        var waiting = stride(from: 0, to: triangles.count, by: 3).map { at in
+            (Int(triangles[at]), Int(triangles[at + 1]), Int(triangles[at + 2]))
+        }
+        var done: [UInt16] = []
+        done.reserveCapacity(triangles.count * 2)
+        while let (a, b, c) = waiting.popLast() {
+            switch (middle(a, b), middle(b, c), middle(c, a)) {
+            case let (ab?, bc?, ca?): waiting += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
+            case let (ab?, bc?, nil): waiting += [(ab, b, bc), (a, ab, bc), (a, bc, c)]
+            case let (ab?, nil, ca?): waiting += [(a, ab, ca), (ab, b, c), (ab, c, ca)]
+            case let (nil, bc?, ca?): waiting += [(c, ca, bc), (ca, a, b), (ca, b, bc)]
+            case let (ab?, nil, nil): waiting += [(a, ab, c), (ab, b, c)]
+            case let (nil, bc?, nil): waiting += [(a, b, bc), (a, bc, c)]
+            case let (nil, nil, ca?): waiting += [(a, b, ca), (ca, b, c)]
+            case (nil, nil, nil): done += [UInt16(a), UInt16(b), UInt16(c)]
+            }
+        }
+        return Mesh(corners: corners, triangles: done)
+    }
 }
 
 /// The flat outline a solid is made from. Units are thousandths of a letter's height.
