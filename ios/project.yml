@@ -3,30 +3,52 @@ options:
   bundleIdPrefix: app.sabr
   deploymentTarget:
     iOS: "16.0"
+  developmentLanguage: en
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "2"
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
+packages:
+  Adhan:
+    url: https://github.com/batoulapps/adhan-swift
+    exactVersion: 1.4.0
 targets:
   Sabr:
     type: application
     platform: iOS
     sources:
       - path: Sabr
+      # The same files as on Android: verses, cities, shapes and typeface are never kept twice.
       - path: ../app/src/main/assets/reflections.tsv
         buildPhase: resources
       - path: ../app/src/main/assets/remembrances.tsv
         buildPhase: resources
+      - path: ../app/src/main/assets/adhkar.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/credits.txt
+        buildPhase: resources
+      - path: ../app/src/main/assets/prayer/cities.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/window/shapes.bin
+        buildPhase: resources
+      - path: ../app/src/main/res/font/alexandria.ttf
+        buildPhase: resources
+    dependencies:
+      - package: Adhan
     info:
       path: Sabr/Info.plist
       properties:
         CFBundleDisplayName: Sabr
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UILaunchScreen: {}
+        CFBundleLocalizations: [en, ar, ur]
+        UILaunchScreen:
+          UIColorName: LaunchColor
+        UIAppFonts: [alexandria.ttf]
+        CADisableMinimumFrameDurationOnPhone: true
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

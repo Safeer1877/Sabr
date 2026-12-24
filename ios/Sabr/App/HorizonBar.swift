@@ -1,0 +1,221 @@
+import SwiftUI
+
+/// The four places stand on the horizon, and the dawn is behind the one the user is in. It moves as the
+/// pages do, and a finger can also be drawn along the ground from place to place.
+struct HorizonBar: View {
+    /// From the top of the light above the horizon down to the labels, without the phone's own bar.
+    static let height: CGFloat = 112
+    private static let labelTop: CGFloat = 69
+
+    @ObservedObject var position: PlacePosition
+    let isOn: Bool
+    @EnvironmentObject private var router: Router
+    @Environment(\.windowColors) private var colors
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.room) private var room
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            Ground(at: position.at, power: isOn ? 1 : 0, isRightToLeft: direction == .rightToLeft, colors: colors)
+                .animation(.easeOut(duration: 0.8), value: isOn)
+                .accessibilityHidden(true)
+            GeometryReader { area in
+                HStack(spacing: 0) {
+                    ForEach(Tab.allCases) { tab in item(tab) }
+                }
+                .highPriorityGesture(
+                    DragGesture(minimumDistance: 10)
+                        .onChanged { finger in position.drag(place(finger.location.x / max(1, area.size.width))) }
+                        .onEnded { _ in position.release() }
+                )
+            }
+            .frame(height: Self.height)
+        }
+        .frame(height: Self.height + room.bottom)
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isTabBar)
+    }
+
+    /// The place under the finger, from 0 to 3.
+    private func place(_ along: CGFloat) -> CGFloat {
+        let count = CGFloat(Tab.allCases.count)
+        return min(count - 1, max(0, (direction == .rightToLeft ? 1 - along : along) * count - 0.5))
+    }
+
+    private func item(_ tab: Tab) -> some View {
+        let isSelected = tab == position.nearest
+        return Button {
+            Touch.tap()
+            router.tab = tab
+        } label: {
+            Text(Say.text(tab.textKey))
+                .font(Font(Typeface.font(13, weight: isSelected ? 800 : 600)))
+                .foregroundColor(colors.groundInk)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .opacity(0.72 + 0.28 * Places.nearness(position.at, tab.rawValue))
+                .padding(.top, Self.labelTop)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressDepth())
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityShowsLargeContentViewer { Text(Say.text(tab.textKey)) }
+    }
+}
+
+/// Where on the drawn horizon everything stands.
+private struct Places {
+    let position: CGFloat
+    let isRightToLeft: Bool
+    let width: CGFloat
+
+    var dawn: CGFloat { centre(position) }
+
+    func centre(_ index: CGFloat) -> CGFloat {
+        let along = (index + 0.5) * width / CGFloat(Tab.allCases.count)
+        return isRightToLeft ? width - along : along
+    }
+
+    func line(_ x: CGFloat) -> CGFloat { CGFloat(Horizon.line(at: Float(x), width: Float(width))) }
+
+    /// 1 for the place the user is in, 0 for every place that is at least one step away.
+    static func nearness(_ position: CGFloat, _ index: Int) -> CGFloat {
+        let near = min(1, max(0, 1 - abs(position - CGFloat(index))))
+        return near * near * (3 - 2 * near)
+    }
+}
+
+private struct Ground: View, Animatable {
+    let at: CGFloat
+    /// How strongly the dawn shines.
+    var power: CGFloat
+    let isRightToLeft: Bool
+    let colors: WindowColors
+
+    var animatableData: CGFloat {
+        get { power }
+        set { power = newValue }
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            let places = Places(position: at, isRightToLeft: isRightToLeft, width: size.width)
+            drawGround(context, size, places)
+            for tab in Tab.allCases { drawPlace(tab, context, size, places) }
+        }
+        // Everything is already placed for the direction of the language.
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private func drawGround(_ context: GraphicsContext, _ size: CGSize, _ places: Places) {
+        let steps = 32
+        var line = Path()
+        line.addLines((0...steps).map { step in
+            let x = size.width * CGFloat(step) / CGFloat(steps)
+            return CGPoint(x: x, y: places.line(x))
+        })
+        var ground = line
+        ground.addLine(to: CGPoint(x: size.width, y: size.height))
+        ground.addLine(to: CGPoint(x: 0, y: size.height))
+        ground.closeSubpath()
+        context.fill(ground, with: .color(colors.ground))
+        let reach = size.width * 0.24
+        context.drawLayer { layer in
+            layer.clip(to: ground)
+            layer.translateBy(x: places.dawn, y: places.line(places.dawn))
+            layer.scaleBy(x: 1, y: 34 / reach)
+            let glow = colors.light.opacity(colors.isDark ? 0.275 * power : 0.5)
+            layer.fill(
+                Path(ellipseIn: CGRect(x: -reach, y: -reach, width: reach * 2, height: reach * 2)),
+                with: .radialGradient(
+                    Gradient(colors: [glow, colors.light.opacity(0)]), center: .zero, startRadius: 0, endRadius: reach
+                )
+            )
+        }
+        let far = colors.groundInk.opacity(0.12)
+        context.stroke(line, with: .linearGradient(
+            Gradient(colors: [far, colors.light, far]),
+            startPoint: CGPoint(x: places.dawn - size.width * 0.42, y: 0),
+            endPoint: CGPoint(x: places.dawn + size.width * 0.42, y: 0)
+        ), lineWidth: 2)
+    }
+
+    /// One place, and its shadow, which falls away from the dawn over the ground in front of it.
+    private func drawPlace(_ tab: Tab, _ context: GraphicsContext, _ size: CGSize, _ places: Places) {
+        let near = Places.nearness(places.position, tab.rawValue)
+        let up = near * 5.5
+        let x = places.centre(CGFloat(tab.rawValue)), y = places.line(x)
+        let scale = 1.08 + near * 0.2
+        let away = min(1.3, max(-1.3, (x - places.dawn) / size.width * 2.4))
+        let shade = colors.isDark ? Color.black : colors.groundInk
+        let strength = (0.16 + 0.34 * near) * (0.55 + 0.45 * power)
+        let shape = tab.silhouette
+        var shadow = context
+        shadow.translateBy(x: x + away * up, y: y + up * 0.35)
+        shadow.concatenate(CGAffineTransform(a: 1, b: 0, c: -away * 1.1, d: -0.78 - near * 0.1, tx: 0, ty: 0))
+        shadow.scaleBy(x: scale, y: scale)
+        shadow.translateBy(x: -12, y: -24)
+        shadow.fill(shape, with: .linearGradient(
+            Gradient(colors: [shade.opacity(0), shade.opacity(strength)]),
+            startPoint: .zero, endPoint: CGPoint(x: 0, y: 24)
+        ))
+        var place = context
+        place.translateBy(x: x, y: y - up)
+        place.scaleBy(x: scale, y: scale)
+        place.translateBy(x: -12, y: -24)
+        place.opacity = 0.5 + 0.5 * near
+        place.fill(shape, with: .color(colors.groundInk))
+    }
+}
+
+private extension Tab {
+    static let drawn: [Tab: Path] = [
+        .home: Path(drawing: """
+            M2.5,24 L2.5,12.5 L12,4.5 L21.5,12.5 L21.5,24 L15,24 L15,18 C15,16.34 13.66,15 12,15 \
+            C10.34,15 9,16.34 9,18 L9,24 L2.5,24 Z
+            """),
+        .guarding: Path(drawing: """
+            M3,24 L3,13 C3,8 7.5,3.5 12,1.5 C16.5,3.5 21,8 21,13 L21,24 L16.5,24 L16.5,13.6 \
+            C16.5,11 14.3,8.8 12,7.4 C9.7,8.8 7.5,11 7.5,13.6 L7.5,24 L3,24 Z
+            """),
+        .prayer: Path(drawing: """
+            M1.5,24 L1.5,6.5 L3.5,2.5 L5.5,6.5 L5.5,15 L6.8,15 C6.5,11.3 9.5,9.3 12.7,6.5 \
+            C15.9,9.3 18.9,11.3 18.6,15 L22.5,15 L22.5,24 L15.5,24 L15.5,20.8 C15.5,19.25 14.25,18 12.7,18 \
+            C11.15,18 9.9,19.25 9.9,20.8 L9.9,24 L1.5,24 Z
+            """),
+        .heart: Path(drawing: """
+            M12,24 C5.5,18.8 1.5,15.3 1.5,10.7 C1.5,7.3 4.1,4.8 7.2,4.8 C9.1,4.8 10.9,5.7 12,7.3 \
+            C13.1,5.7 14.9,4.8 16.8,4.8 C19.9,4.8 22.5,7.3 22.5,10.7 C22.5,15.3 18.5,18.8 12,24 Z
+            """),
+    ]
+
+    /// Drawn on a square of 24, with its feet at the bottom.
+    var silhouette: Path { Self.drawn[self] ?? Path() }
+}
+
+private extension Path {
+    /// Reads the few drawing steps that the silhouettes use: move, line, curve and close.
+    init(drawing: String) {
+        self.init()
+        var step: Character = "L"
+        var points: [CGPoint] = []
+        for part in drawing.split(separator: " ") {
+            var part = part
+            if let first = part.first, first.isLetter {
+                step = first
+                part = part.dropFirst()
+            }
+            let numbers = part.split(separator: ",").compactMap { Double($0) }
+            if numbers.count == 2 { points.append(CGPoint(x: numbers[0], y: numbers[1])) }
+            switch (step, points.count) {
+            case ("M", 1): move(to: points[0])
+            case ("L", 1): addLine(to: points[0])
+            case ("C", 3): addCurve(to: points[2], control1: points[0], control2: points[1])
+            case ("Z", _): closeSubpath()
+            default: continue
+            }
+            points = []
+        }
+    }
+}

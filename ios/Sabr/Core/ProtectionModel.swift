@@ -1,91 +1,113 @@
 import Combine
 import Foundation
 
-enum Screen: Equatable {
-    case home
-    case cooldown
-    case calm
-}
-
+/// The signed settings, the countdown that guards them, and what iPhone has been told to do about them.
 @MainActor
 final class ProtectionModel: ObservableObject {
+    /// How long iPhone gets to say whether Screen Time access is there before Sabr calls it missing.
+    private static let grace: UInt64 = 3_000_000_000
+
     @Published private(set) var stored: StoredState
     @Published private(set) var progress: CooldownProgress?
-    @Published private(set) var isAuthorized = false
+    @Published private(set) var isAuthorized: Bool
     @Published private(set) var isFamilyDNSEnabled = false
-    @Published private(set) var authorizationFailed = false
-    @Published var screen: Screen = .home
-    @Published var showDNSInstructions = false
+    @Published private(set) var wasDeclined = false
+    /// Focus is on, but iPhone does not let Sabr filter. The user must see this.
+    @Published private(set) var isAccessMissing = false
 
-    let reflections = ReflectionLibrary.bundled
     private let store: SignedStateStore
     private let machine: ProtectionStateMachine
-    private let shields: ShieldController
-    private var ticker: AnyCancellable?
+    private let shields: Shields
+    private let stars: StarStore
+    private var watching: Set<AnyCancellable> = []
 
-    init(store: SignedStateStore = SignedStateStore(), clock: MonotonicClock = SystemMonotonicClock(), shields: ShieldController = ShieldController()) {
+    init(
+        store: SignedStateStore = SignedStateStore(), clock: MonotonicClock = SystemMonotonicClock(),
+        shields: Shields = ShieldController(), stars: StarStore = StarStore()
+    ) {
         self.store = store
-        self.machine = ProtectionStateMachine(clock: clock)
+        machine = ProtectionStateMachine(clock: clock)
         self.shields = shields
-        self.stored = store.load()
-        ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect().sink { [weak self] _ in self?.tick() }
+        self.stars = stars
+        stored = store.load()
+        isAuthorized = shields.isAuthorized
+        // Leaving the countdown ends it, also when iPhone closed Sabr in the middle of one.
+        cancelCooldown()
+        shields.authorization.receive(on: DispatchQueue.main).sink { [weak self] isAllowed in
+            guard let self, self.isAuthorized != isAllowed else { return }
+            self.isAuthorized = isAllowed
+            Task { await self.refresh() }
+        }.store(in: &watching)
+        Timer.publish(every: 0.25, on: .main, in: .common).autoconnect().sink { [weak self] _ in self?.tick() }
+            .store(in: &watching)
     }
 
     var isOnboarded: Bool { stored != .missing }
+    var isTampered: Bool { stored == .tampered }
+    var settings: ProtectionSettings { current.settings }
+    var isOn: Bool { settings.isOn }
+    var isCoolingDown: Bool { current.pending != nil }
+    var pendingTurnsOff: Bool { current.pending.map { !$0.target.isOn } ?? false }
+    var dayNumber: Int { settings.dayNumber(now: Date()) }
+    var starCount: Int { stars.total(settings) }
+
+    /// The last second is shown until it is over.
+    var secondsLeft: Int {
+        guard case .running(let remaining, _) = progress else { return 0 }
+        return Int(remaining.rounded(.up))
+    }
 
     var current: ProtectionState {
-        if case .valid(let state) = stored { return state }
-        return ProtectionState(settings: .protectedDefaults(now: Date()), pending: nil)
+        switch stored {
+        case .valid(let state): return state
+        case .tampered: return ProtectionState(settings: .strongest(now: Date()), pending: nil)
+        case .missing: return ProtectionState(settings: .protectedDefaults(now: Date()), pending: nil)
+        }
     }
 
     func refresh() async {
         isAuthorized = shields.isAuthorized
+        if isOnboarded { await shields.apply(settings) }
         isFamilyDNSEnabled = await shields.isFamilyDNSEnabled()
-        if isOnboarded, current.settings.isOn { await shields.apply(current.settings) }
-        tick()
+        let isMissing = { [self] in isOnboarded && isOn && !shields.isAuthorized }
+        if isMissing(), !isAccessMissing { try? await Task.sleep(nanoseconds: Self.grace) }
+        isAccessMissing = isMissing()
     }
 
-    func activate() async {
-        authorizationFailed = !(await shields.requestAuthorization())
+    /// Asks iPhone for Screen Time access where that is missing, then turns focus on.
+    func turnOn() async {
+        let isAllowed = await shields.requestAuthorization()
+        wasDeclined = !isAllowed
         isAuthorized = shields.isAuthorized
-        guard isAuthorized else { return }
-        var settings = (isOnboarded ? current.settings : .protectedDefaults(now: Date()))
-        settings.isOn = true
-        settings.protectedSince = Date()
+        guard isAllowed else { return }
+        var settings = settings
+        if !settings.isOn || !isOnboarded {
+            settings.isOn = true
+            settings.protectedSince = Date()
+        }
         await commit(ProtectionState(settings: settings, pending: nil))
     }
 
-    func request(_ target: ProtectionSettings) async {
+    /// Stronger at once, weaker only through the countdown.
+    func change(_ edit: (inout ProtectionSettings) -> Void) async {
+        var target = settings
+        edit(&target)
         switch machine.request(target, from: current) {
-        case .applied(let state):
-            await commit(state)
-            if target.useFamilyDNS && !isFamilyDNSEnabled { showDNSInstructions = true }
-        case .cooldownStarted(let state):
-            persist(state)
-            screen = .cooldown
+        case .applied(let state): await commit(state)
+        case .cooldownStarted(let state): persist(state)
         }
     }
 
-    func requestTurnOff() async {
-        var target = current.settings
-        target.isOn = false
-        await request(target)
-    }
-
-    func confirmCooldown() async {
-        await commit(machine.completePending(current))
-        screen = .home
-    }
+    func confirmCooldown() async { await commit(machine.completePending(current)) }
 
     func cancelCooldown() {
-        if current.pending != nil { persist(ProtectionState(settings: current.settings, pending: nil)) }
-        screen = .home
+        if isCoolingDown { persist(ProtectionState(settings: settings, pending: nil)) }
     }
 
     private func commit(_ state: ProtectionState) async {
+        if isOnboarded { stars.onReplaced(settings, by: state.settings) }
         persist(state)
-        await shields.apply(state.settings)
-        isFamilyDNSEnabled = await shields.isFamilyDNSEnabled()
+        await refresh()
     }
 
     private func persist(_ state: ProtectionState) {
@@ -96,7 +118,7 @@ final class ProtectionModel: ObservableObject {
 
     private func tick() {
         let next = machine.progress(of: current)
+        if next == .invalid { return cancelCooldown() }
         if next != progress { progress = next }
-        if screen == .cooldown, next == nil || next == .invalid { screen = .home }
     }
 }

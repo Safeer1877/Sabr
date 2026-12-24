@@ -1,8 +1,9 @@
+import Combine
 import FamilyControls
 import ManagedSettings
 import NetworkExtension
 
-final class ShieldController {
+final class ShieldController: Shields {
     private let store = ManagedSettingsStore()
 
     private static let alwaysBlockedDomains: Set<WebDomain> = Set([
@@ -16,6 +17,10 @@ final class ShieldController {
     private static let familyDNSURL = URL(string: "https://doh.cleanbrowsing.org/doh/family-filter/")
 
     var isAuthorized: Bool { AuthorizationCenter.shared.authorizationStatus == .approved }
+
+    var authorization: AnyPublisher<Bool, Never> {
+        AuthorizationCenter.shared.$authorizationStatus.map { $0 == .approved }.eraseToAnyPublisher()
+    }
 
     func requestAuthorization() async -> Bool {
         do {

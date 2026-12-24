@@ -182,7 +182,7 @@ jobs:
   ios:
     name: iOS build, unit tests and screenshot
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Generate the Xcode project

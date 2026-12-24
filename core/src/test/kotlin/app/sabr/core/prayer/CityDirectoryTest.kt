@@ -9,7 +9,8 @@ import java.time.ZoneId
 /** Runs against the city list that ships in the app. */
 class CityDirectoryTest {
 
-    private val cities = File("../app/src/main/assets/prayer/cities.tsv").useLines { CityDirectory.parse(it) }
+    private val text = File("../app/src/main/assets/prayer/cities.tsv").readText()
+    private val cities = CityDirectory(text)
 
     @Test
     fun `people find their city however they spell it`() {
@@ -21,6 +22,16 @@ class CityDirectoryTest {
         assertTrue(cities.search("لاہور").any { it.countryCode == "PK" })
         assertTrue(cities.search("القاهرة").any { it.countryCode == "EG" })
         assertTrue(cities.search("").isEmpty())
+    }
+
+    @Test
+    fun `the bundled spellings are folded the way a search is`() {
+        text.lineSequence().drop(1).filter { it.isNotEmpty() }.forEach { line ->
+            val (name, spellings) = line.split('\t')
+            val folded = spellings.split('|').drop(1)
+            assertEquals(line, folded, folded.map(CityDirectory::fold))
+            assertEquals(line, CityDirectory.fold(name), folded.first())
+        }
     }
 
     @Test

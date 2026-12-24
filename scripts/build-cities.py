@@ -7,6 +7,7 @@ Download: https://download.geonames.org/export/dump/cities15000.zip
 
 import re
 import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -19,6 +20,23 @@ ARABIC = re.compile("[\u0600-\u06ff]")
 NOT_A_PLACE_OF_ITS_OWN = {"PPLX", "PPLQ", "PPLH", "PPLW"}  # districts, abandoned, historical, destroyed
 LARGE = 100_000
 VERY_LARGE = 1_000_000
+
+
+# Arabic, Urdu and Persian keyboards type different letters for the same sound; treat them as one.
+SAME_LETTERS = str.maketrans("\u06c1\u06be\u06d5\u0629\u06cc\u0649\u06a9", "\u0647\u0647\u0647\u0647\u064a\u064a\u0643")
+
+
+def fold(text):
+    """The spelling a search compares, worked out here so that a slow phone has nothing to prepare.
+
+    CityDirectory folds what the user types in the same way; CityDirectoryTest holds the two together.
+    """
+    letters = unicodedata.normalize("NFKD", text.strip())
+    return "".join(c for c in letters if not unicodedata.category(c).startswith("M")).lower().translate(SAME_LETTERS)
+
+
+def spellings(names):
+    return "".join("|" + folded for folded in dict.fromkeys(map(fold, names)) if folded)
 
 
 def is_latin_name(name):
@@ -35,7 +53,7 @@ def city(line):
     latin = [a for a in alternates if is_latin_name(a) and a not in (name, ascii_name)][:limit]
     arabic = [a for a in alternates if ARABIC.search(a)][:4]
     others = ([ascii_name] if ascii_name != name else []) + latin + arabic
-    row = [name, "|".join(dict.fromkeys(others)), fields[8], f"{float(fields[4]):.4f}", f"{float(fields[5]):.4f}", fields[17]]
+    row = [name, spellings([name] + others), fields[8], f"{float(fields[4]):.4f}", f"{float(fields[5]):.4f}", fields[17]]
     return population, "\t".join(row)
 
 

@@ -17,10 +17,14 @@ struct ProtectionSettings: Codable, Equatable {
         )
     }
 
-    func dayNumber(now: Date) -> Int {
-        let secondsPerDay = 86_400.0
-        return Int(max(0, now.timeIntervalSince(protectedSince)) / secondsPerDay) + 1
+    /// What Sabr falls back to when its saved settings cannot be trusted.
+    static func strongest(now: Date) -> ProtectionSettings {
+        var settings = protectedDefaults(now: now)
+        settings.cooldownMinutes = Cooldown.allowedMinutes.last ?? Cooldown.minimumMinutes
+        return settings
     }
+
+    func dayNumber(now: Date) -> Int { Streak.dayNumber(since: protectedSince, now: now) }
 }
 
 struct PendingChange: Codable, Equatable {

@@ -9,7 +9,8 @@ ADHKAR
 Morning-And-Evening-Adhkar-DB. Copyright (c) 2024 Seen Arabic. MIT License.
 
 PRAYER TIMES AND QIBLA
-adhan-java. Copyright (c) 2016 Batoul Apps. MIT License.
+adhan-java and adhan-swift. Copyright (c) 2016 Batoul Apps. MIT License.
+World Magnetic Model 2025, by NOAA National Centers for Environmental Information and the British Geological Survey, public domain. The iPhone compass uses it.
 
 CITIES
 GeoNames (geonames.org), CC BY 4.0. Shortened to larger cities and to the fields Sabr needs.

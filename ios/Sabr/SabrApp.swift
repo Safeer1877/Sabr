@@ -1,36 +1,53 @@
 import SwiftUI
+import UserNotifications
 
 @main
+@MainActor
 struct SabrApp: App {
-    @StateObject private var model = ProtectionModel()
+    private let everything = Everything()
+    private let greeter = Greeter()
 
-    var body: some Scene {
-        WindowGroup {
-            RootView()
-                .environmentObject(model)
-        }
+    init() { UNUserNotificationCenter.current().delegate = greeter }
+
+    var body: some SwiftUI.Scene {
+        WindowGroup { RootView(everything) }
     }
 }
 
-struct RootView: View {
-    @EnvironmentObject private var model: ProtectionModel
-    @Environment(\.scenePhase) private var scenePhase
+/// Lets a prayer reminder show while Sabr itself is open.
+private final class Greeter: NSObject, UNUserNotificationCenterDelegate {
+    func userNotificationCenter(
+        _ centre: UNUserNotificationCenter, willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions { [.banner, .sound] }
+}
 
-    var body: some View {
-        Group {
-            if !model.isOnboarded {
-                OnboardingView()
-            } else {
-                switch model.screen {
-                case .cooldown: CooldownView()
-                case .calm: CalmView()
-                case .home: HomeView()
-                }
-            }
-        }
-        .task { await model.refresh() }
-        .onChange(of: scenePhase) { phase in
-            if phase == .active { Task { await model.refresh() } }
-        }
+/// All that Sabr remembers and does. Made once, and handed to every screen.
+@MainActor
+final class Everything {
+    let model: ProtectionModel
+    let appearance: AppearanceStore
+    let prayers: PrayerStore
+    let journeys: JourneyStore
+    let router = Router()
+    let stage = WindowStage()
+    let position = PlacePosition()
+
+    init(model: ProtectionModel, appearance: AppearanceStore, prayers: PrayerStore, journeys: JourneyStore) {
+        self.model = model
+        self.appearance = appearance
+        self.prayers = prayers
+        self.journeys = journeys
+    }
+
+    convenience init() {
+        self.init(model: ProtectionModel(), appearance: AppearanceStore(), prayers: PrayerStore(), journeys: JourneyStore())
+    }
+}
+
+extension View {
+    @MainActor
+    func with(_ all: Everything) -> some View {
+        environmentObject(all.model).environmentObject(all.appearance).environmentObject(all.prayers)
+            .environmentObject(all.journeys).environmentObject(all.router).environmentObject(all.stage)
     }
 }

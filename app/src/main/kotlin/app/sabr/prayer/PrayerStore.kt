@@ -23,9 +23,9 @@ class PrayerStore(private val context: Context) {
     private val mutableCalculator = MutableStateFlow(mutableSettings.value?.let(::PrayerCalculator))
     val calculator: StateFlow<PrayerCalculator?> = mutableCalculator.asStateFlow()
 
-    /** Reading 30,000 cities takes a moment, so call this off the main thread. */
+    /** Two megabytes of text, so call this off the main thread. */
     val cities: CityDirectory by lazy {
-        context.assets.open("prayer/cities.tsv").bufferedReader().useLines { CityDirectory.parse(it) }
+        CityDirectory(context.assets.open("prayer/cities.tsv").bufferedReader().use { it.readText() })
     }
 
     fun save(settings: PrayerSettings) {

@@ -2,22 +2,6 @@ import CryptoKit
 import XCTest
 @testable import Sabr
 
-private final class FakeClock: MonotonicClock {
-    var instant: MonotonicInstant
-    init(_ instant: MonotonicInstant) { self.instant = instant }
-    func now() -> MonotonicInstant { instant }
-}
-
-private final class MemoryKeys: SigningKeyProvider {
-    var key: SymmetricKey?
-    func existingKey() -> SymmetricKey? { key }
-    func createKey() -> SymmetricKey {
-        let created = SymmetricKey(size: .bits256)
-        key = created
-        return created
-    }
-}
-
 final class CooldownTests: XCTestCase {
     private let second: UInt64 = 1_000_000_000
     private let start = MonotonicInstant(nanoseconds: 5_000_000_000, bootID: 7)
@@ -111,10 +95,5 @@ final class SignedStoreTests: XCTestCase {
         XCTAssertEqual(store.load(), .tampered)
         keys.key = nil
         XCTAssertEqual(store.load(), .tampered)
-    }
-
-    func testBundledReflectionsParse() {
-        let rows = ReflectionLibrary.parse("# comment\n2:153\tArabic\tMeaning\nbad line\n")
-        XCTAssertEqual(rows, [["2:153", "Arabic", "Meaning"]])
     }
 }

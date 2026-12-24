@@ -14,9 +14,8 @@ protocol SigningKeyProvider {
 }
 
 struct KeychainSigningKeyProvider: SigningKeyProvider {
-    private let service = "app.sabr.protection-state"
-    private let account = "hmac"
-    private let keyByteCount = 32
+    var service = "app.sabr.protection-state"
+    var account = "hmac"
 
     func existingKey() -> SymmetricKey? {
         var query = baseQuery
