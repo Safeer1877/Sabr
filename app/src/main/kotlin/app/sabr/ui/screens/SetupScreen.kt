@@ -4,10 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -15,101 +18,115 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.core.net.toUri
 import app.sabr.R
+import app.sabr.core.window.Subject
 import app.sabr.system.DeviceHealth
 import app.sabr.system.Problem
 import app.sabr.system.SetupStep
-import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.design.SoftButton
+import app.sabr.ui.design.QuietButton
+import app.sabr.ui.window.LocalWindowStage
+import app.sabr.ui.window.StageSpace
+import app.sabr.ui.window.sculpted
 
-/** The permission steps, shown once after the welcome and then only if one is still missing. */
+/**
+ * Leads through what Android still has to allow, one thing at a time: why it is needed, a picture of
+ * what will be seen, and one button. Coming back with the permission given leads on by itself, and
+ * nothing here has to be done now.
+ */
 @Composable
 fun SetupScreen(health: DeviceHealth, onDone: () -> Unit) {
     BackHandler(onBack = onDone)
-    ScreenColumn {
-        ScreenHeader(stringResource(R.string.setup_screen_title), onDone)
-        SetupCard(health)
-        PrimaryButton(
-            text = stringResource(if (health.pendingSteps.isEmpty()) R.string.setup_continue else R.string.setup_later),
-            onClick = onDone,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.lg, vertical = Spacing.md),
-        )
+    val names = rememberSaveable { health.pendingSteps.sorted().map(SetupStep::name) }
+    val steps = names.map(SetupStep::valueOf)
+    var skipped by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val step = steps.firstOrNull { it in health.pendingSteps && it.name !in skipped }
+    AnimatedContent(step, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "permission") { now ->
+        val stage = LocalWindowStage.current
+        LaunchedEffect(now == null) {
+            stage.greeting = if (now == null) Subject.Number(sculpted(1)) else Subject.Nothing
+            if (now == null) stage.spins++
+        }
+        if (now == null) {
+            SetupEnd(isComplete = health.pendingSteps.isEmpty(), steps.size, onDone)
+        } else {
+            val ask = askFor(now)
+            StepPage(
+                place = steps.indexOf(now),
+                count = steps.size,
+                onBack = onDone,
+                button = now.copy().action,
+                onNext = ask,
+                buttonTag = TestTags.SETUP_CARD,
+                extra = {
+                    QuietButton(
+                        stringResource(R.string.setup_not_now),
+                        { skipped = skipped + now.name },
+                        Modifier.fillMaxWidth().padding(bottom = Spacing.sm),
+                    )
+                },
+            ) { PermissionStep(now) }
+        }
     }
 }
 
+/** Android asks for some things in a small window and for others only on a page of its settings. */
 @Composable
-fun SetupCard(health: DeviceHealth) {
-    val steps = health.pendingSteps
-    val inkSoft = LocalWindowColors.current.inkSoft
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
-            .testTag(TestTags.SETUP_CARD)
-            .animateContentSize(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-    ) {
-        if (steps.isEmpty()) {
-            Text(stringResource(R.string.setup_done_title), style = MaterialTheme.typography.titleLarge)
-            Text(
-                stringResource(R.string.setup_done_detail),
-                style = MaterialTheme.typography.bodyLarge,
-                color = inkSoft,
-            )
+private fun askFor(step: SetupStep): () -> Unit {
+    val context = LocalContext.current
+    val notifications = rememberNotificationAccess()
+    return {
+        if (step == SetupStep.NOTIFICATIONS) {
+            notifications.ask()
         } else {
-            Text(
-                text = pluralStringResource(R.plurals.setup_steps_left, steps.size, steps.size),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(stringResource(R.string.setup_intro), style = MaterialTheme.typography.bodyLarge, color = inkSoft)
-            steps.forEachIndexed { index, step ->
-                SetupStepRow(number = index + 1, step = step, isNext = index == 0)
-            }
+            context.openFirstAvailable(listOf(step.intent(context), appDetailsIntent(context)))
         }
     }
 }
 
 @Composable
-private fun SetupStepRow(number: Int, step: SetupStep, isNext: Boolean) {
-    val context = LocalContext.current
+private fun PermissionStep(step: SetupStep) {
     val copy = step.copy()
-    Column(
-        modifier = Modifier.padding(top = Spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
-        Text(
-            text = stringResource(R.string.setup_step_number, number),
-            style = MaterialTheme.typography.labelLarge,
-            color = LocalWindowColors.current.run { if (isNext) ink else inkSoft },
-        )
-        Text(stringResource(copy.title), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(copy.detail), style = MaterialTheme.typography.bodyMedium)
-        Text(
-            stringResource(copy.how),
-            style = MaterialTheme.typography.bodyMedium,
-            color = LocalWindowColors.current.inkSoft,
-        )
-        val open = { context.openFirstAvailable(listOf(step.intent(context), appDetailsIntent(context))) }
-        val buttonModifier = Modifier
-            .fillMaxWidth()
-            .padding(top = Spacing.xs)
-        SoftButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
-    }
+    Spacer(Modifier.height(Spacing.lg))
+    UnderStage(stringResource(copy.title), stringResource(copy.detail))
+    Spacer(Modifier.height(Spacing.sm))
+    PhoneSketch(step.sketch())
+    Paragraph(stringResource(copy.how))
+    if (step == SetupStep.GUARD) GuardFacts()
 }
+
+@Composable
+private fun SetupStep.sketch(): Sketch = when (this) {
+    SetupStep.NOTIFICATIONS, SetupStep.BATTERY -> Sketch.Question(stringResource(R.string.setup_allow))
+    SetupStep.GUARD -> Sketch.Way(
+        listOf(stringResource(R.string.sketch_installed_apps)),
+        stringResource(R.string.sketch_guard),
+    )
+    SetupStep.ALWAYS_ON -> Sketch.Way(
+        listOf(stringResource(R.string.app_name) + " ⚙"),
+        stringResource(R.string.sketch_always_on),
+    )
+}
+
+@Composable
+private fun SetupEnd(isComplete: Boolean, count: Int, onDone: () -> Unit) =
+    StepPage(count - 1, count, onBack = null, R.string.setup_go_home, onDone) {
+        StageSpace(above = stepTop(), share = END_SHARE)
+        UnderStage(
+            stringResource(if (isComplete) R.string.setup_done_title else R.string.setup_partly_title),
+            stringResource(if (isComplete) R.string.setup_done_detail else R.string.setup_partly_detail),
+        )
+    }
 
 @Composable
 fun ProblemsSection(health: DeviceHealth) {
@@ -144,6 +161,8 @@ fun ProblemsSection(health: DeviceHealth) {
     }
 }
 
+private const val END_SHARE = 0.55f
+
 private data class StepCopy(val title: Int, val detail: Int, val how: Int, val action: Int)
 
 private fun SetupStep.copy(): StepCopy = when (this) {
@@ -169,7 +188,7 @@ private fun SetupStep.copy(): StepCopy = when (this) {
         R.string.setup_guard_title,
         R.string.setup_guard_detail,
         R.string.guard_setup_how,
-        R.string.setup_open_settings,
+        R.string.guard_setup_agree,
     )
 }
 

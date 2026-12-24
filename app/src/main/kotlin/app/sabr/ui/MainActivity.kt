@@ -68,6 +68,8 @@ class MainActivity : ComponentActivity() {
         when (intent?.action) {
             ACTION_REQUEST_TURN_OFF -> viewModel.requestTurnOff()
             ACTION_TURN_ON -> viewModel.setActivationRequested(true)
+            ACTION_OPEN -> Destination.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_PAGE) }
+                ?.takeIf { it in fromReminders }?.let(viewModel::navigate)
             ACTION_UNLOCK -> intent.getStringExtra(EXTRA_SITE)?.let(viewModel::openUnlock)
         }
     }
@@ -78,6 +80,15 @@ class MainActivity : ComponentActivity() {
 
         private const val ACTION_UNLOCK = "app.sabr.action.UNLOCK"
         private const val EXTRA_SITE = "site"
+        private const val ACTION_OPEN = "app.sabr.action.OPEN"
+        private const val EXTRA_PAGE = "page"
+
+        /** The only pages a reminder leads to. */
+        private val fromReminders = setOf(Destination.PRAYER, Destination.ADHKAR, Destination.MOMENT)
+
+        /** Opens the [page] that a reminder is about. */
+        fun openIntent(context: Context, page: Destination): Intent =
+            launchIntent(context, ACTION_OPEN).putExtra(EXTRA_PAGE, page.name)
 
         /** Opens the page where [site] can be unlocked. It only fills the field in; the user decides there. */
         fun unlockIntent(

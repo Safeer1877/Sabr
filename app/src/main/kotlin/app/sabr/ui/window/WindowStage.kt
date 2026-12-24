@@ -60,6 +60,15 @@ class WindowStage {
     var leanX by mutableFloatStateOf(0f)
     var leanY by mutableFloatStateOf(0f)
 
+    /** What the welcome shows. */
+    var greeting by mutableStateOf<Subject>(Subject.Word)
+
+    /** Which of the five places the welcome shows when it greets with one of them. */
+    var greetingPage by mutableFloatStateOf(0f)
+
+    /** Lights the arches the user asks for in the welcome, before anything protects yet. */
+    var greetingLayers by mutableStateOf(emptyList<Boolean>())
+
     /** Set by the qibla page while the compass speaks. */
     var needle by mutableStateOf<Subject.Needle?>(null)
 
@@ -74,6 +83,7 @@ class WindowStage {
     /** The whole scene of this moment. */
     fun compose(page: Float, isRightToLeft: Boolean, horizon: Float?, isAtPlaces: Boolean): Scene = scene.copy(
         held = held,
+        layers = if (isAtPlaces) scene.layers else greetingLayers,
         beads = sculpted(beads.place.count),
         beadsLit = beads.place.count,
         beadSteps = beads.steps,
@@ -82,7 +92,13 @@ class WindowStage {
         drops = drops,
         tiltX = tiltX + leanX,
         tiltY = tiltY + leanY,
-        place = ScenePlace(page, isRightToLeft, if (isAtPlaces) scroll else pageScroll, height, horizon),
+        place = ScenePlace(
+            if (isAtPlaces) page else greetingPage,
+            isRightToLeft,
+            if (isAtPlaces) scroll else pageScroll,
+            height,
+            horizon,
+        ),
     )
 
     private companion object {
@@ -160,7 +176,7 @@ fun StageAbove(
 
 /** Where a page clear of the status bar and the notch begins. */
 @Composable
-private fun safeTop(): Dp = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this).toDp() }
+fun safeTop(): Dp = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this).toDp() }
 
 /** The number sits a little higher on a small phone, so that the words below it are still in view. */
 @Composable

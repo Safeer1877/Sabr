@@ -50,6 +50,15 @@ fun SettingsScreen(
         RowGroup { StrengthSettings(state, onChange, onNavigate) }
         Paragraph(stringResource(R.string.strength_weakening_note))
         state.oemGuide?.let { DeviceGuide(it) }
+        SectionTitle(stringResource(R.string.reminders_title))
+        RowGroup {
+            SettingRow(
+                title = stringResource(R.string.reminders_row_off),
+                detail = stringResource(R.string.reminders_intro),
+                onClick = { onNavigate(Destination.REMINDERS) },
+                trailing = { Chevron() },
+            )
+        }
         IconsSection()
         LookSection(onLook)
         AboutSection(onNavigate)

@@ -21,18 +21,6 @@
     <string name="tile_off_subtitle">بند</string>
 
     <string name="onboarding_title">ثابت قدم رہیں</string>
-    <string name="onboarding_intro">صبر آپ کے فون کے ہر براؤزر اور ایپ میں فحش ویب سائٹس روکتا ہے، وقت پر نماز پڑھنے میں مدد کرتا ہے اور مشکل لمحوں میں آپ کے ساتھ کھڑا رہتا ہے۔</string>
-    <string name="onboarding_how_title">یہ کیسے کام کرتا ہے</string>
-    <string name="onboarding_how_filter">اینڈرائیڈ آپ سے VPN کی اجازت مانگے گا۔ صبر اسے صرف اسی فون پر ویب سائٹس کے نام اپنی فہرست سے ملانے کے لیے استعمال کرتا ہے۔ ہمیں کبھی کچھ نہیں بھیجا جاتا۔</string>
-    <string name="onboarding_how_key">پھر اینڈرائیڈ آپ کے فون کے اوپر ایک چھوٹی سی چابی دکھائے گا۔ اس کا مطلب ہے کہ صبر آپ کی حفاظت کر رہا ہے۔</string>
-    <string name="onboarding_how_safesearch">Google، Bing، DuckDuckGo، Yandex اور YouTube پر محفوظ تلاش آن کر دی جاتی ہے۔</string>
-    <string name="onboarding_how_patience">آن کرنا فوری ہے۔ بند کرنے کے لیے کم از کم 7 منٹ کا پرسکون انتظار ضروری ہے۔ زیادہ تر خواہشیں چند منٹ میں گزر جاتی ہیں، اور صبر آپ کو وہی منٹ دیتا ہے۔</string>
-    <string name="onboarding_limits_title">یہ کیا نہیں کر سکتا</string>
-    <string name="onboarding_limits_text">کوئی فلٹر مکمل نہیں ہوتا۔ ویب سائٹ فلٹر ایپس کے اندر نہیں دیکھ سکتا، جیسے چیٹ کی تصویریں۔ صبر گارڈ اس میں مدد کر سکتا ہے، اور اسے آن کرنا آپ کی مرضی ہے۔ کوئی ٹول سب کچھ نہیں روک سکتا۔ یہ ایک مضبوط دیوار ہے، ضمانت نہیں۔</string>
-    <string name="onboarding_exit_title">اختیار آپ کے پاس ہے</string>
-    <string name="onboarding_exit_text">آپ ہمیشہ انتظار مکمل کر کے صبر کو بند کر سکتے ہیں یا اَن انسٹال کر سکتے ہیں۔ اس میں نہ اکاؤنٹ ہے، نہ اشتہار، نہ نگرانی، اور یہ اوپن سورس ہے۔</string>
-    <string name="onboarding_consent">مجھے معلوم ہے کہ صبر کیا کرتا ہے اور اسے آن کرنا میرا اپنا فیصلہ ہے۔</string>
-    <string name="onboarding_turn_on">آن کریں</string>
     <string name="onboarding_vpn_declined">اس فون پر فلٹر کرنے کے لیے صبر کو VPN کی اجازت چاہیے۔ آپ کے فون سے کچھ باہر نہیں جاتا۔</string>
 
     <string name="home_status_on">فوکس آن ہے</string>
@@ -67,8 +55,6 @@
     </plurals>
     <string name="settings_title">سیٹنگز</string>
     <string name="section_today">آج</string>
-    <string name="setup_screen_title">سیٹ اپ مکمل کریں</string>
-    <string name="setup_later">بعد میں مکمل کریں</string>
     <string name="setup_continue">جاری رکھیں</string>
     <string name="cooldown_slide">تبدیلی لاگو کرنے کے لیے سلائیڈ کریں</string>
     <string name="home_struggling">میں ابھی مشکل میں ہوں</string>
@@ -102,19 +88,17 @@
         <item quantity="one">سیٹ اپ مکمل کریں: %d قدم باقی</item>
         <item quantity="other">سیٹ اپ مکمل کریں: %d قدم باقی</item>
     </plurals>
-    <string name="setup_intro">یہ قدم یقینی بناتے ہیں کہ صبر آپ کی حفاظت کرتا رہے، چاہے وہ غلطی سے بند ہو جائے۔</string>
     <string name="setup_done_title">مکمل حفاظت</string>
     <string name="setup_done_detail">سب کچھ تیار ہے۔ صبر خود چلتا رہے گا۔</string>
-    <string name="setup_step_number">قدم %d</string>
     <string name="setup_always_on_title">صبر کو ہمیشہ آن رکھیں</string>
     <string name="setup_always_on_detail">تاکہ اینڈرائیڈ صبر کو خود دوبارہ چلائے اور کوئی اور VPN ایپ اس کی جگہ نہ لے سکے۔</string>
     <string name="setup_always_on_how">«سیٹنگز کھولیں» پر ٹیپ کریں۔ پھر صبر کے ساتھ گیئر ⚙ پر ٹیپ کر کے Always-on VPN آن کریں۔ Block connections without VPN کو بند رہنے دیں۔</string>
     <string name="setup_battery_title">صبر کو پس منظر میں چلنے دیں</string>
     <string name="setup_battery_detail">تاکہ بیٹری بچانے کے لیے فون صبر کو بند نہ کرے۔</string>
-    <string name="setup_battery_how">«اجازت دیں» پر ٹیپ کریں، پھر کھلنے والی اسکرین پر اجازت دیں۔</string>
-    <string name="setup_notifications_title">دکھائیں کہ فوکس آن ہے</string>
-    <string name="setup_notifications_detail">ایک خاموش نوٹیفکیشن بتاتا ہے کہ آپ محفوظ ہیں اور آپ کے دن گنتا ہے۔</string>
-    <string name="setup_notifications_how">«اجازت دیں» پر ٹیپ کریں، پھر صبر کے نوٹیفکیشن آن کریں۔</string>
+    <string name="setup_battery_how">نیچے اجازت دیں پر ٹیپ کریں، پھر کھلنے والی چھوٹی ونڈو میں دوبارہ اجازت دیں۔</string>
+    <string name="setup_notifications_title">صبر کو آپ سے بات کرنے دیں</string>
+    <string name="setup_notifications_detail">تاکہ آپ کی منتخب یاد دہانیاں آپ تک پہنچیں اور ایک خاموش اطلاع دکھائے کہ آپ محفوظ ہیں۔</string>
+    <string name="setup_notifications_how">نیچے اجازت دیں پر ٹیپ کریں۔ پھر آپ کا فون ایک بار اور پوچھے گا۔ وہاں بھی اجازت دیں پر ٹیپ کریں۔</string>
     <string name="setup_open_settings">سیٹنگز کھولیں</string>
     <string name="setup_allow">اجازت دیں</string>
     <string name="problem_lockdown_title">VPN کی ایک سیٹنگ ویب سائٹس کو کھلنے سے روک رہی ہے</string>
@@ -300,7 +284,6 @@
     <string name="guard_setup_does">صبر دیکھتا ہے کہ کون سی ایپ اور صفحہ کھلا ہے، اور اسکرین پر تصویریں دیکھتا ہے، تاکہ وہ ڈھانپے یا بند کرے جو آپ نے کہا ہے۔</string>
     <string name="guard_setup_never">صبر آپ کی اسکرین کو کبھی محفوظ، ریکارڈ یا ارسال نہیں کرتا۔ آپ جو لکھتے ہیں وہ نہیں پڑھتا۔ سب کچھ اسی فون پر ہوتا ہے اور فوراً بھلا دیا جاتا ہے۔</string>
     <string name="guard_setup_control">آپ جب چاہیں اینڈرائیڈ کی سیٹنگز سے یہ اجازت واپس لے سکتے ہیں۔</string>
-    <string name="guard_setup_how_title">آن کرنے کا طریقہ</string>
     <string name="guard_setup_how">بٹن پر ٹیپ کریں۔ پھر Installed apps یا Downloaded apps پر، پھر «صبر گارڈ» پر ٹیپ کریں، اسے آن کریں اور Allow چنیں۔</string>
     <string name="guard_setup_agree">منظور ہے، سیٹنگز کھولیں</string>
     <string name="guard_setup_grey_title">کیا سوئچ مدھم ہے یا Restricted setting لکھا ہے؟</string>
@@ -366,7 +349,6 @@
     <string name="prayer_begins_hours">%1$s %2$d گھنٹے %3$d منٹ میں</string>
     <string name="prayer_no_times">آج یہاں سورج طلوع یا غروب نہیں ہوتا، اس لیے اوقات کا حساب ممکن نہیں۔ اپنی مقامی مسجد کی پیروی کریں۔</string>
     <string name="prayer_away">آپ کے فون کی گھڑی %s سے مختلف ہے۔ اگر آپ سفر میں ہیں تو ٹیپ کر کے موجودہ شہر چنیں۔</string>
-    <string name="prayer_remind">مجھے یاد دلائیں</string>
     <string name="prayer_remind_detail">ہر نماز کا وقت شروع ہونے پر نوٹیفکیشن۔</string>
     <string name="prayer_settings">نماز کی سیٹنگز</string>
     <string name="prayer_note">حساب کیے گئے اوقات آپ کی مسجد سے چند منٹ مختلف ہو سکتے ہیں۔ ہجری تاریخ اُم القریٰ کے مطابق ہے اور مقامی رویتِ ہلال سے ایک دن مختلف ہو سکتی ہے۔</string>
@@ -670,4 +652,72 @@
         <item quantity="one">لگاتار %d دن</item>
         <item quantity="other">لگاتار %d دن</item>
     </plurals>
+
+    <string name="reminders_title">یاد دہانیاں اور آوازیں</string>
+    <string name="reminders_row_on">نمازوں کے لیے آن ہیں</string>
+    <string name="reminders_row_off">منتخب کریں کہ کس چیز کی یاد دہانی ہو</string>
+    <string name="reminders_intro">ہر یاد دہانی آپ خود یہاں منتخب کرتے ہیں۔ صبر اس کے سوا کچھ نہیں بھیجتا۔</string>
+    <string name="reminders_blocked">آپ کا فون ابھی صبر کو اطلاعات دکھانے نہیں دیتا، اس لیے یہ یاد دہانیاں آپ تک نہیں پہنچ سکتیں۔</string>
+    <string name="reminders_prayers">جب نماز کا وقت شروع ہو</string>
+    <string name="reminders_sound">آواز کیسی ہو</string>
+    <string name="sound_silent">صرف دکھائیں</string>
+    <string name="sound_silent_detail">بالکل کوئی آواز نہیں</string>
+    <string name="sound_chime">نرم آواز</string>
+    <string name="sound_chime_detail">ٹھہرے پانی میں گرتا ایک قطرہ</string>
+    <string name="sound_adhan">اذان</string>
+    <string name="adhan_aaqib_azeez">عاقب عزیز کی آواز میں</string>
+    <string name="sound_adhan_fajr">فجر میں آپ کو نرم آواز سنائی دے گی، کیونکہ فجر کی اذان کے کچھ اپنے الفاظ ہیں جو اس ریکارڈنگ میں نہیں۔ جب فون خاموش ہو تو اذان بھی خاموش رہتی ہے۔</string>
+    <string name="sound_try">سنیں</string>
+    <string name="sound_stop">روکیں</string>
+    <string name="reminders_before">نماز سے پہلے</string>
+    <string name="reminders_before_none">کچھ نہیں</string>
+    <string name="reminders_before_detail">ایک خاموش اطلاع، تاکہ آپ وقت پر تیار ہو سکیں۔</string>
+    <string name="reminders_daily">دن بھر میں</string>
+    <string name="reminders_daily_detail">اگر آپ یہ کر چکے ہوں یا ابھی صبر میں تھے تو یہ نہیں آتیں۔ اگر آپ تین کا جواب نہ دیں تو یہ آپ کے واپس آنے تک رک جاتی ہیں۔</string>
+    <string name="reminders_morning">صبح کے اذکار</string>
+    <string name="reminders_morning_detail">دن کا آغاز اللہ کے ساتھ کریں</string>
+    <string name="reminders_evening">شام کے اذکار</string>
+    <string name="reminders_evening_detail">دن کا اختتام اللہ کے ساتھ کریں</string>
+    <string name="reminders_moment_detail">قرآن و سنت سے سات مختصر کارڈ</string>
+    <string name="reminders_time">وقت</string>
+    <string name="notification_prayer_text">%s سے۔ آئیں کامیابی کی طرف۔</string>
+    <string name="notification_before_title">%1$s: %2$d منٹ باقی</string>
+    <string name="notification_adhan_stop">اذان روکیں</string>
+    <string name="notification_adhkar_text">چند پُرسکون منٹ جو آپ کے دن کی حفاظت کریں</string>
+    <string name="notification_moment_text">چند الفاظ آپ کے منتظر ہیں</string>
+    <string name="notification_before_channel">نماز سے پہلے</string>
+    <string name="notification_adhan_channel">اذان</string>
+    <string name="notification_daily_channel">روزانہ کی یاد دہانیاں</string>
+
+    <string name="welcome_begin">شروع کریں</string>
+    <string name="welcome_intro">صبر آپ کی نظر کی حفاظت کرتا ہے، نماز یاد دلاتا ہے اور مشکل لمحوں میں آپ کے ساتھ رہتا ہے۔ ترتیب میں تقریباً ایک منٹ لگتا ہے۔</string>
+    <string name="welcome_touch">اوپر روشنی کو چھوئیں</string>
+    <string name="welcome_step">مرحلہ %1$d از %2$d</string>
+    <string name="welcome_wishes">آپ کیا چاہتے ہیں؟</string>
+    <string name="welcome_wishes_detail">جتنے چاہیں منتخب کریں۔ صبر خود کو ان کے مطابق ترتیب دے گا، اور آپ بعد میں سب کچھ بدل سکتے ہیں۔</string>
+    <string name="wish_pictures">میری نظر کی حفاظت</string>
+    <string name="wish_pictures_detail">فحش ویب سائٹس بند کرتا ہے اور ایپس کے اندر فحش تصاویر ڈھانپ دیتا ہے</string>
+    <string name="wish_scrolling">لامتناہی اسکرولنگ سے نجات</string>
+    <string name="wish_scrolling_detail">ریلز، شارٹس اور ایسے صفحات بند کرتا ہے، باقی ایپ کو نہیں چھیڑتا</string>
+    <string name="wish_prayer">وقت پر نماز</string>
+    <string name="wish_prayer_detail">نماز کے اوقات، قبلہ اور یاد دہانی، انٹرنیٹ کے بغیر</string>
+    <string name="wish_quran">قرآن سے قربت</string>
+    <string name="wish_quran_detail">پڑھیں، سنیں اور ہر روز چند الفاظ ساتھ لے جائیں</string>
+    <string name="welcome_wait">بند کرنے میں کتنا وقت لگے؟</string>
+    <string name="welcome_wait_detail">صبر فوراً آن ہوتا ہے۔ بند ہونے میں اتنا وقت لگتا ہے، کیونکہ اکثر خواہشات چند منٹ میں گزر جاتی ہیں۔ آپ کبھی پھنسے نہیں رہتے۔</string>
+    <string name="welcome_reminders">چھوٹی یاد دہانیاں</string>
+    <string name="welcome_reminders_detail">آپ تک صرف وہی پہنچے گا جو آپ یہاں آن کریں۔</string>
+    <string name="welcome_ready">اینڈرائیڈ کا ایک سوال</string>
+    <string name="welcome_ready_detail">آپ کا فون پوچھے گا کہ کیا صبر VPN ترتیب دے سکتا ہے۔ OK پر ٹیپ کریں۔ صبر اسے صرف اسی فون پر فحش ویب سائٹس روکنے کے لیے استعمال کرتا ہے۔ آپ جو دیکھتے ہیں وہ کسی کو نہیں بھیجا جاتا۔</string>
+    <string name="welcome_key">پھر آپ کے فون کے اوپر ایک چھوٹی چابی نظر آئے گی۔ اس کا مطلب ہے کہ صبر آپ کی حفاظت کر رہا ہے۔</string>
+    <string name="welcome_limits">کوئی فلٹر سب کچھ نہیں روکتا۔ صبر ایک مضبوط دیوار ہے، کامل نہیں۔</string>
+    <string name="welcome_control">اختیار آپ کے پاس رہتا ہے: انتظار کر کے بند کریں یا جب چاہیں ہٹا دیں۔ نہ اکاؤنٹ، نہ اشتہار۔</string>
+    <string name="welcome_turn_on">میں سمجھ گیا، آن کریں</string>
+    <string name="setup_not_now">ابھی نہیں</string>
+    <string name="setup_go_home">صبر میں چلیں</string>
+    <string name="setup_partly_title">صبر آپ کی حفاظت کر رہا ہے</string>
+    <string name="setup_partly_detail">جو آپ نے چھوڑا وہ ترتیبات میں آپ کا منتظر ہے۔ اس کے ساتھ صبر زیادہ مضبوط ہے۔</string>
+    <string name="sketch_installed_apps">انسٹال شدہ ایپس</string>
+    <string name="sketch_guard">صبر گارڈ</string>
+    <string name="sketch_always_on">ہمیشہ آن VPN</string>
 </resources>

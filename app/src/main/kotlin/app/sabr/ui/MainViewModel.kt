@@ -9,6 +9,7 @@ import app.sabr.core.cooldown.CooldownProgress
 import app.sabr.core.filter.Allowlist
 import app.sabr.core.filter.FilterRules
 import app.sabr.core.guard.GuardSettings
+import app.sabr.core.protection.Beginning
 import app.sabr.core.protection.ChangeOutcome
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.protection.ProtectionState
@@ -54,6 +55,7 @@ enum class Destination {
     ALLY_GATE,
     CITY,
     PRAYER_SETTINGS,
+    REMINDERS,
     QIBLA,
     TAWBAH,
     ADHKAR,
@@ -110,6 +112,8 @@ private data class LocalUiState(
     val isDeviceOwner: Boolean = false,
     /** Where the city picker goes back to. */
     val cityReturnsTo: Destination = Destination.PRAYER,
+    /** Where the page of reminders goes back to. */
+    val remindersReturnTo: Destination = Destination.PRAYER,
     val siteToUnlock: String = "",
 )
 
@@ -229,8 +233,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         local.value = local.value.copy(activationRequested = isRequested)
     }
 
-    fun onVpnConsentGranted() {
+    /** The welcome's answers only ever make protection stronger, so they hold at once. */
+    fun onVpnConsentGranted(beginning: Beginning? = null) {
         container.protection.turnOn()
+        beginning?.let { apply(it.strengthen(container.protection.currentProtection().settings), allyAgreed = false) }
         container.starter.start()
     }
 
@@ -311,8 +317,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun navigate(destination: Destination) {
         val from = local.value.destination
-        val cityReturnsTo = if (destination == Destination.CITY) from else local.value.cityReturnsTo
-        local.value = local.value.copy(destination = destination, cityReturnsTo = cityReturnsTo, siteToUnlock = "")
+        val before = local.value
+        val isFromPlace = from == Destination.PRAYER || from == Destination.SETTINGS
+        local.value = before.copy(
+            destination = destination,
+            cityReturnsTo = if (destination == Destination.CITY) from else before.cityReturnsTo,
+            remindersReturnTo = if (destination == Destination.REMINDERS && isFromPlace) from else before.remindersReturnTo,
+            siteToUnlock = "",
+        )
     }
 
     fun openUnlock(site: String) {
@@ -320,7 +332,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         local.value = local.value.copy(siteToUnlock = site.take(MAX_HOST_LENGTH))
     }
 
+    /** Whether the city is chosen for the sake of the reminders. */
+    val isCityForReminders: Boolean get() = local.value.cityReturnsTo == Destination.REMINDERS
+
     fun leaveCityPicker() = navigate(local.value.cityReturnsTo)
+
+    val remindersReturnTo: Destination get() = local.value.remindersReturnTo
 
     private fun applyHardening(before: ProtectionSettings, after: ProtectionSettings) {
         val wasHardened = before.isOn && before.hardenedMode

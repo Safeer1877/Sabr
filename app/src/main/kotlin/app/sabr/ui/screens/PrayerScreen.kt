@@ -36,7 +36,6 @@ import java.time.ZoneId
 fun PrayerScreen(
     settings: PrayerSettings?,
     day: PrayerDay,
-    onRemind: (Boolean) -> Unit,
     onNavigate: (Destination) -> Unit,
     scroll: ScrollState = rememberScrollState(),
 ) {
@@ -60,7 +59,7 @@ fun PrayerScreen(
                 )
             }
             day.times.forEach { TimeLine(it, isPast = !it.at.isAfter(day.now), isNext = it.at == day.next?.at) }
-            PrayerOptions(settings, onRemind, onNavigate)
+            PrayerOptions(settings, onNavigate)
             Paragraph(stringResource(R.string.prayer_note), Modifier.padding(top = Spacing.md))
         }
     }
@@ -109,7 +108,7 @@ private fun TimeLine(time: PrayerTime, isPast: Boolean, isNext: Boolean) {
 }
 
 @Composable
-private fun PrayerOptions(settings: PrayerSettings, onRemind: (Boolean) -> Unit, onNavigate: (Destination) -> Unit) {
+private fun PrayerOptions(settings: PrayerSettings, onNavigate: (Destination) -> Unit) {
     RowGroup(Modifier.padding(top = Spacing.md)) {
         SettingRow(
             title = stringResource(R.string.qibla_title),
@@ -117,11 +116,11 @@ private fun PrayerOptions(settings: PrayerSettings, onRemind: (Boolean) -> Unit,
             onClick = { onNavigate(Destination.QIBLA) },
             trailing = { Chevron() },
         )
-        SwitchRow(
-            title = stringResource(R.string.prayer_remind),
-            detail = stringResource(R.string.prayer_remind_detail),
-            checked = settings.remind,
-            onCheckedChange = onRemind,
+        SettingRow(
+            title = stringResource(R.string.reminders_title),
+            detail = stringResource(if (settings.remind) R.string.reminders_row_on else R.string.reminders_row_off),
+            onClick = { onNavigate(Destination.REMINDERS) },
+            trailing = { Chevron() },
         )
         SettingRow(
             title = stringResource(R.string.prayer_settings),

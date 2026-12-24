@@ -1,5 +1,6 @@
 package app.sabr.ui.screens
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
@@ -17,6 +18,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -33,6 +35,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -48,8 +51,10 @@ import app.sabr.ui.Destination
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.TestTags
 import app.sabr.ui.WindowColors
+import app.sabr.ui.design.rememberMotionEnabled
 import app.sabr.ui.design.rememberTapFeedback
 import kotlin.math.abs
+import kotlin.math.exp
 
 /** The five places in Sabr. Everything else is one step inside one of them. */
 enum class Tab(val destination: Destination, val label: Int, internal val silhouette: String) {
@@ -101,11 +106,15 @@ fun HorizonBar(
     val isRightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     val silhouettes = remember { Tab.entries.map { PathParser().parsePathString(it.silhouette).toPath() } }
     val power by animateFloatAsState(if (isOn) 1f else 0f, spring(stiffness = 60f), label = "dawn")
+    val hop = rememberHop(selected)
     Box(modifier.fillMaxWidth()) {
         Canvas(Modifier.matchParentSize()) {
             val places = Places(position(), isRightToLeft, size.width)
             drawGround(places, colors, power)
-            silhouettes.forEachIndexed { index, path -> drawSilhouette(path, index, places, colors, power) }
+            silhouettes.forEachIndexed { index, path ->
+                val jump = if (index == selected.ordinal) hop() else 0f
+                drawSilhouette(path, places.stand(index, jump, density), places, colors, power)
+            }
         }
         Row(
             modifier = Modifier
@@ -126,6 +135,20 @@ fun HorizonBar(
             Tab.entries.forEach { tab -> TabItem(tab, isSelected = tab == selected, position, actions.onOpen) }
         }
     }
+}
+
+/** A small jump of the place that was just reached: up, down onto the ground, and still. */
+@Composable
+private fun rememberHop(selected: Tab): () -> Float {
+    val moves = rememberMotionEnabled()
+    val hop = remember { Animatable(0f) }
+    val last = remember { arrayOf(selected) }
+    LaunchedEffect(selected) {
+        if (last[0] == selected) return@LaunchedEffect
+        last[0] = selected
+        if (moves) hop.animateTo(0f, spring(dampingRatio = HOP_DAMPING, stiffness = HOP_STIFFNESS), HOP_SPEED)
+    }
+    return { hop.value }
 }
 
 @Composable
@@ -166,6 +189,9 @@ private fun nearness(position: Float, index: Int): Float {
     return near * near * (SMOOTH - 2f * near)
 }
 
+/** Where one place stands, how near the user is to it, and how high it jumps. */
+private class Stand(val x: Float, val y: Float, val near: Float, val hop: Float)
+
 /** Where on the drawn horizon everything stands, in pixels. */
 private class Places(val position: Float, private val isRightToLeft: Boolean, val width: Float) {
     val dawn = centre(position)
@@ -175,12 +201,21 @@ private class Places(val position: Float, private val isRightToLeft: Boolean, va
         return if (isRightToLeft) width - along else along
     }
 
-    fun line(x: Float, density: Float) = Horizon.lineAt(x / density, width / density) * density
+    fun stand(index: Int, hop: Float, density: Float): Stand {
+        val x = centre(index.toFloat())
+        return Stand(x, line(x, density), nearness(position, index), hop)
+    }
+
+    /** The horizon, with a low hill of its own under the place the user is in. */
+    fun line(x: Float, density: Float): Float {
+        val near = (x - dawn) / (width / Tab.entries.size * HILL_WIDTH)
+        return (Horizon.lineAt(x / density, width / density) - HILL_HEIGHT * exp(-near * near)) * density
+    }
 }
 
 @Suppress("MagicNumber") // The light and shadow of the horizon, by eye.
 private fun DrawScope.drawGround(places: Places, colors: WindowColors, power: Float) {
-    val steps = 32
+    val steps = 64
     val line = Path()
     for (step in 0..steps) {
         val x = size.width * step / steps
@@ -193,8 +228,9 @@ private fun DrawScope.drawGround(places: Places, colors: WindowColors, power: Fl
         lineTo(0f, size.height)
         close()
     }
-    drawPath(ground, colors.ground)
     val dawn = Offset(places.dawn, places.line(places.dawn, density))
+    drawDawn(dawn, size.width * 0.2f, colors, power)
+    drawPath(ground, colors.ground)
     clipPath(ground) {
         val reach = size.width * 0.24f
         scale(1f, 34.dp.toPx() / reach, dawn) {
@@ -211,13 +247,42 @@ private fun DrawScope.drawGround(places: Places, colors: WindowColors, power: Fl
     drawPath(line, edge, style = Stroke(2.dp.toPx()))
 }
 
+/** The light that stands behind the place the user is in, above the ground. */
+@Suppress("MagicNumber")
+private fun DrawScope.drawDawn(dawn: Offset, reach: Float, colors: WindowColors, power: Float) {
+    val strength = (if (colors.isDark) 0.5f else 0.75f) * (0.35f + 0.65f * power)
+    scale(1f, 54.dp.toPx() / reach, dawn) {
+        drawCircle(
+            Brush.radialGradient(
+                0f to colors.light.copy(alpha = strength),
+                0.35f to colors.light.copy(alpha = strength * 0.42f),
+                0.7f to colors.light.copy(alpha = strength * 0.1f),
+                1f to colors.light.copy(alpha = 0f),
+                center = dawn,
+                radius = reach,
+            ),
+            reach,
+            dawn,
+        )
+    }
+}
+
 /** One place, and its shadow, which falls away from the dawn over the ground in front of it. */
 @Suppress("MagicNumber")
-private fun DrawScope.drawSilhouette(path: Path, index: Int, places: Places, colors: WindowColors, power: Float) {
-    val near = nearness(places.position, index)
-    val up = near * 5.5.dp.toPx()
-    val x = places.centre(index.toFloat())
-    val y = places.line(x, density)
+private fun DrawScope.drawSilhouette(
+    path: Path,
+    stand: Stand,
+    places: Places,
+    colors: WindowColors,
+    power: Float,
+) {
+    val near = stand.near
+    val hop = stand.hop
+    val up = (near * 5.5f + hop.coerceAtLeast(-0.6f) * 6f).dp.toPx()
+    // It stretches a little on its way up and gives way when it lands.
+    val stretch = 1f + hop * 0.07f
+    val x = stand.x
+    val y = stand.y
     val scale = (1.08f + near * 0.2f) * density
     val away = ((x - places.dawn) / size.width * 2.4f).coerceIn(-1.3f, 1.3f)
     val shade = if (colors.isDark) Color.Black else colors.groundInk
@@ -240,10 +305,12 @@ private fun DrawScope.drawSilhouette(path: Path, index: Int, places: Places, col
     }
     withTransform({
         translate(x, y - up)
-        scale(scale, scale, Offset.Zero)
+        scale(scale / stretch, scale * stretch, Offset.Zero)
         translate(-12f, -24f)
     }) {
-        drawPath(path, colors.groundInk, alpha = 0.5f + 0.5f * near)
+        val ink = colors.groundInk
+        val lit = lerp(ink, colors.light, 0.45f * near * power * if (colors.isDark) 1f else 0f)
+        drawPath(path, Brush.verticalGradient(0.35f to ink, 1f to lit, endY = 24f), alpha = 0.55f + 0.45f * near)
     }
 }
 
@@ -253,3 +320,10 @@ private const val LABEL_TOP = 69
 private const val LABEL_FAR = 0.72f
 private const val HALF = 0.5f
 private const val SMOOTH = 3f
+
+/** In dp, and in parts of the room one place has. */
+private const val HILL_HEIGHT = 3f
+private const val HILL_WIDTH = 0.62f
+private const val HOP_DAMPING = 0.38f
+private const val HOP_STIFFNESS = 420f
+private const val HOP_SPEED = 26f

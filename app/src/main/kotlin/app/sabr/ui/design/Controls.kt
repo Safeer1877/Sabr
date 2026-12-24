@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -177,6 +178,31 @@ fun <T> ChoicePills(
     }
 }
 
+/** Several choices, of which any number can be made. */
+@Composable
+fun <T> TogglePills(
+    options: List<T>,
+    chosen: Set<T>,
+    label: @Composable (T) -> String,
+    onChange: (Set<T>) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FlowRow(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        options.forEach { option ->
+            val isChosen = option in chosen
+            ChoicePill(label(option), isChosen, Role.Checkbox) {
+                onChange(if (isChosen) chosen - option else chosen + option)
+            }
+        }
+    }
+}
+
 /** The same choices on as many lines as they need, for a question whose answers should all be in view. */
 @Composable
 fun <T> ChoiceLines(
@@ -185,13 +211,14 @@ fun <T> ChoiceLines(
     label: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    alignment: Alignment.Horizontal = Alignment.CenterHorizontally,
 ) {
     FlowRow(
         modifier = modifier
             .fillMaxWidth()
             .selectableGroup()
             .padding(vertical = Spacing.sm),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm, alignment),
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         options.forEach { option ->
@@ -201,7 +228,7 @@ fun <T> ChoiceLines(
 }
 
 @Composable
-private fun ChoicePill(text: String, isSelected: Boolean, onClick: () -> Unit) {
+private fun ChoicePill(text: String, isSelected: Boolean, role: Role = Role.RadioButton, onClick: () -> Unit) {
     val colors = LocalWindowColors.current
     val interaction = remember { MutableInteractionSource() }
     val press = rememberPress(interaction)
@@ -214,10 +241,19 @@ private fun ChoicePill(text: String, isSelected: Boolean, onClick: () -> Unit) {
             .pressDepth(press)
             .clip(MaterialTheme.shapes.small)
             .background(fill)
-            .selectable(isSelected, interaction, ripple(), role = Role.RadioButton) {
-                feedback()
-                onClick()
-            }
+            .then(
+                if (role == Role.Checkbox) {
+                    Modifier.toggleable(isSelected, interaction, ripple(), role = role) {
+                        feedback()
+                        onClick()
+                    }
+                } else {
+                    Modifier.selectable(isSelected, interaction, ripple(), role = role) {
+                        feedback()
+                        onClick()
+                    }
+                },
+            )
             .heightIn(min = 48.dp)
             .padding(horizontal = 18.dp, vertical = 10.dp),
     ) {

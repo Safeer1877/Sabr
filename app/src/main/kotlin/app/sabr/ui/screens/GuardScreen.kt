@@ -1,14 +1,11 @@
 package app.sabr.ui.screens
 
-import android.app.TimePickerDialog
-import android.text.format.DateFormat
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -17,7 +14,6 @@ import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
 import app.sabr.core.guard.ShieldLevel
 import app.sabr.guard.ScreenCapture
-import app.sabr.prayer.clock
 import app.sabr.system.Problem
 import app.sabr.system.SetupStep
 import app.sabr.ui.Destination
@@ -26,7 +22,6 @@ import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.ChoicePills
 import app.sabr.ui.window.StageSpace
-import java.util.Calendar
 
 /** What Sabr does inside other apps. Everything is off until the user turns it on. */
 @Composable
@@ -193,29 +188,6 @@ private fun RestGroup(
 }
 
 @Composable
-private fun TimeRow(title: String, minuteOfDay: Int, onPick: (Int) -> Unit) {
-    val context = LocalContext.current
-    val moment = Calendar.getInstance().apply {
-        set(Calendar.HOUR_OF_DAY, minuteOfDay / MINUTES_PER_HOUR)
-        set(Calendar.MINUTE, minuteOfDay % MINUTES_PER_HOUR)
-    }
-    SettingRow(
-        title = title,
-        detail = context.clock(moment.toInstant()),
-        onClick = {
-            TimePickerDialog(
-                context,
-                { _, hour, minute -> onPick(hour * MINUTES_PER_HOUR + minute) },
-                minuteOfDay / MINUTES_PER_HOUR,
-                minuteOfDay % MINUTES_PER_HOUR,
-                DateFormat.is24HourFormat(context),
-            ).show()
-        },
-        trailing = { Chevron() },
-    )
-}
-
-@Composable
 private fun AllyRow(hasAlly: Boolean, onNavigate: (Destination) -> Unit) {
     SettingRow(
         title = stringResource(R.string.ally_title),
@@ -224,5 +196,3 @@ private fun AllyRow(hasAlly: Boolean, onNavigate: (Destination) -> Unit) {
         trailing = { Chevron() },
     )
 }
-
-private const val MINUTES_PER_HOUR = 60

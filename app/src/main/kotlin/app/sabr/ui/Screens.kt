@@ -14,6 +14,7 @@ import app.sabr.core.journey.MomentKind
 import app.sabr.core.journey.Suggestion
 import app.sabr.core.journey.Trigger
 import app.sabr.core.prayer.PrayerCalculator
+import app.sabr.core.protection.Beginning
 import app.sabr.ui.reading.ReadingViewModel
 import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
@@ -41,15 +42,20 @@ import app.sabr.ui.screens.PictureAppsScreen
 import app.sabr.ui.screens.PrayerScreen
 import app.sabr.ui.screens.PrayerSettingsScreen
 import app.sabr.ui.screens.QiblaScreen
+import app.sabr.ui.screens.RemindersActions
+import app.sabr.ui.screens.RemindersScreen
+import app.sabr.ui.screens.RemindersState
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.SetupScreen
 import app.sabr.ui.screens.SuggestionNotice
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
+import app.sabr.ui.screens.WelcomeActions
 import app.sabr.ui.screens.shareText
 import java.time.ZoneId
 
-internal class Activation(val wasDeclined: Boolean, val begin: () -> Unit)
+/** [begin] turns focus on. The very first time it also sets up what the user wished for. */
+internal class Activation(val wasDeclined: Boolean, val begin: (Beginning?) -> Unit)
 
 /** Where the user is. Deeper screens slide in from the side; the calm moments rise gently into view. */
 internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab: Tab? = null) {
@@ -69,6 +75,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     ALLY(PAGE),
     ALLY_GATE(SUBPAGE),
     PRAYER_SETTINGS(PAGE),
+    REMINDERS(PAGE),
     QIBLA(PAGE),
     CITY(SUBPAGE),
     TAWBAH(PAGE),
@@ -119,10 +126,10 @@ internal fun Place(
             state = state,
             practice = companion.practice.collectAsStateWithLifecycle().value,
             actions = HomeActions(
-                onTurnOn = activation.begin,
+                onTurnOn = { activation.begin(null) },
                 onTurnOff = viewModel::requestTurnOff,
                 onRestart = {
-                    if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin()
+                    if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin(null)
                 },
                 onCancelChange = viewModel::cancelCooldown,
                 onNavigate = {
@@ -141,7 +148,7 @@ internal fun Place(
         }
         Tab.PRAYER -> {
             val settings by companion.prayers.settings.collectAsStateWithLifecycle()
-            PrayerScreen(settings, day, onRemind = companion::remind, onNavigate = go, scroll = scroll)
+            PrayerScreen(settings, day, onNavigate = go, scroll = scroll)
         }
         Tab.QURAN -> QuranPlace(viewModel, scroll)
         Tab.HEART -> {
@@ -167,7 +174,10 @@ internal fun CurrentScreen(
 ) {
     val go = viewModel::navigate
     when (screen) {
-        Screen.ONBOARDING -> OnboardingScreen(consentDeclined = activation.wasDeclined, onTurnOn = activation.begin)
+        Screen.ONBOARDING -> OnboardingScreen(
+            wasDeclined = activation.wasDeclined,
+            WelcomeActions(companion.prayers, companion.reminders, onTurnOn = activation.begin),
+        )
         Screen.COOLDOWN -> state.cooldown?.let { cooldown ->
             CooldownScreen(
                 cooldown = cooldown,
@@ -199,7 +209,7 @@ internal fun CurrentScreen(
         )
         Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
             GuardScreens(screen, state, viewModel)
-        Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY -> PrayerScreens(screen, viewModel)
+        Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY, Screen.REMINDERS -> PrayerScreens(screen, viewModel)
         Screen.READER, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.KEPT, Screen.MOMENT ->
             ReadingScreens(screen, viewModel, companion)
         else -> HeartScreens(screen, viewModel)
@@ -298,11 +308,23 @@ private fun GuardScreens(screen: Screen, state: SabrUiState, viewModel: MainView
 private fun PrayerScreens(screen: Screen, viewModel: MainViewModel, companion: CompanionViewModel = viewModel()) {
     val settings by companion.prayers.settings.collectAsStateWithLifecycle()
     val prayer = settings
+    val reminders by companion.reminders.settings.collectAsStateWithLifecycle()
     when {
+        screen == Screen.REMINDERS -> RemindersScreen(
+            RemindersState(prayer?.remind == true, prayer != null, companion.reminders.courtesy.isResting, reminders),
+            RemindersActions(
+                onPrayers = {
+                    if (prayer == null) viewModel.navigate(Destination.CITY) else companion.remind(it)
+                },
+                onChange = companion.reminders::save,
+                onBack = { viewModel.navigate(viewModel.remindersReturnTo) },
+            ),
+        )
         screen == Screen.CITY -> CityScreen(
             companion.prayers,
             onPick = {
                 companion.pickCity(it)
+                if (viewModel.isCityForReminders) companion.remind(true)
                 viewModel.leaveCityPicker()
             },
             onBack = viewModel::leaveCityPicker,

@@ -19,6 +19,10 @@ PRAYER TIMES AND QIBLA
 adhan-java and adhan-swift. Copyright (c) 2016 Batoul Apps. MIT License.
 World Magnetic Model 2025, by NOAA National Centers for Environmental Information and the British Geological Survey, public domain. The iPhone compass uses it.
 
+ADHAN AND SOUND
+The Adhan, recited by Aaqib Azeez, from Wikimedia Commons, public domain (CC0). Made evenly loud, otherwise unchanged.
+The soft sound of Sabr was made for Sabr.
+
 CITIES
 GeoNames (geonames.org), CC BY 4.0. Shortened to larger cities and to the fields Sabr needs.
 

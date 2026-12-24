@@ -18,7 +18,6 @@ import app.sabr.guard.PauseController
 import app.sabr.hardened.HardenedModeController
 import app.sabr.journey.JourneyStore
 import app.sabr.journey.PracticeStore
-import app.sabr.prayer.PrayerReminder
 import app.sabr.prayer.PrayerStore
 import app.sabr.protection.AndroidMonotonicClock
 import app.sabr.protection.KeystoreStateSigner
@@ -27,6 +26,9 @@ import app.sabr.protection.SharedPreferencesStateStore
 import app.sabr.protection.StarStore
 import app.sabr.recitation.RecitationPlayer
 import app.sabr.recitation.RecitationStore
+import app.sabr.reminder.ReminderNotifier
+import app.sabr.reminder.ReminderScheduler
+import app.sabr.reminder.ReminderStore
 import app.sabr.system.BlockCounter
 import app.sabr.system.BypassAppDetector
 import app.sabr.system.DeviceHealthInspector
@@ -46,8 +48,10 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import java.time.Instant
+import java.time.LocalDate
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 
@@ -80,7 +84,11 @@ class AppContainer(private val context: Context) {
     var guardRules: GuardRules = GuardRules(context.assets)
     val guardStatus = GuardStatusRegistry(context)
     val prayers = PrayerStore(context)
-    val prayerReminder = PrayerReminder(context, prayers)
+    val reminders = ReminderStore(context)
+    val reminderNotifier = ReminderNotifier(context)
+    val reminderScheduler = ReminderScheduler(context, prayers, reminders, reminderNotifier) {
+        practice.value.value.on(LocalDate.now().toEpochDay())
+    }
     val pauses = PauseController(prayers, Instant::now)
     val journeys: JourneyStore by lazy {
         JourneyStore(context, diskWriter) { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) }
@@ -113,9 +121,9 @@ class AppContainer(private val context: Context) {
                 if (settings.isOn && settings.hardenedMode) hardenedMode.enforce()
             }
             .launchIn(applicationScope)
-        prayers.settings
+        merge(prayers.settings, reminders.settings)
             .onEach {
-                prayerReminder.scheduleNext()
+                reminderScheduler.scheduleNext()
                 SabrWidget.refresh(context)
             }
             .launchIn(applicationScope)

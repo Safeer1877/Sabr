@@ -43,12 +43,16 @@ import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.reminder.DailyReminder
+import app.sabr.core.reminder.ReminderSettings
 import app.sabr.core.window.Light
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
+import app.sabr.prayer.PrayerStore
 import app.sabr.recitation.Recitation
 import app.sabr.recitation.RecitationStore
 import app.sabr.recitation.Reciter
+import app.sabr.reminder.ReminderStore
 import app.sabr.system.DeviceHealth
 import app.sabr.system.SetupStep
 import app.sabr.ui.CooldownUi
@@ -98,9 +102,14 @@ import app.sabr.ui.screens.Places
 import app.sabr.ui.screens.PlacesHeader
 import app.sabr.ui.screens.PrayerScreen
 import app.sabr.ui.screens.PrayerSettingsScreen
+import app.sabr.ui.screens.RemindersActions
+import app.sabr.ui.screens.RemindersScreen
+import app.sabr.ui.screens.RemindersState
 import app.sabr.ui.screens.SettingsScreen
+import app.sabr.ui.screens.SetupScreen
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
+import app.sabr.ui.screens.WelcomeActions
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
 import kotlinx.coroutines.CoroutineScope
@@ -185,7 +194,58 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun settings() = draw("settings") { SettingsScreen(state(), {}, {}, {}) }
 
     @Test
-    fun onboarding() = draw("onboarding") { OnboardingScreen(consentDeclined = false) {} }
+    fun welcome() = drawWelcome("welcome", 0)
+
+    @Test
+    fun welcomeHopes() = drawWelcome("welcome-hopes", 1)
+
+    @Test
+    fun welcomeWait() = drawWelcome("welcome-wait", 2)
+
+    @Test
+    fun welcomeReminders() = drawWelcome("welcome-reminders", 3)
+
+    @Test
+    fun welcomeTurnOn() = drawWelcome("welcome-turn-on", 4)
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun welcomeOnASmallPhone() = drawWelcome("welcome-small", 0)
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun welcomeTurnOnOnASmallPhone() = drawWelcome("welcome-turn-on-small", 4)
+
+    private fun drawWelcome(name: String, step: Int) = draw(name) {
+        val context = LocalContext.current
+        val actions = remember { WelcomeActions(PrayerStore(context), ReminderStore(context)) {} }
+        OnboardingScreen(wasDeclined = false, actions, startAt = step)
+    }
+
+    @Test
+    fun setupNotifications() = drawSetup("setup-notifications", SetupStep.NOTIFICATIONS)
+
+    @Test
+    fun setupGuard() = drawSetup("setup-guard", SetupStep.GUARD)
+
+    @Test
+    fun setupAlwaysOn() = drawSetup("setup-always-on", SetupStep.ALWAYS_ON)
+
+    @Test
+    fun setupEnd() = drawSetup("setup-end")
+
+    private fun drawSetup(name: String, vararg steps: SetupStep) =
+        draw(name) { SetupScreen(DeviceHealth(pendingSteps = steps.toList())) {} }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1800dp-xhdpi")
+    fun reminders() = draw("reminders") {
+        val settings = ReminderSettings(minutesBefore = 10, daily = mapOf(DailyReminder.MOMENT to 1_230))
+        RemindersScreen(
+            RemindersState(callsToPrayer = true, hasCity = true, isResting = false, settings),
+            RemindersActions({}, {}, {}),
+        )
+    }
 
     @Test
     fun unlock() = draw("unlock") {
@@ -202,7 +262,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun allyGate() = draw("ally-gate") { AllyGateScreen(isWrong = true, {}, {}, {}) }
 
     @Test
-    fun prayer() = drawPlace("prayer", Tab.PRAYER) { PrayerScreen(prayer, day, {}, {}, it) }
+    fun prayer() = drawPlace("prayer", Tab.PRAYER) { PrayerScreen(prayer, day, {}, it) }
 
     @Test
     fun prayerSettings() = draw("prayer-settings") { PrayerSettingsScreen(prayer, {}, {}) }

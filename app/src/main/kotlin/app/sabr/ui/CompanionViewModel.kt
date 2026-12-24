@@ -23,6 +23,7 @@ class CompanionViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val journeys = application.appContainer.journeys
     private val practices = application.appContainer.practice
+    val reminders = application.appContainer.reminders
     val prayers = application.appContainer.prayers
     val reflections = application.appContainer.reflections
     val journey = journeys.value
@@ -44,7 +45,10 @@ class CompanionViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun eraseJourney() = journeys.erase()
 
-    fun visit() = practices.update { it.visit(today()) }
+    fun visit() {
+        practices.update { it.visit(today()) }
+        reminders.opened()
+    }
 
     /** The next bead of the string on the Heart page. */
     fun nextBead() {

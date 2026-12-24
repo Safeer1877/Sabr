@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -25,15 +26,15 @@ import app.sabr.R
 import app.sabr.core.cooldown.Cooldown
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
-import app.sabr.ui.design.ChoicePills
+import app.sabr.ui.design.ChoiceLines
 import kotlin.math.roundToInt
 
 /** A few usual lengths for the wait, and any other the user likes. */
 @Composable
-internal fun WaitChoice(minutes: Int, onSelect: (Int) -> Unit) {
+internal fun WaitChoice(minutes: Int, alignment: Alignment.Horizontal = Alignment.Start, onSelect: (Int) -> Unit) {
     var isOwnOpen by rememberSaveable { mutableStateOf(false) }
     val isOwn = minutes !in Cooldown.USUAL_MINUTES
-    ChoicePills(
+    ChoiceLines(
         options = Cooldown.USUAL_MINUTES + OWN,
         selected = if (isOwn) OWN else minutes,
         label = {
@@ -44,7 +45,8 @@ internal fun WaitChoice(minutes: Int, onSelect: (Int) -> Unit) {
             }
         },
         onSelect = { if (it == OWN) isOwnOpen = true else onSelect(it) },
-        modifier = Modifier.padding(bottom = Spacing.sm),
+        modifier = Modifier.padding(horizontal = Spacing.lg),
+        alignment = alignment,
     )
     if (isOwnOpen) {
         OwnWaitDialog(minutes, onDismiss = { isOwnOpen = false }) {

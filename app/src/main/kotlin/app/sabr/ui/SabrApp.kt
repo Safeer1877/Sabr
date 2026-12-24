@@ -1,9 +1,7 @@
 package app.sabr.ui
 
-import android.Manifest
 import android.app.Activity
 import android.net.VpnService
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
@@ -52,6 +50,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.sabr.R
+import app.sabr.core.protection.Beginning
 import app.sabr.core.protection.Milestones
 import app.sabr.core.quran.Quran
 import app.sabr.core.window.Scene
@@ -145,30 +144,22 @@ fun SabrApp(
 private fun rememberActivation(state: SabrUiState, viewModel: MainViewModel): Activation {
     val context = LocalContext.current
     var consentDeclined by rememberSaveable { mutableStateOf(false) }
-    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        viewModel.onResumed()
+    var beginning by remember { mutableStateOf<Beginning?>(null) }
+    val turnOn = {
+        if (!state.isOnboarded) viewModel.navigate(Destination.SETUP)
+        viewModel.onVpnConsentGranted(beginning)
     }
     val vpnConsent = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         consentDeclined = result.resultCode != Activity.RESULT_OK
-        if (!consentDeclined) {
-            if (!state.isOnboarded) viewModel.navigate(Destination.SETUP)
-            viewModel.onVpnConsentGranted()
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
+        if (!consentDeclined) turnOn()
     }
-    val beginActivation = {
+    val beginActivation = { wished: Beginning? ->
+        beginning = wished
         val consentIntent = VpnService.prepare(context)
-        if (consentIntent != null) {
-            vpnConsent.launch(consentIntent)
-        } else {
-            if (!state.isOnboarded) viewModel.navigate(Destination.SETUP)
-            viewModel.onVpnConsentGranted()
-        }
+        if (consentIntent != null) vpnConsent.launch(consentIntent) else turnOn()
     }
     LaunchedEffect(state.activationRequested, state.isOnboarded) {
-        if (state.activationRequested && state.isOnboarded) beginActivation()
+        if (state.activationRequested && state.isOnboarded) beginActivation(null)
         if (state.activationRequested) viewModel.setActivationRequested(false)
     }
     return Activation(consentDeclined, beginActivation)
@@ -199,7 +190,7 @@ private fun rememberShownDay(state: SabrUiState, appearance: AppearanceStore, on
 /** What hangs in the window on each screen. Pages that are read have only the air. */
 private fun Screen.subject(state: SabrUiState, stage: WindowStage): Subject = when (this) {
     Screen.HOME, Screen.GUARD, Screen.PRAYER, Screen.QURAN, Screen.HEART -> Subject.Places
-    Screen.ONBOARDING -> Subject.Word
+    Screen.ONBOARDING, Screen.SETUP -> stage.greeting
     Screen.COOLDOWN -> Subject.Number(countdownText(state.cooldown))
     Screen.CALM -> Subject.Breath(stage.breathSince)
     Screen.QIBLA -> stage.needle ?: Subject.Nothing

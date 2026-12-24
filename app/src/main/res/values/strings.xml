@@ -23,18 +23,6 @@
     <string name="tile_off_subtitle">Off</string>
 
     <string name="onboarding_title">Stay steadfast</string>
-    <string name="onboarding_intro">Sabr filters explicit websites in every browser and app on your phone, helps you pray on time and stands with you in hard moments.</string>
-    <string name="onboarding_how_title">How it works</string>
-    <string name="onboarding_how_filter">Android will ask you to allow a VPN. Sabr uses it only on this phone to check website names against its blocklist. Nothing is sent to us, ever.</string>
-    <string name="onboarding_how_key">Android then shows a small key at the top of your phone. It means Sabr is guarding you.</string>
-    <string name="onboarding_how_safesearch">SafeSearch is switched on for Google, Bing, DuckDuckGo, Yandex and YouTube.</string>
-    <string name="onboarding_how_patience">Turning it on is instant. Turning it off needs a calm countdown of at least 7 minutes. Most urges pass within minutes, and Sabr gives you those minutes.</string>
-    <string name="onboarding_limits_title">What it cannot do</string>
-    <string name="onboarding_limits_text">No filter is perfect. The website filter cannot see inside apps, such as pictures in a chat. Sabr Guard can help with that, and you choose whether to turn it on. No tool catches everything. It is a strong wall, not a guarantee.</string>
-    <string name="onboarding_exit_title">You stay in control</string>
-    <string name="onboarding_exit_text">You can always finish the countdown and switch Sabr off, or uninstall it. It has no account, no ads and no tracking, and it is open source.</string>
-    <string name="onboarding_consent">I understand what Sabr does and I choose to turn it on.</string>
-    <string name="onboarding_turn_on">Turn on</string>
     <string name="onboarding_vpn_declined">Sabr needs the VPN permission to filter on this phone. Nothing leaves your device.</string>
 
     <string name="home_status_on">Focus is on</string>
@@ -69,8 +57,6 @@
     </plurals>
     <string name="settings_title">Settings</string>
     <string name="section_today">Today</string>
-    <string name="setup_screen_title">Finish setup</string>
-    <string name="setup_later">I\'ll finish this later</string>
     <string name="setup_continue">Continue</string>
     <string name="cooldown_slide">Slide to apply the change</string>
     <string name="home_struggling">I\'m struggling right now</string>
@@ -104,19 +90,17 @@
         <item quantity="one">Finish setup: 1 step left</item>
         <item quantity="other">Finish setup: %d steps left</item>
     </plurals>
-    <string name="setup_intro">These steps make sure Sabr keeps protecting you, even if it is switched off by accident.</string>
     <string name="setup_done_title">Fully protected</string>
     <string name="setup_done_detail">Everything is set up. Sabr will keep running on its own.</string>
-    <string name="setup_step_number">Step %d</string>
     <string name="setup_always_on_title">Keep Sabr always on</string>
     <string name="setup_always_on_detail">So Android restarts Sabr by itself, and other VPN apps cannot replace it.</string>
     <string name="setup_always_on_how">Tap Open settings. Then tap the gear ⚙ next to Sabr and turn on Always-on VPN. Leave Block connections without VPN off.</string>
     <string name="setup_battery_title">Let Sabr run in the background</string>
     <string name="setup_battery_detail">So your phone does not close Sabr to save battery.</string>
-    <string name="setup_battery_how">Tap Allow, then choose Allow on the screen that opens.</string>
-    <string name="setup_notifications_title">Show that focus is on</string>
-    <string name="setup_notifications_detail">A quiet notification shows that you are protected and counts your days.</string>
-    <string name="setup_notifications_how">Tap Allow, then turn notifications on for Sabr.</string>
+    <string name="setup_battery_how">Tap Allow below, then Allow again in the small window that opens.</string>
+    <string name="setup_notifications_title">Let Sabr speak to you</string>
+    <string name="setup_notifications_detail">So the reminders you chose can reach you, and a quiet notice shows that you are protected.</string>
+    <string name="setup_notifications_how">Tap Allow below. Your phone then asks once more. Tap Allow there too.</string>
     <string name="setup_open_settings">Open settings</string>
     <string name="setup_allow">Allow</string>
     <string name="problem_lockdown_title">A VPN setting is stopping websites from loading</string>
@@ -305,7 +289,6 @@
     <string name="guard_setup_does">Sabr reads which app and page is open, and looks at the pictures on the screen, to cover or close what you asked it to.</string>
     <string name="guard_setup_never">Sabr never saves, records or sends what is on your screen. It never reads what you type. Everything happens on this phone and is forgotten at once.</string>
     <string name="guard_setup_control">You can take the permission back at any time in Android\'s settings.</string>
-    <string name="guard_setup_how_title">How to turn it on</string>
     <string name="guard_setup_how">Tap the button. Then tap Installed apps or Downloaded apps, tap Sabr Guard, turn it on and choose Allow.</string>
     <string name="guard_setup_agree">I agree, open settings</string>
     <string name="guard_setup_grey_title">Is the switch grey, or does it say Restricted setting?</string>
@@ -372,7 +355,6 @@
     <string name="prayer_begins_hours">%1$s begins in %2$d h %3$d min</string>
     <string name="prayer_no_times">The sun does not rise or set here today, so times cannot be calculated. Please follow your local mosque.</string>
     <string name="prayer_away">Your phone\'s clock does not match %s. If you are travelling, tap to choose the city you are in.</string>
-    <string name="prayer_remind">Remind me</string>
     <string name="prayer_remind_detail">A notification when each prayer begins.</string>
     <string name="prayer_settings">Prayer settings</string>
     <string name="prayer_settings_row" translatable="false">%1$s · %2$s</string>
@@ -684,5 +666,74 @@
         <item quantity="other">%d days in a row</item>
     </plurals>
 
+
+
+    <string name="reminders_title">Reminders and sounds</string>
+    <string name="reminders_row_on">On for prayers</string>
+    <string name="reminders_row_off">Choose what to be reminded of</string>
+    <string name="reminders_intro">You choose every reminder here. Sabr sends nothing else.</string>
+    <string name="reminders_blocked">Your phone does not let Sabr show notifications yet, so these reminders cannot reach you.</string>
+    <string name="reminders_prayers">When a prayer begins</string>
+    <string name="reminders_sound">How it sounds</string>
+    <string name="sound_silent">Only show it</string>
+    <string name="sound_silent_detail">No sound at all</string>
+    <string name="sound_chime">Soft sound</string>
+    <string name="sound_chime_detail">A drop falling into still water</string>
+    <string name="sound_adhan">Adhan</string>
+    <string name="adhan_aaqib_azeez">Recited by Aaqib Azeez</string>
+    <string name="sound_adhan_fajr">At Fajr you hear the soft sound, because the adhan of Fajr has words of its own that this recording does not have. When your phone is on silent, the adhan stays silent too.</string>
+    <string name="sound_try">Listen</string>
+    <string name="sound_stop">Stop</string>
+    <string name="reminders_before">Before the prayer</string>
+    <string name="reminders_before_none">Nothing</string>
+    <string name="reminders_before_detail">A silent notice, so you can get ready in time.</string>
+    <string name="reminders_daily">Through the day</string>
+    <string name="reminders_daily_detail">These stay away when you have already done it or were just in Sabr. If you leave three unanswered, they rest until you come back.</string>
+    <string name="reminders_morning">Morning adhkar</string>
+    <string name="reminders_morning_detail">Begin the day with Allah</string>
+    <string name="reminders_evening">Evening adhkar</string>
+    <string name="reminders_evening_detail">Close the day with Allah</string>
+    <string name="reminders_moment_detail">Seven short cards from the Qur\'an and Sunnah</string>
+    <string name="reminders_time">Time</string>
+    <string name="notification_prayer_text">Since %s. Come to success.</string>
+    <string name="notification_before_title">%1$s: %2$d min left</string>
+    <string name="notification_adhan_stop">Stop the adhan</string>
+    <string name="notification_adhkar_text">A few quiet minutes that guard your day</string>
+    <string name="notification_moment_text">A few words are waiting for you</string>
+    <string name="notification_before_channel">Before the prayer</string>
+    <string name="notification_adhan_channel">Adhan</string>
+    <string name="notification_daily_channel">Daily reminders</string>
+
+    <string name="welcome_begin">Begin</string>
+    <string name="welcome_intro">Sabr guards your eyes, reminds you of your prayers and stays with you in hard moments. It takes about a minute to set up.</string>
+    <string name="welcome_touch">Touch the light above</string>
+    <string name="welcome_step">Step %1$d of %2$d</string>
+    <string name="welcome_wishes">What do you hope for?</string>
+    <string name="welcome_wishes_detail">Choose as many as you like. Sabr sets itself up for them, and you can change everything later.</string>
+    <string name="wish_pictures">Guard my eyes</string>
+    <string name="wish_pictures_detail">Blocks explicit websites and covers explicit pictures inside apps</string>
+    <string name="wish_scrolling">Stop endless scrolling</string>
+    <string name="wish_scrolling_detail">Closes Reels, Shorts and similar pages, and leaves the rest of the app alone</string>
+    <string name="wish_prayer">Pray on time</string>
+    <string name="wish_prayer_detail">Prayer times, qibla and a reminder, without internet</string>
+    <string name="wish_quran">Be close to the Qur\'an</string>
+    <string name="wish_quran_detail">Read, listen and take a few words with you every day</string>
+    <string name="welcome_wait">How long should turning off take?</string>
+    <string name="welcome_wait_detail">Turning Sabr on is instant. Turning it off waits this long, because most urges pass within minutes. You are never locked in.</string>
+    <string name="welcome_reminders">Small reminders</string>
+    <string name="welcome_reminders_detail">Only what you switch on here will ever reach you.</string>
+    <string name="welcome_ready">One question from Android</string>
+    <string name="welcome_ready_detail">Your phone will ask whether Sabr may set up a VPN. Tap OK. Sabr uses it only on this phone, to stop explicit websites. Nothing you browse is sent to anyone.</string>
+    <string name="welcome_key">A small key then appears at the top of your phone. It means Sabr is guarding you.</string>
+    <string name="welcome_limits">No filter catches everything. Sabr is a strong wall, not a perfect one.</string>
+    <string name="welcome_control">You stay in control: wait and switch it off, or uninstall it, whenever you want. No account, no ads.</string>
+    <string name="welcome_turn_on">I understand, turn it on</string>
+    <string name="setup_not_now">Not now</string>
+    <string name="setup_go_home">Go to Sabr</string>
+    <string name="setup_partly_title">Sabr is guarding you</string>
+    <string name="setup_partly_detail">What you left out waits for you in the settings. Sabr is stronger with it.</string>
+    <string name="sketch_installed_apps">Installed apps</string>
+    <string name="sketch_guard">Sabr Guard</string>
+    <string name="sketch_always_on">Always-on VPN</string>
 
 </resources>

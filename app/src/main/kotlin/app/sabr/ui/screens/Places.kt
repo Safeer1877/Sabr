@@ -162,7 +162,7 @@ fun PlacePage(scroll: ScrollState, content: @Composable ColumnScope.() -> Unit) 
 fun Modifier.aboveHorizon(): Modifier {
     val density = LocalDensity.current
     val navigation = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
-    return padding(top = placeTop(), bottom = navigation + HORIZON_HEIGHT.dp)
+    return padding(top = placeTop(), bottom = navigation + (HORIZON_HEIGHT + CLEAR_AIR).dp)
 }
 
 /** Where the places begin, just below the title. */
@@ -170,5 +170,8 @@ fun Modifier.aboveHorizon(): Modifier {
 fun placeTop(): Dp = with(LocalDensity.current) { WindowInsets.statusBars.getTop(this).toDp() } + HEADER.dp
 
 private const val HEADER = 46
+
+/** Between the end of a page and the places on the horizon, in dp. */
+private const val CLEAR_AIR = 6
 internal const val PLACE_FADE_TOP = 42
 private const val PLACE_FADE_BOTTOM = 60

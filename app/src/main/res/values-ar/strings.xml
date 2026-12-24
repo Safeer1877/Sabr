@@ -25,18 +25,6 @@
     <string name="tile_off_subtitle">متوقف</string>
 
     <string name="onboarding_title">اثبت</string>
-    <string name="onboarding_intro">يحجب صبر المواقع الإباحية في كل متصفح وتطبيق على هاتفك، ويعينك على الصلاة في وقتها، ويقف معك في اللحظات الصعبة.</string>
-    <string name="onboarding_how_title">كيف يعمل</string>
-    <string name="onboarding_how_filter">سيطلب منك أندرويد السماح بشبكة VPN. يستخدمها صبر على هذا الهاتف فقط لمقارنة أسماء المواقع بقائمة الحجب. لا يُرسَل إلينا أي شيء أبدًا.</string>
-    <string name="onboarding_how_key">سيعرض أندرويد بعد ذلك مفتاحًا صغيرًا أعلى هاتفك. معناه أن صبر يحميك.</string>
-    <string name="onboarding_how_safesearch">يُفعَّل البحث الآمن في Google وBing وDuckDuckGo وYandex وYouTube.</string>
-    <string name="onboarding_how_patience">التشغيل فوري. أما الإيقاف فيحتاج إلى عدّ تنازلي هادئ لا يقل عن 7 دقائق. معظم الرغبات تزول خلال دقائق، وصبر يمنحك هذه الدقائق.</string>
-    <string name="onboarding_limits_title">ما لا يستطيع فعله</string>
-    <string name="onboarding_limits_text">لا يوجد مرشّح كامل. مرشّح المواقع لا يرى ما بداخل التطبيقات، كالصور في المحادثات. يستطيع حارس صبر المساعدة في ذلك، ولك أن تختار تشغيله. لا توجد أداة تمنع كل شيء. إنه جدار قوي وليس ضمانًا.</string>
-    <string name="onboarding_exit_title">القرار بيدك</string>
-    <string name="onboarding_exit_text">يمكنك دائمًا إكمال العدّ التنازلي وإيقاف صبر، أو إزالته. لا حساب فيه ولا إعلانات ولا تتبّع، وهو مفتوح المصدر.</string>
-    <string name="onboarding_consent">أفهم ما يفعله صبر وأختار تشغيله.</string>
-    <string name="onboarding_turn_on">تشغيل</string>
     <string name="onboarding_vpn_declined">يحتاج صبر إلى إذن VPN ليعمل على هذا الهاتف. لا شيء يغادر جهازك.</string>
 
     <string name="home_status_on">التركيز مفعّل</string>
@@ -91,8 +79,6 @@
     </plurals>
     <string name="settings_title">الإعدادات</string>
     <string name="section_today">اليوم</string>
-    <string name="setup_screen_title">إكمال الإعداد</string>
-    <string name="setup_later">سأكمل لاحقًا</string>
     <string name="setup_continue">متابعة</string>
     <string name="cooldown_slide">اسحب لتطبيق التغيير</string>
     <string name="home_struggling">أمرّ بلحظة صعبة الآن</string>
@@ -130,19 +116,17 @@
         <item quantity="many">أكمل الإعداد: بقيت %d خطوة</item>
         <item quantity="other">أكمل الإعداد: بقيت %d خطوة</item>
     </plurals>
-    <string name="setup_intro">تضمن هذه الخطوات أن يستمر صبر في حمايتك حتى لو أُوقف بالخطأ.</string>
     <string name="setup_done_title">حماية كاملة</string>
     <string name="setup_done_detail">اكتمل الإعداد. سيستمر صبر في العمل وحده.</string>
-    <string name="setup_step_number">الخطوة %d</string>
     <string name="setup_always_on_title">إبقاء صبر مفعّلًا دائمًا</string>
     <string name="setup_always_on_detail">كي يعيد أندرويد تشغيل صبر بنفسه، ولا تحلّ محله تطبيقات VPN أخرى.</string>
     <string name="setup_always_on_how">اضغط «فتح الإعدادات». ثم اضغط الترس ⚙ بجانب صبر وفعّل «شبكة VPN دائمة التشغيل». اترك «حظر الاتصالات بدون شبكة VPN» متوقفًا.</string>
     <string name="setup_battery_title">السماح لصبر بالعمل في الخلفية</string>
     <string name="setup_battery_detail">كي لا يغلق هاتفك صبر لتوفير البطارية.</string>
-    <string name="setup_battery_how">اضغط «سماح»، ثم اختر «سماح» في الشاشة التي تظهر.</string>
-    <string name="setup_notifications_title">إظهار أن التركيز مفعّل</string>
-    <string name="setup_notifications_detail">إشعار هادئ يبيّن أنك محمي ويعدّ أيامك.</string>
-    <string name="setup_notifications_how">اضغط «سماح»، ثم فعّل الإشعارات لتطبيق صبر.</string>
+    <string name="setup_battery_how">المس «سماح» في الأسفل، ثم «سماح» مرة أخرى في النافذة الصغيرة التي تظهر.</string>
+    <string name="setup_notifications_title">اسمح لصبر بأن يخاطبك</string>
+    <string name="setup_notifications_detail">لتصلك التذكيرات التي اخترتها، ويظهر إشعار هادئ بأنك محمي.</string>
+    <string name="setup_notifications_how">المس «سماح» في الأسفل. سيسألك هاتفك مرة أخرى، فالمس «سماح» هناك أيضًا.</string>
     <string name="setup_open_settings">فتح الإعدادات</string>
     <string name="setup_allow">سماح</string>
     <string name="problem_lockdown_title">إعداد في VPN يمنع تحميل المواقع</string>
@@ -344,7 +328,6 @@
     <string name="guard_setup_does">يقرأ صبر أي تطبيق وأي صفحة مفتوحة، وينظر إلى الصور على الشاشة، ليغطي أو يغلق ما طلبته منه.</string>
     <string name="guard_setup_never">لا يحفظ صبر ما على شاشتك ولا يسجّله ولا يرسله أبدًا. ولا يقرأ ما تكتبه. كل شيء يحدث على هذا الهاتف ويُنسى فورًا.</string>
     <string name="guard_setup_control">يمكنك سحب الإذن في أي وقت من إعدادات أندرويد.</string>
-    <string name="guard_setup_how_title">كيفية التشغيل</string>
     <string name="guard_setup_how">اضغط الزر. ثم اضغط «التطبيقات المثبّتة» أو «التطبيقات التي تم تنزيلها»، ثم «حارس صبر»، وفعّله واختر «سماح».</string>
     <string name="guard_setup_agree">أوافق، افتح الإعدادات</string>
     <string name="guard_setup_grey_title">هل المفتاح رمادي أو تظهر عبارة «إعداد محظور»؟</string>
@@ -414,7 +397,6 @@
     <string name="prayer_begins_hours">%1$s بعد %2$d س %3$d د</string>
     <string name="prayer_no_times">لا تشرق الشمس أو لا تغرب هنا اليوم، فلا يمكن حساب الأوقات. اتبع مسجدك المحلي.</string>
     <string name="prayer_away">ساعة هاتفك لا توافق توقيت %s. إن كنت مسافرًا فاضغط لاختيار المدينة التي أنت فيها.</string>
-    <string name="prayer_remind">تذكيري</string>
     <string name="prayer_remind_detail">إشعار عند دخول وقت كل صلاة.</string>
     <string name="prayer_settings">إعدادات الصلاة</string>
     <string name="prayer_note">قد تختلف الأوقات المحسوبة عن مسجدك بضع دقائق. التاريخ الهجري حسب تقويم أم القرى، وقد يختلف يومًا عن رؤية الهلال في بلدك.</string>
@@ -758,4 +740,72 @@
         <item quantity="many">%d يومًا متتابعًا</item>
         <item quantity="other">%d يوم متتابع</item>
     </plurals>
+
+    <string name="reminders_title">التذكيرات والأصوات</string>
+    <string name="reminders_row_on">مفعّلة للصلوات</string>
+    <string name="reminders_row_off">اختر ما تريد أن تُذكَّر به</string>
+    <string name="reminders_intro">أنت من يختار كل تذكير هنا، ولا يرسل صبر غير ذلك.</string>
+    <string name="reminders_blocked">هاتفك لا يسمح لصبر بعرض الإشعارات بعد، فلن تصلك هذه التذكيرات.</string>
+    <string name="reminders_prayers">عند دخول وقت الصلاة</string>
+    <string name="reminders_sound">كيف يكون الصوت</string>
+    <string name="sound_silent">إظهاره فقط</string>
+    <string name="sound_silent_detail">بلا أي صوت</string>
+    <string name="sound_chime">صوت هادئ</string>
+    <string name="sound_chime_detail">قطرة تسقط في ماء ساكن</string>
+    <string name="sound_adhan">الأذان</string>
+    <string name="adhan_aaqib_azeez">بصوت عاقب عزيز</string>
+    <string name="sound_adhan_fajr">في الفجر تسمع الصوت الهادئ، لأن لأذان الفجر كلمات خاصة به ليست في هذا التسجيل. وإذا كان هاتفك صامتًا بقي الأذان صامتًا أيضًا.</string>
+    <string name="sound_try">استمع</string>
+    <string name="sound_stop">إيقاف</string>
+    <string name="reminders_before">قبل الصلاة</string>
+    <string name="reminders_before_none">لا شيء</string>
+    <string name="reminders_before_detail">إشعار صامت لتستعد في الوقت المناسب.</string>
+    <string name="reminders_daily">خلال اليوم</string>
+    <string name="reminders_daily_detail">لا تظهر هذه إن كنت قد فعلت ذلك أو كنت في صبر قبل قليل. وإن تركت ثلاثة منها دون رد استراحت حتى تعود.</string>
+    <string name="reminders_morning">أذكار الصباح</string>
+    <string name="reminders_morning_detail">ابدأ يومك مع الله</string>
+    <string name="reminders_evening">أذكار المساء</string>
+    <string name="reminders_evening_detail">اختم يومك مع الله</string>
+    <string name="reminders_moment_detail">سبع بطاقات قصيرة من القرآن والسنة</string>
+    <string name="reminders_time">الوقت</string>
+    <string name="notification_prayer_text">منذ %s. حي على الفلاح.</string>
+    <string name="notification_before_title">%1$s: بقي %2$d د</string>
+    <string name="notification_adhan_stop">أوقف الأذان</string>
+    <string name="notification_adhkar_text">دقائق هادئة تحفظ يومك</string>
+    <string name="notification_moment_text">كلمات قليلة تنتظرك</string>
+    <string name="notification_before_channel">قبل الصلاة</string>
+    <string name="notification_adhan_channel">الأذان</string>
+    <string name="notification_daily_channel">تذكيرات اليوم</string>
+
+    <string name="welcome_begin">ابدأ</string>
+    <string name="welcome_intro">يحفظ صبر بصرك، ويذكّرك بصلاتك، ويبقى معك في اللحظات الصعبة. الإعداد يستغرق نحو دقيقة.</string>
+    <string name="welcome_touch">المس الضوء في الأعلى</string>
+    <string name="welcome_step">الخطوة %1$d من %2$d</string>
+    <string name="welcome_wishes">ماذا ترجو؟</string>
+    <string name="welcome_wishes_detail">اختر ما شئت. سيُعِدّ صبر نفسه لذلك، ويمكنك تغيير كل شيء لاحقًا.</string>
+    <string name="wish_pictures">حفظ بصري</string>
+    <string name="wish_pictures_detail">يحجب المواقع الإباحية ويغطي الصور الفاضحة داخل التطبيقات</string>
+    <string name="wish_scrolling">التوقف عن التصفح بلا نهاية</string>
+    <string name="wish_scrolling_detail">يغلق Reels وShorts وما شابهها ويترك بقية التطبيق كما هي</string>
+    <string name="wish_prayer">الصلاة في وقتها</string>
+    <string name="wish_prayer_detail">أوقات الصلاة والقبلة وتذكير، بلا إنترنت</string>
+    <string name="wish_quran">القرب من القرآن</string>
+    <string name="wish_quran_detail">اقرأ واستمع وخذ معك كلمات كل يوم</string>
+    <string name="welcome_wait">كم تستغرق عملية الإيقاف؟</string>
+    <string name="welcome_wait_detail">تشغيل صبر فوري. أما إيقافه فينتظر هذه المدة، لأن أكثر الرغبات تزول خلال دقائق. ولن تُحبس أبدًا.</string>
+    <string name="welcome_reminders">تذكيرات صغيرة</string>
+    <string name="welcome_reminders_detail">لن يصلك إلا ما تفعّله هنا.</string>
+    <string name="welcome_ready">سؤال واحد من أندرويد</string>
+    <string name="welcome_ready_detail">سيسألك هاتفك هل تسمح لصبر بإعداد شبكة VPN. المس موافق. يستخدمها صبر على هذا الهاتف فقط لإيقاف المواقع الإباحية، ولا يُرسَل شيء مما تتصفحه إلى أحد.</string>
+    <string name="welcome_key">ثم يظهر مفتاح صغير في أعلى هاتفك، ومعناه أن صبر يحرسك.</string>
+    <string name="welcome_limits">لا يوجد مرشِّح يلتقط كل شيء. صبر جدار قوي، لكنه ليس كاملًا.</string>
+    <string name="welcome_control">يبقى الأمر بيدك: انتظر وأوقفه، أو احذفه متى شئت. بلا حساب وبلا إعلانات.</string>
+    <string name="welcome_turn_on">فهمت، شغّله</string>
+    <string name="setup_not_now">ليس الآن</string>
+    <string name="setup_go_home">إلى صبر</string>
+    <string name="setup_partly_title">صبر يحرسك</string>
+    <string name="setup_partly_detail">ما تركته ينتظرك في الإعدادات، وبه يصبح صبر أقوى.</string>
+    <string name="sketch_installed_apps">التطبيقات المثبتة</string>
+    <string name="sketch_guard">حارس صبر</string>
+    <string name="sketch_always_on">شبكة VPN دائمة التشغيل</string>
 </resources>

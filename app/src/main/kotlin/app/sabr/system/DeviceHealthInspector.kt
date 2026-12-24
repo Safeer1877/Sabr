@@ -2,14 +2,14 @@ package app.sabr.system
 
 import android.content.Context
 import android.os.PowerManager
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.getSystemService
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.ShieldLevel
 import app.sabr.guard.GuardStatusRegistry
 import app.sabr.vpn.VpnStatus
 
-enum class SetupStep { ALWAYS_ON, BATTERY, NOTIFICATIONS, GUARD }
+/** In the order they are asked for: first what is one tap, last what needs a way through the settings. */
+enum class SetupStep { NOTIFICATIONS, BATTERY, GUARD, ALWAYS_ON }
 
 enum class Problem { LOCKDOWN, PRIVATE_DNS, PROXY, BYPASS_APPS, SHIELD_FAILED }
 
@@ -29,10 +29,10 @@ class DeviceHealthInspector(
 
     fun inspect(status: VpnStatus, guard: GuardSettings, installedBypassApps: List<String>): DeviceHealth {
         val pending = buildList {
-            if (status.isAlwaysOn == false) add(SetupStep.ALWAYS_ON)
+            if (!context.canNotify()) add(SetupStep.NOTIFICATIONS)
             if (!isIgnoringBatteryOptimizations()) add(SetupStep.BATTERY)
-            if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) add(SetupStep.NOTIFICATIONS)
             if (guard.isAnythingOn && !isGuardWorking()) add(SetupStep.GUARD)
+            if (status.isAlwaysOn == false) add(SetupStep.ALWAYS_ON)
         }
         val problems = buildList {
             if (status.isLockdown == true) add(Problem.LOCKDOWN)
