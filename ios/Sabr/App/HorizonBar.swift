@@ -33,7 +33,7 @@ struct HorizonBar: View {
         }
         .frame(height: Self.height + room.bottom)
         .accessibilityElement(children: .contain)
-        .accessibilityAddTraits(.isTabBar)
+        .modifier(TabBarTrait())
     }
 
     /// The place under the finger, from 0 to 3.
@@ -61,6 +61,13 @@ struct HorizonBar: View {
         .buttonStyle(PressDepth())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer { Text(Say.text(tab.textKey)) }
+    }
+}
+
+/// VoiceOver then says "tab, 2 of 4".
+private struct TabBarTrait: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 17.0, *) { content.accessibilityAddTraits(.isTabBar) } else { content }
     }
 }
 
