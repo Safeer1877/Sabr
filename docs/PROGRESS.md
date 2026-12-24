@@ -1,5 +1,11 @@
 # Progress log
 
+## 1.0.0, preview 5
+
+**Fixed**
+- In the Qur'an and the verses, a sign where to pause hung below a word of the line above and seemed to belong to it. The lines now have the height the typeface was drawn for. Every earlier preview with Qur'an text had this.
+- The arches of the welcome stay below the lights of the steps, and one breathing word goes before the next comes.
+
 ## 1.0.0, preview 4
 
 **Added**
