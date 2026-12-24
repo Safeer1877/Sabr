@@ -20,6 +20,9 @@
 - Two pictures that touch were judged as one, so a harmless one could be covered with its explicit neighbour.
 - On Android 11 to 13 the picture check kept looking at its own covers.
 
+**Proven in CI** ([run 51621961438](https://github.com/Safeer1877/Sabr/actions/runs/51621961438), commit 4ff426f)
+- All device tests on emulators with Android 8, 9, 11, 13, 14, 15 and 16, and the reboot, Always-on, Private DNS and release smoke tests.
+
 **Not proven**
 - The adhan and the reminders on a real phone, where the maker's battery rules may delay them.
 - The sounds were checked by their spectrum and, for the adhan, by transcription. A person should listen.
