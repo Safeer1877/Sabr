@@ -24,7 +24,7 @@
 
 **Proven in CI** (first full pass: [run 51466142316](https://github.com/Safeer1877/Sabr/actions/runs/51466142316), commit fedb73c)
 - 167 `core` tests, 27 blocklist tests and 74 app tests on the JVM.
-- 34 device tests on emulators with Android 8, 9, 11, 13, 14, 15 and 16. Android 8 runs on a small screen with little memory ([run 51513550123](https://github.com/Safeer1877/Sabr/actions/runs/51513550123), commit bfd6974).
+- 34 device tests on emulators with Android 8, 9, 11, 13, 14, 15 and 16. Android 8 runs on a small screen with little memory ([run 51517665107](https://github.com/Safeer1877/Sabr/actions/runs/51517665107), commit 6b662d4).
 - `GuardTest`: the real service, over a second app, closes short-video screens, found by view name and by selected tab, and leaves an ordinary one alone, covers a blocked page and keeps the address bar free, covers one picture and not the other, and rests an app at night. It leaves an app out of the picture check when asked, "This is a mistake" only opens the unlock page, and the model does not keep running on a screen that is still. The short-video rule and the picture scorer are stand-ins.
 - `ImageClassifierTest`: the shipped model gives the reference scores on a device.
 - `scripts/release-smoke-test.sh`: the shrunken build sets up, starts the picture model, and lets the real Chrome rest at night.
