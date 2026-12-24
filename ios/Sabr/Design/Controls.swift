@@ -70,20 +70,33 @@ struct QuietButton: View {
             Touch.tap()
             action()
         } label: {
-            // iPhone measures some short Urdu words a hair too narrow and would then break them in two.
-            // On one line they shrink by that hair instead. Only a text that is truly too long gets more lines.
-            ViewThatFits(in: .horizontal) {
-                words.lineLimit(1).minimumScaleFactor(0.9).fixedSize()
-                words
-            }
-            .padding(.horizontal, Spacing.sm)
-            .frame(minHeight: 48)
-            .contentShape(Rectangle())
+            OnOneLine { Text(text).type(.label).foregroundColor(color ?? colors.ink) }
+                .padding(.horizontal, Spacing.sm)
+                .frame(minHeight: 48)
+                .contentShape(Rectangle())
         }
         .buttonStyle(PressDepth())
     }
+}
 
-    private var words: some View { Text(text).type(.label).foregroundColor(color ?? colors.ink) }
+/// Keeps a short text on one line as long as there is room for it. iPhone tells a button its own width again,
+/// but rounded down. A word that then lacks a hair is broken in two, or its last word falls to a second line.
+private struct OnOneLine: Layout {
+    private static let hair: CGFloat = 1
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first.map { $0.sizeThatFits(fitting(proposal.width, $0)) } ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let text = subviews.first else { return }
+        text.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: fitting(bounds.width, text))
+    }
+
+    private func fitting(_ width: CGFloat?, _ text: LayoutSubview) -> ProposedViewSize {
+        guard let width, text.sizeThatFits(.unspecified).width > width + Self.hair else { return .unspecified }
+        return ProposedViewSize(width: width, height: nil)
+    }
 }
 
 /// A few choices of which exactly one is made.
