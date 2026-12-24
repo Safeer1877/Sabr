@@ -1,6 +1,6 @@
 # Progress log
 
-## 1.0.0, preview 4 (Android; the iPhone app follows)
+## 1.0.0, preview 4
 
 **Added**
 - The Qur'an: read by surah, part or page, with translations to download, recitation by ayah, bookmarks, and a record of the reading that the 3D book itself shows. Hadith from HadeethEnc, found by describing a problem.
@@ -14,6 +14,11 @@
 - Holding the switch on Home sends water over everything on the screen. Home fits without scrolling. The countdown moves out of the way of the text.
 - The bar at the bottom has a fifth place and a low hill of light under the one the user is in.
 - Erasing anything personal asks first.
+- The iPhone app has everything above except the picture check, which iPhone does not allow. Its own limits are in [IOS.md](IOS.md).
+
+**Fixed**
+- Two pictures that touch were judged as one, so a harmless one could be covered with its explicit neighbour.
+- On Android 11 to 13 the picture check kept looking at its own covers.
 
 **Not proven**
 - The adhan and the reminders on a real phone, where the maker's battery rules may delay them.

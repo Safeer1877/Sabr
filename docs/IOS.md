@@ -12,23 +12,28 @@ iOS does not let an ordinary app filter other apps' traffic the way Android's lo
 | Patience | Same countdown as Android | At least 7 minutes, monotonic clock, resets on reboot or when the app leaves the screen. |
 | Integrity | HMAC-SHA256 with a key in the Keychain (this device only) | Edited settings fail verification and are treated as fully protected. |
 
-Everything else in the app is the same as on Android: the floating number and its seven lights, the four places on the horizon, prayer times, qibla and reminders without your location, the adhkar, the journal, and Arabic and Urdu. The journal is encrypted with a key that stays in the Keychain of that phone, and it is left out of backups.
+Everything else in the app is the same as on Android: the floating number and its seven lights, the five places on the horizon, the Qur'an with translations and recitation, the hadith search, prayer times, qibla, reminders without your location, the adhkar, the dhikr record, the diary, and Arabic and Urdu.
 
-The number's day, the stars and the look are only kept on the phone. If iPhone takes Sabr's Screen Time access away, the light behind the number goes out and Home says so, with a button that asks for access again.
+What the user writes, reads and counts is encrypted with a key that stays in the Keychain of that phone, and it is left out of backups. The diary can also be locked with Face ID, Touch ID or the phone's code.
+
+The app goes online only for what the user taps: a translation from quranenc.com or a recitation from everyayah.com, both through `Books/Web.swift`. With the second shield on, iPhone itself sends DNS to CleanBrowsing.
+
+If iPhone takes Sabr's Screen Time access away, the light behind the number goes out and Home says so, with a button that asks for access again.
 
 ## How it is put together
 
 ```
 ios/Sabr/
-  Core/              Protection, countdown, prayer, journal and texts. No views.
+  Core/              Protection, countdown, prayer, Qur'an, hadith, dhikr, diary and reminders. No views.
   Window/            The Metal window: sky, light, stars and solid shapes, and how they move
   Design/            Colours, type, controls and rows
-  App/               The four places, the horizon bar, pages, what is remembered
+  App/               The five places, the horizon bar, pages, what is remembered
+  Books/             Reading the books in the app, and the files the user downloads
   Pages/             One file for each place and page
 ios/SabrTests/       Unit tests, and PictureTests, which walks through every screen for scripts/ios-ci.sh
 ```
 
-- Shapes, cities, verses, credits and the typeface are the Android app's own files, listed in `project.yml`.
+- The Qur'an, hadiths, shapes, cities, verses, credits and typefaces are the Android app's own files, listed in `project.yml`.
 - Texts come from Android's `strings.xml` files and from `ios/strings.tsv`, which holds what only iPhone says. After a change to either, run `python3 scripts/ios-strings.py` and commit the three `Localizable.strings` files. CI fails if they are out of date.
 - Prayer times come from adhan-swift. The tests compare them with the times the Android app gives for Makkah, Lahore and London through a year.
 
@@ -53,7 +58,7 @@ In Xcode:
 2. Choose your team. If `app.sabr.ios` is taken, change the bundle identifier to one you own (for example `com.yourname.sabr`).
 3. Check that **Family Controls** and **Network Extensions → DNS Settings** appear under capabilities. They come from `Sabr/Sabr.entitlements`.
 4. Connect your iPhone, choose it as the run destination and press Run.
-5. On the iPhone, open Sabr, tick the consent box and tap **Turn on**. Allow Screen Time access when iOS asks.
+5. On the iPhone, open Sabr, follow the welcome and tap **I understand, turn it on**. Allow Screen Time access when iOS asks.
 
 To test the filter, open Safari and try an adult website: Apple's filter page should appear.
 
@@ -68,3 +73,7 @@ To test the filter, open Safari and try an adult website: Apple's filter page sh
 - A user can remove Sabr's Screen Time access in Settings, or turn off the DNS profile, without the countdown. iOS gives apps no way to prevent this. With the app-removal lock on, Sabr itself cannot be deleted.
 - Apple's filter is a classifier, not Sabr's 960,000-domain list, so results differ from Android.
 - Apps that show images without web pages (for example chat apps) cannot be filtered.
+- iPhone does not let Sabr look inside other apps. It cannot hide Reels and Shorts, let chosen apps rest, or blur pictures in social apps, as Sabr does on Android.
+- Single websites cannot be unlocked.
+- A notification may only sound for half a minute, so only the beginning of the adhan is heard.
+- iPhone keeps at most 64 planned notifications, which is several days of reminders. They are planned anew every time Sabr is opened.
