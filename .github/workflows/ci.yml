@@ -5,17 +5,24 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      only:
+        description: Which apps to check
+        type: choice
+        options: [both, android, ios]
+        default: both
 
 permissions:
   contents: write
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ inputs.only }}
   cancel-in-progress: true
 
 jobs:
   build:
     name: Build, lint and unit tests
+    if: inputs.only != 'ios'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -181,6 +188,7 @@ jobs:
 
   ios:
     name: iOS build, unit tests and screenshot
+    if: inputs.only != 'android'
     runs-on: macos-15
     timeout-minutes: 60
     steps:
