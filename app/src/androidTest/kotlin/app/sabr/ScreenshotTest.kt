@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -33,6 +34,9 @@ class ScreenshotTest {
     fun captureKeyScreens() {
         capture("01-onboarding")
         TestEnvironment.container.protection.turnOn()
+        compose.waitUntil(HOME_ARRIVES_MILLIS) {
+            compose.onAllNodesWithTag(TestTags.SETTINGS_OPEN).fetchSemanticsNodes().isNotEmpty()
+        }
         capture("02-home")
         openCalm()
         capture("03-calm")
@@ -97,6 +101,7 @@ class ScreenshotTest {
     }
 
     private companion object {
+        const val HOME_ARRIVES_MILLIS = 10_000L
         const val STATE_ARRIVES_MILLIS = 300L
         const val WINDOW_SETTLES_MILLIS = 700L
         const val PNG_QUALITY = 100
