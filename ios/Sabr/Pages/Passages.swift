@@ -146,10 +146,12 @@ private struct RingOfLights: View, Animatable {
 
     var body: some View {
         Canvas { context, size in
-            let around = min(size.width, size.height) / 2 - 8
+            let middle = CGPoint(x: size.width / 2, y: size.height / 2)
+            let around: Double = min(middle.x, middle.y) - 8
             for index in 0..<count {
-                let angle = Double(index) * 2 * .pi / Double(count) - .pi / 2
-                let place = CGPoint(x: size.width / 2 + cos(angle) * around, y: size.height / 2 + sin(angle) * around)
+                let turn = Double(index) / Double(count)
+                let angle: Double = 2 * Double.pi * turn - Double.pi / 2
+                let place = CGPoint(x: middle.x + CGFloat(cos(angle) * around), y: middle.y + CGFloat(sin(angle) * around))
                 let on = min(1, max(0, lit - Double(index)))
                 if on > 0 { context.glow(place, 9 * on, colors.light, 0.8 * on) }
                 let dot = Path(centre: place, radius: 2 + 1.6 * on)
