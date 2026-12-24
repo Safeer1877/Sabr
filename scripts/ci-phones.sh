@@ -5,7 +5,7 @@ set -uo pipefail
 mkdir -p build-logs
 status=0
 adb logcat -c || true
-adb shell settings put global hide_error_dialogs 1
+bash scripts/clear-error-dialogs.sh
 ./gradlew --stacktrace :app:connectedDebugAndroidTest 2>&1 | tee build-logs/connected.txt || status=1
 adb logcat -d > build-logs/logcat-tests.txt 2>&1 || true
 if grep "ANR in app\.sabr" build-logs/logcat-tests.txt; then

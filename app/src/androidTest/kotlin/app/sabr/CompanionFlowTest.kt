@@ -46,7 +46,7 @@ class CompanionFlowTest {
             }
             compose.onAllNodesWithText("Lahore", substring = true).onFirst().performClick()
         }
-        compose.onAllNodesWithText(string(R.string.prayer_maghrib)).onFirst().assertIsDisplayed()
+        compose.onAllNodesWithText(string(R.string.prayer_maghrib)).onFirst().performScrollTo().assertIsDisplayed()
         assertEquals("PK", TestEnvironment.container.prayers.settings.value?.city?.countryCode)
     }
 

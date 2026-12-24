@@ -145,6 +145,7 @@ private fun TopBar(state: SabrUiState, onOpenSettings: () -> Unit) {
 
 @Composable
 private fun StreakHero(state: SabrUiState) {
+    val isShort = isShortScreen()
     val description = when {
         !state.isFilterReady -> stringResource(R.string.home_status_error)
         state.settings.isOn -> pluralStringResource(R.plurals.home_streak, state.dayNumber, state.dayNumber)
@@ -152,7 +153,7 @@ private fun StreakHero(state: SabrUiState) {
     }
     Column(
         modifier = Modifier
-            .padding(vertical = Spacing.lg)
+            .padding(vertical = if (isShort) Spacing.xs else Spacing.lg)
             .clearAndSetSemantics {
                 testTag = TestTags.HOME_STATUS
                 contentDescription = description
@@ -174,7 +175,7 @@ private fun StreakHero(state: SabrUiState) {
                 label = "streak",
             ) { day ->
                 val hero = MaterialTheme.typography.displayLarge
-                val size = if (day >= THREE_DIGITS) 116.sp else 156.sp
+                val size = if (isShort) 96.sp else if (day >= THREE_DIGITS) 116.sp else 156.sp
                 SculptedText(text = day.toString(), style = hero.copy(fontSize = size, lineHeight = size))
             }
             else -> SculptedText(

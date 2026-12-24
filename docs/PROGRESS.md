@@ -13,6 +13,8 @@
 
 **Fixed**
 - The picture check had no limit on busy screens. It now takes at most about a fifth of the time, and a tenth on battery saver, a low battery or a hot phone.
+- On a small phone the switch on Home was half hidden behind the tabs, and the countdown's clock was below the first view.
+- On Android 8 shadows were cut off in squares.
 - Hiding the lasting notice also hid the warnings, because they shared a channel.
 - The block counter wrote to storage on every blocked lookup. It now writes in batches.
 - With the phone's animations off, the hold on the off switch lasted no time, and the breathing circle looped without pause.

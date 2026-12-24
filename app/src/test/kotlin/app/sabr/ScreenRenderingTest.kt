@@ -29,6 +29,7 @@ import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.system.DeviceHealth
+import app.sabr.ui.CooldownUi
 import app.sabr.ui.Destination
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.SabrUiState
@@ -39,6 +40,7 @@ import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
 import app.sabr.ui.screens.AllyScreen
 import app.sabr.ui.screens.BottomTabs
+import app.sabr.ui.screens.CooldownScreen
 import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HeartScreen
@@ -86,10 +88,22 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
         night = NightWindow(1_350, 270),
         uncheckedApps = setOf("com.example.bank"),
     )
+    private val waiting = CooldownUi(250_000, 0.4f, isComplete = false, turnsOff = true, isLongWait = false)
     private val journey = Journey("For my children, and to stand before Allah with a clean heart.").withWins()
 
     @Test
     fun home() = draw("home", Tab.HOME) { HomeScreen(state(), {}, {}, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun homeOnASmallPhone() = draw("home-small", Tab.HOME) { HomeScreen(state(), {}, {}, {}, {}, {}) }
+
+    @Test
+    fun countdown() = draw("countdown") { CooldownScreen(waiting, 12, reflections, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun countdownOnASmallPhone() = draw("countdown-small") { CooldownScreen(waiting, 12, reflections, {}, {}, {}) }
 
     @Test
     fun guard() = draw("guard", Tab.GUARD) { GuardScreen(state(), {}, {}) }
@@ -188,6 +202,8 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
     )
 
     companion object {
+        const val SMALL_PHONE = "w360dp-h640dp-xhdpi"
+
         private const val SETTLE_MILLIS = 2_000L
 
         @JvmStatic

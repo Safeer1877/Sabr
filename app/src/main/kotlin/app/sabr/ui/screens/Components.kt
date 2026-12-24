@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -71,6 +73,14 @@ fun ScreenColumn(
         content = content,
     )
 }
+
+/** True on a small phone, where the one thing a screen is for must still be seen without scrolling. */
+@Composable
+fun isShortScreen(): Boolean = with(LocalDensity.current) {
+    LocalWindowInfo.current.containerSize.height.toDp() < SHORT_SCREEN.dp
+}
+
+private const val SHORT_SCREEN = 700
 
 @Composable
 fun SectionTitle(text: String) {

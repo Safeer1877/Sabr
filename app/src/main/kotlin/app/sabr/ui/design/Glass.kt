@@ -33,13 +33,14 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageShader
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
@@ -170,8 +171,14 @@ fun Modifier.depthShadow(
         softLayers(shape, glass.contactShadow, CONTACT_DROP.dp.toPx() * (1f - pressed / 2), 0f, CONTACT_BLUR.dp.toPx())
     }
     if (outsideOnly) {
-        val cutout = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawBehind)) }
-        clipPath(cutout, ClipOp.Difference) { shadows() }
+        // A frame around the shape. Cutting the shape out with ClipOp.Difference looks the same on newer
+        // phones, but Android 8 then also cuts the shadow off at the edges of the control.
+        val frame = Path().apply {
+            fillType = PathFillType.EvenOdd
+            addRect(size.toRect().inflate(SHADOW_REACH.dp.toPx()))
+            addOutline(shape.createOutline(size, layoutDirection, this@drawBehind))
+        }
+        clipPath(frame) { shadows() }
     } else {
         shadows()
     }
@@ -367,6 +374,9 @@ private const val LAYER_FALLOFF = 1.15f
 private const val AMBIENT_DROP = 22
 private const val AMBIENT_INSET = 12
 private const val AMBIENT_BLUR = 40
+
+/** Farther than any shadow reaches. */
+private const val SHADOW_REACH = 72
 private const val CONTACT_DROP = 2
 private const val CONTACT_BLUR = 4
 private const val PRESS_TIGHTEN = 0.6f

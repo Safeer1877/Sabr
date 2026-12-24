@@ -1,6 +1,5 @@
 package app.sabr
 
-import android.net.ConnectivityManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.sabr.core.dns.DnsResponseCode
@@ -67,12 +66,8 @@ class BypassVectorTest {
         )
     }
 
-    private fun activeRoutes(): List<String> {
-        val connectivity = requireNotNull(TestEnvironment.context.getSystemService(ConnectivityManager::class.java))
-        return connectivity.getLinkProperties(
-            connectivity.activeNetwork,
-        )?.routes.orEmpty().map { it.destination.toString() }
-    }
+    private fun activeRoutes(): List<String> =
+        TestEnvironment.sabrLinkProperties().routes.map { it.destination.toString() }
 
     @Test
     fun translationCacheAndArchiveProxiesAreBlocked() {

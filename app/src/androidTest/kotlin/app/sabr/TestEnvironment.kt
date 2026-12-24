@@ -4,6 +4,8 @@ import android.app.UiAutomation
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.DnsResolver
+import android.net.LinkProperties
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
@@ -96,10 +98,26 @@ object TestEnvironment {
         return answer[RESPONSE_CODE_BYTE].toInt() and RESPONSE_CODE_MASK
     }
 
+    /**
+     * The network that carries Sabr. Android 9 filters lookups through it, but still names Wi-Fi as an
+     * app's active network, because Sabr does not carry all traffic.
+     */
+    @Suppress("DEPRECATION")
+    fun sabrLinkProperties(): LinkProperties {
+        val networks = requireNotNull(context.getSystemService<ConnectivityManager>())
+        val network = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            networks.activeNetwork
+        } else {
+            networks.allNetworks.first {
+                networks.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
+            }
+        }
+        return requireNotNull(networks.getLinkProperties(network))
+    }
+
     /** Android 8 and 9 have no public resolver class, so the question goes to the network's DNS server itself. */
     private fun askDnsServer(query: ByteArray): ByteArray {
-        val networks = requireNotNull(context.getSystemService<ConnectivityManager>())
-        val server = requireNotNull(networks.getLinkProperties(networks.activeNetwork)).dnsServers.first()
+        val server = sabrLinkProperties().dnsServers.first()
         return DatagramSocket().use { socket ->
             socket.soTimeout = TimeUnit.SECONDS.toMillis(QUERY_TIMEOUT_SECONDS).toInt()
             socket.send(DatagramPacket(query, query.size, server, DNS_PORT))

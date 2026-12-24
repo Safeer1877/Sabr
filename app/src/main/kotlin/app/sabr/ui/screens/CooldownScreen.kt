@@ -97,9 +97,13 @@ fun CooldownScreen(
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // On a small phone the clock comes first, so that the wait is seen without scrolling.
+            val isShort = isShortScreen()
+            val ring = Modifier.focusDepth(CLOCK_DEPTH * (1f - settled))
+            if (isShort) CountdownRing(cooldown, ring)
             VerseCard(reflections)
             TasbihCounter(reflections)
-            CountdownRing(cooldown, modifier = Modifier.focusDepth(CLOCK_DEPTH * (1f - settled)))
+            if (!isShort) CountdownRing(cooldown, ring)
             Text(
                 text = pluralStringResource(R.plurals.cooldown_streak, dayNumber, dayNumber),
                 style = MaterialTheme.typography.titleMedium,

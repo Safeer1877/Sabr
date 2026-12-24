@@ -62,6 +62,8 @@ Rules for this part:
 - **The picture check follows the phone.** `CheckPace` makes it rest after each check in proportion to the check's cost, and longer when `PhoneStrain` says the phone is saving, low or hot. Never start a check around it.
 - **Leaving an app out of the picture check is a weakening**, and it waits. The "This is a mistake" button only fills in the unlock page. It never unlocks.
 - **A new settings field needs a new state format** in `SignedStateCodec`, a decoder for the old one and a test with the old text. The current one is `sabr-state-4`.
+- **Android 9 and Sabr's network.** Lookups through Android are filtered there, but `activeNetwork` still names Wi-Fi, because Sabr does not carry all traffic. An app that reads that network's DNS servers and asks them itself, as a browser with its own resolver may, is not filtered. "Check my browser" covers this. Do not fix it by sending all traffic through Sabr (L1).
+- **Look at the small phone too.** On a short screen (`isShortScreen`) the switch on Home and the countdown's clock must be seen without scrolling.
 - **Tests only strengthen settings.** There is no way around the countdown in the code, not even for tests.
 - **Never use an explicit picture in a test.** `GuardTest` uses a stand-in scorer that calls red stripes explicit.
 - **Compose animations finish at once when the phone's animations are off.** Never use one as a timer.
