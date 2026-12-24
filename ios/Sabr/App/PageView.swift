@@ -26,7 +26,7 @@ struct PageView: View {
     var body: some View {
         content
             .offset(x: direction == .rightToLeft ? -pulled : pulled)
-            .opacity(1 - pulled / 600)
+            .opacity(Double(1 - pulled / 600))
             .animation(.spring(response: 0.3), value: pulled == 0)
             .overlay(alignment: .leading) {
                 Color.clear.frame(width: 22).contentShape(Rectangle()).gesture(pull).accessibilityHidden(true)
