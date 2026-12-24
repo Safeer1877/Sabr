@@ -12,6 +12,26 @@ iOS does not let an ordinary app filter other apps' traffic the way Android's lo
 | Patience | Same countdown as Android | At least 7 minutes, monotonic clock, resets on reboot or when the app leaves the screen. |
 | Integrity | HMAC-SHA256 with a key in the Keychain (this device only) | Edited settings fail verification and are treated as fully protected. |
 
+Everything else in the app is the same as on Android: the floating number and its seven lights, the four places on the horizon, prayer times, qibla and reminders without your location, the adhkar, the journal, and Arabic and Urdu. The journal is encrypted with a key that stays in the Keychain of that phone, and it is left out of backups.
+
+The number's day, the stars and the look are only kept on the phone. If iPhone takes Sabr's Screen Time access away, the light behind the number goes out and Home says so, with a button that asks for access again.
+
+## How it is put together
+
+```
+ios/Sabr/
+  Core/              Protection, countdown, prayer, journal and texts. No views.
+  Window/            The Metal window: sky, light, stars and solid shapes, and how they move
+  Design/            Colours, type, controls and rows
+  App/               The four places, the horizon bar, pages, what is remembered
+  Pages/             One file for each place and page
+ios/SabrTests/       Unit tests, and PictureTests, which walks through every screen for scripts/ios-ci.sh
+```
+
+- Shapes, cities, verses, credits and the typeface are the Android app's own files, listed in `project.yml`.
+- Texts come from Android's `strings.xml` files and from `ios/strings.tsv`, which holds what only iPhone says. After a change to either, run `python3 scripts/ios-strings.py` and commit the three `Localizable.strings` files. CI fails if they are out of date.
+- Prayer times come from adhan-swift. The tests compare them with the times the Android app gives for Makkah, Lahore and London through a year.
+
 ## What you need
 
 1. A Mac with Xcode 15 or newer.

@@ -53,6 +53,10 @@ app/
   journey/           JourneyStore (AES-GCM, key in AndroidKeyStore)
   content/           Verses, adhkar and their sources, from TSV assets
   widget/            Home screen widget
+  ui/window/         The window behind every screen: sky, light, 3D shapes, stars (OpenGL ES 3)
+  ui/design/         Controls and motion, all drawn from the light's own colours
+  ui/screens/        The four places (Places, Horizon) and the pages one step further in
+scripts/window/      Builds assets/window/shapes.bin (numbers, arch, moon, beads, needle, the word)
 tools/image-model/   Rebuilds and measures the picture model, see IMAGE-SHIELD.md
 ```
 
@@ -66,6 +70,12 @@ Rules for this part:
 - **Look at the small phone too.** On a short screen (`isShortScreen`) the switch on Home and the countdown's clock must be seen without scrolling.
 - **Tests only strengthen settings.** There is no way around the countdown in the code, not even for tests.
 - **Never use an explicit picture in a test.** `GuardTest` uses a stand-in scorer that calls red stripes explicit.
+- **The window is one picture behind the app, not a view per screen.** Screens say what it should show through `Scene`; they never draw 3D themselves. When nothing moves it draws nothing, and on battery saver the light stops drifting. If the phone's graphics fail, a painted sky takes its place and every screen still works.
+- **A new light needs its contrast tested.** Every text colour on every light must reach 4.5 to 1 (`LightTest`).
+- **Stars decorate, days protect.** `StarStore` is not signed and must never decide anything about protection.
+- **The lit number is honest.** Its light goes out when Sabr is not filtering, also when the phone is the reason.
+- **The city list is searched, not read.** `scripts/build-cities.py` folds the spellings; `CityDirectory` folds only what the user types, the same way. Change both together (`CityDirectoryTest`).
+- **Android and iPhone share** shapes, cities, verses, texts and the typeface. Change the Android file, then run `scripts/ios-strings.py`.
 - **Compose animations finish at once when the phone's animations are off.** Never use one as a timer.
 - **Qur'an, hadith and adhkar come only from verified, licensed sources**, never from memory.
 
@@ -82,7 +92,7 @@ Releases: https://github.com/Safeer1877/Sabr/releases (signed APKs v0.1.0–v0.1
   - Always-on alone: Sabr starts by itself, websites load, blocked sites are blocked.
   - Always-on with lockdown: DNS works but Android refuses every connection (EACCES).
 - **Private DNS Strict** (`scripts/private-dns-test.sh`): Android applies it to the VPN network too and marks it `PrivateDnsBroken`. Nothing resolves (safe, but websites break), so the in-app warning is the correct guidance.
-- **iOS:** builds, passes its unit tests in the simulator, and runs (onboarding screenshot).
+- **iOS** (as it was then): builds, passes its unit tests in the simulator, and runs (onboarding screenshot).
 
 **What is not proven:**
 - the minified (R8) release build that users actually install (since 1.0.0: `scripts/release-smoke-test.sh`)
@@ -117,7 +127,8 @@ app/                 Android (Kotlin, Compose, Material 3 dynamic colour, minSdk
   ui/                MainActivity, MainViewModel, SabrApp, screens/ (Onboarding, Home, SetupCard, Cooldown, Calm,
                      Hardened, Diagnostics, AlwaysOnReminderDialog)
 ios/                 SwiftUI + Screen Time (FamilyControls .individual, ManagedSettings web filter, optional
-                     denyAppRemoval, optional CleanBrowsing DoH via NEDNSSettingsManager). XcodeGen project.yml.
+                     denyAppRemoval, optional CleanBrowsing DoH via NEDNSSettingsManager). Metal window. XcodeGen
+                     project.yml. See IOS.md.
 blocklists/          sources.txt (pinned), curated/{bypass,social,safesearch,resolver-routes}.txt
 docs/                PLAN.md (design + threat model), PROGRESS.md (log), IOS.md, HANDOFF.md (this file)
 scripts/             detekt.sh, ci-emulator.sh, emulator-lib.sh, reboot-test.sh, always-on-test.sh,

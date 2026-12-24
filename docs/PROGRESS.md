@@ -8,10 +8,14 @@
 - Heart: a way back after a slip, morning and evening adhkar with sources, an encrypted journal.
 - A trusted person's code. Without it, weakening Sabr takes 24 hours.
 - Arabic and Urdu, four tabs, a home screen widget.
+- A new look, the same on Android and iPhone: a window with a lit 3D number that floats in the middle, turns with the phone and answers the finger. Seven lights, from Fajr's indigo to a near-white pearl, three materials, and a choice to follow the sky through the day. The tabs stand on a horizon that rises under the finger.
+- A star for every day. Turning focus off starts a new count but never takes a star away.
+- iPhone: prayer times, qibla, reminders, Heart, the journal, Arabic and Urdu.
 - "This is a mistake" on a covered page, and a choice of apps the picture check leaves alone. Both wait through the countdown.
 - The key icon is explained at setup and in Settings, with one tap to where Sabr's own icon can be hidden.
 
 **Fixed**
+- The city search stayed empty for up to twenty seconds on a slow phone, because it first took 30,000 cities apart.
 - The picture check had no limit on busy screens. It now takes at most about a fifth of the time, and a tenth on battery saver, a low battery or a hot phone.
 - On a small phone the switch on Home was half hidden behind the tabs, and the countdown's clock was below the first view.
 - On Android 8 shadows were cut off in squares.
@@ -38,13 +42,14 @@
 - Reboot, Always-on, Private DNS and the release build on Android versions other than 14.
 - Apps that do their own lookups on Android 9, see [HANDOFF.md](HANDOFF.md).
 - The iPhone app on a real iPhone.
+- How smooth the window is on real phones. Emulators and simulators show what it draws, not how fast.
 - Arabic and Urdu interface texts and the Urdu meanings of the short dhikr. A native speaker and a person of knowledge should read them.
 
 **Next**
 1. Try the preview build on real phones, with the real apps, and correct `assets/guard/short-video.txt`.
 2. Review of the Arabic, the Urdu and the religious texts.
 3. Sign and release with the owner's key.
-4. Bring prayer, Heart and the translations to the iPhone app.
+4. Run the iPhone app on a real iPhone. It needs an Apple developer account and the Family Controls approval, see [IOS.md](IOS.md).
 
 ## Also in 1.0.0: public-suffix guard and "must never block" check
 - Bug fixed (invariant L1): the adult list contained public suffixes such as `co.cz`, `tochigi.jp`, `in.net` and `dynu.net`. Because Sabr also blocks every name under a listed one, whole namespaces of ordinary sites were blocked.

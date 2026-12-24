@@ -17,7 +17,8 @@ You choose to turn it on. Once you do, it stays on. Turning it off isn't instant
 - **Prayer.** Prayer times for about 31,800 cities, qibla, the Hijri date and reminders, without internet and without your location.
 - **Heart.** A calm screen for hard moments, a way back after a slip, morning and evening adhkar with their sources, and a private encrypted journal.
 - **Someone you trust.** A friend can hold a code that is needed before Sabr can be weakened. Without it, the change waits 24 hours, so nobody is ever locked in.
-- **English, Arabic and Urdu.**
+- **A window you want to look at.** Your day floats in the middle of the screen as a lit 3D number that turns with the phone. Choose one of seven lights, or let it follow the sky from Fajr to Isha. Every day adds a star, and no star is ever taken away.
+- **English, Arabic and Urdu**, on Android and iPhone.
 - **Optional hardened mode** (Android Device Owner) for people who want an extra commitment.
 
 ## Private by design
@@ -61,7 +62,8 @@ The first build downloads the pinned blocklists and verifies their hashes. Run `
 - [The Block List Project](https://github.com/blocklistproject/Lists): porn list, Unlicense
 - Qur'an text: [Tanzil](https://tanzil.net) via [quran-api](https://github.com/fawazahmed0/quran-api); English translation by Marmaduke Pickthall (1930, public domain), Urdu by Fateh Muhammad Jalandhry
 - Adhkar: [Seen-Arabic](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB), MIT
-- Prayer times: [adhan-java](https://github.com/batoulapps/adhan-java), MIT
+- Prayer times: [adhan-java](https://github.com/batoulapps/adhan-java) and [adhan-swift](https://github.com/batoulapps/adhan-swift), MIT
+- Compass correction on iPhone: [World Magnetic Model 2025](https://www.ncei.noaa.gov/products/world-magnetic-model), public domain
 - Cities: [GeoNames](https://www.geonames.org), CC BY 4.0
 - Picture check: [image-safety-classifier-xs](https://huggingface.co/OwenElliott/image-safety-classifier-xs), MIT, see [docs/IMAGE-SHIELD.md](docs/IMAGE-SHIELD.md)
 
