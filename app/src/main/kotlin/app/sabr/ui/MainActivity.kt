@@ -63,12 +63,22 @@ class MainActivity : ComponentActivity() {
         when (intent?.action) {
             ACTION_REQUEST_TURN_OFF -> viewModel.requestTurnOff()
             ACTION_TURN_ON -> viewModel.setActivationRequested(true)
+            ACTION_UNLOCK -> intent.getStringExtra(EXTRA_SITE)?.let(viewModel::openUnlock)
         }
     }
 
     companion object {
         const val ACTION_REQUEST_TURN_OFF = "app.sabr.action.REQUEST_TURN_OFF"
         const val ACTION_TURN_ON = "app.sabr.action.TURN_ON"
+
+        private const val ACTION_UNLOCK = "app.sabr.action.UNLOCK"
+        private const val EXTRA_SITE = "site"
+
+        /** Opens the page where [site] can be unlocked. It only fills the field in; the user decides there. */
+        fun unlockIntent(
+            context: Context,
+            site: String,
+        ): Intent = launchIntent(context, ACTION_UNLOCK).putExtra(EXTRA_SITE, site)
 
         fun launchIntent(context: Context, action: String): Intent = Intent(context, MainActivity::class.java)
             .setAction(action)

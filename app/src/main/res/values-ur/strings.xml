@@ -24,6 +24,7 @@
     <string name="onboarding_intro">صبر آپ کے فون کے ہر براؤزر اور ایپ میں فحش ویب سائٹس روکتا ہے، وقت پر نماز پڑھنے میں مدد کرتا ہے اور مشکل لمحوں میں آپ کے ساتھ کھڑا رہتا ہے۔</string>
     <string name="onboarding_how_title">یہ کیسے کام کرتا ہے</string>
     <string name="onboarding_how_filter">اینڈرائیڈ آپ سے VPN کی اجازت مانگے گا۔ صبر اسے صرف اسی فون پر ویب سائٹس کے نام اپنی فہرست سے ملانے کے لیے استعمال کرتا ہے۔ ہمیں کبھی کچھ نہیں بھیجا جاتا۔</string>
+    <string name="onboarding_how_key">پھر اینڈرائیڈ آپ کے فون کے اوپر ایک چھوٹی سی چابی دکھائے گا۔ اس کا مطلب ہے کہ صبر آپ کی حفاظت کر رہا ہے۔</string>
     <string name="onboarding_how_safesearch">Google، Bing، DuckDuckGo، Yandex اور YouTube پر محفوظ تلاش آن کر دی جاتی ہے۔</string>
     <string name="onboarding_how_patience">آن کرنا فوری ہے۔ بند کرنے کے لیے کم از کم 7 منٹ کا پرسکون انتظار ضروری ہے۔ زیادہ تر خواہشیں چند منٹ میں گزر جاتی ہیں، اور صبر آپ کو وہی منٹ دیتا ہے۔</string>
     <string name="onboarding_limits_title">یہ کیا نہیں کر سکتا</string>
@@ -68,6 +69,11 @@
     <string name="section_strength">مضبوطی</string>
     <string name="section_device">صبر کو چلتا رکھیں</string>
     <string name="section_about">تعارف</string>
+    <string name="section_icons">فون کے اوپر کے نشان</string>
+    <string name="icons_key">چابی</string>
+    <string name="icons_key_detail">جب تک صبر آپ کی حفاظت کر رہا ہو، اینڈرائیڈ یہ دکھاتا ہے۔ کوئی ایپ اسے چھپا نہیں سکتی۔ صبر سے صرف ویب سائٹس کے نام گزرتے ہیں، آپ کے صفحات، پیغامات یا کالیں کبھی نہیں۔</string>
+    <string name="icons_sabr">صبر کا اپنا نشان</string>
+    <string name="icons_sabr_detail">اسے آپ چھپا سکتے ہیں۔ یہاں دبائیں، پھر اطلاع کو چھوٹا کرنا منتخب کریں۔ صبر آپ کی حفاظت کرتا رہے گا۔</string>
     <string name="appearance_title">ظاہری شکل</string>
     <string name="appearance_detail">روشن یا گہرا چنیں، یا فون کے مطابق رکھیں۔</string>
     <string name="appearance_system">فون کے مطابق</string>
@@ -245,6 +251,15 @@
     <string name="guard_browsers">میرا براؤزر جانچیں</string>
     <string name="guard_browsers_detail">روکی ہوئی ویب سائٹس اور فحش تلاش کو ڈھانپتا ہے، چاہے براؤزر ویب سائٹ فلٹر سے بچ نکلے۔</string>
     <string name="guard_section_rest">آرام</string>
+    <string name="guard_picture_apps">کہاں جانچنا ہے</string>
+    <string name="guard_picture_apps_all">ہر ایپ میں</string>
+    <plurals name="guard_picture_apps_count">
+        <item quantity="one">%d کے سوا ہر ایپ میں</item>
+        <item quantity="other">%d کے سوا ہر ایپ میں</item>
+    </plurals>
+    <string name="guard_picture_apps_intro">جس ایپ کو صبر کو چھوڑ دینا چاہیے اسے بند کریں، جیسے آپ کی اپنی تصاویر یا آپ کا کام۔ اس کے لیے الٹی گنتی کا انتظار ہوتا ہے۔</string>
+    <string name="guard_app_unchecked">چھوڑ دی گئی</string>
+    <string name="guard_app_checked">جانچی جاتی ہے</string>
     <string name="guard_paused_apps">آرام کرنے والی ایپس</string>
     <string name="guard_paused_apps_none">وہ ایپس چنیں جو آپ کا دھیان بٹاتی ہیں</string>
     <plurals name="guard_paused_apps_count">
@@ -286,6 +301,7 @@
     <string name="page_cover_search">نظر نیچی رکھنا آپ کے لیے زیادہ پاکیزہ ہے (قرآن 24:30)۔ آپ اوپر کچھ اور تلاش کر سکتے ہیں۔</string>
     <string name="page_cover_short_video">آپ نے صبر سے کہا تھا کہ نہ ختم ہونے والی مختصر ویڈیوز دور رکھے۔</string>
     <string name="page_cover_back">واپس جائیں</string>
+    <string name="page_cover_mistake">یہ غلطی ہے</string>
 
     <string name="pause_prayer_title">%s کا وقت ہو گیا</string>
     <string name="pause_prayer_detail">یہ ایپ %s تک آرام کر رہی ہے۔ نماز کے بعد یہ یہیں ہو گی۔</string>
@@ -369,6 +385,7 @@
     <string name="qibla_turn_left">بائیں مڑیں</string>
     <string name="qibla_note">فون کو سیدھا لٹا کر رکھیں، دھات اور مقناطیس سے دور۔ اگر تیر ہلتا رہے تو فون کو 8 کی شکل میں گھمائیں۔</string>
     <string name="qibla_no_compass">اس فون میں قطب نما نہیں ہے۔ اوپر دی گئی سمت نقشے یا کسی اور قطب نما کے ساتھ استعمال کریں۔</string>
+    <string name="notification_alert_channel">حفاظت کے بارے میں انتباہ</string>
     <string name="notification_prayer_title">%s کا وقت ہو گیا</string>
     <string name="notification_prayer_channel">نماز کے اوقات</string>
     <string name="widget_description">آپ کی ثابت قدمی کا دن اور اگلی نماز</string>

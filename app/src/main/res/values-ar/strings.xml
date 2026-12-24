@@ -28,6 +28,7 @@
     <string name="onboarding_intro">يحجب صبر المواقع الإباحية في كل متصفح وتطبيق على هاتفك، ويعينك على الصلاة في وقتها، ويقف معك في اللحظات الصعبة.</string>
     <string name="onboarding_how_title">كيف يعمل</string>
     <string name="onboarding_how_filter">سيطلب منك أندرويد السماح بشبكة VPN. يستخدمها صبر على هذا الهاتف فقط لمقارنة أسماء المواقع بقائمة الحجب. لا يُرسَل إلينا أي شيء أبدًا.</string>
+    <string name="onboarding_how_key">سيعرض أندرويد بعد ذلك مفتاحًا صغيرًا أعلى هاتفك. معناه أن صبر يحميك.</string>
     <string name="onboarding_how_safesearch">يُفعَّل البحث الآمن في Google وBing وDuckDuckGo وYandex وYouTube.</string>
     <string name="onboarding_how_patience">التشغيل فوري. أما الإيقاف فيحتاج إلى عدّ تنازلي هادئ لا يقل عن 7 دقائق. معظم الرغبات تزول خلال دقائق، وصبر يمنحك هذه الدقائق.</string>
     <string name="onboarding_limits_title">ما لا يستطيع فعله</string>
@@ -84,6 +85,11 @@
     <string name="section_strength">قوة الحماية</string>
     <string name="section_device">إبقاء صبر يعمل</string>
     <string name="section_about">حول التطبيق</string>
+    <string name="section_icons">الرموز أعلى هاتفك</string>
+    <string name="icons_key">المفتاح</string>
+    <string name="icons_key_detail">يعرضه أندرويد ما دام صبر يحميك، ولا يستطيع أي تطبيق إخفاءه. لا يمر عبر صبر إلا أسماء المواقع، ولا تمر صفحاتك ولا رسائلك ولا مكالماتك أبدًا.</string>
+    <string name="icons_sabr">رمز صبر نفسه</string>
+    <string name="icons_sabr_detail">هذا يمكنك إخفاؤه. اضغط هنا ثم اختر تصغير الإشعار. ويستمر صبر في حمايتك.</string>
     <string name="appearance_title">المظهر</string>
     <string name="appearance_detail">اختر الفاتح أو الداكن، أو اتبع إعداد هاتفك.</string>
     <string name="appearance_system">مثل هاتفي</string>
@@ -273,6 +279,19 @@
     <string name="guard_browsers">فحص متصفحي</string>
     <string name="guard_browsers_detail">يغطي المواقع المحجوبة وعمليات البحث الإباحية حتى لو تجاوز المتصفح مرشّح المواقع.</string>
     <string name="guard_section_rest">الراحة</string>
+    <string name="guard_picture_apps">أين يكون الفحص</string>
+    <string name="guard_picture_apps_all">في كل التطبيقات</string>
+    <plurals name="guard_picture_apps_count">
+        <item quantity="zero">في كل التطبيقات</item>
+        <item quantity="one">في كل التطبيقات ما عدا تطبيقًا واحدًا</item>
+        <item quantity="two">في كل التطبيقات ما عدا تطبيقين</item>
+        <item quantity="few">في كل التطبيقات ما عدا %d تطبيقات</item>
+        <item quantity="many">في كل التطبيقات ما عدا %d تطبيقًا</item>
+        <item quantity="other">في كل التطبيقات ما عدا %d تطبيق</item>
+    </plurals>
+    <string name="guard_picture_apps_intro">أوقف التطبيق الذي ينبغي لصبر أن يتركه، مثل صورك الخاصة أو عملك. وهذا ينتظر العد التنازلي.</string>
+    <string name="guard_app_unchecked">متروك دون فحص</string>
+    <string name="guard_app_checked">يُفحص</string>
     <string name="guard_paused_apps">تطبيقات ترتاح</string>
     <string name="guard_paused_apps_none">اختر التطبيقات التي تشغلك</string>
     <plurals name="guard_paused_apps_count">
@@ -318,6 +337,7 @@
     <string name="page_cover_search">غضّ البصر أزكى لك (القرآن 24:30). يمكنك البحث عن شيء آخر في الأعلى.</string>
     <string name="page_cover_short_video">طلبت من صبر أن يُبعد عنك المقاطع القصيرة اللانهائية.</string>
     <string name="page_cover_back">رجوع</string>
+    <string name="page_cover_mistake">هذا خطأ</string>
 
     <string name="pause_prayer_title">حان وقت صلاة %s</string>
     <string name="pause_prayer_detail">يرتاح هذا التطبيق حتى %s. ستجده بعد أن تصلي.</string>
@@ -405,6 +425,7 @@
     <string name="qibla_turn_left">اتجه يسارًا</string>
     <string name="qibla_note">أمسك الهاتف أفقيًا بعيدًا عن المعادن والمغناطيس. إن انحرف السهم فحرّك الهاتف على شكل الرقم 8.</string>
     <string name="qibla_no_compass">لا توجد بوصلة في هذا الهاتف. استخدم الاتجاه أعلاه مع خريطة أو بوصلة أخرى.</string>
+    <string name="notification_alert_channel">تنبيهات عن الحماية</string>
     <string name="notification_prayer_title">حان وقت صلاة %s</string>
     <string name="notification_prayer_channel">أوقات الصلاة</string>
     <string name="widget_description">يوم ثباتك والصلاة القادمة</string>

@@ -46,6 +46,7 @@ enum class Destination {
     SETUP,
     GUARD_SETUP,
     PAUSED_APPS,
+    PICTURE_APPS,
     ALLY,
     ALLY_GATE,
     CITY,
@@ -83,6 +84,8 @@ data class SabrUiState(
     val activationRequested: Boolean,
     val isGuardAllowed: Boolean = false,
     val hasCity: Boolean = false,
+    /** Filled in on the unlock page after "This is a mistake". Kept in memory only, until that page is left. */
+    val siteToUnlock: String = "",
 )
 
 private data class LocalUiState(
@@ -95,6 +98,7 @@ private data class LocalUiState(
     val isDeviceOwner: Boolean = false,
     /** Where the city picker goes back to. */
     val cityReturnsTo: Destination = Destination.PRAYER,
+    val siteToUnlock: String = "",
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -149,6 +153,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             activationRequested = localState.activationRequested,
             isGuardAllowed = container.guardStatus.isAllowed(),
             hasCity = container.prayers.settings.value != null,
+            siteToUnlock = localState.siteToUnlock,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), initialState())
 
@@ -207,11 +212,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             requestChange(settings.copy(allowedHosts = settings.allowedHosts + check.host))
         }
         return check
-    }
-
-    fun removeAllowedSite(host: String) {
-        val settings = container.protection.currentProtection().settings
-        requestChange(settings.copy(allowedHosts = settings.allowedHosts - host))
     }
 
     fun requestTurnOff() = requestChange(container.protection.currentProtection().settings.copy(isOn = false))
@@ -273,7 +273,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun navigate(destination: Destination) {
         val from = local.value.destination
         val cityReturnsTo = if (destination == Destination.CITY) from else local.value.cityReturnsTo
-        local.value = local.value.copy(destination = destination, cityReturnsTo = cityReturnsTo)
+        local.value = local.value.copy(destination = destination, cityReturnsTo = cityReturnsTo, siteToUnlock = "")
+    }
+
+    fun openUnlock(site: String) {
+        navigate(Destination.ALLOWLIST)
+        local.value = local.value.copy(siteToUnlock = site.take(MAX_HOST_LENGTH))
     }
 
     fun leaveCityPicker() = navigate(local.value.cityReturnsTo)
@@ -335,6 +340,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val TICK_MILLIS = 1_000L
+        const val MAX_HOST_LENGTH = 253
         const val STOP_TIMEOUT_MILLIS = 5_000L
     }
 }

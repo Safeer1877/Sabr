@@ -2,14 +2,19 @@ package app.sabr
 
 import android.app.UiAutomation
 import android.content.Context
+import android.net.ConnectivityManager
 import android.net.DnsResolver
+import android.os.Build
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import androidx.core.content.getSystemService
 import androidx.test.platform.app.InstrumentationRegistry
 import app.sabr.core.dns.DnsMessageWriter
 import app.sabr.core.dns.DnsRecordType
 import app.sabr.core.dns.DomainName
+import java.net.DatagramPacket
+import java.net.DatagramSocket
 import java.net.InetAddress
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.Executors
@@ -20,6 +25,8 @@ object TestEnvironment {
     private const val DEFAULT_TIMEOUT_MILLIS = 20_000L
     private const val QUERY_TIMEOUT_SECONDS = 10L
     private const val RESPONSE_CODE_BYTE = 3
+    private const val DNS_PORT = 53
+    private const val MAX_ANSWER_BYTES = 4_096
     private const val RESPONSE_CODE_MASK = 0x0F
 
     val context: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
@@ -57,6 +64,7 @@ object TestEnvironment {
 
     /** A and AAAA addresses from a lookup that skips Android's DNS cache, so it reaches Sabr every time. */
     fun freshAddresses(host: String): Set<String> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return addresses(host)
         val future = CompletableFuture<List<InetAddress>>()
         val executor = Executors.newSingleThreadExecutor()
         DnsResolver.getInstance().query(
@@ -83,9 +91,25 @@ object TestEnvironment {
     }
 
     fun responseCode(host: String, type: Int = DnsRecordType.A): Int {
+        val query = DnsMessageWriter.newQuery(requireNotNull(DomainName.parse(host)), type)
+        val answer = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) askDnsServer(query) else askResolver(query)
+        return answer[RESPONSE_CODE_BYTE].toInt() and RESPONSE_CODE_MASK
+    }
+
+    /** Android 8 and 9 have no public resolver class, so the question goes to the network's DNS server itself. */
+    private fun askDnsServer(query: ByteArray): ByteArray {
+        val networks = requireNotNull(context.getSystemService<ConnectivityManager>())
+        val server = requireNotNull(networks.getLinkProperties(networks.activeNetwork)).dnsServers.first()
+        return DatagramSocket().use { socket ->
+            socket.soTimeout = TimeUnit.SECONDS.toMillis(QUERY_TIMEOUT_SECONDS).toInt()
+            socket.send(DatagramPacket(query, query.size, server, DNS_PORT))
+            DatagramPacket(ByteArray(MAX_ANSWER_BYTES), MAX_ANSWER_BYTES).also(socket::receive).data
+        }
+    }
+
+    private fun askResolver(query: ByteArray): ByteArray {
         val future = CompletableFuture<ByteArray>()
         val executor = Executors.newSingleThreadExecutor()
-        val query = DnsMessageWriter.newQuery(requireNotNull(DomainName.parse(host)), type)
         DnsResolver.getInstance().rawQuery(
             null,
             query,
@@ -103,7 +127,7 @@ object TestEnvironment {
             },
         )
         return try {
-            future.get(QUERY_TIMEOUT_SECONDS, TimeUnit.SECONDS)[RESPONSE_CODE_BYTE].toInt() and RESPONSE_CODE_MASK
+            future.get(QUERY_TIMEOUT_SECONDS, TimeUnit.SECONDS)
         } finally {
             executor.shutdown()
         }

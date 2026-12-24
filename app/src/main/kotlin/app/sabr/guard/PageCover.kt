@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.core.content.getSystemService
 import app.sabr.R
 import app.sabr.core.guard.ScreenRegion
+import app.sabr.ui.MainActivity
 
 /**
  * Hides a web page but leaves the browser's own bar free, so the user can always go somewhere else.
@@ -23,21 +24,29 @@ class PageCover(private val service: AccessibilityService) {
     private var view: View? = null
     private var shownRegion: ScreenRegion? = null
 
-    fun show(region: ScreenRegion, message: Int) {
+    fun show(region: ScreenRegion, reason: CoverReason) {
         val current = view
         if (current != null && shownRegion == region) {
-            current.findViewById<TextView>(R.id.page_cover_message).setText(message)
+            explain(current, reason)
             return
         }
         clear()
         val created = View.inflate(service, R.layout.page_cover, null)
-        created.findViewById<TextView>(R.id.page_cover_message).setText(message)
+        explain(created, reason)
         created.findViewById<Button>(R.id.page_cover_back).setOnClickListener {
             service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
         }
         if (runCatching { windows?.addView(created, over(region)) }.isSuccess) {
             view = created
             shownRegion = region
+        }
+    }
+
+    private fun explain(cover: View, reason: CoverReason) {
+        cover.findViewById<TextView>(R.id.page_cover_message).setText(reason.message)
+        cover.findViewById<Button>(R.id.page_cover_mistake).apply {
+            visibility = if (reason.site == null) View.GONE else View.VISIBLE
+            setOnClickListener { reason.site?.let { service.startActivity(MainActivity.unlockIntent(service, it)) } }
         }
     }
 

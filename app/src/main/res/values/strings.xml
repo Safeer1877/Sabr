@@ -27,6 +27,7 @@
     <string name="onboarding_intro">Sabr filters explicit websites in every browser and app on your phone, helps you pray on time and stands with you in hard moments.</string>
     <string name="onboarding_how_title">How it works</string>
     <string name="onboarding_how_filter">Android will ask you to allow a VPN. Sabr uses it only on this phone to check website names against its blocklist. Nothing is sent to us, ever.</string>
+    <string name="onboarding_how_key">Android then shows a small key at the top of your phone. It means Sabr is guarding you.</string>
     <string name="onboarding_how_safesearch">SafeSearch is switched on for Google, Bing, DuckDuckGo, Yandex and YouTube.</string>
     <string name="onboarding_how_patience">Turning it on is instant. Turning it off needs a calm countdown of at least 7 minutes. Most urges pass within minutes, and Sabr gives you those minutes.</string>
     <string name="onboarding_limits_title">What it cannot do</string>
@@ -71,6 +72,11 @@
     <string name="section_strength">Strength</string>
     <string name="section_device">Keep Sabr running</string>
     <string name="section_about">About</string>
+    <string name="section_icons">Icons at the top of your phone</string>
+    <string name="icons_key">The key</string>
+    <string name="icons_key_detail">Android shows it while Sabr is guarding you. No app can hide it. Only website names pass through Sabr, never your pages, messages or calls.</string>
+    <string name="icons_sabr">Sabr\'s own icon</string>
+    <string name="icons_sabr_detail">You can hide this one. Tap here, then choose to minimise the notice. Sabr keeps guarding you.</string>
     <string name="appearance_title">Appearance</string>
     <string name="appearance_detail">Choose light or dark, or follow your phone.</string>
     <string name="appearance_system">Like my phone</string>
@@ -252,6 +258,15 @@
     <string name="guard_browsers">Check my browser</string>
     <string name="guard_browsers_detail">Covers blocked websites and explicit searches, even if the browser gets around the website filter.</string>
     <string name="guard_section_rest">Rest</string>
+    <string name="guard_picture_apps">Where to check</string>
+    <string name="guard_picture_apps_all">In every app</string>
+    <plurals name="guard_picture_apps_count">
+        <item quantity="one">In every app but %d</item>
+        <item quantity="other">In every app but %d</item>
+    </plurals>
+    <string name="guard_picture_apps_intro">Turn off an app that Sabr should leave alone, such as your own photos or your work. This waits through the countdown.</string>
+    <string name="guard_app_unchecked">Left alone</string>
+    <string name="guard_app_checked">Checked</string>
     <string name="guard_paused_apps">Apps that rest</string>
     <string name="guard_paused_apps_none">Choose the apps that distract you</string>
     <plurals name="guard_paused_apps_count">
@@ -293,6 +308,7 @@
     <string name="page_cover_search">Lowering the gaze is purer for you (Qur\'an 24:30). You can search for something else above.</string>
     <string name="page_cover_short_video">You asked Sabr to keep endless short videos away.</string>
     <string name="page_cover_back">Go back</string>
+    <string name="page_cover_mistake">This is a mistake</string>
 
     <string name="pause_prayer_title">It is time for %s</string>
     <string name="pause_prayer_detail">This app is resting until %s. It will still be here after you pray.</string>
@@ -380,6 +396,7 @@
     <string name="qibla_turn_left">Turn left</string>
     <string name="qibla_note">Hold the phone flat, away from metal and magnets. If the arrow drifts, move the phone in a figure of eight.</string>
     <string name="qibla_no_compass">This phone has no compass. Use the direction above with a map or another compass.</string>
+    <string name="notification_alert_channel">Warnings about protection</string>
     <string name="notification_prayer_title">It is time for %s</string>
     <string name="notification_prayer_channel">Prayer times</string>
     <string name="widget_description">Your day of steadfastness and the next prayer</string>

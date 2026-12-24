@@ -16,6 +16,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
 import app.sabr.content.ReflectionLibrary
+import app.sabr.core.filter.Allowlist
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
 import app.sabr.core.guard.ShieldLevel
@@ -34,6 +35,7 @@ import app.sabr.ui.SabrUiState
 import app.sabr.ui.ThemeMode
 import app.sabr.ui.design.StudioBackground
 import app.sabr.ui.screens.AdhkarScreen
+import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
 import app.sabr.ui.screens.AllyScreen
 import app.sabr.ui.screens.BottomTabs
@@ -42,9 +44,11 @@ import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HeartScreen
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.JourneyScreen
+import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PauseScreen
 import app.sabr.ui.screens.PrayerScreen
 import app.sabr.ui.screens.PrayerSettingsScreen
+import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import org.junit.Rule
@@ -80,6 +84,7 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
         pausedApps = setOf("com.instagram.android"),
         pauseAtPrayer = true,
         night = NightWindow(1_350, 270),
+        uncheckedApps = setOf("com.example.bank"),
     )
     private val journey = Journey("For my children, and to stand before Allah with a clean heart.").withWins()
 
@@ -88,6 +93,17 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
 
     @Test
     fun guard() = draw("guard", Tab.GUARD) { GuardScreen(state(), {}, {}) }
+
+    @Test
+    fun settings() = draw("settings") { SettingsScreen(state(), mode, {}, {}, {}) }
+
+    @Test
+    fun onboarding() = draw("onboarding") { OnboardingScreen(consentDeclined = false) {} }
+
+    @Test
+    fun unlock() = draw("unlock") {
+        AllowlistScreen(emptySet(), "library.example.com", { Allowlist.Check.InvalidName }, {}, {})
+    }
 
     @Test
     fun guardSetup() = draw("guard-setup") { GuardSetupScreen(isAllowed = false) {} }

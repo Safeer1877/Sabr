@@ -23,18 +23,19 @@ import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.glassFieldColors
 
 /**
- * The personal allowlist. The user types a site; Sabr never suggests sites from what was
- * blocked, because a list of recently blocked sites is both a privacy leak and a relapse
- * trigger (invariant P1).
+ * The personal allowlist. The user types a site, or arrives from "This is a mistake" on a covered
+ * page with that one site filled in. Sabr never offers a list of what was blocked, because such a
+ * list is both a privacy leak and a relapse trigger (invariant P1).
  */
 @Composable
 fun AllowlistScreen(
     allowedHosts: Set<String>,
+    suggestedSite: String,
     onAllow: (String) -> Allowlist.Check,
     onRemove: (String) -> Unit,
     onBack: () -> Unit,
 ) {
-    var input by rememberSaveable { mutableStateOf("") }
+    var input by rememberSaveable(suggestedSite) { mutableStateOf(suggestedSite) }
     var refusal by rememberSaveable { mutableStateOf<Int?>(null) }
     BackHandler(onBack = onBack)
     ScreenColumn {

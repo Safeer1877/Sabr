@@ -25,6 +25,7 @@ import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.JourneyScreen
 import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PausedAppsScreen
+import app.sabr.ui.screens.PictureAppsScreen
 import app.sabr.ui.screens.PrayerScreen
 import app.sabr.ui.screens.PrayerSettingsScreen
 import app.sabr.ui.screens.QiblaScreen
@@ -50,6 +51,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     SETUP(PAGE),
     GUARD_SETUP(PAGE),
     PAUSED_APPS(PAGE),
+    PICTURE_APPS(PAGE),
     ALLY(PAGE),
     ALLY_GATE(SUBPAGE),
     PRAYER_SETTINGS(PAGE),
@@ -113,8 +115,13 @@ internal fun CurrentScreen(
         Screen.CREDITS -> CreditsScreen(viewModel.reflections.credits, onBack = { go(Destination.SETTINGS) })
         Screen.ALLOWLIST -> AllowlistScreen(
             allowedHosts = state.settings.allowedHosts,
+            suggestedSite = state.siteToUnlock,
             onAllow = viewModel::requestAllowSite,
-            onRemove = viewModel::removeAllowedSite,
+            onRemove = {
+                viewModel.requestChange(
+                    state.settings.copy(allowedHosts = state.settings.allowedHosts - it),
+                )
+            },
             onBack = { go(Destination.SETTINGS) },
         )
         Screen.HARDENED -> HardenedScreen(
@@ -122,11 +129,8 @@ internal fun CurrentScreen(
             onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
             onBack = { go(Destination.SETTINGS) },
         )
-        Screen.GUARD, Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.ALLY, Screen.ALLY_GATE -> GuardScreens(
-            screen,
-            state,
-            viewModel,
-        )
+        Screen.GUARD, Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
+            GuardScreens(screen, state, viewModel)
         Screen.PRAYER, Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY -> PrayerScreens(screen, viewModel)
         else -> HeartScreens(screen, viewModel)
     }
@@ -144,6 +148,14 @@ private fun GuardScreens(screen: Screen, state: SabrUiState, viewModel: MainView
             onSave = {
                 viewModel.navigate(Destination.GUARD)
                 viewModel.changeGuard(guard.copy(pausedApps = it))
+            },
+            onBack = onBack,
+        )
+        Screen.PICTURE_APPS -> PictureAppsScreen(
+            unchecked = guard.uncheckedApps,
+            onSave = {
+                viewModel.navigate(Destination.GUARD)
+                viewModel.changeGuard(guard.copy(uncheckedApps = it))
             },
             onBack = onBack,
         )

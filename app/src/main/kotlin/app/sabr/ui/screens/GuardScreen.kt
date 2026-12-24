@@ -48,7 +48,7 @@ fun GuardScreen(state: SabrUiState, onChange: (GuardSettings) -> Unit, onNavigat
             Problem.SHIELD_FAILED in state.health.problems -> AlertCard(stringResource(R.string.problem_shield_detail))
         }
         SectionTitle(stringResource(R.string.guard_section_pictures))
-        PictureGroup(guard, onChange)
+        PictureGroup(guard, onChange, onNavigate)
         SectionTitle(stringResource(R.string.guard_section_apps))
         GlassGroup {
             SwitchRow(
@@ -76,7 +76,7 @@ fun GuardScreen(state: SabrUiState, onChange: (GuardSettings) -> Unit, onNavigat
 }
 
 @Composable
-private fun PictureGroup(guard: GuardSettings, onChange: (GuardSettings) -> Unit) {
+private fun PictureGroup(guard: GuardSettings, onChange: (GuardSettings) -> Unit, onNavigate: (Destination) -> Unit) {
     GlassGroup {
         SettingRow(
             title = stringResource(R.string.guard_shield),
@@ -97,6 +97,23 @@ private fun PictureGroup(guard: GuardSettings, onChange: (GuardSettings) -> Unit
                 label = { stringResource(it.label()) },
                 onSelect = { onChange(guard.copy(shieldLevel = it)) },
                 modifier = Modifier.padding(bottom = Spacing.sm),
+            )
+        }
+        if (ScreenCapture.isSupported && guard.shieldLevel != ShieldLevel.OFF) {
+            GroupDivider()
+            SettingRow(
+                title = stringResource(R.string.guard_picture_apps),
+                detail = if (guard.uncheckedApps.isEmpty()) {
+                    stringResource(R.string.guard_picture_apps_all)
+                } else {
+                    pluralStringResource(
+                        R.plurals.guard_picture_apps_count,
+                        guard.uncheckedApps.size,
+                        guard.uncheckedApps.size,
+                    )
+                },
+                onClick = { onNavigate(Destination.PICTURE_APPS) },
+                trailing = { Chevron() },
             )
         }
     }

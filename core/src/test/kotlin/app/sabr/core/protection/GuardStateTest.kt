@@ -20,6 +20,7 @@ class GuardStateTest {
         pausedApps = setOf("com.instagram.android", "com.example.game"),
         pauseAtPrayer = true,
         night = NightWindow(1_320, 300),
+        uncheckedApps = setOf("com.example.bank"),
     )
 
     @Test
@@ -34,9 +35,11 @@ class GuardStateTest {
             full.copy(night = null),
             full.copy(night = NightWindow(1_320, 240)),
             full.copy(night = NightWindow(1_380, 360)),
+            full.copy(uncheckedApps = full.uncheckedApps + "com.example.gallery"),
         )
         lesser.forEach { assertTrue("$it", full.weakens(it)) }
         assertFalse(full.weakens(full))
+        assertFalse(full.weakens(full.copy(uncheckedApps = emptySet())))
         assertFalse(full.weakens(full.copy(night = NightWindow(1_260, 360), pausedApps = full.pausedApps + "a.b")))
         assertFalse(GuardSettings().weakens(full))
     }
@@ -57,6 +60,26 @@ class GuardStateTest {
         assertEquals(setOf("example.com"), settings.allowedHosts)
         assertEquals(GuardSettings(), settings.guard)
         assertEquals(null, settings.allyLock)
+    }
+
+    @Test
+    fun `states saved by the first 1_0_0 preview still decode, with every app checked`() {
+        val fields = "true|1700000000000|30|false|false|false||true|true|STRICT|com.example.game|true|1320,300|"
+        val bytes = "sabr-state-3|$fields|$fields|5|1|1800000".toByteArray()
+        val encoder = Base64.getUrlEncoder().withoutPadding()
+        val stored = encoder.encodeToString(bytes) + "." + encoder.encodeToString(signer.sign(bytes))
+        val state = (codec.decode(stored) as StoredState.Valid).state
+        val expected = full.copy(pausedApps = setOf("com.example.game"), uncheckedApps = emptySet())
+        assertEquals(expected, state.settings.guard)
+        assertEquals(expected, state.pendingChange?.target?.guard)
+    }
+
+    @Test
+    fun `an app is only left out of the picture check when the user chose it`() {
+        assertTrue(full.checksPicturesIn("com.example.game"))
+        assertFalse(full.checksPicturesIn("com.example.bank"))
+        assertFalse(GuardSettings().checksPicturesIn("com.example.game"))
+        assertFalse(GuardSettings().weakens(GuardSettings(uncheckedApps = setOf("com.example.bank"))))
     }
 
     @Test

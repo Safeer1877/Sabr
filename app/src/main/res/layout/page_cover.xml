@@ -34,4 +34,14 @@
         android:layout_marginTop="24dp"
         android:minWidth="160dp"
         android:text="@string/page_cover_back" />
+
+    <Button
+        android:id="@+id/page_cover_mistake"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/page_cover_mistake"
+        android:textColor="#CCFFFFFF"
+        android:visibility="gone" />
 </LinearLayout>

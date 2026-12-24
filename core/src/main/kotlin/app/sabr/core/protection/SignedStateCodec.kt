@@ -73,12 +73,14 @@ class SignedStateCodec(private val signer: StateSigner) {
         add(guard.pauseAtPrayer.toString())
         add(guard.night?.let { "${it.startMinute}$LIST_SEPARATOR${it.endMinute}" }.orEmpty())
         add(settings.allyLock?.let { "${it.salt}$LIST_SEPARATOR${it.hash}" }.orEmpty())
+        add(guard.uncheckedApps.sorted().joinToString(LIST_SEPARATOR))
     }
 
     private fun deserialize(text: String): ProtectionState? {
         val fields = text.split(FIELD_SEPARATOR)
         val layout = when (fields.firstOrNull()) {
             FORMAT_VERSION -> Layout(SETTINGS_FIELD_COUNT)
+            GUARD_FORMAT_VERSION -> Layout(GUARD_SETTINGS_FIELD_COUNT)
             ALLOWLIST_FORMAT_VERSION -> Layout(ALLOWLIST_SETTINGS_FIELD_COUNT)
             LEGACY_FORMAT_VERSION -> Layout(LEGACY_SETTINGS_FIELD_COUNT)
             else -> return null
@@ -108,12 +110,12 @@ class SignedStateCodec(private val signer: StateSigner) {
         useFamilyResolver = fields[start + 4].toBooleanStrict(),
         hardenedMode = fields[start + 5].toBooleanStrict(),
         allowedHosts = if (layout.hasAllowlist) listFrom(fields[start + ALLOWLIST_FIELD]).toSet() else emptySet(),
-        guard = if (layout.hasGuard) guardAt(fields, start + GUARD_FIELD) else GuardSettings(),
+        guard = if (layout.hasGuard) guardAt(fields, start, layout) else GuardSettings(),
         allyLock = if (layout.hasGuard) allyFrom(fields[start + ALLY_FIELD]) else null,
     )
 
-    private fun guardAt(fields: List<String>, start: Int): GuardSettings {
-        val values = fields.listIterator(start)
+    private fun guardAt(fields: List<String>, start: Int, layout: Layout): GuardSettings {
+        val values = fields.listIterator(start + GUARD_FIELD)
         return GuardSettings(
             hideShortVideos = values.next().toBooleanStrict(),
             checkBrowsers = values.next().toBooleanStrict(),
@@ -121,6 +123,13 @@ class SignedStateCodec(private val signer: StateSigner) {
             pausedApps = listFrom(values.next()).toSet(),
             pauseAtPrayer = values.next().toBooleanStrict(),
             night = nightFrom(values.next()),
+            uncheckedApps = if (layout.hasUncheckedApps) {
+                listFrom(
+                    fields[start + UNCHECKED_APPS_FIELD],
+                ).toSet()
+            } else {
+                emptySet()
+            },
         )
     }
 
@@ -143,23 +152,30 @@ class SignedStateCodec(private val signer: StateSigner) {
         val pendingEnd = sessionStart + SESSION_FIELD_COUNT
         val hasAllowlist = settingsFieldCount > ALLOWLIST_FIELD
         val hasGuard = settingsFieldCount > ALLY_FIELD
+        val hasUncheckedApps = settingsFieldCount > UNCHECKED_APPS_FIELD
     }
 
     private companion object {
-        /** Version 2 added the allowlist, version 3 the in-app guard and ally lock. Older states still decode. */
-        const val FORMAT_VERSION = "sabr-state-3"
+        /**
+         * Version 2 added the allowlist, version 3 the in-app guard and ally lock, version 4 the
+         * apps left out of the picture check. Older states still decode.
+         */
+        const val FORMAT_VERSION = "sabr-state-4"
+        const val GUARD_FORMAT_VERSION = "sabr-state-3"
         const val ALLOWLIST_FORMAT_VERSION = "sabr-state-2"
         const val LEGACY_FORMAT_VERSION = "sabr-state-1"
         const val FIELD_SEPARATOR = "|"
         const val LIST_SEPARATOR = ","
         const val SIGNATURE_SEPARATOR = '.'
-        const val SETTINGS_FIELD_COUNT = 14
+        const val SETTINGS_FIELD_COUNT = 15
+        const val GUARD_SETTINGS_FIELD_COUNT = 14
         const val ALLOWLIST_SETTINGS_FIELD_COUNT = 7
         const val LEGACY_SETTINGS_FIELD_COUNT = 6
         const val SESSION_FIELD_COUNT = 3
         const val ALLOWLIST_FIELD = 6
         const val GUARD_FIELD = 7
         const val ALLY_FIELD = 13
+        const val UNCHECKED_APPS_FIELD = 14
         val encoder: Base64.Encoder = Base64.getUrlEncoder().withoutPadding()
         val decoder: Base64.Decoder = Base64.getUrlDecoder()
     }

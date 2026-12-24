@@ -43,16 +43,21 @@ data class GuardSettings(
     val pausedApps: Set<String> = emptySet(),
     val pauseAtPrayer: Boolean = false,
     val night: NightWindow? = null,
+    /** Package names of apps whose pictures the user does not want checked. */
+    val uncheckedApps: Set<String> = emptySet(),
 ) {
     val isAnythingOn: Boolean
         get() = hideShortVideos || checkBrowsers || shieldLevel != ShieldLevel.OFF ||
             (pausedApps.isNotEmpty() && (pauseAtPrayer || night != null))
+
+    fun checksPicturesIn(packageName: String): Boolean = shieldLevel != ShieldLevel.OFF && packageName !in uncheckedApps
 
     /** Whether moving from these settings to [other] gives up any protection. */
     fun weakens(other: GuardSettings): Boolean =
         (hideShortVideos && !other.hideShortVideos) ||
             (checkBrowsers && !other.checkBrowsers) ||
             other.shieldLevel < shieldLevel ||
+            (shieldLevel != ShieldLevel.OFF && !uncheckedApps.containsAll(other.uncheckedApps)) ||
             !other.pausedApps.containsAll(pausedApps) ||
             (pauseAtPrayer && !other.pauseAtPrayer) ||
             (night != null && other.night?.covers(night) != true)
@@ -60,6 +65,7 @@ data class GuardSettings(
     fun sanitized(): GuardSettings = copy(
         pausedApps = pausedApps.filterTo(LinkedHashSet(), ::isPackageName),
         night = night?.takeIf(NightWindow::isValid),
+        uncheckedApps = uncheckedApps.filterTo(LinkedHashSet(), ::isPackageName),
     )
 
     companion object {

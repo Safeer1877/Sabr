@@ -19,6 +19,7 @@ import app.sabr.core.guard.ShortVideoRules
 import app.sabr.guard.GuardRules
 import app.sabr.guard.PictureScorer
 import app.sabr.guard.SabrGuardService
+import app.sabr.guard.ScreenCapture
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -26,6 +27,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.LocalTime
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 
 /** The real accessibility service, looking at a real second app. Only the rules and the scorer are stand-ins. */
@@ -92,13 +94,28 @@ class GuardTest {
         waitUntil("the page to be covered") { isShowing(message) }
         assertTrue("The address bar must stay visible", isShowing("pornhub"))
 
+        tap(TestEnvironment.context.getString(R.string.page_cover_mistake))
+        waitUntil("the unlock page with the site filled in") {
+            isShowing(TestEnvironment.context.getString(R.string.allowlist_title)) && isShowing("www.pornhub.com")
+        }
+        assertTrue(
+            "Only the countdown may unlock a site",
+            container.protection.currentProtection().settings.allowedHosts.isEmpty(),
+        )
+
         open(StandInActivity.BROWSER, "https://en.wikipedia.org/wiki/Patience")
         waitUntil("the cover to go away") { !isShowing(message) }
     }
 
     private fun coversOnlyTheExplicitPicture() {
-        strengthen { copy(shieldLevel = ShieldLevel.STANDARD) }
+        strengthen { copy(shieldLevel = ShieldLevel.STANDARD, uncheckedApps = setOf(standIn)) }
         open(StandInActivity.PICTURES)
+        Thread.sleep(SETTLE_MILLIS)
+        assertTrue("An app left alone was checked", automation.takeScreenshot().sharpEdges(Color::red) > MANY_EDGES)
+
+        strengthen { copy(uncheckedApps = emptySet()) }
+        open(StandInActivity.PICTURES)
+        if (!ScreenCapture.isSupported) return
         waitUntil("the explicit picture to be covered") {
             val screen = automation.takeScreenshot()
             screen.sharpEdges(Color::red) == 0 && screen.sharpEdges(Color::green) > MANY_EDGES
@@ -107,6 +124,11 @@ class GuardTest {
         val screen = automation.takeScreenshot()
         assertTrue("The cover did not stay", screen.sharpEdges(Color::red) == 0)
         assertTrue("A harmless picture was covered", screen.sharpEdges(Color::green) > MANY_EDGES)
+
+        val before = RedIsExplicit.runs.get()
+        Thread.sleep(STILL_MILLIS)
+        val runs = RedIsExplicit.runs.get() - before
+        assertTrue("The model ran $runs times on a screen that did not change", runs <= FEW_RUNS)
     }
 
     private fun aChosenAppRestsAtNight() {
@@ -133,6 +155,11 @@ class GuardTest {
         )
     }
 
+    private fun tap(text: String) {
+        val button = liveWindows().mapNotNull { it.root }.firstNotNullOf { it.find(text) }
+        assertTrue("Could not tap $text", button.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+    }
+
     private fun waitUntil(what: String, condition: () -> Boolean) =
         TestEnvironment.waitUntil(what, found = ::describeScreen, condition = condition)
 
@@ -149,8 +176,13 @@ class GuardTest {
     private fun isShowing(text: String): Boolean = liveWindows().mapNotNull { it.root }.any { it.shows(text) }
 
     /** Android's own search by text finds nothing in Compose screens, such as Sabr's. */
-    private fun AccessibilityNodeInfo.shows(text: String): Boolean = isVisibleToUser &&
-        (this.text?.contains(text) == true || (0 until childCount).any { getChild(it)?.shows(text) == true })
+    private fun AccessibilityNodeInfo.shows(text: String): Boolean = find(text) != null
+
+    private fun AccessibilityNodeInfo.find(text: String): AccessibilityNodeInfo? = when {
+        !isVisibleToUser -> null
+        this.text?.contains(text, ignoreCase = true) == true -> this
+        else -> (0 until childCount).firstNotNullOfOrNull { getChild(it)?.find(text) }
+    }
 
     /** Places where [channel] jumps between two neighbouring pixels, as in the stand-in's striped pictures. */
     private fun Bitmap.sharpEdges(channel: (Int) -> Int): Int {
@@ -176,7 +208,10 @@ class GuardTest {
 
     /** Stands in for the model, so that no explicit picture is ever needed to test the covers. */
     private object RedIsExplicit : PictureScorer {
+        val runs = AtomicInteger()
+
         override fun score(pixels: IntArray): ImageScore {
+            runs.incrementAndGet()
             val isRed = pixels.count { Color.red(it) > JUMP && Color.green(it) < DARK } > pixels.size / 4
             return if (isRed) ImageScore(0f, 1f, 0f) else ImageScore(0f, 0f, 1f)
         }
@@ -188,6 +223,8 @@ class GuardTest {
         val SERVICE: String = SabrGuardService::class.java.name
         const val STAND_IN_TITLE = "Stand-in app"
         const val SETTLE_MILLIS = 3_000L
+        const val STILL_MILLIS = 10_000L
+        const val FEW_RUNS = 3
         const val SECONDS_PER_MINUTE = 60
         const val HOUR = 60
         const val DAY = 1_440

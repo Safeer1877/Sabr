@@ -9,6 +9,9 @@ import app.sabr.core.filter.DnsQueryDecider
 import app.sabr.core.guard.WebAddress
 import app.sabr.core.protection.ProtectionSettings
 
+/** Why a page is covered. [site] can be unlocked, through the countdown, if it was blocked by mistake. */
+class CoverReason(val message: Int, val site: String? = null)
+
 /**
  * Checks the address a browser shows. This catches what the DNS filter cannot: a browser using its
  * own encrypted DNS, an explicit search, and short-video pages on otherwise allowed sites.
@@ -21,16 +24,17 @@ class PageGuard(private val container: AppContainer) {
         allowedHosts = { container.protection.currentProtection().settings.allowedHosts },
     )
 
-    /** The message to show over the page, or null to leave it alone. */
-    fun reasonToCover(text: String, settings: ProtectionSettings): Int? {
+    /** Null to leave the page alone. */
+    fun reasonToCover(text: String, settings: ProtectionSettings): CoverReason? {
         val address = WebAddress.parse(text)
         val guard = settings.guard
         return when {
-            guard.checkBrowsers && address != null && isBlocked(address) -> R.string.page_cover_blocked
+            guard.checkBrowsers && address != null && isBlocked(address) ->
+                CoverReason(R.string.page_cover_blocked, address.host)
             guard.checkBrowsers && container.guardRules.searchTerms.isExplicitSearch(WebAddress.searchIn(text)) ->
-                R.string.page_cover_search
+                CoverReason(R.string.page_cover_search)
             guard.hideShortVideos && address != null && container.guardRules.shortVideos.matchesAddress(address) ->
-                R.string.page_cover_short_video
+                CoverReason(R.string.page_cover_short_video)
             else -> null
         }
     }

@@ -18,6 +18,9 @@ class Cover(val region: ScreenRegion, val mosaic: Bitmap?) {
     ): Cover = if (dy == 0) this else Cover(region.copy(top = region.top + dy, bottom = region.bottom + dy), mosaic)
 }
 
+/** What one look found. [newPictures] were not seen before, so the model had to work on them. */
+class Verdict(val covers: List<Cover>, val newPictures: Int)
+
 /** Decides which regions of a capture to cover. Remembers recent answers, not pictures. */
 class PictureChecker(private val scorer: PictureScorer) : AutoCloseable {
 
@@ -29,7 +32,15 @@ class PictureChecker(private val scorer: PictureScorer) : AutoCloseable {
         override fun removeEldestEntry(eldest: Map.Entry<Int, ImageScore>) = size > REMEMBERED
     }
 
-    fun covers(capture: Capture, regions: List<ScreenRegion>, level: ShieldLevel): List<Cover> = regions.mapNotNull { region ->
+    private var newPictures = 0
+
+    fun judge(capture: Capture, regions: List<ScreenRegion>, level: ShieldLevel): Verdict {
+        newPictures = 0
+        val covers = covers(capture, regions, level)
+        return Verdict(covers, newPictures)
+    }
+
+    private fun covers(capture: Capture, regions: List<ScreenRegion>, level: ShieldLevel): List<Cover> = regions.mapNotNull { region ->
         val source = Rect(
             region.left,
             region.top,
@@ -49,7 +60,10 @@ class PictureChecker(private val scorer: PictureScorer) : AutoCloseable {
     private fun score(bitmap: Bitmap, source: Rect): ImageScore {
         canvas.drawBitmap(bitmap, source, Rect(0, 0, scratch.width, scratch.height), paint)
         scratch.getPixels(pixels, 0, scratch.width, 0, 0, scratch.width, scratch.height)
-        return recentScores.getOrPut(pixels.contentHashCode()) { scorer.score(pixels) }
+        return recentScores.getOrPut(pixels.contentHashCode()) {
+            newPictures++
+            scorer.score(pixels)
+        }
     }
 
     private companion object {

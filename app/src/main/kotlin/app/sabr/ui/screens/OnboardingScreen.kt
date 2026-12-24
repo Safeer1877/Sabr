@@ -27,8 +27,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -75,14 +77,7 @@ fun OnboardingScreen(consentDeclined: Boolean, onTurnOn: () -> Unit) {
             modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs),
         )
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start) {
-            SectionTitle(stringResource(R.string.onboarding_how_title))
-            GlassGroup {
-                FactRow(Icons.Filled.Lock, stringResource(R.string.onboarding_how_filter))
-                GroupDivider()
-                FactRow(Icons.Filled.Search, stringResource(R.string.onboarding_how_safesearch))
-                GroupDivider()
-                FactRow(Icons.Filled.Favorite, stringResource(R.string.onboarding_how_patience))
-            }
+            HowItWorks()
             SectionTitle(stringResource(R.string.onboarding_limits_title))
             GlassGroup { FactRow(Icons.Filled.Info, stringResource(R.string.onboarding_limits_text)) }
             SectionTitle(stringResource(R.string.onboarding_exit_title))
@@ -101,6 +96,20 @@ fun OnboardingScreen(consentDeclined: Boolean, onTurnOn: () -> Unit) {
                     .testTag(TestTags.ONBOARDING_TURN_ON),
             )
         }
+    }
+}
+
+@Composable
+private fun HowItWorks() {
+    SectionTitle(stringResource(R.string.onboarding_how_title))
+    GlassGroup {
+        FactRow(Icons.Filled.Lock, stringResource(R.string.onboarding_how_filter))
+        GroupDivider()
+        FactRow(ImageVector.vectorResource(R.drawable.ic_key), stringResource(R.string.onboarding_how_key))
+        GroupDivider()
+        FactRow(Icons.Filled.Search, stringResource(R.string.onboarding_how_safesearch))
+        GroupDivider()
+        FactRow(Icons.Filled.Favorite, stringResource(R.string.onboarding_how_patience))
     }
 }
 

@@ -3,8 +3,10 @@ package app.sabr.guard
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
 import android.os.Handler
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import app.sabr.AppContainer
+import app.sabr.core.guard.CheckPace
 import app.sabr.core.guard.RegionPlanner
 import app.sabr.core.guard.ScreenRegion
 import app.sabr.core.guard.ShieldLevel
@@ -31,8 +33,12 @@ class ImageShield(
     private var checker: PictureChecker? = null
     private var isBroken = false
     private var checked: Set<ScreenRegion> = emptySet()
-    private var lastCovered: List<ScreenRegion> = emptyList()
-    private var quietChecks = 0
+    private val strain = PhoneStrain(service)
+    private var stillChecks = 0
+
+    /** The picture check rests until then, so that it never keeps a slow phone busy. A new screen ends the rest. */
+    @Volatile
+    private var restsUntil = 0L
 
     /** Distance scrolled and screens opened so far. Compared across a check to spot what moved meanwhile. */
     @Volatile
@@ -42,7 +48,7 @@ class ImageShield(
     private var screens = 0
 
     fun onScrolled(deltaY: Int) {
-        quietChecks = 0
+        stillChecks = 0
         if (deltaY == 0 && !ScreenCapture.seesUnderCovers) return overlay.clear()
         scrolled += deltaY
         overlay.scrollBy(deltaY)
@@ -50,7 +56,8 @@ class ImageShield(
 
     fun onNewScreen() {
         screens++
-        quietChecks = 0
+        stillChecks = 0
+        restsUntil = 0
         overlay.clear()
     }
 
@@ -60,29 +67,29 @@ class ImageShield(
     }
 
     /** Checks less often while nothing on the screen changes, to spare the battery. */
-    fun quietDelay(): Long = if (quietChecks < STILL_CHECKS) ACTIVE_DELAY else QUIET_DELAY
+    fun nextLook(): Long = CheckPace.nextLook(stillChecks, strain.isHigh)
 
     fun check(root: AccessibilityNodeInfo, level: ShieldLevel) {
         if (isBroken) return
+        val startedAt = SystemClock.uptimeMillis()
+        val hidesFirst = level == ShieldLevel.STRICT && ScreenCapture.seesUnderCovers
+        val rest = restsUntil - startedAt
+        if (rest > 0 && !hidesFirst) return requestCheck(rest)
         val window = Rect().also { bounds -> root.window?.getBoundsInScreen(bounds) ?: root.getBoundsInScreen(bounds) }.toRegion()
         val pictures = ScreenReader(root, root.packageName.toString()).pictures()
         val regions = RegionPlanner.plan(window, pictures, minimumSide)
-        if (level == ShieldLevel.STRICT && ScreenCapture.seesUnderCovers) {
-            hideUnchecked(
-                regions.filter { it in pictures },
-            )
-        }
+        if (hidesFirst) hideUnchecked(regions.filter { it in pictures })
+        if (rest > 0) return requestCheck(rest)
+        val readingCost = SystemClock.uptimeMillis() - startedAt
         val scrolledBefore = scrolled
         val screenBefore = screens
         capture.take(root.windowId, window) { result ->
             when (result) {
                 is CaptureResult.Taken -> if (screens == screenBefore) {
-                    judge(
-                        result.capture,
-                        regions,
-                        level,
-                        scrolledBefore,
-                    )
+                    val judgedAt = SystemClock.uptimeMillis()
+                    judge(result.capture, regions, level, scrolledBefore)
+                    val now = SystemClock.uptimeMillis()
+                    restsUntil = now + CheckPace.restAfter(readingCost + now - judgedAt, strain.isHigh)
                 }
                 CaptureResult.TooSoon -> requestCheck(RETRY_DELAY)
                 CaptureResult.NotAllowed -> clear()
@@ -103,17 +110,15 @@ class ImageShield(
 
     private fun judge(capture: Capture, regions: List<ScreenRegion>, level: ShieldLevel, scrolledBefore: Int) {
         val checker = loadChecker() ?: return
-        val covers = checker.covers(capture, regions, level)
+        val verdict = checker.judge(capture, regions, level)
         capture.bitmap.recycle()
         checked = regions.toSet()
-        val covered = covers.map { it.region }
-        quietChecks = if (covered == lastCovered) quietChecks + 1 else 0
-        lastCovered = covered
+        stillChecks = if (verdict.newPictures == 0) stillChecks + 1 else 0
         val moved = scrolled - scrolledBefore
         main.post {
             val kept = if (ScreenCapture.seesUnderCovers) emptyList() else overlay.covers
             overlay.show(
-                kept + covers.map { it.movedBy(-moved) }.filter { cover -> kept.none { it.region == cover.region } },
+                kept + verdict.covers.map { it.movedBy(-moved) }.filter { cover -> kept.none { it.region == cover.region } },
             )
         }
     }
@@ -135,9 +140,6 @@ class ImageShield(
 
     companion object {
         private const val MINIMUM_SIDE_DP = 72
-        private const val STILL_CHECKS = 3
-        private const val ACTIVE_DELAY = 1_000L
-        private const val QUIET_DELAY = 3_000L
         private const val RETRY_DELAY = 350L
     }
 }

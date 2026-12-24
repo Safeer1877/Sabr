@@ -15,7 +15,6 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.content.getSystemService
 import app.sabr.AppContainer
 import app.sabr.core.guard.GuardSettings
-import app.sabr.core.guard.ShieldLevel
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.system.ServiceEvent
 import app.sabr.system.summary
@@ -97,9 +96,11 @@ class GuardEngine(private val service: AccessibilityService, private val contain
             return
         }
         coverPage(root, packageName, settings)
-        val level = settings.guard.shieldLevel
-        if (level == ShieldLevel.OFF) shield?.clear() else shield?.check(root, level)
-        if (power?.isInteractive == true && settings.guard.needsRegularChecks(packageName)) schedule(shield.nextDelay())
+        val checksPictures = settings.guard.checksPicturesIn(packageName)
+        if (checksPictures) shield?.check(root, settings.guard.shieldLevel) else shield?.clear()
+        if (power?.isInteractive == true && settings.guard.needsRegularChecks(packageName)) {
+            schedule(shield?.takeIf { checksPictures }?.nextLook() ?: QUIET_DELAY)
+        }
     }
 
     private fun closeShortVideo(root: AccessibilityNodeInfo, packageName: String, guard: GuardSettings): Boolean =
@@ -107,25 +108,20 @@ class GuardEngine(private val service: AccessibilityService, private val contain
 
     private fun coverPage(root: AccessibilityNodeInfo, packageName: String, settings: ProtectionSettings) {
         val bar = container.guardRules.addressBars[packageName]?.let { ScreenReader(root, packageName).address(it) }
-        val message = bar?.let { pages.reasonToCover(it.text, settings) }
+        val reason = bar?.let { pages.reasonToCover(it.text, settings) }
         val window = root.region()
         main.post {
-            if (bar == null || message == null) {
+            if (bar == null || reason == null) {
                 pageCover.clear()
             } else {
-                pageCover.show(
-                    PageCover.pageBeside(bar.region, window),
-                    message,
-                )
+                pageCover.show(PageCover.pageBeside(bar.region, window), reason)
             }
         }
     }
 
     /** Videos change without telling anyone, and a pause can begin while its app is open. */
     private fun GuardSettings.needsRegularChecks(packageName: String): Boolean =
-        shieldLevel != ShieldLevel.OFF || packageName in pausedApps
-
-    private fun ImageShield?.nextDelay(): Long = this?.quietDelay() ?: QUIET_DELAY
+        checksPicturesIn(packageName) || packageName in pausedApps
 
     private fun settings(): ProtectionSettings = container.protection.currentProtection().settings
 

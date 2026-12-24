@@ -11,9 +11,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.core.cooldown.Cooldown
@@ -58,6 +60,7 @@ fun SettingsScreen(
         GlassGroup { StrengthSettings(state, onChange, onNavigate) }
         Paragraph(stringResource(R.string.strength_weakening_note))
         state.oemGuide?.let { DeviceGuide(it) }
+        IconsSection()
         AppearanceSection(themeMode, onThemeMode)
         AboutSection(onNavigate)
     }
@@ -136,6 +139,28 @@ private fun DeviceGuide(guide: OemBackgroundGuide) {
                     guide.screens.map { Intent().setComponent(it) } + appDetailsIntent(context),
                 )
             },
+            trailing = { Chevron() },
+        )
+    }
+}
+
+/** What the two small icons at the top of the phone are, and how to hide the one that can be hidden. */
+@Composable
+private fun IconsSection() {
+    val context = LocalContext.current
+    SectionTitle(stringResource(R.string.section_icons))
+    GlassGroup {
+        SettingRow(
+            title = stringResource(R.string.icons_key),
+            detail = stringResource(R.string.icons_key_detail),
+            leading = { IconTile(ImageVector.vectorResource(R.drawable.ic_key)) },
+        )
+        GroupDivider()
+        SettingRow(
+            title = stringResource(R.string.icons_sabr),
+            detail = stringResource(R.string.icons_sabr_detail),
+            onClick = { context.openFirstAvailable(listOf(statusNoticeIntent(context), appDetailsIntent(context))) },
+            leading = { IconTile(ImageVector.vectorResource(R.drawable.ic_focus)) },
             trailing = { Chevron() },
         )
     }

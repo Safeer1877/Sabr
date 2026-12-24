@@ -37,7 +37,12 @@ class ProtectionNotifier(private val context: Context) {
             context.getString(R.string.notification_prayer_channel),
             NotificationManager.IMPORTANCE_HIGH,
         )
-        context.getSystemService<NotificationManager>()?.createNotificationChannels(listOf(channel, prayer))
+        val alerts = NotificationChannel(
+            ALERT_CHANNEL_ID,
+            context.getString(R.string.notification_alert_channel),
+            NotificationManager.IMPORTANCE_DEFAULT,
+        )
+        context.getSystemService<NotificationManager>()?.createNotificationChannels(listOf(channel, prayer, alerts))
     }
 
     fun statusNotification(dayNumber: Int): Notification = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -69,7 +74,7 @@ class ProtectionNotifier(private val context: Context) {
     }
 
     private fun showAlert(title: Int, text: Int) =
-        showAlert(CHANNEL_ID, REVOKED_NOTIFICATION_ID, context.getString(title), context.getString(text))
+        showAlert(ALERT_CHANNEL_ID, REVOKED_NOTIFICATION_ID, context.getString(title), context.getString(text))
 
     private fun showAlert(channel: String, id: Int, title: String, text: String) {
         val canNotify = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
@@ -97,6 +102,9 @@ class ProtectionNotifier(private val context: Context) {
         private const val REVOKED_NOTIFICATION_ID = 2
         private const val PRAYER_NOTIFICATION_ID = 3
         private const val PRAYER_CHANNEL_ID = "prayer_times"
-        private const val CHANNEL_ID = "focus_status"
+
+        /** Apart from the lasting notice, so that hiding that one does not hide a warning. */
+        private const val ALERT_CHANNEL_ID = "alerts"
+        const val CHANNEL_ID = "focus_status"
     }
 }
