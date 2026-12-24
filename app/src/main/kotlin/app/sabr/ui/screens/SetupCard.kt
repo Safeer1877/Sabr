@@ -7,16 +7,14 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -24,18 +22,16 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.system.DeviceHealth
 import app.sabr.system.Problem
 import app.sabr.system.SetupStep
-import app.sabr.ui.LocalGlass
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.GlassButton
-import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.SoftButton
 
 /** The permission steps, shown once after the welcome and then only if one is still missing. */
 @Composable
@@ -49,7 +45,7 @@ fun SetupScreen(health: DeviceHealth, onDone: () -> Unit) {
             onClick = onDone,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.md, vertical = Spacing.md),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         )
     }
 }
@@ -57,49 +53,31 @@ fun SetupScreen(health: DeviceHealth, onDone: () -> Unit) {
 @Composable
 fun SetupCard(health: DeviceHealth) {
     val steps = health.pendingSteps
-    val scheme = MaterialTheme.colorScheme
-    GlassSurface(
+    val inkSoft = LocalWindowColors.current.inkSoft
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
-            .testTag(TestTags.SETUP_CARD),
-        strong = steps.isNotEmpty(),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
+            .testTag(TestTags.SETUP_CARD)
+            .animateContentSize(),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        Column(
-            modifier = Modifier
-                .padding(Spacing.md)
-                .animateContentSize(),
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-        ) {
-            if (steps.isEmpty()) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-                ) {
-                    IconTile(Icons.Filled.CheckCircle)
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(stringResource(R.string.setup_done_title), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            stringResource(R.string.setup_done_detail),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            } else {
-                Text(
-                    text = pluralStringResource(R.plurals.setup_steps_left, steps.size, steps.size),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Text(
-                    stringResource(R.string.setup_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
-                )
-                steps.forEachIndexed { index, step ->
-                    SetupStepRow(number = index + 1, step = step, isNext = index == 0)
-                }
+        if (steps.isEmpty()) {
+            Text(stringResource(R.string.setup_done_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.setup_done_detail),
+                style = MaterialTheme.typography.bodyLarge,
+                color = inkSoft,
+            )
+        } else {
+            Text(
+                text = pluralStringResource(R.plurals.setup_steps_left, steps.size, steps.size),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(stringResource(R.string.setup_intro), style = MaterialTheme.typography.bodyLarge, color = inkSoft)
+            steps.forEachIndexed { index, step ->
+                SetupStepRow(number = index + 1, step = step, isNext = index == 0)
             }
         }
     }
@@ -110,26 +88,26 @@ private fun SetupStepRow(number: Int, step: SetupStep, isNext: Boolean) {
     val context = LocalContext.current
     val copy = step.copy()
     Column(
-        modifier = Modifier.padding(top = Spacing.sm),
+        modifier = Modifier.padding(top = Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Text(
             text = stringResource(R.string.setup_step_number, number),
             style = MaterialTheme.typography.labelLarge,
-            color = if (isNext) LocalGlass.current.warning else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = LocalWindowColors.current.run { if (isNext) ink else inkSoft },
         )
         Text(stringResource(copy.title), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(copy.detail), style = MaterialTheme.typography.bodyMedium)
         Text(
             stringResource(copy.how),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = LocalWindowColors.current.inkSoft,
         )
         val open = { context.openFirstAvailable(listOf(step.intent(context), appDetailsIntent(context))) }
         val buttonModifier = Modifier
             .fillMaxWidth()
             .padding(top = Spacing.xs)
-        GlassButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
+        SoftButton(stringResource(copy.action), onClick = { open() }, modifier = buttonModifier)
     }
 }
 
@@ -138,7 +116,7 @@ fun ProblemsSection(health: DeviceHealth) {
     if (health.problems.isEmpty()) return
     val context = LocalContext.current
     SectionTitle(stringResource(R.string.section_problems))
-    GlassGroup {
+    RowGroup {
         health.problems.forEachIndexed { index, problem ->
             val (title, detail) = when (problem) {
                 Problem.LOCKDOWN -> stringResource(R.string.problem_lockdown_title) to stringResource(R.string.problem_lockdown_detail)
@@ -149,12 +127,11 @@ fun ProblemsSection(health: DeviceHealth) {
                     stringResource(R.string.problem_bypass_apps_detail, health.bypassApps.joinToString())
                 Problem.SHIELD_FAILED -> stringResource(R.string.problem_shield_title) to stringResource(R.string.problem_shield_detail)
             }
-            if (index > 0) GroupDivider()
             SettingRow(
                 title = title,
                 detail = detail,
                 onClick = { context.openFirstAvailable(listOf(problem.intent(), appDetailsIntent(context))) },
-                leading = { IconTile(Icons.Filled.Warning, tint = LocalGlass.current.warning) },
+                leading = { RowIcon(Icons.Filled.Warning) },
                 trailing = {
                     Text(
                         stringResource(R.string.setup_open_settings),

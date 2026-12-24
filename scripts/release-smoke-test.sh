@@ -22,7 +22,7 @@ else:
 }
 
 # Taps $1, scrolling down to find it. Below $2, if given, it lies hidden under the tab bar.
-TAB_BAR=2000
+TAB_BAR=1800
 tap() {
   local place lowest=${2:-9999}
   for _ in $(seq 1 12); do

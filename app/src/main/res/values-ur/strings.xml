@@ -49,12 +49,21 @@
         <item quantity="other">آج %d سائٹس روکی گئیں</item>
     </plurals>
     <string name="home_turn_on">فوکس آن کریں</string>
-    <string name="home_tap_to_turn_on">فوکس آن کرنے کے لیے سوئچ پر ٹیپ کریں</string>
-    <string name="home_hold_to_turn_off">فوکس بند کرنے کے لیے سوئچ کو دبائے رکھیں</string>
+    <string name="home_hold">فوکس بند کرنے کے لیے دبائے رکھیں</string>
+    <string name="home_off_detail">آپ کے ستارے یہیں ہیں۔ آپ لوٹیں گے تو روشنی بھی لوٹ آئے گی۔</string>
+    <string name="home_milestone_reached">آپ دن %d تک پہنچ گئے، الحمد للہ۔</string>
     <string name="switch_on">آن</string>
     <plurals name="home_streak_label">
         <item quantity="one">ثابت قدمی کا دن</item>
         <item quantity="other">ثابت قدمی کے دن</item>
+    </plurals>
+    <plurals name="home_stars">
+        <item quantity="one">آپ کے آسمان میں %d ستارہ۔</item>
+        <item quantity="other">آپ کے آسمان میں %d ستارے۔</item>
+    </plurals>
+    <plurals name="home_milestone_left">
+        <item quantity="one">دن %2$d تک %1$d دن باقی۔</item>
+        <item quantity="other">دن %2$d تک %1$d دن باقی۔</item>
     </plurals>
     <string name="settings_title">سیٹنگز</string>
     <string name="section_today">آج</string>
@@ -63,7 +72,6 @@
     <string name="setup_continue">جاری رکھیں</string>
     <string name="cooldown_slide">تبدیلی لاگو کرنے کے لیے سلائیڈ کریں</string>
     <string name="home_struggling">میں ابھی مشکل میں ہوں</string>
-    <string name="home_struggling_detail">ایک آیت اور ذکر کے ساتھ کچھ لمحے گزاریں</string>
 
     <string name="section_problems">توجہ چاہیے</string>
     <string name="section_strength">مضبوطی</string>
@@ -74,13 +82,20 @@
     <string name="icons_key_detail">جب تک صبر آپ کی حفاظت کر رہا ہو، اینڈرائیڈ یہ دکھاتا ہے۔ کوئی ایپ اسے چھپا نہیں سکتی۔ صبر سے صرف ویب سائٹس کے نام گزرتے ہیں، آپ کے صفحات، پیغامات یا کالیں کبھی نہیں۔</string>
     <string name="icons_sabr">صبر کا اپنا نشان</string>
     <string name="icons_sabr_detail">اسے آپ چھپا سکتے ہیں۔ یہاں دبائیں، پھر اطلاع کو چھوٹا کرنا منتخب کریں۔ صبر آپ کی حفاظت کرتا رہے گا۔</string>
-    <string name="appearance_title">ظاہری شکل</string>
-    <string name="appearance_detail">روشن یا گہرا چنیں، یا فون کے مطابق رکھیں۔</string>
-    <string name="appearance_system">فون کے مطابق</string>
-    <string name="appearance_light">روشن</string>
-    <string name="appearance_dark">گہرا</string>
 
     <string name="language_title">زبان</string>
+    <string name="look">انداز</string>
+    <string name="look_title">اپنی روشنی چنیں</string>
+    <string name="look_detail">سات روشنیاں، ہلکی اور گہری، یا آسمان کی روشنی۔</string>
+    <string name="look_follow">آسمان کے ساتھ چلیں</string>
+    <string name="look_follow_detail">فجر، چاشت، عصر، مغرب اور عشاء پر بدلتی ہے۔</string>
+    <string name="look_material">ہندسہ کس چیز کا ہو</string>
+    <string name="material_porcelain">چینی مٹی</string>
+    <string name="material_pearl">موتی</string>
+    <string name="material_ember">انگارہ</string>
+    <string name="light_duha">چاشت</string>
+    <string name="light_ward">گلاب</string>
+    <string name="light_lulu">موتی</string>
     <string name="language_detail">اینڈرائیڈ کی سیٹنگز میں صبر کی زبان چنیں۔</string>
 
     <plurals name="setup_steps_left">
@@ -176,7 +191,6 @@
     <string name="after_off_done">ہو گیا</string>
 
     <string name="calm_title">آپ اس میں اکیلے نہیں ہیں</string>
-    <string name="calm_subtitle">یہ احساس گزر جائے گا۔ کچھ لمحے ان الفاظ کے ساتھ رہیں۔</string>
 
     <string name="reflection_reference">قرآن %s</string>
     <string name="reflection_attribution">ترجمہ: فتح محمد جالندھری</string>
@@ -229,14 +243,16 @@
     <string name="tab_guard">گارڈ</string>
     <string name="tab_prayer">نماز</string>
     <string name="tab_heart">دل</string>
+    <string name="guard_layers">آن حفاظتیں: %2$d میں سے %1$d</string>
+    <string name="guard_layers_detail">ہر حفاظت جو آپ آن کریں، آپ کے گرد ایک محراب بڑھا دیتی ہے۔</string>
+    <string name="guard_websites">فحش ویب سائٹس</string>
+    <string name="guard_websites_detail">فوکس آن ہو تو ہر ایپ میں بند رہتی ہیں۔</string>
 
     <string name="guard_service_label">صبر گارڈ</string>
     <string name="guard_service_summary">فحش تصویریں ڈھانپتا ہے اور نہ ختم ہونے والی مختصر ویڈیوز بند کرتا ہے</string>
     <string name="guard_service_description">صبر گارڈ آپ کی اسکرین پر کھلی ایپ کو دیکھتا ہے تاکہ فحش تصویریں ڈھانپ سکے، Reels اور Shorts بند کر سکے، براؤزر میں پتہ جانچ سکے اور آپ کی چنی ہوئی ایپس کو نماز کے وقت اور رات کو آرام دے سکے۔ یہ سب آپ کے فون پر ہی ہوتا ہے۔ یہ جو دیکھتا ہے اسے کبھی محفوظ، ریکارڈ یا ارسال نہیں کرتا۔</string>
-    <string name="guard_intro">ویب سائٹ فلٹر ایپس کے اندر نہیں دیکھ سکتا۔ گارڈ دیکھ سکتا ہے۔ جو آپ کے کام آئے وہ چنیں۔</string>
     <string name="guard_needs_focus">جب تک فوکس بند ہے گارڈ بھی بند ہے۔ فوکس آن کرنے کے لیے ٹیپ کریں۔</string>
     <string name="guard_needs_permission">گارڈ کو کام کرنے کے لیے ایک اجازت چاہیے۔ مکمل کرنے کے لیے ٹیپ کریں۔</string>
-    <string name="guard_section_pictures">تصویریں اور ویڈیوز</string>
     <string name="guard_shield">فحش تصویریں ڈھانپیں</string>
     <string name="guard_shield_standard">عام</string>
     <string name="guard_shield_strict">سخت</string>
@@ -245,7 +261,6 @@
     <string name="guard_shield_strict_detail">نئی تصویروں کو جانچ تک چھپاتا ہے اور زیادہ تصویریں ڈھانپتا ہے، جن میں کچھ عام بھی ہوں گی۔ بیٹری زیادہ لیتا ہے۔</string>
     <string name="guard_shield_strict_older_detail">زیادہ تصویریں ڈھانپتا ہے، جن میں کچھ عام بھی ہوں گی۔ بیٹری زیادہ لیتا ہے۔</string>
     <string name="guard_shield_unsupported">اس کے لیے اینڈرائیڈ 11 یا نیا چاہیے۔</string>
-    <string name="guard_section_apps">ایپس اور براؤزر</string>
     <string name="guard_short_videos">Reels اور Shorts بند کریں</string>
     <string name="guard_short_videos_detail">Instagram، YouTube، Facebook اور Snapchat ان کے بغیر چلتے رہتے ہیں۔ TikTok مکمل بند ہو جاتا ہے۔</string>
     <string name="guard_browsers">میرا براؤزر جانچیں</string>
@@ -347,10 +362,10 @@
     <string name="prayer_asr">عصر</string>
     <string name="prayer_maghrib">مغرب</string>
     <string name="prayer_isha">عشاء</string>
-    <string name="prayer_in">%1$d گھنٹے %2$d منٹ میں</string>
+    <string name="prayer_begins_minutes">%1$s %2$d منٹ میں</string>
+    <string name="prayer_begins_hours">%1$s %2$d گھنٹے %3$d منٹ میں</string>
     <string name="prayer_no_times">آج یہاں سورج طلوع یا غروب نہیں ہوتا، اس لیے اوقات کا حساب ممکن نہیں۔ اپنی مقامی مسجد کی پیروی کریں۔</string>
     <string name="prayer_away">آپ کے فون کی گھڑی %s سے مختلف ہے۔ اگر آپ سفر میں ہیں تو ٹیپ کر کے موجودہ شہر چنیں۔</string>
-    <string name="prayer_section_more">مزید</string>
     <string name="prayer_remind">مجھے یاد دلائیں</string>
     <string name="prayer_remind_detail">ہر نماز کا وقت شروع ہونے پر نوٹیفکیشن۔</string>
     <string name="prayer_settings">نماز کی سیٹنگز</string>
@@ -392,9 +407,7 @@
     <string name="widget_no_city">صبر</string>
 
     <string name="heart_intro">اللہ توبہ کرنے والوں سے محبت کرتا ہے (قرآن 2:222)۔ جیسے بھی ہیں، آ جائیں۔</string>
-    <string name="heart_struggling_detail">سانس لیں، اللہ کو یاد کریں، اور اسے گزرنے دیں</string>
-    <string name="heart_section_daily">ہر دن</string>
-    <string name="heart_section_private">آپ اور اللہ کے درمیان</string>
+    <string name="heart_beads">گننے کے لیے تسبیح کے دانوں کو چھوئیں۔</string>
     <string name="tawbah_row">مجھ سے لغزش ہوئی</string>
     <string name="tawbah_row_detail">دروازہ کھلا ہے۔ ابھی لوٹ آئیں۔</string>
     <string name="tawbah_title">لوٹ آئیں</string>
@@ -439,6 +452,7 @@
     <string name="journey_erase">میرا سفر مٹائیں</string>
     <string name="journey_erase_confirm">سب کچھ مٹانے کے لیے دوبارہ ٹیپ کریں</string>
     <string name="calm_breathe_in">سانس اندر</string>
+    <string name="calm_hold">روکیں</string>
     <string name="calm_breathe_out">سانس باہر</string>
     <string name="calm_your_words">آپ نے لکھا تھا</string>
     <string name="calm_passed">گزر گیا، الحمد للہ</string>

@@ -1,6 +1,7 @@
 package app.sabr.ui
 
 import android.app.Application
+import androidx.core.graphics.get
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.sabr.appContainer
@@ -71,6 +72,8 @@ data class SabrUiState(
     val isTampered: Boolean,
     val settings: ProtectionSettings,
     val dayNumber: Int,
+    /** One for every day with focus on, ever. */
+    val stars: Int,
     val blockedToday: Int,
     val isFilterReady: Boolean,
     val isProtectionRunning: Boolean,
@@ -140,6 +143,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             isTampered = stored is StoredState.Tampered,
             settings = protection.settings,
             dayNumber = Streak.dayNumber(protection.settings.protectedSinceEpochMillis, now),
+            stars = container.stars.total(protection.settings),
             blockedToday = blocked,
             isFilterReady = vpn.isFilterReady,
             isProtectionRunning = vpn.isRunning,
@@ -324,6 +328,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             isTampered = container.protection.state.value is StoredState.Tampered,
             settings = protection.settings,
             dayNumber = Streak.dayNumber(protection.settings.protectedSinceEpochMillis, System.currentTimeMillis()),
+            stars = container.stars.total(protection.settings),
             blockedToday = container.blockCounter.blockedToday.value,
             isFilterReady = container.vpnStatus.status.value.isFilterReady,
             isProtectionRunning = container.vpnStatus.status.value.isRunning,

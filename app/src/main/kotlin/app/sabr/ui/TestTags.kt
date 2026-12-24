@@ -14,6 +14,10 @@ object TestTags {
     const val SETTINGS_OPEN = "settings_open"
     const val CITY_FIELD = "city_field"
     const val GUARD_SHORT_VIDEOS = "guard_short_videos"
+    const val BEADS = "beads"
+    const val LOOK_OPEN = "look_open"
+
+    fun light(name: String): String = "light_$name"
 
     fun tab(name: String): String = "tab_$name"
 }

@@ -12,15 +12,17 @@
         android:id="@+id/widget_day"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/alexandria"
         android:gravity="center"
         android:maxLines="1"
-        android:textColor="#B8FFFFFF"
+        android:textColor="#FFEEF1FF"
         android:textSize="13sp" />
 
     <TextView
         android:id="@+id/widget_prayer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/alexandria"
         android:gravity="center"
         android:maxLines="2"
         android:textColor="#FFFFFFFF"

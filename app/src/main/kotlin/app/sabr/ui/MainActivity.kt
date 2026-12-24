@@ -9,44 +9,49 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.drawable.toDrawable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.sabr.appContainer
+import app.sabr.ui.screens.LookChoice
 
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
     private val appearance by lazy { AppearanceStore(this) }
-    private var currentThemeMode by mutableStateOf(ThemeMode.DARK)
+    private var look by mutableStateOf(Look())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) handleShortcut(intent)
-        currentThemeMode = appearance.load()
+        look = appearance.load()
         setContent {
-            val dark = currentThemeMode.isDark(isSystemInDarkTheme())
-            DisposableEffect(dark) {
-                val bars = if (dark) {
+            val calculator by appContainer.prayers.calculator.collectAsStateWithLifecycle()
+            val day = rememberPrayerDay(calculator)
+            val light = if (look.followsSky) day.sky else look.light
+            DisposableEffect(light) {
+                val bars = if (light.isDark) {
                     SystemBarStyle.dark(Color.TRANSPARENT)
                 } else {
                     SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 }
+                window.setBackgroundDrawable(light.colors.skyMiddle.color.toArgb().toDrawable())
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
                 onDispose { }
             }
-            SabrTheme(currentThemeMode) {
-                SabrApp(viewModel, themeMode = currentThemeMode, onThemeMode = ::setThemeMode)
-            }
+            SabrTheme(light) { SabrApp(viewModel, day, LookChoice(look, light, ::changeLook), appearance) }
         }
     }
 
-    /** Switches between light, dark and the phone's own setting, and remembers the choice. */
-    fun setThemeMode(mode: ThemeMode) {
-        currentThemeMode = mode
-        appearance.save(mode)
+    /** Changes the light Sabr is seen in, and remembers it. */
+    fun changeLook(chosen: Look) {
+        look = chosen
+        appearance.save(chosen)
     }
 
     override fun onNewIntent(intent: Intent) {

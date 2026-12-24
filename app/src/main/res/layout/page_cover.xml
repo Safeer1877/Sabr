@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/window_background_dark"
+    android:background="@drawable/fajr_sky"
     tools:ignore="Overdraw"
     android:gravity="center"
     android:orientation="vertical"
@@ -13,6 +13,8 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/alexandria"
+        android:gravity="center"
         android:text="@string/page_cover_title"
         android:textColor="#FFFFFFFF"
         android:textSize="24sp"
@@ -23,17 +25,23 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
+        android:fontFamily="@font/alexandria"
         android:gravity="center"
-        android:textColor="#CCFFFFFF"
+        android:textColor="#FFEEF1FF"
         android:textSize="16sp" />
 
     <Button
         android:id="@+id/page_cover_back"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:minWidth="160dp"
-        android:text="@string/page_cover_back" />
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/cover_button"
+        android:fontFamily="@font/alexandria"
+        android:stateListAnimator="@null"
+        android:text="@string/page_cover_back"
+        android:textAllCaps="false"
+        android:textColor="@color/fajr_on_ink"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/page_cover_mistake"
@@ -41,7 +49,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:fontFamily="@font/alexandria"
         android:text="@string/page_cover_mistake"
-        android:textColor="#CCFFFFFF"
+        android:textAllCaps="false"
+        android:textColor="#FFEEF1FF"
         android:visibility="gone" />
 </LinearLayout>

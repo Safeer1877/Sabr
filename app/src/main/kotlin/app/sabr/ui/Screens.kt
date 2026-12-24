@@ -1,6 +1,7 @@
 package app.sabr.ui
 
 import android.net.VpnService
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
@@ -21,6 +22,7 @@ import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HardenedScreen
 import app.sabr.ui.screens.HeartScreen
+import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.JourneyScreen
 import app.sabr.ui.screens.OnboardingScreen
@@ -35,8 +37,6 @@ import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 
 internal class Activation(val wasDeclined: Boolean, val begin: () -> Unit)
-
-internal class Appearance(val mode: ThemeMode, val onChange: (ThemeMode) -> Unit)
 
 /** Where the user is. Deeper screens slide in from the side; the calm moments rise gently into view. */
 internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab: Tab? = null) {
@@ -77,28 +77,57 @@ internal fun SabrUiState.screen(): Screen = when {
     else -> Screen.valueOf(destination.name)
 }
 
+/** One of the four places, with its own [scroll]. */
+@Composable
+internal fun Place(
+    tab: Tab,
+    state: SabrUiState,
+    viewModel: MainViewModel,
+    activation: Activation,
+    day: PrayerDay,
+    scroll: ScrollState,
+    companion: CompanionViewModel = viewModel(),
+) {
+    val context = LocalContext.current
+    val go = viewModel::navigate
+    when (tab) {
+        Tab.HOME -> HomeScreen(
+            state = state,
+            actions = HomeActions(
+                onTurnOn = activation.begin,
+                onTurnOff = viewModel::requestTurnOff,
+                onRestart = {
+                    if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin()
+                },
+                onCancelChange = viewModel::cancelCooldown,
+                onNavigate = go,
+            ),
+            scroll = scroll,
+        )
+        Tab.GUARD -> GuardScreen(state, onChange = viewModel::changeGuard, onNavigate = go, scroll = scroll)
+        Tab.PRAYER -> {
+            val settings by companion.prayers.settings.collectAsStateWithLifecycle()
+            PrayerScreen(settings, day, onRemind = companion::remind, onNavigate = go, scroll = scroll)
+        }
+        Tab.HEART -> {
+            val journey by companion.journey.collectAsStateWithLifecycle()
+            HeartScreen(journey, companion.reflections, onNavigate = go, scroll = scroll)
+        }
+    }
+}
+
+/** Every screen that is not one of the four places. */
 @Composable
 internal fun CurrentScreen(
     screen: Screen,
     state: SabrUiState,
     viewModel: MainViewModel,
     activation: Activation,
-    appearance: Appearance,
+    onLook: () -> Unit,
 ) {
-    val context = LocalContext.current
     val go = viewModel::navigate
     when (screen) {
         Screen.ONBOARDING -> OnboardingScreen(consentDeclined = activation.wasDeclined, onTurnOn = activation.begin)
-        Screen.HOME -> HomeScreen(
-            state = state,
-            onTurnOn = activation.begin,
-            onRestart = {
-                if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin()
-            },
-            onTurnOff = viewModel::requestTurnOff,
-            onNavigate = go,
-            onCancelChange = viewModel::cancelCooldown,
-        )
         Screen.COOLDOWN -> state.cooldown?.let { cooldown ->
             CooldownScreen(
                 cooldown = cooldown,
@@ -109,7 +138,7 @@ internal fun CurrentScreen(
                 onLeave = { go(Destination.HOME) },
             )
         }
-        Screen.SETTINGS -> SettingsScreen(state, appearance.mode, appearance.onChange, viewModel::requestChange, go)
+        Screen.SETTINGS -> SettingsScreen(state, viewModel::requestChange, go, onLook)
         Screen.SETUP -> SetupScreen(health = state.health, onDone = { go(Destination.HOME) })
         Screen.DIAGNOSTICS -> DiagnosticsScreen(events = viewModel.events, onBack = { go(Destination.SETTINGS) })
         Screen.CREDITS -> CreditsScreen(viewModel.reflections.credits, onBack = { go(Destination.SETTINGS) })
@@ -129,9 +158,9 @@ internal fun CurrentScreen(
             onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
             onBack = { go(Destination.SETTINGS) },
         )
-        Screen.GUARD, Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
+        Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
             GuardScreens(screen, state, viewModel)
-        Screen.PRAYER, Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY -> PrayerScreens(screen, viewModel)
+        Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY -> PrayerScreens(screen, viewModel)
         else -> HeartScreens(screen, viewModel)
     }
 }
@@ -165,13 +194,12 @@ private fun GuardScreens(screen: Screen, state: SabrUiState, viewModel: MainView
             onRemove = { viewModel.setAlly(null) },
             onBack = onBack,
         )
-        Screen.ALLY_GATE -> AllyGateScreen(
+        else -> AllyGateScreen(
             isWrong = isCodeWrong,
             onCode = viewModel.allyGate::useCode,
             onLongWait = viewModel.allyGate::startLongWait,
             onBack = { viewModel.navigate(Destination.HOME) },
         )
-        else -> GuardScreen(state, onChange = viewModel::changeGuard, onNavigate = viewModel::navigate)
     }
 }
 
@@ -196,11 +224,6 @@ private fun PrayerScreens(screen: Screen, viewModel: MainViewModel, companion: C
                 PrayerCalculator(prayer).qiblaDegrees,
                 onBack = { viewModel.navigate(Destination.PRAYER) },
             )
-        else -> PrayerScreen(
-            settings = prayer,
-            onRemind = companion::remind,
-            onNavigate = viewModel::navigate,
-        )
     }
 }
 
@@ -223,7 +246,6 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
             onBack()
         }, onBack = onBack)
         Screen.ADHKAR -> AdhkarScreen(companion.reflections, onBack = onBack)
-        Screen.JOURNEY -> JourneyScreen(journey, companion::saveIntention, companion::eraseJourney, onBack = onBack)
-        else -> HeartScreen(journey, onNavigate = viewModel::navigate)
+        else -> JourneyScreen(journey, companion::saveIntention, companion::eraseJourney, onBack = onBack)
     }
 }

@@ -5,16 +5,14 @@ import android.content.Context
 import android.content.ContextWrapper
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +20,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,20 +32,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import androidx.core.graphics.get
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
 import app.sabr.ui.CooldownUi
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.CountdownDial
 import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.design.SculptedText
 import app.sabr.ui.design.SlideToConfirm
-import app.sabr.ui.design.focusDepth
-import app.sabr.ui.design.rememberMotionEnabled
+import app.sabr.ui.window.StageSpace
 
 @Composable
 fun CooldownScreen(
@@ -66,60 +61,60 @@ fun CooldownScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (!cooldown.isLongWait && activity?.isChangingConfigurations != true) onStay()
     }
-    // Rack focus: while waiting, the verse and dhikr are sharp and the clock sits softly behind.
-    // When the wait ends, they recede and the slide switch comes into focus.
-    val motion = rememberMotionEnabled()
-    val settled by animateFloatAsState(
-        targetValue = if (cooldown.isComplete) 1f else 0f,
-        animationSpec = tween(if (motion) RACK_MILLIS else 0),
-        label = "rackFocus",
-    )
     ScreenColumn(
-        sideMargin = Spacing.md,
+        sideMargin = Spacing.lg,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Column(
-            modifier = Modifier.focusDepth(settled * RECEDED),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
-        ) {
-            Text(
-                text = stringResource(R.string.cooldown_title),
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier
-                    .padding(top = Spacing.lg)
-                    .semantics { heading() },
-            )
-            Text(
-                text = explanation(cooldown),
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            // On a small phone the clock comes first, so that the wait is seen without scrolling.
-            val isShort = isShortScreen()
-            val ring = Modifier.focusDepth(CLOCK_DEPTH * (1f - settled))
-            if (isShort) CountdownRing(cooldown, ring)
-            VerseCard(reflections)
-            TasbihCounter(reflections)
-            if (!isShort) CountdownRing(cooldown, ring)
-            Text(
-                text = pluralStringResource(R.plurals.cooldown_streak, dayNumber, dayNumber),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
-            PrimaryButton(
-                text = stringResource(R.string.cooldown_stay),
-                onClick = onStay,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag(TestTags.COOLDOWN_STAY),
-            )
-        }
-        ConfirmWhenComplete(cooldown.isComplete, settled, onConfirm)
+        Waiting(cooldown)
+        ConfirmWhenComplete(cooldown.isComplete, onConfirm)
+        PrimaryButton(
+            text = stringResource(R.string.cooldown_stay),
+            onClick = onStay,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag(TestTags.COOLDOWN_STAY),
+        )
+        Text(
+            text = pluralStringResource(R.plurals.cooldown_streak, dayNumber, dayNumber),
+            style = MaterialTheme.typography.labelLarge,
+            color = LocalWindowColors.current.inkSoft,
+            textAlign = TextAlign.Center,
+        )
+        VersePassage(reflections, Modifier.padding(top = Spacing.lg))
+        TasbihCounter(reflections, Modifier.padding(top = Spacing.lg))
     }
+}
+
+/** The time that is left floats in the window, between a word of calm and the reason for the wait. */
+@Composable
+private fun Waiting(cooldown: CooldownUi) {
+    val seconds = cooldown.secondsLeft
+    val description = stringResource(
+        R.string.cooldown_remaining_description,
+        seconds / SECONDS_PER_MINUTE,
+        seconds % SECONDS_PER_MINUTE,
+    )
+    Box(contentAlignment = Alignment.TopCenter) {
+        StageSpace(
+            Modifier
+                .testTag(TestTags.COOLDOWN_TIMER)
+                .semantics { contentDescription = description },
+        )
+        Text(
+            text = stringResource(R.string.cooldown_title),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier
+                .padding(top = Spacing.lg)
+                .semantics { heading() },
+        )
+    }
+    Text(
+        text = explanation(cooldown),
+        style = MaterialTheme.typography.bodyLarge,
+        textAlign = TextAlign.Center,
+        color = LocalWindowColors.current.inkSoft,
+    )
 }
 
 @Composable
@@ -133,7 +128,7 @@ private fun explanation(cooldown: CooldownUi): String {
 // Bringing a node into view was experimental in older Compose releases; the opt-in is harmless now.
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ConfirmWhenComplete(isComplete: Boolean, focus: Float, onConfirm: () -> Unit) {
+private fun ConfirmWhenComplete(isComplete: Boolean, onConfirm: () -> Unit) {
     val bringIntoView = remember { BringIntoViewRequester() }
     LaunchedEffect(isComplete) {
         if (isComplete) bringIntoView.bringIntoView()
@@ -142,8 +137,7 @@ private fun ConfirmWhenComplete(isComplete: Boolean, focus: Float, onConfirm: ()
         Column(
             modifier = Modifier
                 .bringIntoViewRequester(bringIntoView)
-                .focusDepth(1f - focus)
-                .padding(bottom = Spacing.lg),
+                .padding(vertical = Spacing.sm),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
@@ -156,31 +150,15 @@ private fun ConfirmWhenComplete(isComplete: Boolean, focus: Float, onConfirm: ()
             Text(
                 stringResource(R.string.cooldown_slide),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = LocalWindowColors.current.inkSoft,
             )
         }
     }
 }
 
-@Composable
-private fun CountdownRing(cooldown: CooldownUi, modifier: Modifier = Modifier) {
-    val totalSeconds = (cooldown.remainingMillis + MILLIS_PER_SECOND - 1) / MILLIS_PER_SECOND
-    val minutes = (totalSeconds / SECONDS_PER_MINUTE).toInt()
-    val seconds = (totalSeconds % SECONDS_PER_MINUTE).toInt()
-    val description = stringResource(R.string.cooldown_remaining_description, minutes, seconds)
-    CountdownDial(
-        fraction = cooldown.completedFraction,
-        modifier = modifier
-            .size(RING_SIZE.dp)
-            .testTag(TestTags.COOLDOWN_TIMER)
-            .semantics { contentDescription = description },
-    ) {
-        SculptedText(
-            text = stringResource(R.string.cooldown_remaining, minutes, seconds),
-            style = MaterialTheme.typography.displayMedium,
-        )
-    }
-}
+/** The last second is shown until it is over. */
+internal val CooldownUi.secondsLeft: Int
+    get() = ((remainingMillis + MILLIS_PER_SECOND - 1) / MILLIS_PER_SECOND).toInt()
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
@@ -197,9 +175,5 @@ private fun KeepScreenOn() {
     }
 }
 
-private const val RING_SIZE = 220
-private const val RACK_MILLIS = 900
-private const val RECEDED = 0.7f
-private const val CLOCK_DEPTH = 0.45f
 private const val MILLIS_PER_SECOND = 1_000L
-private const val SECONDS_PER_MINUTE = 60L
+private const val SECONDS_PER_MINUTE = 60

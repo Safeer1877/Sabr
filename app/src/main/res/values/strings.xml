@@ -23,7 +23,6 @@
     <string name="tile_off_subtitle">Off</string>
 
     <string name="onboarding_title">Stay steadfast</string>
-    <string name="onboarding_wordmark" translatable="false">صبر</string>
     <string name="onboarding_intro">Sabr filters explicit websites in every browser and app on your phone, helps you pray on time and stands with you in hard moments.</string>
     <string name="onboarding_how_title">How it works</string>
     <string name="onboarding_how_filter">Android will ask you to allow a VPN. Sabr uses it only on this phone to check website names against its blocklist. Nothing is sent to us, ever.</string>
@@ -52,12 +51,21 @@
         <item quantity="other">%d sites blocked today</item>
     </plurals>
     <string name="home_turn_on">Turn focus on</string>
-    <string name="home_tap_to_turn_on">Tap the switch to turn focus on</string>
-    <string name="home_hold_to_turn_off">Hold the switch to turn focus off</string>
+    <string name="home_hold">Hold to turn focus off</string>
+    <string name="home_off_detail">Your stars are still there. The light comes back when you do.</string>
+    <string name="home_milestone_reached">You reached day %d, alhamdulillah.</string>
     <string name="switch_on">On</string>
     <plurals name="home_streak_label">
         <item quantity="one">day of steadfastness</item>
         <item quantity="other">days of steadfastness</item>
+    </plurals>
+    <plurals name="home_stars">
+        <item quantity="one">%d star in your sky.</item>
+        <item quantity="other">%d stars in your sky.</item>
+    </plurals>
+    <plurals name="home_milestone_left">
+        <item quantity="one">%1$d more to day %2$d.</item>
+        <item quantity="other">%1$d more to day %2$d.</item>
     </plurals>
     <string name="settings_title">Settings</string>
     <string name="section_today">Today</string>
@@ -66,7 +74,6 @@
     <string name="setup_continue">Continue</string>
     <string name="cooldown_slide">Slide to apply the change</string>
     <string name="home_struggling">I\'m struggling right now</string>
-    <string name="home_struggling_detail">Take a moment with a verse and remembrance</string>
 
     <string name="section_problems">Needs your attention</string>
     <string name="section_strength">Strength</string>
@@ -77,13 +84,20 @@
     <string name="icons_key_detail">Android shows it while Sabr is guarding you. No app can hide it. Only website names pass through Sabr, never your pages, messages or calls.</string>
     <string name="icons_sabr">Sabr\'s own icon</string>
     <string name="icons_sabr_detail">You can hide this one. Tap here, then choose to minimise the notice. Sabr keeps guarding you.</string>
-    <string name="appearance_title">Appearance</string>
-    <string name="appearance_detail">Choose light or dark, or follow your phone.</string>
-    <string name="appearance_system">Like my phone</string>
-    <string name="appearance_light">Light</string>
-    <string name="appearance_dark">Dark</string>
 
     <string name="language_title">Language</string>
+    <string name="look">Look</string>
+    <string name="look_title">Choose your light</string>
+    <string name="look_detail">Seven lights, light and dark, or the light of the sky.</string>
+    <string name="look_follow">Follow the sky</string>
+    <string name="look_follow_detail">Changes at Fajr, Duha, Asr, Maghrib and Isha.</string>
+    <string name="look_material">The number is made of</string>
+    <string name="material_porcelain">Porcelain</string>
+    <string name="material_pearl">Pearl</string>
+    <string name="material_ember">Ember</string>
+    <string name="light_duha">Duha</string>
+    <string name="light_ward">Ward</string>
+    <string name="light_lulu">Lulu</string>
     <string name="language_detail">Choose Sabr\'s language in Android\'s settings.</string>
 
     <plurals name="setup_steps_left">
@@ -162,7 +176,6 @@
 
     <string name="cooldown_title">Take a breath</string>
     <string name="cooldown_subtitle">Stay on this screen. Leaving it starts the countdown again.</string>
-    <string name="cooldown_remaining" translatable="false">%1$d:%2$02d</string>
     <string name="cooldown_remaining_description">Time left: %1$d:%2$02d</string>
     <string name="cooldown_ready">The countdown is complete.</string>
     <string name="cooldown_confirm">Apply change</string>
@@ -181,7 +194,6 @@
     <string name="after_off_done">Done</string>
 
     <string name="calm_title">You are not alone in this</string>
-    <string name="calm_subtitle">The feeling will pass. Stay with these words for a moment.</string>
 
     <string name="reflection_reference">Qur\'an %s</string>
     <string name="reflection_attribution">Translation: Marmaduke Pickthall</string>
@@ -236,14 +248,16 @@
     <string name="tab_guard">Guard</string>
     <string name="tab_prayer">Prayer</string>
     <string name="tab_heart">Heart</string>
+    <string name="guard_layers">Layers on: %1$d of %2$d</string>
+    <string name="guard_layers_detail">Each layer you turn on adds an arch around you.</string>
+    <string name="guard_websites">Explicit websites</string>
+    <string name="guard_websites_detail">Blocked in every app whenever focus is on.</string>
 
     <string name="guard_service_label">Sabr Guard</string>
     <string name="guard_service_summary">Covers explicit pictures and closes endless short videos</string>
     <string name="guard_service_description">Sabr Guard looks at the app on your screen so it can cover explicit pictures, close Reels and Shorts, check the address in your browser and let your chosen apps rest at prayer time and at night. It does all of this on your phone. It never saves, records or sends anything it sees.</string>
-    <string name="guard_intro">The website filter cannot see inside apps. Guard can. Choose what helps you.</string>
     <string name="guard_needs_focus">Guard rests while focus is off. Tap to turn focus on.</string>
     <string name="guard_needs_permission">Guard needs one permission before it can work. Tap to finish.</string>
-    <string name="guard_section_pictures">Pictures and videos</string>
     <string name="guard_shield">Cover explicit pictures</string>
     <string name="guard_shield_standard">Standard</string>
     <string name="guard_shield_strict">Strict</string>
@@ -252,7 +266,6 @@
     <string name="guard_shield_strict_detail">Hides new pictures until they are checked and covers more of them, including some innocent ones. Uses more battery.</string>
     <string name="guard_shield_strict_older_detail">Covers more pictures, including some innocent ones. Uses more battery.</string>
     <string name="guard_shield_unsupported">This needs Android 11 or newer.</string>
-    <string name="guard_section_apps">Apps and browsers</string>
     <string name="guard_short_videos">Close Reels and Shorts</string>
     <string name="guard_short_videos_detail">Instagram, YouTube, Facebook and Snapchat keep working without them. TikTok is closed completely.</string>
     <string name="guard_browsers">Check my browser</string>
@@ -354,11 +367,11 @@
     <string name="prayer_asr">Asr</string>
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
-    <string name="prayer_in">in %1$d h %2$d min</string>
     <string name="prayer_hijri" translatable="false">%1$d %2$s %3$d</string>
+    <string name="prayer_begins_minutes">%1$s begins in %2$d min</string>
+    <string name="prayer_begins_hours">%1$s begins in %2$d h %3$d min</string>
     <string name="prayer_no_times">The sun does not rise or set here today, so times cannot be calculated. Please follow your local mosque.</string>
     <string name="prayer_away">Your phone\'s clock does not match %s. If you are travelling, tap to choose the city you are in.</string>
-    <string name="prayer_section_more">More</string>
     <string name="prayer_remind">Remind me</string>
     <string name="prayer_remind_detail">A notification when each prayer begins.</string>
     <string name="prayer_settings">Prayer settings</string>
@@ -403,9 +416,7 @@
     <string name="widget_no_city">Sabr</string>
 
     <string name="heart_intro">Allah loves those who turn back to Him (Qur\'an 2:222). Come as you are.</string>
-    <string name="heart_struggling_detail">Breathe, remember, and let it pass</string>
-    <string name="heart_section_daily">Every day</string>
-    <string name="heart_section_private">Between you and Allah</string>
+    <string name="heart_beads">Tap the beads to count.</string>
     <string name="tawbah_row">I slipped</string>
     <string name="tawbah_row_detail">The door is open. Come back now.</string>
     <string name="tawbah_title">Come back</string>
@@ -451,6 +462,7 @@
     <string name="journey_erase">Erase my journey</string>
     <string name="journey_erase_confirm">Tap again to erase everything</string>
     <string name="calm_breathe_in">Breathe in</string>
+    <string name="calm_hold">Hold</string>
     <string name="calm_breathe_out">Breathe out</string>
     <string name="calm_your_words">You wrote</string>
     <string name="calm_passed">It passed, alhamdulillah</string>

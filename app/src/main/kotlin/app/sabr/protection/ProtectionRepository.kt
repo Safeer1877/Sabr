@@ -18,6 +18,7 @@ class ProtectionRepository(
     private val isDeviceOwner: () -> Boolean,
     private val writer: Executor,
     private val onSaveFailed: (Throwable) -> Unit,
+    private val onReplaced: (before: ProtectionSettings, after: ProtectionSettings) -> Unit = { _, _ -> },
 ) {
     private val mutableState = MutableStateFlow(store.load())
     val state: StateFlow<StoredState> = mutableState.asStateFlow()
@@ -67,6 +68,7 @@ class ProtectionRepository(
     }
 
     private fun persist(state: ProtectionState) {
+        (mutableState.value as? StoredState.Valid)?.let { onReplaced(it.state.settings, state.settings) }
         mutableState.value = StoredState.Valid(state)
         writer.execute { runCatching { store.save(state) }.onFailure(onSaveFailed) }
     }

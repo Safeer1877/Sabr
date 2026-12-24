@@ -22,7 +22,7 @@ BLOCKLISTS
 HaGeZi DNS Blocklists, GPL-3.0. The Block List Project, Unlicense.
 
 APP
-Kotlin by JetBrains, and AndroidX and Jetpack Compose by Google, Apache License 2.0. Manrope typeface, SIL Open Font License 1.1.
+Kotlin by JetBrains, and AndroidX and Jetpack Compose by Google, Apache License 2.0. Alexandria and Kufam typefaces, SIL Open Font License 1.1.
 
 APACHE LICENSE 2.0
 The full text is at apache.org/licenses/LICENSE-2.0.

@@ -1,0 +1,109 @@
+package app.sabr.ui.design
+
+import android.provider.Settings
+import android.view.HapticFeedbackConstants
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+/** False when the user turned animations off in Android's accessibility or developer settings. */
+@Composable
+fun rememberMotionEnabled(): Boolean {
+    val resolver = LocalContext.current.contentResolver
+    return remember(resolver) {
+        Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
+    }
+}
+
+/** A light tap the finger can feel. It follows the phone's own touch-feedback setting. */
+@Composable
+fun rememberTapFeedback(): () -> Unit {
+    val view = LocalView.current
+    return remember(view) {
+        val tap: () -> Unit = { view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
+        tap
+    }
+}
+
+/** How far a control is pushed in, from 0 (resting) to 1 (pressed). It springs back with a little life. */
+@Composable
+fun rememberPress(interaction: MutableInteractionSource): State<Float> {
+    val pressed by interaction.collectIsPressedAsState()
+    return animateFloatAsState(
+        targetValue = if (pressed) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.45f, stiffness = 700f),
+        label = "press",
+    )
+}
+
+/** A pressed control shrinks a touch under the finger. */
+fun Modifier.pressDepth(press: State<Float>): Modifier = graphicsLayer {
+    val scale = 1f - press.value * PRESS_SHRINK
+    scaleX = scale
+    scaleY = scale
+}
+
+/**
+ * Camera focus: 0 is the sharp focal plane; towards 1 a thing recedes, blurring, shrinking a
+ * little and fading. The blur itself needs Android 12; older phones get the fade and scale only.
+ */
+fun Modifier.focusDepth(amount: Float): Modifier = if (amount <= 0f) {
+    this
+} else {
+    graphicsLayer {
+        val scale = 1f - amount * RECEDE_SHRINK
+        scaleX = scale
+        scaleY = scale
+        alpha = 1f - amount * RECEDE_FADE
+    }.blur((amount * RECEDE_BLUR).dp, BlurredEdgeTreatment.Unbounded)
+}
+
+/**
+ * Lets a page melt away at its top and bottom edge instead of being cut off. It is whole below [top]
+ * and gone above [clearTop], and likewise gone within [bottomInset] of the bottom.
+ */
+fun Modifier.edgeFade(
+    top: Dp = 24.dp,
+    clearTop: Dp = 0.dp,
+    bottom: Dp = 40.dp,
+    bottomInset: Dp = 0.dp,
+): Modifier = graphicsLayer {
+    compositingStrategy = CompositingStrategy.Offscreen
+}.drawWithContent {
+    drawContent()
+    val height = size.height.coerceAtLeast(1f)
+    val end = 1f - bottomInset.toPx() / height
+    drawRect(
+        Brush.verticalGradient(
+            (clearTop.toPx() / height).coerceIn(0f, HALF) to Color.Transparent,
+            (top.toPx() / height).coerceIn(0f, HALF) to Color.Black,
+            (end - bottom.toPx() / height).coerceIn(HALF, 1f) to Color.Black,
+            end.coerceIn(HALF, 1f) to Color.Transparent,
+        ),
+        blendMode = BlendMode.DstIn,
+    )
+}
+
+private const val PRESS_SHRINK = 0.035f
+private const val RECEDE_SHRINK = 0.05f
+private const val RECEDE_FADE = 0.4f
+private const val RECEDE_BLUR = 6f
+private const val HALF = 0.5f

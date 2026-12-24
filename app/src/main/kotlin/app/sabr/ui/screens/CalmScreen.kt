@@ -1,16 +1,15 @@
 package app.sabr.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,31 +20,60 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
+import app.sabr.core.window.Breathing
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
-import app.sabr.ui.design.GlassButton
-import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
-import app.sabr.ui.design.rememberMotionEnabled
+import app.sabr.ui.design.SoftButton
+import app.sabr.ui.window.LocalWindowStage
 import kotlinx.coroutines.delay
 
+/**
+ * The light in the window grows and sinks, and the words say when to breathe. That, and the way out, is
+ * all that is seen at first. Whoever wants to stay longer finds words and remembrance further down.
+ */
 @Composable
 fun CalmScreen(reflections: ReflectionLibrary, intention: String, onOvercame: () -> Unit, onDone: () -> Unit) {
     val context = LocalContext.current
     BackHandler(onBack = onDone)
-    ScreenColumn(
-        sideMargin = Spacing.md,
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val opening = maxHeight * OPENING
+        ScreenColumn(
+            sideMargin = Spacing.lg,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+        ) {
+            BreathingSpace(opening, onOvercame)
+            if (intention.isNotEmpty()) OwnWords(intention)
+            VersePassage(reflections)
+            TasbihCounter(reflections)
+            SoftButton(
+                text = stringResource(R.string.calm_message_friend),
+                onClick = { context.shareText(context.getString(R.string.calm_message_text)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            QuietButton(stringResource(R.string.back), onClick = onDone)
+        }
+    }
+}
+
+@Composable
+private fun BreathingSpace(height: Dp, onOvercame: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = height),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = stringResource(R.string.calm_title),
@@ -55,81 +83,57 @@ fun CalmScreen(reflections: ReflectionLibrary, intention: String, onOvercame: ()
                 .padding(top = Spacing.xl)
                 .semantics { heading() },
         )
-        Text(
-            text = stringResource(R.string.calm_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        BreathWord()
+        PrimaryButton(
+            stringResource(R.string.calm_passed),
+            onClick = onOvercame,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = Spacing.xl),
         )
-        BreathingOrb()
-        if (intention.isNotEmpty()) IntentionCard(intention)
-        VerseCard(reflections)
-        TasbihCounter(reflections)
-        PrimaryButton(stringResource(R.string.calm_passed), onClick = onOvercame, modifier = Modifier.fillMaxWidth())
-        GlassButton(
-            text = stringResource(R.string.calm_message_friend),
-            onClick = { context.shareText(context.getString(R.string.calm_message_text)) },
+    }
+}
+
+/** Follows the same breath as the light. The words also guide it on a phone with animations off. */
+@Composable
+private fun BreathWord() {
+    val stage = LocalWindowStage.current
+    var step by remember { mutableStateOf(Breathing.Step.IN) }
+    LaunchedEffect(stage) {
+        while (true) {
+            step = Breathing.step(System.nanoTime() - stage.breathSince)
+            delay(LOOK_MILLIS)
+        }
+    }
+    Crossfade(step, animationSpec = tween(FADE_MILLIS), label = "breath") { shown ->
+        Text(
+            text = stringResource(
+                when (shown) {
+                    Breathing.Step.IN -> R.string.calm_breathe_in
+                    Breathing.Step.HOLD -> R.string.calm_hold
+                    Breathing.Step.OUT -> R.string.calm_breathe_out
+                },
+            ),
+            style = MaterialTheme.typography.headlineLarge,
+            textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
-        QuietButton(stringResource(R.string.back), onClick = onDone)
     }
 }
 
-/** Breathe with the circle: in as it grows, out, for longer, as it sinks. */
 @Composable
-private fun BreathingOrb() {
-    val hasMotion = rememberMotionEnabled()
-    val scale = remember { Animatable(if (hasMotion) SMALL else 1f) }
-    var isBreathingIn by remember { mutableStateOf(true) }
-    // The words keep their own time, so they still guide the breath on a phone with animations off.
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(if (isBreathingIn) IN_MILLIS else OUT_MILLIS)
-            isBreathingIn = !isBreathingIn
-        }
-    }
-    if (hasMotion) {
-        LaunchedEffect(isBreathingIn) {
-            scale.animateTo(
-                if (isBreathingIn) 1f else SMALL,
-                tween((if (isBreathingIn) IN_MILLIS else OUT_MILLIS).toInt()),
-            )
-        }
-    }
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(ORB.dp)) {
-        GlassSurface(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    scaleX = scale.value
-                    scaleY = scale.value
-                },
-            shape = CircleShape,
-            strong = true,
-            content = {},
-        )
+private fun OwnWords(intention: String) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Text(
-            stringResource(if (isBreathingIn) R.string.calm_breathe_in else R.string.calm_breathe_out),
-            style = MaterialTheme.typography.titleMedium,
+            stringResource(R.string.calm_your_words),
+            style = MaterialTheme.typography.labelLarge,
+            color = LocalWindowColors.current.inkSoft,
         )
+        Text(intention, style = MaterialTheme.typography.titleLarge)
     }
 }
 
-@Composable
-private fun IntentionCard(intention: String) {
-    GlassSurface(modifier = Modifier.fillMaxWidth(), strong = true) {
-        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(
-                stringResource(R.string.calm_your_words),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(intention, style = MaterialTheme.typography.titleMedium)
-        }
-    }
-}
-
-private const val ORB = 180
-private const val SMALL = 0.6f
-private const val IN_MILLIS = 4_000L
-private const val OUT_MILLIS = 6_000L
+/** A little of what comes next is in view, so it is plain that the page goes on. */
+private const val OPENING = 0.86f
+private const val LOOK_MILLIS = 100L
+private const val FADE_MILLIS = 500

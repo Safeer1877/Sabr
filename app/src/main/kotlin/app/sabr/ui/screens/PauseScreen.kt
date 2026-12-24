@@ -2,7 +2,6 @@ package app.sabr.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,9 +15,11 @@ import app.sabr.R
 import app.sabr.content.ReflectionLibrary
 import app.sabr.core.prayer.PrayerName
 import app.sabr.prayer.label
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
+import app.sabr.ui.window.StageSpace
 
 /** [prayer] is null at night. */
 @Composable
@@ -30,19 +31,18 @@ fun PauseScreen(
     onClose: () -> Unit,
 ) {
     ScreenColumn(
-        sideMargin = Spacing.md,
+        sideMargin = Spacing.lg,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
+        StageSpace()
         Text(
             text = prayer?.let { stringResource(R.string.pause_prayer_title, stringResource(it.label())) }
                 ?: stringResource(R.string.pause_night_title),
-            style = MaterialTheme.typography.displaySmall,
+            style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
-            modifier = Modifier
-                .padding(top = Spacing.xl)
-                .semantics { heading() },
+            modifier = Modifier.semantics { heading() },
         )
         Text(
             text = stringResource(
@@ -50,11 +50,11 @@ fun PauseScreen(
                 until,
             ),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = LocalWindowColors.current.inkSoft,
             textAlign = TextAlign.Center,
         )
-        VerseCard(reflections)
         PrimaryButton(stringResource(R.string.pause_close), onClick = onClose, modifier = Modifier.fillMaxWidth())
         if (prayer != null) QuietButton(stringResource(R.string.pause_prayed), onClick = onPrayed)
+        VersePassage(reflections)
     }
 }

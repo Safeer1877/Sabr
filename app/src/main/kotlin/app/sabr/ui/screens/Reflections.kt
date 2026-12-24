@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -49,17 +50,15 @@ import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.content.Meaning
 import app.sabr.content.ReflectionLibrary
-import app.sabr.ui.LocalGlass
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.QuietButton
-import app.sabr.ui.design.depthShadow
 import app.sabr.ui.design.pressDepth
 import app.sabr.ui.design.rememberPress
 
 @Composable
-fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier, startAt: String? = null) {
+fun VersePassage(library: ReflectionLibrary, modifier: Modifier = Modifier, startAt: String? = null) {
     val verses = library.verses
     if (verses.isEmpty()) return
     var index by rememberSaveable {
@@ -67,41 +66,39 @@ fun VerseCard(library: ReflectionLibrary, modifier: Modifier = Modifier, startAt
             verses.indexOfFirst { it.reference == startAt }.coerceAtLeast(0),
         )
     }
-    GlassSurface(
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .testTag(TestTags.VERSE),
-        strong = true,
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            AnimatedContent(
-                targetState = index,
-                transitionSpec = { fadeIn(tween(FADE_MILLIS)) togetherWith fadeOut(tween(FADE_MILLIS / 2)) },
-                label = "verse",
-            ) { shown ->
-                val verse = verses[shown % verses.size]
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                    Text(
-                        text = verse.arabic,
-                        style = MaterialTheme.typography.headlineSmall.copy(
-                            textDirection = TextDirection.Rtl,
-                            textAlign = TextAlign.Right,
-                            fontFamily = FontFamily.Default,
-                            lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * ARABIC_LINE_HEIGHT,
-                        ),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    MeaningText(verse.meaning, MaterialTheme.typography.bodyLarge)
-                    VerseSource(verse.reference)
-                }
+        AnimatedContent(
+            targetState = index,
+            transitionSpec = { fadeIn(tween(FADE_MILLIS)) togetherWith fadeOut(tween(FADE_MILLIS / 2)) },
+            label = "verse",
+        ) { shown ->
+            val verse = verses[shown % verses.size]
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                Text(
+                    text = verse.arabic,
+                    style = MaterialTheme.typography.headlineSmall.copy(
+                        textDirection = TextDirection.Rtl,
+                        textAlign = TextAlign.Right,
+                        fontFamily = FontFamily.Default,
+                        lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * ARABIC_LINE_HEIGHT,
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                MeaningText(verse.meaning, MaterialTheme.typography.bodyLarge)
+                VerseSource(verse.reference)
             }
-            QuietButton(
-                text = stringResource(R.string.reflection_next),
-                onClick = { index += 1 },
-                modifier = Modifier.align(Alignment.End),
-            )
         }
+        QuietButton(
+            text = stringResource(R.string.reflection_next),
+            onClick = { index += 1 },
+            modifier = Modifier.align(Alignment.End),
+        )
     }
 }
 
@@ -129,7 +126,7 @@ private fun VerseSource(reference: String) {
             Text(
                 text = stringResource(R.string.reflection_attribution),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = LocalWindowColors.current.inkSoft,
             )
         }
     }
@@ -162,7 +159,7 @@ fun TasbihCounter(library: ReflectionLibrary, modifier: Modifier = Modifier) {
         MeaningText(
             meaning = remembrance.meaning,
             style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = LocalWindowColors.current.inkSoft,
         )
         TasbihBead(count = count, onCount = { count += 1 })
         QuietButton(
@@ -176,13 +173,17 @@ fun TasbihCounter(library: ReflectionLibrary, modifier: Modifier = Modifier) {
 }
 
 /**
- * A large glass bead to press, like one bead of a misbaha. Every press sinks it, ripples and
+ * A large bead to press, like one bead of a misbaha. Every press sinks it, ripples and
  * taps the finger; every 33rd gives a firmer tap, the length of one round of dhikr.
  */
 @Composable
 private fun TasbihBead(count: Int, onCount: () -> Unit) {
-    val glass = LocalGlass.current
-    val hue = glass.machinedTop
+    val colors = LocalWindowColors.current
+    val onBead = when {
+        colors.solid.luminance() < HALF_BRIGHT -> Color.White
+        colors.isDark -> colors.onInk
+        else -> colors.ink
+    }
     val view = LocalView.current
     val interaction = remember { MutableInteractionSource() }
     val press = rememberPress(interaction)
@@ -192,7 +193,6 @@ private fun TasbihBead(count: Int, onCount: () -> Unit) {
             .padding(vertical = Spacing.sm)
             .size(TASBIH_SIZE.dp)
             .pressDepth(press)
-            .depthShadow(CircleShape, glass, press)
             .clip(CircleShape)
             .clickable(
                 interactionSource = interaction,
@@ -207,7 +207,7 @@ private fun TasbihBead(count: Int, onCount: () -> Unit) {
             }
             .testTag(TestTags.TASBIH),
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) { drawBead(hue) }
+        Canvas(modifier = Modifier.fillMaxSize()) { drawBead(colors.solid, colors.solidDeep) }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             AnimatedContent(
                 targetState = count,
@@ -219,26 +219,26 @@ private fun TasbihBead(count: Int, onCount: () -> Unit) {
                 Text(
                     text = stringResource(R.string.tasbih_count, shown),
                     style = MaterialTheme.typography.displaySmall,
-                    color = Color.White,
+                    color = onBead,
                 )
             }
             Text(
                 text = stringResource(R.string.tasbih_tap),
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.85f),
+                color = onBead,
             )
         }
     }
 }
 
 @Suppress("MagicNumber")
-private fun DrawScope.drawBead(hue: Color) {
+private fun DrawScope.drawBead(hue: Color, deep: Color) {
     val radius = size.minDimension / 2
     drawCircle(
         brush = Brush.radialGradient(
-            0f to lerp(hue, Color.White, 0.5f),
-            0.5f to hue,
-            1f to lerp(hue, Color.Black, 0.45f),
+            0f to lerp(hue, Color.White, 0.35f),
+            0.62f to hue,
+            1f to lerp(hue, deep, 0.7f),
             center = Offset(center.x - radius * 0.3f, center.y - radius * 0.35f),
             radius = radius * 1.5f,
         ),
@@ -259,5 +259,6 @@ private fun DrawScope.drawBead(hue: Color) {
 
 private const val TASBIH_SIZE = 156
 private const val ROUND = 33
+private const val HALF_BRIGHT = 0.4f
 private const val FADE_MILLIS = 400
 private const val ARABIC_LINE_HEIGHT = 1.5f

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,12 +24,11 @@ import androidx.compose.ui.text.style.TextDirection
 import app.sabr.R
 import app.sabr.content.Dhikr
 import app.sabr.content.ReflectionLibrary
-import app.sabr.ui.LocalGlass
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.ChoicePills
-import app.sabr.ui.design.GlassButton
-import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.SoftButton
 import app.sabr.ui.design.rememberTapFeedback
 import java.time.LocalTime
 
@@ -51,7 +51,9 @@ fun AdhkarScreen(library: ReflectionLibrary, onBack: () -> Unit) {
         )
         LinearProgressIndicator(
             progress = { index.toFloat() / adhkar.size },
-            color = LocalGlass.current.accent,
+            color = LocalWindowColors.current.ink,
+            trackColor = LocalWindowColors.current.groove,
+            drawStopIndicator = {},
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
@@ -59,7 +61,7 @@ fun AdhkarScreen(library: ReflectionLibrary, onBack: () -> Unit) {
         val dhikr = adhkar.getOrNull(index)
         val wide = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
         if (dhikr == null) {
             Paragraph(stringResource(R.string.adhkar_complete))
             PrimaryButton(stringResource(R.string.after_off_done), onClick = onBack, modifier = wide)
@@ -69,51 +71,43 @@ fun AdhkarScreen(library: ReflectionLibrary, onBack: () -> Unit) {
             feedback()
             if (count + 1 >= dhikr.times) index += 1 else count += 1
         }
-        GlassButton(stringResource(R.string.adhkar_skip), onClick = { index += 1 }, modifier = wide)
+        SoftButton(stringResource(R.string.adhkar_skip), onClick = { index += 1 }, modifier = wide)
         Paragraph(stringResource(R.string.adhkar_source, dhikr.source))
     }
 }
 
 @Composable
 private fun DhikrCard(dhikr: Dhikr, count: Int, onCount: () -> Unit) {
-    GlassSurface(
+    Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.md),
-        strong = true,
+            .clickable(onClickLabel = stringResource(R.string.tasbih_tap), onClick = onCount)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Column(
-            modifier = Modifier
-                .clickable(onClickLabel = stringResource(R.string.tasbih_tap), onClick = onCount)
-                .padding(Spacing.lg),
-            verticalArrangement = Arrangement.spacedBy(Spacing.md),
-        ) {
+        Text(
+            text = dhikr.arabic,
+            style = MaterialTheme.typography.headlineSmall.copy(
+                fontFamily = FontFamily.Default,
+                textDirection = TextDirection.Rtl,
+                textAlign = TextAlign.Right,
+                lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * ARABIC_LINE_HEIGHT,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (needsTransliteration()) {
             Text(
-                text = dhikr.arabic,
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontFamily = FontFamily.Default,
-                    textDirection = TextDirection.Rtl,
-                    textAlign = TextAlign.Right,
-                    lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * ARABIC_LINE_HEIGHT,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-            if (needsTransliteration()) {
-                Text(
-                    dhikr.transliteration,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            MeaningText(dhikr.meaning, MaterialTheme.typography.bodyLarge)
-            Text(
-                stringResource(R.string.adhkar_count, count, dhikr.times),
-                style = MaterialTheme.typography.titleLarge,
-                color = LocalGlass.current.accent,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
+                dhikr.transliteration,
+                style = MaterialTheme.typography.bodyMedium,
+                color = LocalWindowColors.current.inkSoft,
             )
         }
+        MeaningText(dhikr.meaning, MaterialTheme.typography.bodyLarge)
+        Text(
+            stringResource(R.string.adhkar_count, count, dhikr.times),
+            style = MaterialTheme.typography.titleLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 

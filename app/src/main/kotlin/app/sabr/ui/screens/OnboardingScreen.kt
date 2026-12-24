@@ -32,35 +32,23 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
 import app.sabr.R
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.GlassSurface
 import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.design.SculptedText
 import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.window.StageSpace
 
 @Composable
 fun OnboardingScreen(consentDeclined: Boolean, onTurnOn: () -> Unit) {
     var consented by rememberSaveable { mutableStateOf(false) }
     ScreenColumn(horizontalAlignment = Alignment.CenterHorizontally) {
-        SculptedText(
-            text = stringResource(R.string.onboarding_wordmark),
-            style = MaterialTheme.typography.displayLarge.copy(
-                fontFamily = FontFamily.Default,
-                fontSize = 112.sp,
-                lineHeight = 150.sp,
-            ),
-            modifier = Modifier
-                .padding(top = Spacing.lg)
-                .clearAndSetSemantics { },
-        )
+        StageSpace(share = WORD_SHARE)
         Text(
             text = stringResource(R.string.onboarding_title),
             style = MaterialTheme.typography.displaySmall,
@@ -72,19 +60,19 @@ fun OnboardingScreen(consentDeclined: Boolean, onTurnOn: () -> Unit) {
         Text(
             text = stringResource(R.string.onboarding_intro),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = LocalWindowColors.current.inkSoft,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs),
         )
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start) {
             HowItWorks()
             SectionTitle(stringResource(R.string.onboarding_limits_title))
-            GlassGroup { FactRow(Icons.Filled.Info, stringResource(R.string.onboarding_limits_text)) }
+            RowGroup { FactRow(Icons.Filled.Info, stringResource(R.string.onboarding_limits_text)) }
             SectionTitle(stringResource(R.string.onboarding_exit_title))
-            GlassGroup { FactRow(Icons.Filled.Star, stringResource(R.string.onboarding_exit_text)) }
+            RowGroup { FactRow(Icons.Filled.Star, stringResource(R.string.onboarding_exit_text)) }
             ConsentRow(consented = consented, onChange = { consented = it })
             AnimatedVisibility(visible = consentDeclined, enter = fadeIn() + expandVertically()) {
-                AlertCard(stringResource(R.string.onboarding_vpn_declined))
+                Notice(stringResource(R.string.onboarding_vpn_declined))
             }
             PrimaryButton(
                 text = stringResource(R.string.onboarding_turn_on),
@@ -92,7 +80,7 @@ fun OnboardingScreen(consentDeclined: Boolean, onTurnOn: () -> Unit) {
                 enabled = consented,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = Spacing.md, vertical = Spacing.md)
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.md)
                     .testTag(TestTags.ONBOARDING_TURN_ON),
             )
         }
@@ -102,13 +90,10 @@ fun OnboardingScreen(consentDeclined: Boolean, onTurnOn: () -> Unit) {
 @Composable
 private fun HowItWorks() {
     SectionTitle(stringResource(R.string.onboarding_how_title))
-    GlassGroup {
+    RowGroup {
         FactRow(Icons.Filled.Lock, stringResource(R.string.onboarding_how_filter))
-        GroupDivider()
         FactRow(ImageVector.vectorResource(R.drawable.ic_key), stringResource(R.string.onboarding_how_key))
-        GroupDivider()
         FactRow(Icons.Filled.Search, stringResource(R.string.onboarding_how_safesearch))
-        GroupDivider()
         FactRow(Icons.Filled.Favorite, stringResource(R.string.onboarding_how_patience))
     }
 }
@@ -116,40 +101,34 @@ private fun HowItWorks() {
 @Composable
 private fun ConsentRow(consented: Boolean, onChange: (Boolean) -> Unit) {
     val feedback = rememberTapFeedback()
-    GlassSurface(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = Spacing.md, end = Spacing.md, top = Spacing.lg),
-        shape = MaterialTheme.shapes.medium,
-        strong = true,
+            .toggleable(
+                value = consented,
+                role = Role.Checkbox,
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
+            ) {
+                feedback()
+                onChange(it)
+            }
+            .padding(horizontal = Spacing.lg, vertical = 18.dp)
+            .testTag(TestTags.ONBOARDING_CONSENT),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .toggleable(
-                    value = consented,
-                    role = Role.Checkbox,
-                    interactionSource = null,
-                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                ) {
-                    feedback()
-                    onChange(it)
-                }
-                .padding(Spacing.md)
-                .testTag(TestTags.ONBOARDING_CONSENT),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-        ) {
-            Checkbox(
-                checked = consented,
-                onCheckedChange = null,
-                colors = CheckboxDefaults.colors(
-                    checkedColor = MaterialTheme.colorScheme.onSurface,
-                    checkmarkColor = MaterialTheme.colorScheme.surface,
-                    uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-            )
-            Text(text = stringResource(R.string.onboarding_consent), style = MaterialTheme.typography.bodyLarge)
-        }
+        Checkbox(
+            checked = consented,
+            onCheckedChange = null,
+            colors = CheckboxDefaults.colors(
+                checkedColor = MaterialTheme.colorScheme.onSurface,
+                checkmarkColor = MaterialTheme.colorScheme.surface,
+                uncheckedColor = LocalWindowColors.current.inkSoft,
+            ),
+        )
+        Text(text = stringResource(R.string.onboarding_consent), style = MaterialTheme.typography.bodyLarge)
     }
 }
+
+private const val WORD_SHARE = 0.46f

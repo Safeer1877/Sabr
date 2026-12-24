@@ -32,7 +32,7 @@ app/                  Android app: VpnService, UI, tile, receivers, Device Owner
 
 ### 2.2 Stack
 
-- Kotlin 2.1, Jetpack Compose (Material 3 underneath a custom glass design system in `ui/design/`: a monochrome studio look (graphite spotlight by default, a white studio option) with machined controls, frosted glass, layered shadows, grain and camera-style focus blur, a Sabr-teal LED for "on" and amber only for warnings, a hold-to-turn-off protection switch, and a glowing touch ripple, and the bundled Manrope typeface, SIL OFL 1.1, see `docs/FONT-LICENSE-Manrope.txt`), single activity, unidirectional data flow (`StateFlow` → UI, events → controller), coroutines.
+- Kotlin 2.1, Jetpack Compose (Material 3 underneath Sabr's own window: one moving, lit space behind every screen, drawn with OpenGL ES 2 from shapes and shaders that the iPhone app will share, seven themes named after the light of the day, and the bundled Alexandria typeface, SIL OFL 1.1; see `docs/superpowers/specs/2026-12-24-window-design.md`), single activity, unidirectional data flow (`StateFlow` → UI, events → controller), coroutines.
 - **Dependency injection: manual constructor injection through one `AppContainer`.** *Alternative rejected:* Hilt/Dagger. Hilt adds annotation processing, generated code and about 1 MB of dependencies for a graph of roughly a dozen objects. Manual DI is still real DI (every class receives its collaborators through its constructor and is testable with fakes), keeps the APK small and keeps the build simple and reproducible.
 - **No navigation library.** There are a handful of screens; a sealed `Screen` state in the view model is clearer and smaller.
 - **No network libraries at all.** The app has no OkHttp, Retrofit, Firebase, analytics or crash reporting. Privacy is verifiable: the only sockets the app opens are the DNS forwarding sockets in `UpstreamDnsResolver`.
@@ -135,7 +135,7 @@ Leaving hardened mode goes through the countdown, then Sabr clears every restric
 
 ### 2.10 "Feels like part of the phone"
 
-- Sabr's own glass theme in light and dark (chosen in the app, or following the phone), Manrope, edge-to-edge, animated screen transitions, predictive back. Motion respects Android's "remove animations" setting.
+- Seven lights to choose from, light and dark, or the light of the sky outside by the prayer times, Alexandria, edge-to-edge, animated screen transitions, predictive back. Motion respects Android's "remove animations" setting.
 - Settings-style layout: one status header, grouped list rows, standard switches.
 - A Quick Settings tile ("Focus") next to Wi-Fi and Bluetooth.
 - Discreet notification: "Focus is on · Day 12".

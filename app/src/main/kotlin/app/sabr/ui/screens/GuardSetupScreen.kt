@@ -18,8 +18,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import app.sabr.R
 import app.sabr.ui.Spacing
-import app.sabr.ui.design.GlassButton
 import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.SoftButton
 
 /**
  * Asks for the accessibility permission, after saying plainly what it allows and what Sabr does and
@@ -34,18 +34,16 @@ fun GuardSetupScreen(isAllowed: Boolean, onBack: () -> Unit) {
     ScreenColumn {
         ScreenHeader(stringResource(R.string.guard_setup_title), onBack)
         Paragraph(stringResource(R.string.guard_setup_intro))
-        GlassGroup {
+        RowGroup {
             FactRow(Icons.Filled.Check, stringResource(R.string.guard_setup_does))
-            GroupDivider()
             FactRow(Icons.Filled.Close, stringResource(R.string.guard_setup_never))
-            GroupDivider()
             FactRow(Icons.Filled.Lock, stringResource(R.string.guard_setup_control))
         }
         SectionTitle(stringResource(R.string.guard_setup_how_title))
-        GlassGroup { FactRow(Icons.Filled.Info, stringResource(R.string.guard_setup_how)) }
+        RowGroup { FactRow(Icons.Filled.Info, stringResource(R.string.guard_setup_how)) }
         val wide = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
         PrimaryButton(
             text = stringResource(R.string.guard_setup_agree),
             onClick = {
@@ -58,7 +56,7 @@ fun GuardSetupScreen(isAllowed: Boolean, onBack: () -> Unit) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             SectionTitle(stringResource(R.string.guard_setup_grey_title))
             Paragraph(stringResource(R.string.guard_setup_grey))
-            GlassButton(
+            SoftButton(
                 text = stringResource(R.string.guard_setup_app_info),
                 onClick = { context.openFirstAvailable(listOf(appDetailsIntent(context))) },
                 modifier = wide,

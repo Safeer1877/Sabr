@@ -19,7 +19,7 @@ import app.sabr.R
 import app.sabr.system.LoggedEvent
 import app.sabr.system.ServiceEvent
 import app.sabr.ui.Spacing
-import app.sabr.ui.design.GlassButton
+import app.sabr.ui.design.SoftButton
 import kotlinx.coroutines.flow.StateFlow
 import java.time.Instant
 import java.time.ZoneId
@@ -35,7 +35,7 @@ fun DiagnosticsScreen(events: StateFlow<List<LoggedEvent>>, onBack: () -> Unit) 
     ScreenColumn {
         ScreenHeader(stringResource(R.string.diagnostics_title), onBack)
         Paragraph(stringResource(R.string.diagnostics_intro))
-        GlassButton(
+        SoftButton(
             text = stringResource(R.string.diagnostics_copy),
             onClick = {
                 val report = diagnosticsReport(logged)
@@ -46,14 +46,13 @@ fun DiagnosticsScreen(events: StateFlow<List<LoggedEvent>>, onBack: () -> Unit) 
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(Spacing.md),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         )
         if (logged.isEmpty()) {
             Paragraph(stringResource(R.string.diagnostics_empty))
         } else {
-            GlassGroup {
+            RowGroup {
                 logged.asReversed().forEachIndexed { index, entry ->
-                    if (index > 0) GroupDivider()
                     SettingRow(
                         title = stringResource(entry.event.label()),
                         detail = listOf(

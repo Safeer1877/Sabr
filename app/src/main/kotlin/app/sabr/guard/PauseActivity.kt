@@ -9,31 +9,44 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.remember
 import app.sabr.appContainer
 import app.sabr.core.guard.Pause
 import app.sabr.core.prayer.PrayerName
+import app.sabr.core.window.Light
+import app.sabr.core.window.Scene
+import app.sabr.core.window.Subject
 import app.sabr.prayer.clock
 import app.sabr.ui.SabrTheme
-import app.sabr.ui.ThemeMode
-import app.sabr.ui.design.StudioBackground
 import app.sabr.ui.screens.PauseScreen
+import app.sabr.ui.window.SabrWindow
+import app.sabr.ui.window.WindowStage
 import java.time.Instant
 
 /** Shown over a resting app. It explains why, and never holds the user: closing it leads home. */
 class PauseActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // This screen is always dark, so its status bar icons are always light.
-        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         super.onCreate(savedInstanceState)
         val pause = intent.pause()
+        val prayer = (pause as? Pause.Prayer)?.name
         val until = clock(pause.until)
+        // Each prayer has its own light, and the doorway stands open in it.
+        val light = prayer?.let { Light.of(it) } ?: Light.ISHA
+        val bars = if (light.isDark) {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        }
+        enableEdgeToEdge(bars, bars)
         setContent {
-            SabrTheme(ThemeMode.DARK) {
+            val stage = remember { WindowStage() }
+            SabrTheme(light) {
                 BackHandler(onBack = ::goHome)
-                StudioBackground {
+                stage.scene = Scene(light, subject = if (prayer != null) Subject.Doorway else Subject.Moon)
+                SabrWindow(stage, { stage.compose(page = 0f, isRightToLeft = false, horizon = null) }) {
                     PauseScreen(
-                        prayer = (pause as? Pause.Prayer)?.name,
+                        prayer = prayer,
                         until = until,
                         reflections = appContainer.reflections,
                         onPrayed = {

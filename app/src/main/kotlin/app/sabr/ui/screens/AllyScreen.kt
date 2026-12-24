@@ -11,8 +11,8 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,10 +26,9 @@ import androidx.compose.ui.text.style.TextAlign
 import app.sabr.R
 import app.sabr.core.protection.AllyLock
 import app.sabr.ui.Spacing
-import app.sabr.ui.design.GlassButton
 import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.design.SculptedText
-import app.sabr.ui.design.glassFieldColors
+import app.sabr.ui.design.SoftButton
+import app.sabr.ui.design.fieldColors
 
 /** Sets up or removes the trusted person's code. The code is shown once and never stored. */
 @Composable
@@ -38,7 +37,7 @@ fun AllyScreen(hasAlly: Boolean, onSetCode: (String) -> Unit, onRemove: () -> Un
     val context = LocalContext.current
     val wide = Modifier
         .fillMaxWidth()
-        .padding(horizontal = Spacing.md, vertical = Spacing.sm)
+        .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
     BackHandler(onBack = onBack)
     ScreenColumn {
         ScreenHeader(stringResource(R.string.ally_title), onBack)
@@ -46,13 +45,18 @@ fun AllyScreen(hasAlly: Boolean, onSetCode: (String) -> Unit, onRemove: () -> Un
         when {
             newCode != null -> {
                 Paragraph(stringResource(R.string.ally_code_intro))
-                SculptedText(newCode, MaterialTheme.typography.displayMedium.copy(textAlign = TextAlign.Center), wide)
+                Text(
+                    newCode,
+                    style = MaterialTheme.typography.displayMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = wide,
+                )
                 PrimaryButton(
                     stringResource(R.string.ally_share),
                     onClick = { context.shareCode(newCode) },
                     modifier = wide,
                 )
-                GlassButton(
+                SoftButton(
                     text = stringResource(R.string.ally_code_given),
                     onClick = {
                         onSetCode(newCode)
@@ -65,15 +69,13 @@ fun AllyScreen(hasAlly: Boolean, onSetCode: (String) -> Unit, onRemove: () -> Un
             }
             hasAlly -> {
                 Paragraph(stringResource(R.string.ally_on))
-                GlassButton(stringResource(R.string.ally_remove), onClick = onRemove, modifier = wide)
+                SoftButton(stringResource(R.string.ally_remove), onClick = onRemove, modifier = wide)
             }
             else -> {
                 Paragraph(stringResource(R.string.ally_intro))
-                GlassGroup {
+                RowGroup {
                     FactRow(Icons.Filled.Person, stringResource(R.string.ally_fact_person))
-                    GroupDivider()
                     FactRow(Icons.Filled.Lock, stringResource(R.string.ally_fact_privacy))
-                    GroupDivider()
                     FactRow(Icons.Filled.DateRange, stringResource(R.string.ally_fact_wait))
                 }
                 PrimaryButton(
@@ -92,12 +94,12 @@ fun AllyGateScreen(isWrong: Boolean, onCode: (String) -> Unit, onLongWait: () ->
     var code by rememberSaveable { mutableStateOf("") }
     val wide = Modifier
         .fillMaxWidth()
-        .padding(horizontal = Spacing.md, vertical = Spacing.sm)
+        .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
     BackHandler(onBack = onBack)
     ScreenColumn {
         ScreenHeader(stringResource(R.string.ally_gate_title), onBack)
         Paragraph(stringResource(R.string.ally_gate_intro))
-        OutlinedTextField(
+        TextField(
             value = code,
             onValueChange = { code = it },
             label = { Text(stringResource(R.string.ally_gate_field)) },
@@ -109,7 +111,7 @@ fun AllyGateScreen(isWrong: Boolean, onCode: (String) -> Unit, onLongWait: () ->
             isError = isWrong,
             supportingText = if (isWrong) ({ Text(stringResource(R.string.ally_gate_wrong)) }) else null,
             shape = MaterialTheme.shapes.medium,
-            colors = glassFieldColors(),
+            colors = fieldColors(),
             modifier = wide,
         )
         PrimaryButton(
@@ -120,8 +122,8 @@ fun AllyGateScreen(isWrong: Boolean, onCode: (String) -> Unit, onLongWait: () ->
         )
         SectionTitle(stringResource(R.string.ally_gate_without))
         Paragraph(stringResource(R.string.ally_gate_wait_detail))
-        GlassButton(stringResource(R.string.ally_gate_wait), onClick = onLongWait, modifier = wide)
-        GlassButton(stringResource(R.string.cooldown_stay), onClick = onBack, modifier = wide)
+        SoftButton(stringResource(R.string.ally_gate_wait), onClick = onLongWait, modifier = wide)
+        SoftButton(stringResource(R.string.cooldown_stay), onClick = onBack, modifier = wide)
     }
 }
 

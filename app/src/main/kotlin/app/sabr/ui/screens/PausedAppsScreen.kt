@@ -100,11 +100,10 @@ private fun AppChoiceScreen(
             enabled = selection != chosen,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         )
-        GlassGroup {
+        RowGroup {
             found.sortedBy { it.packageName !in chosen }.forEachIndexed { index, app ->
-                if (index > 0) GroupDivider()
                 SwitchRow(
                     title = app.name,
                     detail = stringResource(if (app.packageName in selection) texts.chosen else texts.other),

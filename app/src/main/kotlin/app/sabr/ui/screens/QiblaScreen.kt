@@ -6,37 +6,31 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import app.sabr.R
 import app.sabr.core.prayer.City
-import app.sabr.ui.LocalGlass
+import app.sabr.core.window.Subject
 import app.sabr.ui.Spacing
+import app.sabr.ui.window.LocalWindowStage
+import app.sabr.ui.window.StageSpace
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -44,8 +38,8 @@ import kotlin.math.roundToInt
 @Composable
 fun QiblaScreen(city: City, qiblaDegrees: Double, onBack: () -> Unit) {
     val heading = rememberHeading(city)
-    val glass = LocalGlass.current
-    val ink = MaterialTheme.colorScheme.onSurfaceVariant
+    val stage = LocalWindowStage.current
+    DisposableEffect(stage) { onDispose { stage.needle = null } }
     BackHandler(onBack = onBack)
     ScreenColumn(horizontalAlignment = Alignment.CenterHorizontally) {
         ScreenHeader(stringResource(R.string.qibla_title), onBack)
@@ -63,11 +57,8 @@ fun QiblaScreen(city: City, qiblaDegrees: Double, onBack: () -> Unit) {
         val isFacing = abs(turn) <= FACING_DEGREES
         val haptics = LocalHapticFeedback.current
         LaunchedEffect(isFacing) { if (isFacing) haptics.performHapticFeedback(HapticFeedbackType.LongPress) }
-        Canvas(
-            Modifier
-                .padding(Spacing.lg)
-                .size(DIAL.dp),
-        ) { drawQibla(turn, ink, if (isFacing) glass.accent else glass.warning) }
+        SideEffect { stage.needle = Subject.Needle(turn, isFacing) }
+        StageSpace(share = NEEDLE_SHARE)
         Text(
             stringResource(
                 when {
@@ -113,24 +104,8 @@ private fun rememberHeading(city: City): Float? {
 private fun City.declination(): Float =
     GeomagneticField(latitude.toFloat(), longitude.toFloat(), 0f, System.currentTimeMillis()).declination
 
-@Suppress("MagicNumber")
-private fun DrawScope.drawQibla(turn: Float, ink: Color, light: Color) {
-    val radius = size.minDimension / 2
-    drawCircle(ink.copy(alpha = 0.35f), radius = radius - 2.dp.toPx(), style = Stroke(2.dp.toPx()))
-    drawLine(ink, Offset(center.x, 0f), Offset(center.x, 14.dp.toPx()), strokeWidth = 3.dp.toPx())
-    rotate(turn) {
-        val arrow = Path().apply {
-            moveTo(center.x, center.y - radius * 0.78f)
-            lineTo(center.x + radius * 0.24f, center.y + radius * 0.4f)
-            lineTo(center.x, center.y + radius * 0.22f)
-            lineTo(center.x - radius * 0.24f, center.y + radius * 0.4f)
-            close()
-        }
-        drawPath(arrow, light)
-    }
-}
-
-private const val DIAL = 260
+/** The header above it already takes a part of the screen. */
+private const val NEEDLE_SHARE = 0.4f
 private const val FACING_DEGREES = 5f
 private const val HALF_TURN = 180f
 private const val FULL_TURN = 360f

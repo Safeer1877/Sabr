@@ -28,7 +28,7 @@ fun HardenedScreen(state: SabrUiState, onToggle: (Boolean) -> Unit, onBack: () -
         ScreenHeader(stringResource(R.string.hardened_title), onBack)
         Paragraph(stringResource(R.string.hardened_intro))
         Paragraph(stringResource(R.string.hardened_exit))
-        GlassGroup(modifier = Modifier.padding(vertical = Spacing.sm)) {
+        RowGroup(modifier = Modifier.padding(vertical = Spacing.sm)) {
             SwitchRow(
                 title = stringResource(R.string.hardened_switch),
                 detail = stringResource(
@@ -43,13 +43,13 @@ fun HardenedScreen(state: SabrUiState, onToggle: (Boolean) -> Unit, onBack: () -
         Paragraph(stringResource(R.string.hardened_setup_step_accounts))
         Paragraph(stringResource(R.string.hardened_setup_step_debugging))
         Paragraph(stringResource(R.string.hardened_setup_step_command))
-        GlassGroup(modifier = Modifier.padding(vertical = Spacing.sm)) {
+        RowGroup(modifier = Modifier.padding(vertical = Spacing.sm)) {
             Text(
                 text = command,
                 fontFamily = FontFamily.Monospace,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = Spacing.md),
+                modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.md),
             )
             QuietButton(
                 text = stringResource(R.string.hardened_copy),
@@ -59,7 +59,7 @@ fun HardenedScreen(state: SabrUiState, onToggle: (Boolean) -> Unit, onBack: () -
                     )
                     Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
                 },
-                modifier = Modifier.padding(start = Spacing.xs, bottom = Spacing.xs),
+                modifier = Modifier.padding(start = Spacing.md, bottom = Spacing.xs),
             )
         }
         Paragraph(stringResource(R.string.hardened_setup_step_return))

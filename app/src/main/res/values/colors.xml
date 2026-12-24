@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="launcher_background">#FF1F4D45</color>
-    <color name="window_background_light">#FF090B0F</color>
-    <color name="window_background_dark">#FF090B0F</color>
+    <!-- The Fajr light, the same as in Light.kt. -->
+    <color name="fajr_top">#FF070D33</color>
+    <color name="fajr_middle">#FF1B2F86</color>
+    <color name="fajr_bottom">#FF5A47A0</color>
+    <color name="fajr_on_ink">#FF101A48</color>
 </resources>

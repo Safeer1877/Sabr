@@ -21,6 +21,7 @@ import app.sabr.protection.AndroidMonotonicClock
 import app.sabr.protection.KeystoreStateSigner
 import app.sabr.protection.ProtectionRepository
 import app.sabr.protection.SharedPreferencesStateStore
+import app.sabr.protection.StarStore
 import app.sabr.system.BlockCounter
 import app.sabr.system.BypassAppDetector
 import app.sabr.system.DeviceHealthInspector
@@ -52,6 +53,7 @@ class AppContainer(private val context: Context) {
     private val diskWriter: ScheduledExecutorService = singleThread(DISK_WRITER_THREAD)
     val clock = AndroidMonotonicClock(context.contentResolver)
     val events = EventLog(context, System::currentTimeMillis, diskWriter)
+    val stars = StarStore(context, System::currentTimeMillis)
     val protection = ProtectionRepository(
         store = SharedPreferencesStateStore(context, SignedStateCodec(KeystoreStateSigner())),
         machine = ProtectionStateMachine(clock),
@@ -59,6 +61,7 @@ class AppContainer(private val context: Context) {
         isDeviceOwner = { hardenedMode.isDeviceOwner },
         writer = diskWriter,
         onSaveFailed = { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) },
+        onReplaced = stars::onReplaced,
     )
     private val filterRulesLoader = FilterRulesLoader(AndroidBlocklistAssets(context.assets))
     val filterRules = SelfHealingFilterRules(filterRulesLoader::load, SystemClock::elapsedRealtime)

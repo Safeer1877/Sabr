@@ -1,21 +1,21 @@
 package app.sabr
 
 import android.graphics.Bitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
+import android.os.SystemClock
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.services.storage.TestStorage
+import app.sabr.core.window.Light
+import app.sabr.ui.Look
 import app.sabr.ui.MainActivity
 import app.sabr.ui.TestTags
-import app.sabr.ui.ThemeMode
 import app.sabr.ui.screens.Tab
 import org.junit.Rule
 import org.junit.Test
@@ -46,7 +46,7 @@ class ScreenshotTest {
         openCountdown()
         capture("06-countdown")
         compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
-        compose.activityRule.scenario.onActivity { it.setThemeMode(ThemeMode.LIGHT) }
+        compose.activityRule.scenario.onActivity { it.changeLook(Look(Light.DUHA)) }
         capture("07-home-light")
         openCalm()
         capture("08-calm-light")
@@ -81,13 +81,20 @@ class ScreenshotTest {
 
     private fun capture(name: String) {
         compose.waitForIdle()
-        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        val bitmap = screenshot()
         storage.openOutputFile("screenshots/$name.png").use { output ->
             bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, output)
         }
     }
 
+    /** The window is drawn on a surface of its own, which only a picture of the whole screen can see. */
+    private fun screenshot(): Bitmap {
+        SystemClock.sleep(WINDOW_SETTLES_MILLIS)
+        return InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+    }
+
     private companion object {
+        const val WINDOW_SETTLES_MILLIS = 700L
         const val PNG_QUALITY = 100
     }
 }

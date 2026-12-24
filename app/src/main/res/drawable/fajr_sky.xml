@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sky of the Fajr light, for what is shown outside the app itself. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/fajr_middle"
+        android:endColor="@color/fajr_bottom"
+        android:startColor="@color/fajr_top" />
+</shape>

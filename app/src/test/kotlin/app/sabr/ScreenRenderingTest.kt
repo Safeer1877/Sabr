@@ -5,13 +5,17 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
@@ -25,34 +29,48 @@ import app.sabr.core.journey.Moment
 import app.sabr.core.journey.MomentKind
 import app.sabr.core.journey.Trigger
 import app.sabr.core.prayer.City
+import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.window.Light
+import app.sabr.core.window.Scene
+import app.sabr.core.window.Subject
 import app.sabr.system.DeviceHealth
 import app.sabr.ui.CooldownUi
 import app.sabr.ui.Destination
+import app.sabr.ui.LocalWindowColors
+import app.sabr.ui.Look
+import app.sabr.ui.PrayerDay
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.SabrUiState
-import app.sabr.ui.ThemeMode
-import app.sabr.ui.design.StudioBackground
 import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
 import app.sabr.ui.screens.AllyScreen
-import app.sabr.ui.screens.BottomTabs
+import app.sabr.ui.screens.CalmScreen
 import app.sabr.ui.screens.CooldownScreen
 import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HeartScreen
+import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
+import app.sabr.ui.screens.HorizonActions
+import app.sabr.ui.screens.HorizonBar
 import app.sabr.ui.screens.JourneyScreen
+import app.sabr.ui.screens.LookChoice
+import app.sabr.ui.screens.LookSheet
 import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PauseScreen
+import app.sabr.ui.screens.Places
+import app.sabr.ui.screens.PlacesHeader
 import app.sabr.ui.screens.PrayerScreen
 import app.sabr.ui.screens.PrayerSettingsScreen
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
+import app.sabr.ui.window.SabrWindow
+import app.sabr.ui.window.WindowStage
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,6 +79,9 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 
 /**
  * Draws every new screen in each language without an emulator, and keeps the pictures in
@@ -68,7 +89,7 @@ import java.time.Instant
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(application = Application::class, qualifiers = "w411dp-h891dp-xhdpi")
-class ScreenRenderingTest(private val language: String, private val mode: ThemeMode) {
+class ScreenRenderingTest(private val language: String, private val light: Light) {
 
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -92,11 +113,11 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
     private val journey = Journey("For my children, and to stand before Allah with a clean heart.").withWins()
 
     @Test
-    fun home() = draw("home", Tab.HOME) { HomeScreen(state(), {}, {}, {}, {}, {}) }
+    fun home() = drawPlace("home", Tab.HOME) { HomeScreen(state(), HomeActions(), it) }
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun homeOnASmallPhone() = draw("home-small", Tab.HOME) { HomeScreen(state(), {}, {}, {}, {}, {}) }
+    fun homeOnASmallPhone() = drawPlace("home-small", Tab.HOME) { HomeScreen(state(), HomeActions(), it) }
 
     @Test
     fun countdown() = draw("countdown") { CooldownScreen(waiting, 12, reflections, {}, {}, {}) }
@@ -106,11 +127,11 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
     fun countdownOnASmallPhone() = draw("countdown-small") { CooldownScreen(waiting, 12, reflections, {}, {}, {}) }
 
     @Test
-    fun guard() = draw("guard", Tab.GUARD) { GuardScreen(state(), {}, {}) }
+    fun guard() = drawPlace("guard", Tab.GUARD) { GuardScreen(state(), {}, {}, it) }
 
     @Test
     @Config(qualifiers = "w411dp-h1800dp-xhdpi")
-    fun settings() = draw("settings") { SettingsScreen(state(), mode, {}, {}, {}) }
+    fun settings() = draw("settings") { SettingsScreen(state(), {}, {}, {}) }
 
     @Test
     fun onboarding() = draw("onboarding") { OnboardingScreen(consentDeclined = false) {} }
@@ -130,13 +151,13 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
     fun allyGate() = draw("ally-gate") { AllyGateScreen(isWrong = true, {}, {}, {}) }
 
     @Test
-    fun prayer() = draw("prayer", Tab.PRAYER) { PrayerScreen(prayer, {}, {}) }
+    fun prayer() = drawPlace("prayer", Tab.PRAYER) { PrayerScreen(prayer, day, {}, {}, it) }
 
     @Test
     fun prayerSettings() = draw("prayer-settings") { PrayerSettingsScreen(prayer, {}, {}) }
 
     @Test
-    fun heart() = draw("heart", Tab.HEART) { HeartScreen(journey) {} }
+    fun heart() = drawPlace("heart", Tab.HEART) { HeartScreen(journey, reflections, {}, it) }
 
     @Test
     fun tawbah() = draw("tawbah") { TawbahScreen(reflections, {}, {}) }
@@ -150,26 +171,67 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
     @Test
     fun pause() = draw("pause") { PauseScreen(PrayerName.ASR, "15:42", reflections, {}, {}) }
 
+    @Test
+    fun look() = drawPlace("look", Tab.HOME, isLookOpen = true) { HomeScreen(state(), HomeActions(), it) }
+
+    @Test
+    fun calm() = draw("calm") { CalmScreen(reflections, "For my children.", {}, {}) }
+
+    @Test
+    fun homeWhenOff() = drawPlace("home-off", Tab.HOME) {
+        HomeScreen(state().copy(settings = state().settings.copy(isOn = false)), HomeActions(), it)
+    }
+
+    private val day by lazy {
+        val zone = ZoneId.of("Asia/Karachi")
+        val now = LocalDateTime.of(2026, 3, 1, 14, 20).atZone(zone).toInstant()
+        val calculator = PrayerCalculator(prayer)
+        val date = LocalDate.of(2026, 3, 1)
+        PrayerDay(now, date, calculator.timesOn(date), calculator.next(now, zone), light)
+    }
+
+    /** One of the four places, with its title above it and the horizon below. */
+    private fun drawPlace(
+        name: String,
+        tab: Tab,
+        isLookOpen: Boolean = false,
+        page: @Composable (ScrollState) -> Unit,
+    ) =
+        draw(name, tab) {
+            Box {
+                val header = PlacesHeader(stringResource(tab.label), isLookOpen, {}, {})
+                Places(rememberPagerState(tab.ordinal) { Tab.entries.size }, header) { shown, scroll ->
+                    if (shown == tab) page(scroll)
+                }
+                HorizonBar(
+                    selected = tab,
+                    position = { tab.ordinal.toFloat() },
+                    isOn = true,
+                    actions = HorizonActions({}),
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
+                LookSheet(isLookOpen, LookChoice(Look(light), light) {}, "23", {}, {})
+            }
+        }
+
     private fun draw(name: String, tab: Tab? = null, screen: @Composable () -> Unit) {
         RuntimeEnvironment.setQualifiers("+$language")
         compose.activityRule.scenario.recreate()
         compose.mainClock.autoAdvance = false
         compose.activityRule.scenario.onActivity { activity ->
             activity.setContent {
-                SabrTheme(mode) {
-                    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
-                        StudioBackground {
-                            Box {
-                                screen()
-                                tab?.let { BottomTabs(it, {}, Modifier.align(Alignment.BottomCenter)) }
-                            }
-                        }
+                SabrTheme(light) {
+                    val stage = remember { WindowStage() }
+                    val subject = if (tab == null) Subject.Nothing else Subject.Places
+                    stage.scene = Scene(light, subject = subject, day = "23", stars = 23, sun = day.sun(LocalContext.current))
+                    CompositionLocalProvider(LocalContentColor provides LocalWindowColors.current.ink) {
+                        SabrWindow(stage, { stage.compose((tab?.ordinal ?: 0).toFloat(), false, null) }) { screen() }
                     }
                 }
             }
         }
         compose.mainClock.advanceTimeBy(SETTLE_MILLIS)
-        val folder = File("build/screens/$language-${mode.name.lowercase()}").apply { mkdirs() }
+        val folder = File("build/screens/$language-${light.name.lowercase()}").apply { mkdirs() }
         compose.activityRule.scenario.onActivity { activity ->
             val view = activity.window.decorView
             val picture = createBitmap(view.width, view.height)
@@ -187,6 +249,7 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
         isTampered = false,
         settings = ProtectionSettings.protectedDefaults(0).copy(guard = guard),
         dayNumber = 23,
+        stars = 23,
         blockedToday = 4,
         isFilterReady = true,
         isProtectionRunning = true,
@@ -209,10 +272,10 @@ class ScreenRenderingTest(private val language: String, private val mode: ThemeM
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = listOf(
-            arrayOf("en", ThemeMode.DARK),
-            arrayOf("en", ThemeMode.LIGHT),
-            arrayOf("ar", ThemeMode.DARK),
-            arrayOf("ur", ThemeMode.LIGHT),
+            arrayOf("en", Light.FAJR),
+            arrayOf("en", Light.ISHA),
+            arrayOf("ar", Light.MAGHRIB),
+            arrayOf("ur", Light.DUHA),
         )
     }
 }

@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,10 +17,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import app.sabr.R
 import app.sabr.core.filter.Allowlist
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
-import app.sabr.ui.design.glassFieldColors
+import app.sabr.ui.design.fieldColors
 
 /**
  * The personal allowlist. The user types a site, or arrives from "This is a mistake" on a covered
@@ -41,7 +42,7 @@ fun AllowlistScreen(
     ScreenColumn {
         ScreenHeader(stringResource(R.string.allowlist_title), onBack)
         Paragraph(stringResource(R.string.allowlist_intro))
-        OutlinedTextField(
+        TextField(
             value = input,
             onValueChange = {
                 input = it
@@ -53,10 +54,10 @@ fun AllowlistScreen(
             isError = refusal != null,
             supportingText = refusal?.let { message -> { Text(stringResource(message)) } },
             shape = MaterialTheme.shapes.medium,
-            colors = glassFieldColors(),
+            colors = fieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.md),
+                .padding(horizontal = Spacing.lg),
         )
         PrimaryButton(
             text = stringResource(R.string.allowlist_add),
@@ -68,14 +69,14 @@ fun AllowlistScreen(
             enabled = input.isNotBlank(),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         )
         UnlockedSites(allowedHosts, onRemove)
         Text(
             text = stringResource(R.string.allowlist_limits),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
+            color = LocalWindowColors.current.inkSoft,
+            modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         )
     }
 }
@@ -87,9 +88,8 @@ private fun UnlockedSites(allowedHosts: Set<String>, onRemove: (String) -> Unit)
         Paragraph(stringResource(R.string.allowlist_empty))
     }
     if (allowedHosts.isEmpty()) return
-    GlassGroup {
+    RowGroup {
         allowedHosts.sorted().forEachIndexed { index, host ->
-            if (index > 0) GroupDivider()
             SettingRow(
                 title = host,
                 detail = stringResource(R.string.allowlist_entry_detail),
@@ -97,7 +97,7 @@ private fun UnlockedSites(allowedHosts: Set<String>, onRemove: (String) -> Unit)
                     QuietButton(
                         text = stringResource(R.string.allowlist_remove),
                         onClick = { onRemove(host) },
-                        color = MaterialTheme.colorScheme.error,
+                        color = LocalWindowColors.current.alarm,
                     )
                 },
             )

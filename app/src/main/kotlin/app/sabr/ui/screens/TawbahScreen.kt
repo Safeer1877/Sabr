@@ -32,15 +32,12 @@ fun TawbahScreen(reflections: ReflectionLibrary, onDone: (Trigger?) -> Unit, onB
     BackHandler(onBack = onBack)
     ScreenColumn {
         ScreenHeader(stringResource(R.string.tawbah_title), onBack)
-        VerseCard(reflections, Modifier.padding(horizontal = Spacing.md), startAt = MERCY_VERSE)
+        VersePassage(reflections, Modifier.padding(horizontal = Spacing.lg), startAt = MERCY_VERSE)
         SectionTitle(stringResource(R.string.tawbah_steps_title))
-        GlassGroup {
+        RowGroup {
             FactRow(Icons.Filled.Close, stringResource(R.string.tawbah_step_stop))
-            GroupDivider()
             FactRow(Icons.Filled.Favorite, stringResource(R.string.tawbah_step_regret))
-            GroupDivider()
             FactRow(Icons.Filled.Star, stringResource(R.string.tawbah_step_pray))
-            GroupDivider()
             FactRow(Icons.Filled.Lock, stringResource(R.string.tawbah_step_conceal))
         }
         SectionTitle(stringResource(R.string.tawbah_trigger_title))
@@ -56,7 +53,7 @@ fun TawbahScreen(reflections: ReflectionLibrary, onDone: (Trigger?) -> Unit, onB
             onClick = { onDone(trigger) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(Spacing.md),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         )
     }
 }

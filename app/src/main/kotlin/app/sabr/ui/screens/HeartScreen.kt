@@ -1,83 +1,129 @@
 package app.sabr.ui.screens
 
+import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import app.sabr.R
+import app.sabr.content.ReflectionLibrary
 import app.sabr.core.journey.DayPart
 import app.sabr.core.journey.Journey
 import app.sabr.core.journey.Pattern
 import app.sabr.core.journey.Trigger
 import app.sabr.ui.Destination
+import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
+import app.sabr.ui.TestTags
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
-import app.sabr.ui.design.glassFieldColors
+import app.sabr.ui.design.fieldColors
+import app.sabr.ui.window.LocalWindowStage
+import app.sabr.ui.window.StageSpace
 import java.time.ZoneId
 
-/** Help for the heart: a hard moment, a slip, daily remembrance and the reason the user started. */
+/** Help for the heart: beads to count on, the way back after a slip, daily remembrance and the user's reason. */
 @Composable
-fun HeartScreen(journey: Journey, onNavigate: (Destination) -> Unit) {
-    ScreenColumn {
-        TabTitle(stringResource(R.string.tab_heart), stringResource(R.string.heart_intro))
-        GlassGroup {
-            SettingRow(
-                title = stringResource(R.string.home_struggling),
-                detail = stringResource(R.string.heart_struggling_detail),
-                onClick = { onNavigate(Destination.CALM) },
-                leading = { IconTile(Icons.Filled.Favorite) },
-                trailing = { Chevron() },
-            )
-            GroupDivider()
+fun HeartScreen(
+    journey: Journey,
+    reflections: ReflectionLibrary,
+    onNavigate: (Destination) -> Unit,
+    scroll: ScrollState = rememberScrollState(),
+) {
+    PlacePage(scroll) {
+        BeadSpace()
+        val remembrances = reflections.remembrances
+        val remembrance = remembrances[LocalWindowStage.current.beads.remembrance % remembrances.size]
+        Text(
+            remembrance.arabic,
+            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Default),
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.lg),
+        )
+        val hint = stringResource(R.string.heart_beads)
+        Text(
+            if (needsTransliteration()) "${remembrance.transliteration}\n$hint" else hint,
+            style = MaterialTheme.typography.bodyMedium,
+            color = LocalWindowColors.current.inkSoft,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
+        )
+        RowGroup(Modifier.padding(top = Spacing.md)) {
             SettingRow(
                 title = stringResource(R.string.tawbah_row),
                 detail = stringResource(R.string.tawbah_row_detail),
                 onClick = { onNavigate(Destination.TAWBAH) },
-                leading = { IconTile(Icons.Filled.Refresh) },
                 trailing = { Chevron() },
             )
-        }
-        SectionTitle(stringResource(R.string.heart_section_daily))
-        GlassGroup {
             SettingRow(
                 title = stringResource(R.string.adhkar_title),
                 detail = stringResource(R.string.adhkar_row),
                 onClick = { onNavigate(Destination.ADHKAR) },
-                leading = { IconTile(Icons.Filled.Star) },
                 trailing = { Chevron() },
             )
-        }
-        SectionTitle(stringResource(R.string.heart_section_private))
-        GlassGroup {
             SettingRow(
                 title = stringResource(R.string.journey_title),
                 detail = journey.summary(),
                 onClick = { onNavigate(Destination.JOURNEY) },
-                leading = { IconTile(if (journey.intention.isEmpty()) Icons.Filled.Edit else Icons.Filled.DateRange) },
                 trailing = { Chevron() },
             )
         }
-        TabBarSpace()
+        Paragraph(stringResource(R.string.heart_intro), Modifier.padding(top = Spacing.md))
+        HorizonSpace()
     }
+}
+
+/** The string of beads floats here. Each tap anywhere on it moves one bead along. */
+@Composable
+private fun BeadSpace() {
+    val stage = LocalWindowStage.current
+    val view = LocalView.current
+    val count = stringResource(R.string.tasbih_count, stage.beads.count)
+    StageSpace(
+        fromTop = true,
+        modifier = Modifier
+            .clickable(
+                interactionSource = null,
+                indication = null,
+                onClickLabel = stringResource(R.string.tasbih_tap),
+                role = Role.Button,
+            ) {
+                stage.beads.next()
+                stage.nudges++
+                view.performHapticFeedback(
+                    if (stage.beads.isRoundDone) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.KEYBOARD_TAP,
+                )
+            }
+            .semantics { contentDescription = count }
+            .testTag(TestTags.BEADS),
+    )
 }
 
 @Composable
@@ -96,7 +142,7 @@ fun JourneyScreen(journey: Journey, onIntention: (String) -> Unit, onErase: () -
     ScreenColumn {
         ScreenHeader(stringResource(R.string.journey_title), onBack)
         Paragraph(stringResource(R.string.journey_intro))
-        OutlinedTextField(
+        TextField(
             value = intention,
             onValueChange = { intention = it.take(Journey.MAX_INTENTION) },
             label = { Text(stringResource(R.string.journey_intention)) },
@@ -104,10 +150,10 @@ fun JourneyScreen(journey: Journey, onIntention: (String) -> Unit, onErase: () -
             textStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
             minLines = 2,
             shape = MaterialTheme.shapes.medium,
-            colors = glassFieldColors(),
+            colors = fieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         )
         PrimaryButton(
             text = stringResource(R.string.save),
@@ -115,7 +161,7 @@ fun JourneyScreen(journey: Journey, onIntention: (String) -> Unit, onErase: () -
             enabled = intention.trim() != journey.intention,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.md),
+                .padding(horizontal = Spacing.lg),
         )
         if (journey.overcame > 0) {
             SectionTitle(stringResource(R.string.journey_wins_title))
@@ -130,8 +176,8 @@ fun JourneyScreen(journey: Journey, onIntention: (String) -> Unit, onErase: () -
                 if (confirmErase) onErase()
                 confirmErase = !confirmErase
             },
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.padding(horizontal = Spacing.md),
+            color = LocalWindowColors.current.alarm,
+            modifier = Modifier.padding(horizontal = Spacing.lg),
         )
     }
 }

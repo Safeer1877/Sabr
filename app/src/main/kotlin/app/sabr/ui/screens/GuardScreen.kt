@@ -2,19 +2,16 @@ package app.sabr.ui.screens
 
 import android.app.TimePickerDialog
 import android.text.format.DateFormat
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import app.sabr.R
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
@@ -28,56 +25,82 @@ import app.sabr.ui.SabrUiState
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.ChoicePills
+import app.sabr.ui.window.StageSpace
 import java.util.Calendar
 
 /** What Sabr does inside other apps. Everything is off until the user turns it on. */
 @Composable
-fun GuardScreen(state: SabrUiState, onChange: (GuardSettings) -> Unit, onNavigate: (Destination) -> Unit) {
+fun GuardScreen(
+    state: SabrUiState,
+    onChange: (GuardSettings) -> Unit,
+    onNavigate: (Destination) -> Unit,
+    scroll: ScrollState = rememberScrollState(),
+) {
     val guard = state.settings.guard
-    ScreenColumn {
-        TabTitle(stringResource(R.string.tab_guard), stringResource(R.string.guard_intro))
+    val layers = state.guardLayers()
+    PlacePage(scroll) {
+        StageSpace(fromTop = true)
+        UnderStage(
+            stringResource(R.string.guard_layers, layers.count { it }, layers.size),
+            stringResource(R.string.guard_layers_detail),
+            Modifier.padding(bottom = Spacing.md),
+        )
         when {
-            !state.settings.isOn -> AlertCard(stringResource(R.string.guard_needs_focus), onClick = {
+            !state.settings.isOn -> Notice(stringResource(R.string.guard_needs_focus), onClick = {
                 onNavigate(Destination.HOME)
             })
-            SetupStep.GUARD in state.health.pendingSteps ->
-                AlertCard(
-                    stringResource(R.string.guard_needs_permission),
-                    onClick = { onNavigate(Destination.GUARD_SETUP) },
-                )
-            Problem.SHIELD_FAILED in state.health.problems -> AlertCard(stringResource(R.string.problem_shield_detail))
+            SetupStep.GUARD in state.health.pendingSteps -> Notice(
+                stringResource(R.string.guard_needs_permission),
+                onClick = { onNavigate(Destination.GUARD_SETUP) },
+            )
+            Problem.SHIELD_FAILED in state.health.problems -> Notice(stringResource(R.string.problem_shield_detail))
         }
-        SectionTitle(stringResource(R.string.guard_section_pictures))
+        SettingRow(stringResource(R.string.guard_websites), stringResource(R.string.guard_websites_detail))
         PictureGroup(guard, onChange, onNavigate)
-        SectionTitle(stringResource(R.string.guard_section_apps))
-        GlassGroup {
-            SwitchRow(
-                title = stringResource(R.string.guard_short_videos),
-                detail = stringResource(R.string.guard_short_videos_detail),
-                checked = guard.hideShortVideos,
-                onCheckedChange = { onChange(guard.copy(hideShortVideos = it)) },
-                modifier = Modifier.testTag(TestTags.GUARD_SHORT_VIDEOS),
-            )
-            GroupDivider()
-            SwitchRow(
-                title = stringResource(R.string.guard_browsers),
-                detail = stringResource(R.string.guard_browsers_detail),
-                checked = guard.checkBrowsers,
-                onCheckedChange = { onChange(guard.copy(checkBrowsers = it)) },
-            )
-        }
+        SwitchRow(
+            title = stringResource(R.string.guard_short_videos),
+            detail = stringResource(R.string.guard_short_videos_detail),
+            checked = guard.hideShortVideos,
+            onCheckedChange = { onChange(guard.copy(hideShortVideos = it)) },
+            modifier = Modifier.testTag(TestTags.GUARD_SHORT_VIDEOS),
+        )
+        SwitchRow(
+            title = stringResource(R.string.guard_browsers),
+            detail = stringResource(R.string.guard_browsers_detail),
+            checked = guard.checkBrowsers,
+            onCheckedChange = { onChange(guard.copy(checkBrowsers = it)) },
+        )
         SectionTitle(stringResource(R.string.guard_section_rest))
         RestGroup(guard, state.hasCity, onChange, onNavigate)
         SectionTitle(stringResource(R.string.guard_section_ally))
-        GlassGroup { AllyRow(state.settings.allyLock != null, onNavigate) }
-        Paragraph(stringResource(R.string.guard_limits))
-        TabBarSpace()
+        AllyRow(state.settings.allyLock != null, onNavigate)
+        Paragraph(stringResource(R.string.guard_limits), Modifier.padding(top = Spacing.md))
+        HorizonSpace()
     }
+}
+
+/**
+ * One arch for each layer of protection, lit only while that layer truly works: focus must be on, and
+ * what happens inside other apps also needs Android's permission. The websites come first.
+ */
+fun SabrUiState.guardLayers(): List<Boolean> {
+    val guard = settings.guard
+    val rests = guard.pausedApps.isNotEmpty()
+    val inApps = listOfNotNull(
+        (guard.shieldLevel != ShieldLevel.OFF && Problem.SHIELD_FAILED !in health.problems).takeIf {
+            ScreenCapture.isSupported
+        },
+        guard.hideShortVideos,
+        guard.checkBrowsers,
+        guard.pauseAtPrayer && rests && hasCity,
+        guard.night != null && rests,
+    )
+    return listOf(settings.isOn && isFilterReady) + inApps.map { it && settings.isOn && isGuardAllowed }
 }
 
 @Composable
 private fun PictureGroup(guard: GuardSettings, onChange: (GuardSettings) -> Unit, onNavigate: (Destination) -> Unit) {
-    GlassGroup {
+    RowGroup {
         SettingRow(
             title = stringResource(R.string.guard_shield),
             detail = stringResource(
@@ -96,11 +119,9 @@ private fun PictureGroup(guard: GuardSettings, onChange: (GuardSettings) -> Unit
                 selected = guard.shieldLevel,
                 label = { stringResource(it.label()) },
                 onSelect = { onChange(guard.copy(shieldLevel = it)) },
-                modifier = Modifier.padding(bottom = Spacing.sm),
             )
         }
         if (ScreenCapture.isSupported && guard.shieldLevel != ShieldLevel.OFF) {
-            GroupDivider()
             SettingRow(
                 title = stringResource(R.string.guard_picture_apps),
                 detail = if (guard.uncheckedApps.isEmpty()) {
@@ -132,7 +153,7 @@ private fun RestGroup(
     onChange: (GuardSettings) -> Unit,
     onNavigate: (Destination) -> Unit,
 ) {
-    GlassGroup {
+    RowGroup {
         SettingRow(
             title = stringResource(R.string.guard_paused_apps),
             detail = if (guard.pausedApps.isEmpty()) {
@@ -143,7 +164,6 @@ private fun RestGroup(
             onClick = { onNavigate(Destination.PAUSED_APPS) },
             trailing = { Chevron() },
         )
-        GroupDivider()
         SwitchRow(
             title = stringResource(R.string.guard_pause_prayer),
             detail = stringResource(
@@ -154,7 +174,6 @@ private fun RestGroup(
                 if (it && !hasCity) onNavigate(Destination.CITY) else onChange(guard.copy(pauseAtPrayer = it))
             },
         )
-        GroupDivider()
         SwitchRow(
             title = stringResource(R.string.guard_night),
             detail = stringResource(R.string.guard_night_detail),
@@ -201,23 +220,8 @@ private fun AllyRow(hasAlly: Boolean, onNavigate: (Destination) -> Unit) {
         title = stringResource(R.string.ally_title),
         detail = stringResource(if (hasAlly) R.string.ally_row_on else R.string.ally_row_off),
         onClick = { onNavigate(Destination.ALLY) },
-        leading = { IconTile(Icons.Filled.Person) },
         trailing = { Chevron() },
     )
-}
-
-/** The large title at the top of a tab. */
-@Composable
-fun TabTitle(title: String, detail: String) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.displaySmall,
-        color = MaterialTheme.colorScheme.onSurface,
-        modifier = Modifier
-            .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg)
-            .semantics { heading() },
-    )
-    Paragraph(detail)
 }
 
 private const val MINUTES_PER_HOUR = 60

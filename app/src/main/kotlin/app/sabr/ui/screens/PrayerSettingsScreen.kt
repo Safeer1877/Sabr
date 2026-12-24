@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +31,7 @@ import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.ChoicePills
 import app.sabr.ui.design.QuietButton
-import app.sabr.ui.design.glassFieldColors
+import app.sabr.ui.design.fieldColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -49,7 +49,7 @@ fun PrayerSettingsScreen(
     BackHandler(onBack = onBack)
     ScreenColumn {
         ScreenHeader(stringResource(R.string.prayer_settings), onBack)
-        GlassGroup {
+        RowGroup {
             SettingRow(
                 title = stringResource(R.string.city_title),
                 detail = settings.city.describe(),
@@ -59,13 +59,13 @@ fun PrayerSettingsScreen(
         }
         SectionTitle(stringResource(R.string.prayer_method))
         Paragraph(stringResource(R.string.prayer_method_detail))
-        GlassGroup {
+        RowGroup {
             ChoicePills(methods, settings.method, {
                 stringResource(it.label())
             }, { onSave(settings.copy(method = it)) })
         }
         SectionTitle(stringResource(R.string.prayer_asr_rule))
-        GlassGroup {
+        RowGroup {
             ChoicePills(
                 AsrRule.entries,
                 settings.asrRule,
@@ -75,9 +75,8 @@ fun PrayerSettingsScreen(
         }
         SectionTitle(stringResource(R.string.prayer_adjust))
         Paragraph(stringResource(R.string.prayer_adjust_detail))
-        GlassGroup {
+        RowGroup {
             PrayerName.entries.filter { it.isPrayer }.forEachIndexed { index, name ->
-                if (index > 0) GroupDivider()
                 AdjustRow(name, settings.adjustments[name] ?: 0) {
                     onSave(settings.copy(adjustments = settings.adjustments + (name to it)))
                 }
@@ -91,7 +90,7 @@ private fun AdjustRow(name: PrayerName, minutes: Int, onChange: (Int) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.md),
+            .padding(horizontal = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(name.label()), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
@@ -120,22 +119,21 @@ fun CityScreen(store: PrayerStore, onPick: (City) -> Unit, onBack: () -> Unit) {
     ScreenColumn {
         ScreenHeader(stringResource(R.string.city_title), onBack)
         Paragraph(stringResource(R.string.city_intro))
-        OutlinedTextField(
+        TextField(
             value = query,
             onValueChange = { query = it },
             label = { Text(stringResource(R.string.city_field)) },
             singleLine = true,
             shape = MaterialTheme.shapes.medium,
-            colors = glassFieldColors(),
+            colors = fieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.md, vertical = Spacing.sm)
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
                 .testTag(TestTags.CITY_FIELD),
         )
         if (results.isNotEmpty()) {
-            GlassGroup {
+            RowGroup {
                 results.forEachIndexed { index, city ->
-                    if (index > 0) GroupDivider()
                     SettingRow(
                         title = city.name,
                         detail = city.country(),
