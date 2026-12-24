@@ -264,6 +264,7 @@ struct SlideToConfirm: View {
     var body: some View {
         GeometryReader { area in
             let travel = max(1, area.size.width - Self.height)
+            let share = Double(pulled / travel)
             ZStack(alignment: .leading) {
                 Capsule().fill(colors.groove)
                 Text(text)
@@ -271,11 +272,11 @@ struct SlideToConfirm: View {
                     .foregroundColor(colors.ink)
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, Self.height)
-                    .opacity(1 - pulled / travel)
+                    .opacity(1 - share)
                 Canvas { context, size in
                     Ball.draw(
-                        in: context, at: CGPoint(x: size.width / 2, y: size.height / 2), radius: size.width / 2 - 6,
-                        lit: 0.35 + 0.65 * pulled / travel, colors: colors
+                        in: context, at: CGPoint(x: size.width / 2, y: size.height / 2), radius: Double(size.width / 2 - 6),
+                        lit: 0.35 + 0.65 * share, colors: colors
                     )
                 }
                 .frame(width: Self.height, height: Self.height)
