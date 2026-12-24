@@ -1,5 +1,25 @@
 # Progress log
 
+## 1.0.0, preview 4 (Android; the iPhone app follows)
+
+**Added**
+- The Qur'an: read by surah, part or page, with translations to download, recitation by ayah, bookmarks, and a record of the reading that the 3D book itself shows. Hadith from HadeethEnc, found by describing a problem.
+- A daily moment, dhikr that remembers what was said and how often, and a diary in place of the journal.
+- Reminders that people choose: silent, a soft sound or the adhan for each prayer, a notice before it, and three small daily ones that stay away when they are not needed or not answered.
+- A welcome in five steps that sets Sabr up, and one page for each permission with a moving picture of what to tap.
+- Any waiting time. Before turning off, Sabr asks what is happening and offers help that fits the answer.
+- The picture check finds pictures by itself in any app and asks a second model when in doubt, see [IMAGE-SHIELD.md](IMAGE-SHIELD.md).
+
+**Changed**
+- Holding the switch on Home sends water over everything on the screen. Home fits without scrolling. The countdown moves out of the way of the text.
+- The bar at the bottom has a fifth place and a low hill of light under the one the user is in.
+- Erasing anything personal asks first.
+
+**Not proven**
+- The adhan and the reminders on a real phone, where the maker's battery rules may delay them.
+- The sounds were checked by their spectrum and, for the adhan, by transcription. A person should listen.
+- The picture finder in real apps. It was tried on drawn screens only.
+
 ## 1.0.0 (built, not released)
 
 **Added**
