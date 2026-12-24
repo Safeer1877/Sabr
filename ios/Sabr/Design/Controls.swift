@@ -274,6 +274,9 @@ struct SabrSwitch: View {
 }
 
 private struct SwitchFace: View, Animatable {
+    /// How far the light reaches beyond the groove.
+    private static let glow = 14.0
+
     var on: Double
     @Environment(\.windowColors) private var colors
 
@@ -283,7 +286,9 @@ private struct SwitchFace: View, Animatable {
     }
 
     var body: some View {
-        Canvas { context, size in
+        Canvas { context, whole in
+            context.translateBy(x: Self.glow, y: Self.glow)
+            let size = CGSize(width: whole.width - 2 * Self.glow, height: whole.height - 2 * Self.glow)
             let lit = min(1, max(0, on))
             let groove = 34.0, top = size.height - groove
             context.fill(
@@ -301,6 +306,7 @@ private struct SwitchFace: View, Animatable {
             }
             Ball.draw(in: context, at: CGPoint(x: x, y: top + groove / 2 - on * 6), radius: 12, lit: lit, colors: colors)
         }
+        .padding(-Self.glow)
     }
 }
 

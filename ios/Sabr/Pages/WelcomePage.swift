@@ -43,14 +43,8 @@ struct WelcomePage: View {
         .animation(.easeOut(duration: 0.3), value: isPickingCity)
         .modifier(GreetingPage(page: CGFloat(place(of: last).rawValue), stage: stage))
         .animation(isStill ? nil : .spring(response: 0.7, dampingFraction: 1), value: last)
-        .onAppear(perform: showInWindow)
-        .onChange(of: step) { _ in
-            stage.pageScroll = 0
-            showInWindow()
-        }
-        .onChange(of: isPickingCity) { _ in showInWindow() }
-        .onChange(of: minutes) { _ in showInWindow() }
-        .onChange(of: room) { _ in showInWindow() }
+        .onChange(of: step) { _ in stage.pageScroll = 0 }
+        .task(id: greeting) { greeting.show(in: stage) }
     }
 
     // MARK: - The way through
@@ -205,18 +199,18 @@ struct WelcomePage: View {
     }
 
     /// The name of Sabr greets, and the time of the wait can be seen while it is chosen.
-    private func showInWindow() {
-        stage.greetingHeight = Float(room.size.height * share)
-        stage.greetingTop = step == .wishes ? Float(room.top + Self.lights) : 0
-        // The websites are guarded in any case. The other two arches can be added later.
-        stage.greetingLayers = [true, false, false]
-        if isPickingCity { return stage.greeting = .nothing }
+    private var greeting: Greeting {
+        var greeting = Greeting(height: Float(room.size.height * share))
+        guard !isPickingCity else { return greeting }
         switch step {
-        case .hello: stage.greeting = .word
-        case .wishes: stage.greeting = hasRoomForWishes ? .places : .nothing
-        case .wait: stage.greeting = .number(Numerals.sculpted(minutes))
-        case .reminders, .turnOn: stage.greeting = .nothing
+        case .hello: greeting.subject = .word
+        case .wishes where hasRoomForWishes:
+            greeting.subject = .places
+            greeting.top = Float(room.top + Self.lights)
+        case .wait: greeting.subject = .number(Numerals.sculpted(minutes))
+        case .wishes, .reminders, .turnOn: break
         }
+        return greeting
     }
 
     /// The place in Sabr where a hope is at home.
@@ -226,6 +220,21 @@ struct WelcomePage: View {
         case .prayer: return .prayer
         case .quran: return .quran
         }
+    }
+}
+
+/// What the window shows next to a step, and where.
+private struct Greeting: Equatable {
+    var subject = Subject.nothing
+    var height: Float
+    var top: Float = 0
+
+    @MainActor func show(in stage: WindowStage) {
+        stage.greetingHeight = height
+        stage.greetingTop = top
+        // The websites are guarded in any case. The other two arches can be added later.
+        stage.greetingLayers = [true, false, false]
+        stage.greeting = subject
     }
 }
 
