@@ -12,16 +12,18 @@ protocol MonotonicClock {
 
 struct SystemMonotonicClock: MonotonicClock {
     func now() -> MonotonicInstant {
-        MonotonicInstant(nanoseconds: clock_gettime_nsec_np(CLOCK_MONOTONIC), bootID: Self.bootID())
+        MonotonicInstant(nanoseconds: clock_gettime_nsec_np(CLOCK_MONOTONIC), bootID: Self.bootID)
     }
 
-    private static func bootID() -> Int {
+    /// iPhone moves the time of the last start whenever it corrects its clock. A countdown never outlives
+    /// Sabr itself, so it is read once and stays the same for as long as Sabr runs.
+    private static let bootID: Int = {
         var mib: [Int32] = [CTL_KERN, KERN_BOOTTIME]
         var bootTime = timeval()
         var size = MemoryLayout<timeval>.stride
         guard sysctl(&mib, 2, &bootTime, &size, nil, 0) == 0 else { return -1 }
         return Int(bootTime.tv_sec)
-    }
+    }()
 }
 
 struct CooldownSession: Codable, Equatable {

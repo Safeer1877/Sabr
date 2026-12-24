@@ -109,6 +109,36 @@ final class JourneyStoreTests: XCTestCase {
         reopened.erase()
         XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
     }
+
+    func testADiaryThatCannotBeReadYetIsNeverWrittenOver() {
+        let file = FileManager.default.temporaryDirectory.appending(path: "journey-\(UUID().uuidString)")
+        let keys = MemoryKeys()
+        JourneyStore(SealedFile(file: file, keys: keys)).change { $0.begin(with: "For the sake of Allah") }
+
+        keys.isLocked = true
+        let early = JourneyStore(SealedFile(file: file, keys: keys))
+        early.record(.overcame)
+        XCTAssertEqual(early.journey.intention, "")
+
+        keys.isLocked = false
+        early.wake()
+        XCTAssertEqual(early.journey.intention, "For the sake of Allah")
+        XCTAssertEqual(early.journey.moments.count, 1)
+        let reopened = JourneyStore(SealedFile(file: file, keys: keys))
+        XCTAssertEqual(reopened.journey, early.journey)
+    }
+
+    func testFocusIsReadAgainAfterTheFirstUnlock() async throws {
+        let memory = Memory(isAuthorized: true)
+        try memory.saveFocus(days: 22)
+        memory.keys.isLocked = true
+        let model = memory.open()
+        XCTAssertTrue(model.isOn, "What cannot be read counts as on")
+        memory.keys.isLocked = false
+        await model.refresh()
+        XCTAssertFalse(model.isTampered)
+        XCTAssertEqual(model.dayNumber, 23)
+    }
 }
 
 @MainActor

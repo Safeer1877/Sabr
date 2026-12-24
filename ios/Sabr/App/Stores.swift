@@ -66,28 +66,29 @@ final class PrayerStore: ObservableObject {
 /// The user's own words and moments.
 @MainActor
 final class JourneyStore: ObservableObject {
-    @Published private(set) var journey: Journey
-    private let file: SealedFile<Journey>
+    @Published private var kept: Kept<Journey>
 
     init(_ file: SealedFile<Journey>? = nil) {
         let file = file ?? SealedFile("journey", keys: KeychainSigningKeyProvider(service: "app.sabr.journey", account: "aes"))
-        self.file = file
-        journey = file.load() ?? Journey()
+        kept = Kept(file, empty: Journey())
     }
+
+    var journey: Journey { kept.value }
+
+    /// Tries again if the phone was still locked when Sabr started.
+    func wake() { if !kept.isRead { kept.save() } }
 
     func record(_ kind: Moment.Kind, trigger: Trigger? = nil) {
-        change { $0.note(Moment(at: Date(), kind: kind, trigger: trigger)) }
+        let moment = Moment(at: Date(), kind: kind, trigger: trigger)
+        change { $0.note(moment) }
     }
 
-    func change(_ edit: (inout Journey) -> Void) {
-        edit(&journey)
-        file.save(journey)
+    func change(_ edit: @escaping (inout Journey) -> Void) {
+        kept.change(edit)
+        kept.save()
     }
 
-    func erase() {
-        file.erase()
-        journey = Journey()
-    }
+    func erase() { kept.erase() }
 }
 
 /// Days, dhikr and reading. It is written a moment after the last bead, not with every single one.
@@ -95,21 +96,23 @@ final class JourneyStore: ObservableObject {
 final class PracticeStore: ObservableObject {
     private static let pause: UInt64 = 600_000_000
 
-    @Published private(set) var practice: Practice
-    private let file: SealedFile<Practice>
+    @Published private var kept: Kept<Practice>
     private var saving: Task<Void, Never>?
     private var lastBead: Date?
 
     init(_ file: SealedFile<Practice>? = nil) {
         let file = file ?? SealedFile("practice", keys: KeychainSigningKeyProvider(service: "app.sabr.practice", account: "aes"))
-        self.file = file
-        practice = file.load() ?? Practice()
+        kept = Kept(file, empty: Practice())
     }
 
+    var practice: Practice { kept.value }
     var today: PracticeDay { practice.on(Day.today) }
 
-    func change(_ edit: (inout Practice) -> Void) {
-        edit(&practice)
+    /// Tries again if the phone was still locked when Sabr started.
+    func wake() { if !kept.isRead { save() } }
+
+    func change(_ edit: @escaping (inout Practice) -> Void) {
+        kept.change(edit)
         saving?.cancel()
         saving = Task {
             try? await Task.sleep(nanoseconds: Self.pause)
@@ -121,30 +124,36 @@ final class PracticeStore: ObservableObject {
     func save() {
         saving?.cancel()
         saving = nil
-        file.save(practice)
+        kept.save()
     }
 
-    func changeToday(_ edit: (inout PracticeDay) -> Void) { change { $0.change(Day.today, edit) } }
+    func changeToday(_ edit: @escaping (inout PracticeDay) -> Void) {
+        let today = Day.today
+        change { $0.change(today, edit) }
+    }
 
     /// The next bead of the string on the Heart page.
     func nextBead(_ library: ReflectionLibrary) {
-        let seconds = secondsSinceLastBead()
+        let seconds = secondsSinceLastBead(), today = Day.today
         change {
             $0.beads = $0.beads.next()
-            $0.count(Day.today, library.at($0.beads).key, seconds: seconds)
+            $0.count(today, library.at($0.beads).key, seconds: seconds)
         }
     }
 
     /// A remembrance said anywhere else, such as while waiting.
     func countDhikr(_ key: String) {
-        let seconds = secondsSinceLastBead()
-        change { $0.count(Day.today, key, seconds: seconds) }
+        let seconds = secondsSinceLastBead(), today = Day.today
+        change { $0.count(today, key, seconds: seconds) }
     }
 
     /// Stays with `index` from now on, or goes back to the three after the prayer when it is nil.
     func chooseDhikr(_ index: Int?) { change { $0.beads = BeadPlace(remembrance: index ?? 0, isOwn: index != nil) } }
 
-    func toggleSaved(_ kind: Saved.Kind, _ id: Int) { change { $0.toggleSaved(kind, id, at: Date()) } }
+    func toggleSaved(_ kind: Saved.Kind, _ id: Int) {
+        let now = Date()
+        change { $0.toggleSaved(kind, id, at: now) }
+    }
 
     private func secondsSinceLastBead() -> Int {
         defer { lastBead = Date() }

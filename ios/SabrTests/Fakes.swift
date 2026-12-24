@@ -1,6 +1,7 @@
 import Combine
 import CryptoKit
 import Foundation
+import Security
 @testable import Sabr
 
 final class FakeClock: MonotonicClock {
@@ -14,7 +15,12 @@ final class FakeClock: MonotonicClock {
 
 final class MemoryKeys: SigningKeyProvider {
     var key: SymmetricKey?
-    func existingKey() -> SymmetricKey? { key }
+    /// The phone has not been unlocked yet.
+    var isLocked = false
+    func existingKey() throws -> SymmetricKey? {
+        if isLocked { throw KeychainRefusal(status: errSecInteractionNotAllowed) }
+        return key
+    }
     func createKey() -> SymmetricKey {
         let created = SymmetricKey(size: .bits256)
         key = created

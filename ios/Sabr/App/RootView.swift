@@ -74,6 +74,10 @@ struct RootView: View {
             if phase == .background { practices.save() }
             guard phase != .inactive else { return }
             prayers.refresh()
+            if phase == .active {
+                practices.wake()
+                all.journeys.wake()
+            }
             Task {
                 if phase == .active { await model.refresh() }
                 await all.planReminders()
@@ -101,7 +105,8 @@ struct RootView: View {
     /// Today has its light in the week as soon as Sabr is seen.
     private func comeBy() {
         guard phase != .background, model.isOnboarded, practices.practice.days[Day.today] == nil else { return }
-        practices.change { $0.visit(Day.today) }
+        let today = Day.today
+        practices.change { $0.visit(today) }
     }
 
     // MARK: - The screens

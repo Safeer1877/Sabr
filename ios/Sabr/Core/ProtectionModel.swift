@@ -66,6 +66,8 @@ final class ProtectionModel: ObservableObject {
     }
 
     func refresh() async {
+        // Sabr may have been started before the phone was unlocked, when nothing could be read yet.
+        if stored == .missing || stored == .tampered { stored = store.load() }
         isAuthorized = shields.isAuthorized
         if isOnboarded { await shields.apply(settings) }
         isFamilyDNSEnabled = await shields.isFamilyDNSEnabled()

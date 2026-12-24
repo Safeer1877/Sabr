@@ -97,7 +97,8 @@ final class PictureTests: XCTestCase {
             model: memory.open(), appearance: appearance, prayers: PrayerStore(defaults: memory.defaults),
             journeys: JourneyStore(SealedFile(file: folder.appending(path: "journey-\(UUID().uuidString)"), keys: memory.keys)),
             practices: PracticeStore(SealedFile(file: folder.appending(path: "practice-\(UUID().uuidString)"), keys: memory.keys)),
-            reminders: ReminderStore(defaults: memory.defaults, centre: nil), reader: ReaderStore(defaults: memory.defaults)
+            reminders: ReminderStore(defaults: memory.defaults, centre: nil), reader: ReaderStore(defaults: memory.defaults),
+            router: Router()
         )
     }
 

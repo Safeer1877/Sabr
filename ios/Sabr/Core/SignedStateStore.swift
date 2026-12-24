@@ -9,30 +9,36 @@ enum StoredState: Equatable {
 }
 
 protocol SigningKeyProvider {
-    func existingKey() -> SymmetricKey?
-    func createKey() -> SymmetricKey
+    /// Nil if there never was one. Throws while the phone does not give it, such as before the first unlock.
+    func existingKey() throws -> SymmetricKey?
+    func createKey() throws -> SymmetricKey
 }
+
+struct KeychainRefusal: Error { let status: OSStatus }
 
 struct KeychainSigningKeyProvider: SigningKeyProvider {
     var service = "app.sabr.protection-state"
     var account = "hmac"
 
-    func existingKey() -> SymmetricKey? {
+    func existingKey() throws -> SymmetricKey? {
         var query = baseQuery
         query[kSecReturnData as String] = true
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         var result: CFTypeRef?
-        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess, let data = result as? Data else { return nil }
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let data = result as? Data else { throw KeychainRefusal(status: status) }
         return SymmetricKey(data: data)
     }
 
-    func createKey() -> SymmetricKey {
+    /// Never takes the place of a key that is there, because everything written with that one would be lost.
+    func createKey() throws -> SymmetricKey {
         let key = SymmetricKey(size: .bits256)
         var attributes = baseQuery
         attributes[kSecValueData as String] = key.withUnsafeBytes { Data($0) }
         attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        SecItemDelete(baseQuery as CFDictionary)
-        SecItemAdd(attributes as CFDictionary, nil)
+        let status = SecItemAdd(attributes as CFDictionary, nil)
+        guard status == errSecSuccess else { throw KeychainRefusal(status: status) }
         return key
     }
 
@@ -61,7 +67,7 @@ final class SignedStateStore {
         guard
             let payload = record["payload"] as? Data,
             let signature = record["signature"] as? Data,
-            let key = keys.existingKey(),
+            let key = try? keys.existingKey(),
             HMAC<SHA256>.isValidAuthenticationCode(signature, authenticating: payload, using: key),
             let state = try? JSONDecoder().decode(ProtectionState.self, from: payload)
         else { return .tampered }
@@ -70,7 +76,7 @@ final class SignedStateStore {
 
     func save(_ state: ProtectionState) throws {
         let payload = try encoder.encode(state)
-        let key = keys.existingKey() ?? keys.createKey()
+        let key = try keys.existingKey() ?? keys.createKey()
         let signature = Data(HMAC<SHA256>.authenticationCode(for: payload, using: key))
         defaults.set(["payload": payload, "signature": signature], forKey: storageKey)
     }

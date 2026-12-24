@@ -4,17 +4,31 @@ import UserNotifications
 @main
 @MainActor
 struct SabrApp: App {
-    private let everything = Everything()
+    private let home = Home()
     private let greeter: Greeter
 
     init() {
-        greeter = Greeter(everything.router)
+        greeter = Greeter(home.router)
         UNUserNotificationCenter.current().delegate = greeter
     }
 
     var body: some SwiftUI.Scene {
-        WindowGroup { RootView(everything) }
+        WindowGroup { Door(home: home) }
     }
+}
+
+/// iPhone may start Sabr long before the user opens it, even while the phone is still locked. What Sabr
+/// remembers is therefore only read once there is something to show.
+@MainActor
+private final class Home {
+    let router = Router()
+    lazy var everything = Everything(router: router)
+}
+
+private struct Door: View {
+    let home: Home
+
+    var body: some View { RootView(home.everything) }
 }
 
 /// Lets a reminder show while Sabr itself is open, and leads to what it was about.
@@ -44,14 +58,15 @@ final class Everything {
     let reminders: ReminderStore
     let reader: ReaderStore
     let player: RecitationPlayer
-    let router = Router()
+    let router: Router
     let stage = WindowStage()
     let position = PlacePosition()
 
     init(
         model: ProtectionModel, appearance: AppearanceStore, prayers: PrayerStore, journeys: JourneyStore,
-        practices: PracticeStore, reminders: ReminderStore, reader: ReaderStore
+        practices: PracticeStore, reminders: ReminderStore, reader: ReaderStore, router: Router
     ) {
+        self.router = router
         self.model = model
         self.appearance = appearance
         self.prayers = prayers
@@ -62,10 +77,10 @@ final class Everything {
         player = RecitationPlayer(reader.books) { [reader] in reader.look.reciter }
     }
 
-    convenience init() {
+    convenience init(router: Router) {
         self.init(
             model: ProtectionModel(), appearance: AppearanceStore(), prayers: PrayerStore(), journeys: JourneyStore(),
-            practices: PracticeStore(), reminders: ReminderStore(), reader: ReaderStore()
+            practices: PracticeStore(), reminders: ReminderStore(), reader: ReaderStore(), router: router
         )
     }
 
