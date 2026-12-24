@@ -29,6 +29,7 @@ GeoNames (geonames.org), CC BY 4.0. Shortened to larger cities and to the fields
 PICTURE CHECK
 image-safety-classifier-xs. Copyright (c) 2026 Owen Elliott. MIT License. Converted to another format. It is based on SwiftFormer, Apache License 2.0.
 LiteRT (TensorFlow Lite) by Google, Apache License 2.0.
+nsfw-image-detection-384 by Marqo. Apache License 2.0. It is asked when the first model has a doubt.
 
 BLOCKLISTS
 HaGeZi DNS Blocklists, GPL-3.0. The Block List Project, Unlicense.

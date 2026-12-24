@@ -6,8 +6,10 @@ import android.os.Handler
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import app.sabr.AppContainer
+import app.sabr.core.guard.Alertness
 import app.sabr.core.guard.CheckPace
 import app.sabr.core.guard.Hiccups
+import app.sabr.core.guard.Lingering
 import app.sabr.core.guard.RegionPlanner
 import app.sabr.core.guard.ScreenRegion
 import app.sabr.core.guard.ShieldLevel
@@ -37,6 +39,8 @@ class ImageShield(
     private val strain = PhoneStrain(service)
     private var stillChecks = 0
     private val hiccups = Hiccups()
+    private val alertness = Alertness()
+    private val lingering = Lingering()
     private var asked = 0
     private var answered = 0
 
@@ -71,18 +75,19 @@ class ImageShield(
     }
 
     /** Checks less often while nothing on the screen changes, to spare the battery. */
-    fun nextLook(): Long = CheckPace.nextLook(stillChecks, strain.isHigh)
+    fun nextLook(): Long =
+        CheckPace.nextLook(stillChecks, strain.isHigh, isCareful = alertness.isHigh(SystemClock.uptimeMillis()))
 
-    fun check(root: AccessibilityNodeInfo, level: ShieldLevel) {
+    fun check(root: AccessibilityNodeInfo, chosen: ShieldLevel) {
         if (isBroken) return
         val startedAt = SystemClock.uptimeMillis()
+        val level = alertness.level(chosen, startedAt)
         val hidesFirst = level == ShieldLevel.STRICT && ScreenCapture.seesUnderCovers
         val rest = restsUntil - startedAt
         if (rest > 0 && !hidesFirst) return requestCheck(rest)
         val window = Rect().also { bounds -> root.window?.getBoundsInScreen(bounds) ?: root.getBoundsInScreen(bounds) }.toRegion()
         val pictures = ScreenReader(root, root.packageName.toString()).pictures()
-        val regions = RegionPlanner.plan(window, pictures, minimumSide)
-        if (hidesFirst) hideUnchecked(regions.filter { it in pictures })
+        if (hidesFirst) hideUnchecked(RegionPlanner.plan(window, pictures, minimumSide).filter { it in pictures })
         if (rest > 0) return requestCheck(rest)
         val readingCost = SystemClock.uptimeMillis() - startedAt
         val scrolledBefore = scrolled
@@ -95,7 +100,7 @@ class ImageShield(
             when (result) {
                 is CaptureResult.Taken -> if (screens == screenBefore) {
                     val judgedAt = SystemClock.uptimeMillis()
-                    judge(result.capture, regions, level, scrolledBefore)
+                    judge(result.capture, Look(window, pictures, level, scrolledBefore, screenBefore))
                     val now = SystemClock.uptimeMillis()
                     val rests = now + CheckPace.restAfter(readingCost + now - judgedAt, strain.isHigh)
                     // A screen that opened meanwhile is looked at without waiting.
@@ -119,29 +124,56 @@ class ImageShield(
     }
 
     private fun hideUnchecked(pictures: List<ScreenRegion>) {
-        val unchecked = pictures.filter { it !in checked }
+        val unchecked = pictures.filter { picture -> checked.none { it.overlapWith(picture) >= SAME } }
         if (unchecked.isEmpty()) return
         main.post { overlay.show(overlay.covers + unchecked.map { Cover(it, null) }) }
     }
 
-    private fun judge(capture: Capture, regions: List<ScreenRegion>, level: ShieldLevel, scrolledBefore: Int) {
+    private fun judge(capture: Capture, look: Look) {
         val checker = loadChecker() ?: return
-        val verdict = checker.judge(capture, regions, level)
+        val named = RegionPlanner.combine(look.named, checker.find(capture, minimumSide))
+        val regions = RegionPlanner.plan(look.window, named, minimumSide)
+        val covers = mutableListOf<Cover>()
+        checker.judge(capture, regions, look.level) { cover ->
+            covers += cover
+            // It is covered at once, while the other pictures are still being looked at.
+            onScreenOf(look) { moved -> overlay.add(cover.movedBy(-moved)) }
+        }
         capture.bitmap.recycle()
         checked = regions.toSet()
-        stillChecks = if (verdict.newPictures == 0) stillChecks + 1 else 0
-        val moved = scrolled - scrolledBefore
-        main.post {
-            val kept = if (ScreenCapture.seesUnderCovers) emptyList() else overlay.covers
-            overlay.show(
-                kept + verdict.covers.map { it.movedBy(-moved) }.filter { cover -> kept.none { it.region == cover.region } },
-            )
-        }
+        stillChecks = if (checker.newPictures == 0) stillChecks + 1 else 0
+        if (covers.isNotEmpty()) alertness.onFound(SystemClock.uptimeMillis())
+        onScreenOf(look) { moved -> overlay.show(stay(covers, regions, moved) + covers.map { it.movedBy(-moved) }) }
     }
+
+    /** Draws, unless another screen has opened since the [look]. Says how far the page has moved since then. */
+    private fun onScreenOf(look: Look, draw: (Int) -> Unit) {
+        main.post { if (screens == look.screen) draw(scrolled - look.scrolledBefore) }
+    }
+
+    /** The covers from before that stay although this look did not ask for them. */
+    private fun stay(covers: List<Cover>, regions: List<ScreenRegion>, moved: Int): List<Cover> {
+        val now = covers.map { it.movedBy(-moved).region }
+        val before = overlay.covers.filter { cover -> now.none { it == cover.region } }
+        if (!ScreenCapture.seesUnderCovers) return before
+        // After a scroll other pictures may stand in the same place.
+        if (moved != 0) return emptyList<Cover>().also { lingering.clear() }
+        // A plain cover only hid what was not checked yet.
+        val kept = lingering.keep(before.filter { it.mosaic != null }.map { it.region }, regions, now)
+        return before.filter { it.region in kept }
+    }
+
+    private class Look(
+        val window: ScreenRegion,
+        val named: List<ScreenRegion>,
+        val level: ShieldLevel,
+        val scrolledBefore: Int,
+        val screen: Int,
+    )
 
     private fun loadChecker(): PictureChecker? {
         checker?.let { return it }
-        return runCatching { PictureChecker(container.guardRules.loadScorer()) }
+        return runCatching { PictureChecker(container.guardRules.loadScorer(), ::loadSecondLook) }
             .onSuccess { loaded ->
                 checker = loaded
                 container.guardStatus.update { it.copy(hasShieldFailed = false) }
@@ -154,7 +186,13 @@ class ImageShield(
             .getOrNull()
     }
 
+    /** Without it the first model decides alone, as it did before there were two. */
+    private fun loadSecondLook(): SecondLook? = runCatching { container.guardRules.loadSecondLook() }
+        .onFailure { container.events.record(ServiceEvent.SHIELD_FAILED, it.summary()) }
+        .getOrNull()
+
     companion object {
+        private const val SAME = 0.6f
         private const val MINIMUM_SIDE_DP = 72
         private const val RETRY_DELAY = 350L
         private const val LONGEST_ANSWER = 1_000L

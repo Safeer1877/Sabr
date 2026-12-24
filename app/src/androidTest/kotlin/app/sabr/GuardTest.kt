@@ -20,6 +20,7 @@ import app.sabr.guard.GuardRules
 import app.sabr.guard.PictureScorer
 import app.sabr.guard.SabrGuardService
 import app.sabr.guard.ScreenCapture
+import app.sabr.guard.SecondLook
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -205,6 +206,10 @@ class GuardTest {
         )
         override val addressBars = mapOf(standIn to listOf("stand_in_address"))
         override fun loadScorer(): PictureScorer = RedIsExplicit
+        override fun loadSecondLook() = object : SecondLook {
+            override fun explicit(pixels: IntArray) = 0f
+            override fun close() = Unit
+        }
     }
 
     /** Stands in for the model, so that no explicit picture is ever needed to test the covers. */

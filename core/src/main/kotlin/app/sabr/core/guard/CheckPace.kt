@@ -11,7 +11,9 @@ object CheckPace {
     private const val SAVING_LONGEST_REST = 4_000L
     private const val SAVING_SHORTEST_REST = 1_000L
     private const val STILL_A_WHILE = 20
-    private val looks = Looks(changing = 1_500, still = 3_000, longStill = 5_000)
+    private const val CAREFUL_LOOK = 500L
+    private const val CAREFUL_LOOKS = 3
+    private val looks = Looks(changing = 1_000, still = 3_000, longStill = 5_000)
     private val savingLooks = Looks(changing = 3_000, still = 5_000, longStill = 8_000)
 
     /** The least time between two checks, so that checking takes at most a fifth of the time, or a tenth when saving. */
@@ -22,9 +24,10 @@ object CheckPace {
     }
 
     /** When to look again if nothing announces a change, as with a video. [stillChecks] found the same pictures. */
-    fun nextLook(stillChecks: Int, isSaving: Boolean): Long {
+    fun nextLook(stillChecks: Int, isSaving: Boolean, isCareful: Boolean = false): Long {
         val delays = if (isSaving) savingLooks else looks
         return when {
+            isCareful && !isSaving && stillChecks < CAREFUL_LOOKS -> CAREFUL_LOOK
             stillChecks == 0 -> delays.changing
             stillChecks < STILL_A_WHILE -> delays.still
             else -> delays.longStill

@@ -277,7 +277,7 @@
     <string name="guard_shield_standard">عادي</string>
     <string name="guard_shield_strict">صارم</string>
     <string name="guard_shield_off_detail">يفحص الصور في تطبيقاتك على هذا الهاتف ويغطي الإباحي منها.</string>
-    <string name="guard_shield_standard_detail">يغطي الصور التي تبدو إباحية بوضوح. قد تفوته صور، وقد يغطي صورة بريئة.</string>
+    <string name="guard_shield_standard_detail">يغطي الصور التي تبدو فاضحة. وبعد أن يجد واحدة يدقق أكثر لمدة دقيقة. قد يفوته بعضها، وقد يغطي صورة بريئة.</string>
     <string name="guard_shield_strict_detail">يخفي الصور الجديدة حتى تُفحص ويغطي عددًا أكبر منها، ومنها صور بريئة. يستهلك بطارية أكثر.</string>
     <string name="guard_shield_strict_older_detail">يغطي صورًا أكثر، ومنها صور بريئة. يستهلك بطارية أكثر.</string>
     <string name="guard_shield_unsupported">يحتاج هذا إلى أندرويد 11 أو أحدث.</string>

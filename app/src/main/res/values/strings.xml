@@ -246,7 +246,7 @@
     <string name="guard_shield_standard">Standard</string>
     <string name="guard_shield_strict">Strict</string>
     <string name="guard_shield_off_detail">Checks pictures in your apps on this phone and covers explicit ones.</string>
-    <string name="guard_shield_standard_detail">Covers pictures that look clearly explicit. It can miss some, and it can cover an innocent one.</string>
+    <string name="guard_shield_standard_detail">Covers pictures that look explicit. After it finds one, it looks more closely for a minute. It can miss some, and it can cover an innocent one.</string>
     <string name="guard_shield_strict_detail">Hides new pictures until they are checked and covers more of them, including some innocent ones. Uses more battery.</string>
     <string name="guard_shield_strict_older_detail">Covers more pictures, including some innocent ones. Uses more battery.</string>
     <string name="guard_shield_unsupported">This needs Android 11 or newer.</string>
@@ -735,5 +735,6 @@
     <string name="sketch_installed_apps">Installed apps</string>
     <string name="sketch_guard">Sabr Guard</string>
     <string name="sketch_always_on">Always-on VPN</string>
+
 
 </resources>

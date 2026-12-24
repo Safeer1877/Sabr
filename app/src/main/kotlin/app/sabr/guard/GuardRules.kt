@@ -21,6 +21,8 @@ open class GuardRules(private val assets: AssetManager) {
 
     open fun loadScorer(): PictureScorer = ImageClassifier(assets)
 
+    open fun loadSecondLook(): SecondLook = SecondClassifier(assets)
+
     private fun text(name: String): String = assets.open("guard/$name").bufferedReader().use { it.readText() }
 
     private companion object {

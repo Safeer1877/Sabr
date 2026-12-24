@@ -43,19 +43,21 @@ Everything in "v0.1.3" below still holds. Added on top, see [PROGRESS.md](PROGRE
 
 ```
 core/
-  guard/             GuardSettings, ShortVideoRules, WebAddress, SearchTerms, ShieldPolicy, RegionPlanner, CheckPace, PauseSchedule
+  guard/             GuardSettings, ShortVideoRules, WebAddress, SearchTerms, ShieldPolicy, PictureFinder, RegionPlanner, Alertness, Lingering, CheckPace, PauseSchedule
+  reminder/          ReminderPlan and Courtesy: which reminder is due, and when to stay quiet
   prayer/            PrayerSettings, PrayerCalculator (adhan-java), CityDirectory, HijriDate
   journey/           The private journal's model
   protection/        AllyLock (PBKDF2 code of a trusted person), 24-hour wait without it
 app/
   guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, ImageShield (PhoneStrain), PauseController
-  prayer/            PrayerStore, PrayerReminder (exact alarms, no location)
+  prayer/            PrayerStore
+  reminder/          ReminderScheduler (exact alarms, no location), ReminderNotifier (channels, chime, adhan)
   journey/           JourneyStore (AES-GCM, key in AndroidKeyStore)
   content/           Verses, adhkar and their sources, from TSV assets
   widget/            Home screen widget
   ui/window/         The window behind every screen: sky, light, 3D shapes, stars (OpenGL ES 3)
   ui/design/         Controls and motion, all drawn from the light's own colours
-  ui/screens/        The four places (Places, Horizon) and the pages one step further in
+  ui/screens/        The five places (Places, Horizon) and the pages one step further in
 scripts/window/      Builds assets/window/shapes.bin (numbers, arch, moon, beads, needle, the word)
 tools/image-model/   Rebuilds and measures the picture model, see IMAGE-SHIELD.md
 ```
@@ -65,6 +67,7 @@ Rules for this part:
 - **Guard never holds anyone.** A resting app sends the user Home. Calls, messages, alarms, settings and Sabr itself can never be chosen to rest.
 - **The picture check follows the phone.** `CheckPace` makes it rest after each check in proportion to the check's cost, and longer when `PhoneStrain` says the phone is saving, low or hot. Never start a check around it.
 - **Leaving an app out of the picture check is a weakening**, and it waits. The "This is a mistake" button only fills in the unlock page. It never unlocks.
+- **A reminder is always chosen, never pushed.** Everything is off until the user turns it on, a silent phone stays silent, and `Courtesy` keeps the daily ones away when they are not needed or not answered. Do not add one that comes unasked.
 - **A new settings field needs a new state format** in `SignedStateCodec`, a decoder for the old one and a test with the old text. The current one is `sabr-state-4`.
 - **Android 9 and Sabr's network.** Lookups through Android are filtered there, but `activeNetwork` still names Wi-Fi, because Sabr does not carry all traffic. An app that reads that network's DNS servers and asks them itself, as a browser with its own resolver may, is not filtered. "Check my browser" covers this. Do not fix it by sending all traffic through Sabr (L1).
 - **Look at the small phone too.** On a short screen (`isShortScreen`) the switch on Home and the countdown's clock must be seen without scrolling.

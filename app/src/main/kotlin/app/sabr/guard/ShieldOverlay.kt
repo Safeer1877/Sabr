@@ -32,6 +32,9 @@ class ShieldOverlay(private val service: AccessibilityService) {
         shown.covers = covers
     }
 
+    /** Puts [cover] on top at once, in place of a cover of the same region. */
+    fun add(cover: Cover) = show(covers.filter { it.region != cover.region } + cover)
+
     /** Moves the covers with the content, so a cover stays on its picture until the next check. */
     fun scrollBy(deltaY: Int) {
         view?.let { shown -> shown.covers = shown.covers.map { it.movedBy(-deltaY) } }

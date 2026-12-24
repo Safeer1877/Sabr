@@ -241,7 +241,7 @@
     <string name="guard_shield_standard">عام</string>
     <string name="guard_shield_strict">سخت</string>
     <string name="guard_shield_off_detail">آپ کی ایپس میں تصویریں اسی فون پر جانچتا ہے اور فحش تصویریں ڈھانپ دیتا ہے۔</string>
-    <string name="guard_shield_standard_detail">واضح طور پر فحش لگنے والی تصویریں ڈھانپتا ہے۔ کچھ رہ سکتی ہیں، اور کبھی کوئی عام تصویر بھی ڈھک سکتی ہے۔</string>
+    <string name="guard_shield_standard_detail">فحش نظر آنے والی تصویروں کو ڈھانپتا ہے۔ ایک ملنے کے بعد ایک منٹ تک زیادہ غور سے دیکھتا ہے۔ کچھ چھوٹ سکتی ہیں، اور کبھی کوئی بے ضرر تصویر بھی ڈھک سکتی ہے۔</string>
     <string name="guard_shield_strict_detail">نئی تصویروں کو جانچ تک چھپاتا ہے اور زیادہ تصویریں ڈھانپتا ہے، جن میں کچھ عام بھی ہوں گی۔ بیٹری زیادہ لیتا ہے۔</string>
     <string name="guard_shield_strict_older_detail">زیادہ تصویریں ڈھانپتا ہے، جن میں کچھ عام بھی ہوں گی۔ بیٹری زیادہ لیتا ہے۔</string>
     <string name="guard_shield_unsupported">اس کے لیے اینڈرائیڈ 11 یا نیا چاہیے۔</string>

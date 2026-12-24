@@ -30,4 +30,11 @@ class CheckPaceTest {
         }
         (0..40).forEach { assertTrue(CheckPace.nextLook(it, true) > CheckPace.nextLook(it, false)) }
     }
+
+    @Test
+    fun `after a find it looks more often, unless the phone needs its strength`() {
+        assertEquals(500, CheckPace.nextLook(0, isSaving = false, isCareful = true))
+        assertEquals(CheckPace.nextLook(0, isSaving = true), CheckPace.nextLook(0, isSaving = true, isCareful = true))
+        assertEquals(CheckPace.nextLook(9, isSaving = false), CheckPace.nextLook(9, isSaving = false, isCareful = true))
+    }
 }

@@ -67,7 +67,7 @@ The first build downloads the pinned blocklists and verifies their hashes. Run `
 - Prayer times: [adhan-java](https://github.com/batoulapps/adhan-java) and [adhan-swift](https://github.com/batoulapps/adhan-swift), MIT
 - Compass correction on iPhone: [World Magnetic Model 2025](https://www.ncei.noaa.gov/products/world-magnetic-model), public domain
 - Cities: [GeoNames](https://www.geonames.org), CC BY 4.0
-- Picture check: [image-safety-classifier-xs](https://huggingface.co/OwenElliott/image-safety-classifier-xs), MIT, see [docs/IMAGE-SHIELD.md](docs/IMAGE-SHIELD.md)
+- Picture check: [image-safety-classifier-xs](https://huggingface.co/OwenElliott/image-safety-classifier-xs), MIT, and [nsfw-image-detection-384](https://huggingface.co/Marqo/nsfw-image-detection-384), Apache-2.0, see [docs/IMAGE-SHIELD.md](docs/IMAGE-SHIELD.md)
 
 The full notices are in the app under Settings, Credits and licences.
 
