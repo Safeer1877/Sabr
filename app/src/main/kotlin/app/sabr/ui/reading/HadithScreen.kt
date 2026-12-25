@@ -131,7 +131,8 @@ private fun Needs(chosen: Set<String>, onChoose: (Set<String>) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         val shown = if (isAll) TopicName.entries else TopicName.entries.take(FIRST)
-        shown.chunked(IN_ROW).forEach { row ->
+        val inRow = needsInRow()
+        shown.chunked(inRow).forEach { row ->
             Row(Modifier.fillMaxWidth()) {
                 row.forEach { topic ->
                     val isChosen = topic.key in chosen
@@ -139,7 +140,7 @@ private fun Needs(chosen: Set<String>, onChoose: (Set<String>) -> Unit) {
                         onChoose(if (isChosen) chosen - topic.key else chosen + topic.key)
                     }
                 }
-                repeat(IN_ROW - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(inRow - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
         QuietButton(
@@ -147,6 +148,17 @@ private fun Needs(chosen: Set<String>, onChoose: (Set<String>) -> Unit) {
             { isAll = !isAll },
             Modifier.align(Alignment.CenterHorizontally),
         )
+    }
+}
+
+/** With large letters fewer stand in a row, so that no word is broken in two. */
+@Composable
+private fun needsInRow(): Int {
+    val letters = LocalDensity.current.fontScale
+    return when {
+        letters < LARGE_LETTERS -> IN_ROW
+        letters < HUGE_LETTERS -> IN_ROW - 1
+        else -> IN_ROW - 2
     }
 }
 
@@ -205,6 +217,8 @@ private fun Need(topic: TopicName, isChosen: Boolean, modifier: Modifier, onTogg
 /** The lamp hangs higher here than other objects, because there is much to choose from below it. */
 private const val LOWER = 0.17f
 private const val IN_ROW = 4
+private const val LARGE_LETTERS = 1.2f
+private const val HUGE_LETTERS = 1.5f
 private const val FIRST = 12
 private const val DROP = 0.55f
 private const val DROP_SIZE = 60

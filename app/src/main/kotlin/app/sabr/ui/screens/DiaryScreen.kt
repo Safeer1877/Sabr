@@ -391,7 +391,7 @@ internal fun SureDialog(title: String, detail: String, confirm: String, onDismis
 
 /** Keeps this page out of screenshots and out of the list of recent apps. */
 @Composable
-private fun KeepOutOfPictures() {
+internal fun KeepOutOfPictures() {
     val window = LocalContext.current.findActivity()?.window ?: return
     DisposableEffect(window) {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)

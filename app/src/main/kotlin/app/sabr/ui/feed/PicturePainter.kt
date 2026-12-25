@@ -155,6 +155,26 @@ class PicturePainter(
         return picture
     }
 
+    /** The days with Sabr as a picture: only the number, and nothing of what was done in them. */
+    fun paintDays(days: Int, words: String): Bitmap {
+        val shape = PictureShape.STORY
+        val picture = createBitmap(shape.wide, shape.high)
+        val size = Size(shape.wide.toFloat(), shape.high.toFloat())
+        CanvasDrawScope().draw(DENSITY, LayoutDirection.Ltr, Canvas(picture.asImageBitmap()), size) {
+            with(LivingScene(SceneKind.NIGHT, days)) { draw(MOMENT) }
+            veil(SceneKind.NIGHT)
+            val lines = listOf(small("%,d".format(days), CARD_INK, NUMBER), small(words, CARD_INK, WORDS))
+            var top = (size.height - lines.sumOf { it.size.height }) / 2
+            lines.forEach {
+                drawText(it, topLeft = Offset((size.width - it.size.width) / 2, top))
+                top += it.size.height
+            }
+            val name = small("Sabr", CARD_LIGHT, NAME)
+            drawText(name, topLeft = Offset((size.width - name.size.width) / 2, size.height - footOf(shape) * UNIT))
+        }
+        return picture
+    }
+
     private fun DrawScope.foot(words: CardWords, shape: PictureShape, part: String?) {
         var top = size.height - (footOf(shape) - 14) * UNIT
         listOfNotNull(
@@ -176,6 +196,9 @@ class PicturePainter(
         val SMALLER = listOf(14, 13, 12, 11, 10, 9)
         val SHADE = Shadow(Color.Black.copy(alpha = 0.45f), Offset(0f, UNIT), 9f * UNIT)
         const val BETWEEN = 22f
+        const val NUMBER = 110
+        const val WORDS = 24
+        const val NAME = 18
         const val SHORTEST_PART = 80
 
         /** The second of its life at which a drawing is taken. */

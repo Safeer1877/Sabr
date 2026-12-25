@@ -4,7 +4,9 @@ import android.net.VpnService
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.sabr.R
@@ -13,6 +15,8 @@ import app.sabr.core.journey.Guidance
 import app.sabr.core.journey.MomentKind
 import app.sabr.core.journey.Suggestion
 import app.sabr.core.journey.Trigger
+import app.sabr.core.practice.NextStep
+import app.sabr.core.practice.Step
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.protection.Beginning
 import app.sabr.ui.reading.ReadingViewModel
@@ -38,6 +42,7 @@ import app.sabr.ui.screens.HelpAction
 import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.MosqueScreen
+import app.sabr.ui.screens.MoveScreen
 import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PausedAppsScreen
 import app.sabr.ui.screens.PictureAppsScreen
@@ -49,10 +54,13 @@ import app.sabr.ui.screens.RemindersScreen
 import app.sabr.ui.screens.RemindersState
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.SetupScreen
+import app.sabr.ui.screens.StepOfNow
 import app.sabr.ui.screens.SuggestionNotice
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import app.sabr.ui.screens.WelcomeActions
+import app.sabr.ui.screens.YearsActions
+import app.sabr.ui.screens.YearsScreen
 import app.sabr.ui.screens.shareText
 import java.time.ZoneId
 
@@ -99,6 +107,8 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     WAY(PAGE),
     TRANSLATIONS(DEEPEST),
     RECITERS(DEEPEST),
+    YEARS(PAGE),
+    MOVE(SUBPAGE),
 }
 
 private const val TAB = 1
@@ -106,6 +116,9 @@ private const val PAGE = 2
 private const val SUBPAGE = 3
 private const val DEEPEST = 4
 private const val LONGER_WAIT_MINUTES = 15
+
+/** The sura that is read on Fridays. */
+private const val KAHF = 18
 
 internal fun SabrUiState.screen(): Screen = when {
     !isOnboarded -> Screen.ONBOARDING
@@ -135,6 +148,7 @@ internal fun Place(
             state = state,
             practice = companion.practice.collectAsStateWithLifecycle().value,
             words = rememberWordsOfToday(companion, reading),
+            step = rememberNextStep(day, companion),
             actions = HomeActions(
                 onTurnOn = { activation.begin(null) },
                 onTurnOff = viewModel::requestTurnOff,
@@ -145,6 +159,10 @@ internal fun Place(
                 onNavigate = {
                     if (it == Destination.MOMENT) reading.openMoment(Destination.HOME)
                     go(it)
+                },
+                onStep = {
+                    companion.take(it)
+                    viewModel.begin(it.step, reading, companion)
                 },
             ),
             scroll = scroll,
@@ -161,6 +179,43 @@ internal fun Place(
             HeartScreen(HeartState(journey, practice, state), companion.reflections, companion::nextBead, go, scroll)
         }
     }
+}
+
+/** Opens what Home offered. */
+private fun MainViewModel.begin(step: Step, reading: ReadingViewModel, companion: CompanionViewModel) = navigate(
+    when (step) {
+        Step.PRAYER -> Destination.PRAYER
+        Step.MORNING, Step.EVENING -> Destination.ADHKAR
+        Step.KAHF -> {
+            reading.openSura(KAHF, Destination.HOME)
+            companion.changeToday { copy(openedKahf = true) }
+            Destination.READER
+        }
+        Step.PAGES -> {
+            reading.open(null, Destination.HOME)
+            Destination.READER
+        }
+        Step.MOMENT -> {
+            reading.openMoment(Destination.HOME)
+            Destination.MOMENT
+        }
+    },
+)
+
+/** What Home offers now. That it was offered is noted, so that what is always left makes room. */
+@Composable
+private fun rememberNextStep(day: PrayerDay, companion: CompanionViewModel): StepOfNow {
+    val practice by companion.practice.collectAsStateWithLifecycle()
+    val now = remember(day, practice) {
+        val next = NextStep(day.times, day.now, ZoneId.systemDefault())
+        val step = next.of(practice)
+        StepOfNow(step, next.part, next.prayer?.name, practice.pageGoal - practice.on(today()).pages)
+    }
+    LifecycleResumeEffect(now.step, now.part) {
+        companion.offer(now)
+        onPauseOrDispose { }
+    }
+    return now
 }
 
 /** Every screen that is not one of the five places. */
@@ -222,8 +277,21 @@ internal fun CurrentScreen(
         )
         Screen.READER, Screen.WAY, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.ASK, Screen.FEED, Screen.KEPT, Screen.MOMENT ->
             ReadingScreens(screen, viewModel, companion)
+        Screen.YEARS -> Years(state.stars, viewModel, companion)
+        Screen.MOVE -> MoveScreen(onBack = { viewModel.leave(Destination.MOVE) })
         else -> HeartScreens(screen, viewModel)
     }
+}
+
+@Composable
+private fun Years(stars: Int, viewModel: MainViewModel, companion: CompanionViewModel) {
+    val practice by companion.practice.collectAsStateWithLifecycle()
+    val journey by companion.journey.collectAsStateWithLifecycle()
+    val actions = YearsActions(
+        onMove = { viewModel.navigate(Destination.MOVE) },
+        onBack = { viewModel.leave(Destination.YEARS) },
+    )
+    YearsScreen(practice, journey, stars, actions)
 }
 
 /** Turns on what was suggested. All of it makes protection stronger, so none of it has to wait. */
@@ -399,7 +467,7 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
             onFinished = { isMorning ->
                 companion.changeToday { if (isMorning) copy(hadMorning = true) else copy(hadEvening = true) }
             },
-            onBack = onBack,
+            onBack = { viewModel.leave(Destination.ADHKAR) },
         )
         Screen.DHIKR -> {
             val practice by companion.practice.collectAsStateWithLifecycle()

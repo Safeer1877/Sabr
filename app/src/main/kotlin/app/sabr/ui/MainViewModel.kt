@@ -72,6 +72,8 @@ enum class Destination {
     FEED,
     KEPT,
     MOMENT,
+    YEARS,
+    MOVE,
 }
 
 data class CooldownUi(
@@ -383,6 +385,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Destination.GUARD_SETUP to listOf(Destination.GUARD, Destination.HOME, Destination.HEART),
             Destination.MOSQUE to listOf(Destination.PRAYER, Destination.PRAYER_SETTINGS),
             Destination.REMINDERS to listOf(Destination.PRAYER, Destination.SETTINGS),
+            Destination.ADHKAR to listOf(Destination.HEART, Destination.HOME),
+            Destination.YEARS to listOf(Destination.HOME, Destination.HEART),
+            Destination.MOVE to listOf(Destination.SETTINGS, Destination.YEARS),
             Destination.CITY to
                 listOf(Destination.PRAYER, Destination.PRAYER_SETTINGS, Destination.REMINDERS, Destination.GUARD),
         )

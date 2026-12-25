@@ -53,7 +53,9 @@ object MoveFile {
         if (!isOurs(file)) return Opened.Unknown
         val head = file.copyOf(headBytes)
         return try {
-            Opened.Content(String(cipher(Cipher.DECRYPT_MODE, password, head).doFinal(file, headBytes, file.size - headBytes)))
+            Opened.Content(
+                String(cipher(Cipher.DECRYPT_MODE, password, head).doFinal(file, headBytes, file.size - headBytes)),
+            )
         } catch (_: GeneralSecurityException) {
             Opened.WrongPassword
         }

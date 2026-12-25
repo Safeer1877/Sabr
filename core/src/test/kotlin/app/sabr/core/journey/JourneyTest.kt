@@ -44,7 +44,10 @@ class JourneyTest {
 
     @Test
     fun `a pattern is only named when the user's own notes really show one`() {
-        assertEquals(Pattern(null, null), noted(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE).pattern(ZoneOffset.UTC, soon))
+        assertEquals(
+            Pattern(null, null),
+            noted(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE).pattern(ZoneOffset.UTC, soon),
+        )
         assertEquals(
             Pattern(DayPart.LATE_NIGHT, Trigger.ALONE),
             noted(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE, Trigger.SAD).pattern(ZoneOffset.UTC, soon),

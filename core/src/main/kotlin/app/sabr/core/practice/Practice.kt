@@ -181,7 +181,9 @@ data class Practice(
         habits.taken.forEach { (step, day) -> append("T ${step.name} $day\n") }
         if (habits.day > 0) append("Z ${habits.day}\n")
         days.values.forEach { day ->
-            val flags = listOf(day.hadMorning, day.hadEvening, day.hadMoment, day.openedKahf).joinToString("") { if (it) "1" else "0" }
+            val flags = listOf(day.hadMorning, day.hadEvening, day.hadMoment, day.openedKahf).joinToString("") {
+                if (it) "1" else "0"
+            }
             append("D ${day.day} $flags ${day.dhikrSeconds} ${day.ayahs} ")
             append(day.dhikr.text())
             append(" ${day.pages}\n")

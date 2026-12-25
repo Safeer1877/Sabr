@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -43,6 +44,7 @@ import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.today
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
+import app.sabr.ui.window.stageShare
 
 class HeartState(val journey: Journey, val practice: Practice, val app: SabrUiState)
 
@@ -92,6 +94,12 @@ fun HeartScreen(
                 title = stringResource(R.string.diary_title),
                 detail = state.journey.summary(),
                 onClick = { onNavigate(Destination.JOURNEY) },
+                trailing = { Chevron() },
+            )
+            SettingRow(
+                title = stringResource(R.string.years_title),
+                detail = stringResource(R.string.years_row_detail),
+                onClick = { onNavigate(Destination.YEARS) },
                 trailing = { Chevron() },
             )
         }
@@ -196,8 +204,11 @@ private fun BeadSpace(place: BeadPlace, onBead: () -> Unit) {
         touch.play(if (isLast) Feelings.roundDone else Feelings.bead(after.count, BeadPlace.ROUND))
         isLast
     }
+    val isLarge = LocalDensity.current.fontScale >= LARGE_LETTERS
     StageSpace(
         above = top,
+        // With large letters the beads give room, so that help for a hard moment stays in view.
+        share = stageShare() - if (isLarge) LOWER else 0f,
         modifier = Modifier
             .pointerInput(stage, top) {
                 detectTapGestures { finger ->
@@ -230,3 +241,5 @@ private fun Journey.summary(): String = when {
 
 private const val BEAD_DROP = 0.35f
 private const val ROUND_DROP = 1.4f
+private const val LARGE_LETTERS = 1.3f
+private const val LOWER = 0.14f

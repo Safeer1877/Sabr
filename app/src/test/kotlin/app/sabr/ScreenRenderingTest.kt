@@ -23,7 +23,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
@@ -47,8 +50,10 @@ import app.sabr.core.journey.Mood
 import app.sabr.core.journey.Trigger
 import app.sabr.core.practice.BeadPlace
 import app.sabr.core.practice.Practice
+import app.sabr.core.practice.PracticeDay
 import app.sabr.core.practice.Saved
 import app.sabr.core.practice.SavedKind
+import app.sabr.core.practice.Step
 import app.sabr.core.prayer.City
 import app.sabr.core.prayer.MosqueTimes
 import app.sabr.core.prayer.PrayerCalculator
@@ -63,6 +68,7 @@ import app.sabr.core.reminder.ReminderSettings
 import app.sabr.core.window.Light
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
+import app.sabr.move.MoveResult
 import app.sabr.prayer.PrayerStore
 import app.sabr.recitation.Recitation
 import app.sabr.recitation.RecitationStore
@@ -78,6 +84,7 @@ import app.sabr.ui.Look
 import app.sabr.ui.PrayerDay
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.SabrUiState
+import app.sabr.ui.TestTags
 import app.sabr.ui.feed.BedSheet
 import app.sabr.ui.feed.Feed
 import app.sabr.ui.feed.FeedActions
@@ -135,6 +142,9 @@ import app.sabr.ui.screens.HorizonBar
 import app.sabr.ui.screens.LookChoice
 import app.sabr.ui.screens.LookSheet
 import app.sabr.ui.screens.MosqueScreen
+import app.sabr.ui.screens.MoveActions
+import app.sabr.ui.screens.MovePage
+import app.sabr.ui.screens.MoveState
 import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PauseScreen
 import app.sabr.ui.screens.Places
@@ -147,10 +157,14 @@ import app.sabr.ui.screens.RemindersState
 import app.sabr.ui.screens.ScreenColumn
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.SetupScreen
+import app.sabr.ui.screens.StepOfNow
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import app.sabr.ui.screens.WelcomeActions
 import app.sabr.ui.screens.WordsOfToday
+import app.sabr.ui.screens.YearsActions
+import app.sabr.ui.screens.YearsScreen
+import app.sabr.ui.today
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
 import kotlinx.coroutines.CoroutineScope
@@ -158,6 +172,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -201,6 +216,9 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     )
     private val waiting = CooldownUi(250_000, 0.4f, isComplete = false, turnsOff = true, isLongWait = false)
     private val journey = Journey("For my children, and to stand before Allah with a clean heart.").withWins()
+
+    /** How large the phone is set to write. */
+    private var letters = System.getenv("TEXT_SCALE")?.toFloat() ?: 1f
 
     private val phoneZone = TimeZone.getDefault()
 
@@ -557,6 +575,58 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         MomentScreen(place, hadiths, cards, reader, credit, MomentActions(), card)
     }
 
+    private val lived by lazy {
+        val days = (0L..411L).associate { back -> (today() - back).let { it to PracticeDay(it, pages = 1) } }
+        practice.copy(days = days, rounds = 2)
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1800dp-xhdpi")
+    fun years() = draw("years") { YearsScreen(lived, journey, 396, YearsActions()) }
+
+    @Test
+    fun yearsNew() = draw("years-new") { YearsScreen(Practice().visit(today()), Journey(), 1, YearsActions()) }
+
+    @Test
+    fun move() = draw("move") { MovePage(MoveState(), "", MoveActions()) }
+
+    @Test
+    fun moveWrong() = draw("move-wrong") {
+        MovePage(MoveState(result = MoveResult.WRONG_PASSWORD), "sabr jamil", MoveActions())
+    }
+
+    @Test
+    fun homeInLargeLetters() {
+        letters = LARGE_LETTERS
+        drawHome("home-large", state())
+    }
+
+    @Test
+    fun heartInLargeLetters() {
+        letters = LARGE_LETTERS
+        drawPlace("heart-large", Tab.HEART) {
+            HeartScreen(HeartState(journey, practice, state()), reflections, {}, {}, it)
+        }
+        val help = compose.activity.getString(R.string.home_struggling)
+        val horizon = compose.onNodeWithTag(TestTags.tab(Tab.HEART.name)).getUnclippedBoundsInRoot().top
+        assertTrue(
+            "Help is behind the horizon",
+            compose.onNodeWithText(help).getUnclippedBoundsInRoot().bottom < horizon,
+        )
+    }
+
+    @Test
+    fun hadithInLargeLetters() {
+        letters = LARGE_LETTERS
+        drawPlace("hadith-place-large", Tab.HADITH) { HadithScreen(emptySet(), 2, HadithActions(), it) }
+    }
+
+    @Test
+    fun homeAtPrayer() = drawHome("home-step-prayer", state(), StepOfNow(Step.PRAYER, prayer = PrayerName.ASR))
+
+    @Test
+    fun homeWithPages() = drawHome("home-step-pages", state(), StepOfNow(Step.PAGES, pagesLeft = 3))
+
     @Test
     fun tawbah() = draw("tawbah") { TawbahScreen(reflections, {}, {}) }
 
@@ -587,7 +657,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         "look",
         Tab.HOME,
         isLookOpen = true,
-    ) { HomeScreen(state(), HomeActions(), visited, words, it) }
+    ) { HomeScreen(state(), HomeActions(), visited, words, scroll = it) }
 
     @Test
     fun calm() = draw("calm") { CalmScreen(reflections, "For my children.", {}, {}, {}) }
@@ -596,11 +666,11 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun homeWhenOff() = drawHome("home-off", state().copy(settings = state().settings.copy(isOn = false)))
 
     /** Home must fit the screen: what is below the fold, such as the way to turn focus off, would not be found. */
-    private fun drawHome(name: String, state: SabrUiState) {
+    private fun drawHome(name: String, state: SabrUiState, step: StepOfNow = StepOfNow()) {
         var scroll: ScrollState? = null
         drawPlace(name, Tab.HOME) {
             scroll = it
-            HomeScreen(state, HomeActions(), visited, words, it)
+            HomeScreen(state, HomeActions(), visited, words, step, it)
         }
         assertEquals("Home scrolls", 0, scroll?.maxValue)
     }
@@ -663,8 +733,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
 
     private fun draw(name: String, tab: Tab? = null, needsBooks: Boolean = false, screen: @Composable () -> Unit) {
         RuntimeEnvironment.setQualifiers("+$language")
-        val textScale = System.getenv("TEXT_SCALE")?.toFloat()
-        textScale?.let(RuntimeEnvironment::setFontScale)
+        RuntimeEnvironment.setFontScale(letters)
         compose.activityRule.scenario.recreate()
         compose.mainClock.autoAdvance = false
         compose.activityRule.scenario.onActivity { activity ->
@@ -673,7 +742,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
             activity.setContent {
                 SabrTheme(light) {
                     val stage = remember { WindowStage() }
-                    val subject = if (tab == null) Subject.Nothing else Subject.Places
+                    val subject = if (tab == null) stage.count?.let { Subject.Number("$it") } ?: Subject.Nothing else Subject.Places
                     stage.scene = Scene(light, subject = subject, day = "23", stars = 23, sun = day.sun(LocalContext.current))
                     CompositionLocalProvider(LocalContentColor provides LocalWindowColors.current.ink) {
                         SabrWindow(
@@ -695,7 +764,9 @@ class ScreenRenderingTest(private val language: String, private val light: Light
             compose.mainClock.advanceTimeBy(SETTLE_MILLIS)
             compose.runOnUiThread { shadowOf(Looper.getMainLooper()).idle() }
         }
-        val folder = File("build/screens/$language-${light.name.lowercase()}${textScale ?: ""}").apply { mkdirs() }
+        val folder = File(
+            "build/screens/$language-${light.name.lowercase()}${System.getenv("TEXT_SCALE").orEmpty()}",
+        ).apply { mkdirs() }
         compose.activityRule.scenario.onActivity { activity ->
             val view = activity.window.decorView
             val picture = createBitmap(view.width, view.height)
@@ -735,6 +806,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     companion object {
         const val SMALL_PHONE = "w360dp-h640dp-xhdpi"
 
+        private const val LARGE_LETTERS = 1.6f
         private const val BOOK_ROUNDS = 25
         private const val BOOK_MILLIS = 60L
         private const val SETTLE_MILLIS = 2_000L

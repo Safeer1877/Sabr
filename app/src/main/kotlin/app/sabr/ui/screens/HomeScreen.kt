@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,13 +26,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -49,6 +55,8 @@ import app.sabr.ui.design.HoldToTurnOff
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberFeeling
+import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.today
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageAbove
 import kotlinx.coroutines.delay
@@ -59,6 +67,7 @@ class HomeActions(
     val onRestart: () -> Unit = {},
     val onCancelChange: () -> Unit = {},
     val onNavigate: (Destination) -> Unit = {},
+    val onStep: (StepOfNow) -> Unit = {},
 )
 
 /**
@@ -71,6 +80,7 @@ fun HomeScreen(
     actions: HomeActions,
     practice: Practice = Practice(),
     words: WordsOfToday? = null,
+    step: StepOfNow = StepOfNow(),
     scroll: ScrollState = rememberScrollState(),
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().aboveHorizon()) {
@@ -86,14 +96,19 @@ fun HomeScreen(
                 modifier = Modifier.spinOnTap(placeTop()),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    DaysText(state)
+                    DaysText(state) { actions.onNavigate(Destination.YEARS) }
                     HomeNotices(state, actions)
                 }
                 Column {
                     // What needs the user comes first, and the words wait behind the button.
-                    MomentOfToday(practice, words.takeUnless { state.hasNotice() }, isMain = state.settings.isOn) {
+                    MomentOfToday(practice, words.takeUnless { state.hasNotice() }) {
                         actions.onNavigate(Destination.MOMENT)
                     }
+                    StepButton(
+                        step,
+                        practice.on(today()).hadMoment,
+                        isMain = state.settings.isOn,
+                    ) { actions.onStep(step) }
                     HomeButtons(state, actions)
                 }
             }
@@ -116,7 +131,13 @@ private fun Modifier.spinOnTap(top: Dp): Modifier {
 }
 
 @Composable
-private fun DaysText(state: SabrUiState) {
+private fun DaysText(state: SabrUiState, onOpen: () -> Unit) {
+    val feedback = rememberTapFeedback()
+    val open = {
+        feedback()
+        onOpen()
+    }
+    val label = stringResource(R.string.years_open)
     val description = when {
         !state.isFilterReady -> stringResource(R.string.home_status_error)
         state.settings.isOn -> pluralStringResource(R.plurals.home_streak, state.dayNumber, state.dayNumber)
@@ -137,10 +158,18 @@ private fun DaysText(state: SabrUiState) {
     UnderStage(
         title,
         detail,
-        Modifier.clearAndSetSemantics {
-            testTag = TestTags.HOME_STATUS
-            contentDescription = "$description. $detail"
-        },
+        Modifier
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(onClick = open)
+            .clearAndSetSemantics {
+                testTag = TestTags.HOME_STATUS
+                contentDescription = "$description. $detail"
+                role = Role.Button
+                onClick(label) {
+                    open()
+                    true
+                }
+            },
     )
 }
 

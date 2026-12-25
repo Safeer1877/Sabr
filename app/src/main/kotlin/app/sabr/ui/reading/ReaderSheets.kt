@@ -229,6 +229,7 @@ fun BoxScope.AyahSheet(
                 number,
             )?.let { Passage(stringResource(R.string.ayah_explanation), AnnotatedString(it.text)) }
         }
+        TalkRow(quran.shareable(number, book, title))
     }
 }
 

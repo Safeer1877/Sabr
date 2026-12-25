@@ -149,7 +149,7 @@ private fun rememberPictures(words: PictureWords, scene: LivingScene, shape: Pic
 }
 
 /** Hands the pictures to the app the user chooses. The last ones are thrown away, so nothing piles up. */
-private suspend fun Context.sharePictures(pictures: List<Bitmap>) {
+internal suspend fun Context.sharePictures(pictures: List<Bitmap>) {
     val uris = withContext(Dispatchers.IO) {
         val folder = File(cacheDir, "shared_pictures").apply {
             deleteRecursively()

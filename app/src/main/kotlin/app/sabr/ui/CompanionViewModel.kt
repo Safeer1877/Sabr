@@ -15,6 +15,7 @@ import app.sabr.core.practice.PracticeDay
 import app.sabr.core.practice.SavedKind
 import app.sabr.core.prayer.City
 import app.sabr.core.prayer.PrayerSettings
+import app.sabr.ui.screens.StepOfNow
 import java.time.Instant
 import java.time.LocalDate
 
@@ -49,6 +50,15 @@ class CompanionViewModel(application: Application) : AndroidViewModel(applicatio
         practices.update { it.visit(today()) }
         reminders.opened()
     }
+
+    /** Something was offered on Home. Only a change is written. */
+    fun offer(now: StepOfNow) {
+        val habits = practice.value.habits
+        if (habits.offer(now.step, now.part, today()) == habits) return
+        practices.update { it.copy(habits = it.habits.offer(now.step, now.part, today())) }
+    }
+
+    fun take(now: StepOfNow) = practices.update { it.copy(habits = it.habits.take(now.step, now.part, today())) }
 
     /** The next bead of the string on the Heart page. */
     fun nextBead() {

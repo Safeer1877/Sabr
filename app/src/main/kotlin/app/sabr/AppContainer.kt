@@ -20,6 +20,7 @@ import app.sabr.hardened.HardenedModeController
 import app.sabr.journey.JourneyStore
 import app.sabr.journey.PracticeStore
 import app.sabr.journey.TasteStore
+import app.sabr.move.Mover
 import app.sabr.prayer.PrayerStore
 import app.sabr.protection.AndroidMonotonicClock
 import app.sabr.protection.KeystoreStateSigner
@@ -115,6 +116,7 @@ class AppContainer(private val context: Context) {
         RecitationPlayer(context, books, recitations, applicationScope) { reader.look.value.reciter }
     }
 
+    val mover = Mover(context, this, System::currentTimeMillis)
     val bed: BedPlayer by lazy { BedPlayer(context, applicationScope) }
 
     fun onApplicationStarted() {

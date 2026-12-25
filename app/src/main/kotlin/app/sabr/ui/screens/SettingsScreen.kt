@@ -66,6 +66,15 @@ fun SettingsScreen(
         IconsSection()
         LookSection(onLook)
         TouchSection()
+        SectionTitle(stringResource(R.string.move_title))
+        RowGroup {
+            SettingRow(
+                title = stringResource(R.string.move_title),
+                detail = stringResource(R.string.move_row_detail),
+                onClick = { onNavigate(Destination.MOVE) },
+                trailing = { Chevron() },
+            )
+        }
         AboutSection(onNavigate)
     }
 }

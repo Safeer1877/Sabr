@@ -18,11 +18,13 @@ class StarStore(context: Context, private val wallClock: () -> Long) {
     fun onReplaced(before: ProtectionSettings, after: ProtectionSettings) {
         val kept = load()
         val now = kept.afterChange(before, after, wallClock())
-        if (now == kept) return
-        prefs.edit {
-            putInt(KEY_DAYS, now.bankedDays)
-            putLong(KEY_UNTIL, now.bankedUntilEpochMillis)
-        }
+        if (now != kept) adopt(now)
+    }
+
+    /** Takes over the stars that were earned on another phone. */
+    fun adopt(stars: Stars) = prefs.edit {
+        putInt(KEY_DAYS, stars.bankedDays)
+        putLong(KEY_UNTIL, stars.bankedUntilEpochMillis)
     }
 
     private fun load() = Stars(prefs.getInt(KEY_DAYS, 0), prefs.getLong(KEY_UNTIL, 0))

@@ -108,6 +108,7 @@ data class Luggage(
             numbers(PrayerName.entries.map { mosque.prayers[it] } + mosque.jumuah),
         )
 
+        @Suppress("MagicNumber") // The places of the fields in a line.
         private fun prayer(fields: List<String>): PrayerSettings {
             val city = unpack(fields[0]).split('\t', limit = COORDINATES)
             val names = PrayerName.entries

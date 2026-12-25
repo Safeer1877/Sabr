@@ -274,7 +274,6 @@
     <string name="guard_night_detail">رات کا آخری پہر سب سے مشکل ہوتا ہے۔ ان ایپس کو بھی سونے دیں۔</string>
     <string name="guard_night_from">سے</string>
     <string name="guard_night_until">تک</string>
-    <string name="guard_section_ally">جس پر آپ کو بھروسا ہے</string>
     <string name="guard_limits">گارڈ مدد ہے، ضمانت نہیں۔ ایپس بدلتی رہتی ہیں اور تصویروں کی کوئی جانچ مکمل نہیں۔ یہ اُن ایپس کے اندر نہیں دیکھ سکتا جو اسکرین شاٹ سے روکتی ہیں، نہ ورک پروفائل یا سیکنڈ اسپیس میں۔</string>
     <string name="guard_short_video_closed">صبر نے مختصر ویڈیوز بند کر دیں</string>
 
@@ -881,5 +880,87 @@
     <string name="pause_door_title">صبر نے یہ دروازہ تھام رکھا ہے</string>
     <string name="pause_door_detail">آپ نے یہ تب مانگا تھا جب آپ مضبوط تھے۔ اگر اب بھی کھولنا چاہیں تو گارڈ میں ”دروازہ تھامے رکھیں“ بند کریں۔ یہ آپ کے معمول کے انتظار کے بعد کھلے گا۔</string>
     <string name="pause_door_open">گارڈ کھولیں</string>
-    <string name="minutes_short">%d منٹ</string>
+
+    <string name="step_prayer">%1$s کا وقت ہو گیا ہے</string>
+    <string name="step_morning">صبح کے اذکار پڑھیں</string>
+    <string name="step_evening">شام کے اذکار پڑھیں</string>
+    <string name="step_kahf">جمعہ کے دن سورۃ الکہف پڑھیں</string>
+    <plurals name="step_pages">
+        <item quantity="one">آج کا صفحہ پڑھیں</item>
+        <item quantity="other">آج کے %1$d صفحے پڑھیں</item>
+    </plurals>
+    <string name="years_title">صبر کے ساتھ آپ کے سال</string>
+    <string name="years_open">صبر کے ساتھ اپنے سال دیکھیں</string>
+    <plurals name="years_days">
+        <item quantity="one">دن آپ آئے</item>
+        <item quantity="other">دن آپ آئے</item>
+    </plurals>
+    <string name="years_since">%1$s سے ساتھ</string>
+    <string name="years_row_detail">آپ کب سے یہاں ہیں، اور کیا کچھ جمع ہوا</string>
+    <string name="years_stations">اب تک کا راستہ</string>
+    <string name="years_stations_detail">ہر وہ دن جب آپ صبر کھولیں ایک بار گنا جاتا ہے۔ کوئی دن رہ جائے تو کچھ کم نہیں ہوتا۔</string>
+    <plurals name="years_next">
+        <item quantity="one">اگلی روشنی میں ایک دن باقی</item>
+        <item quantity="other">اگلی روشنی میں %1$d دن باقی</item>
+    </plurals>
+    <string name="station_1">پہلا دن</string>
+    <string name="station_7">سات دن</string>
+    <string name="station_30">ایک مہینے کے دن</string>
+    <string name="station_100">100 دن</string>
+    <string name="station_200">200 دن</string>
+    <string name="station_365">ایک سال کے دن</string>
+    <string name="station_730">دو سال</string>
+    <string name="station_1095">تین سال</string>
+    <string name="station_1825">پانچ سال</string>
+    <string name="station_3650">دس سال</string>
+    <string name="years_sum">کیا کچھ جمع ہوا</string>
+    <string name="years_sum_detail">یہ صرف آپ دیکھتے ہیں۔ اللہ قبول فرمائے۔</string>
+    <plurals name="years_pages">
+        <item quantity="one">صفحہ قرآن کا</item>
+        <item quantity="other">صفحے قرآن کے</item>
+    </plurals>
+    <plurals name="years_rounds">
+        <item quantity="one">بار پورا قرآن مکمل</item>
+        <item quantity="other">بار پورا قرآن مکمل</item>
+    </plurals>
+    <plurals name="years_dhikr">
+        <item quantity="one">ذکر اللہ کا</item>
+        <item quantity="other">ذکر اللہ کے</item>
+    </plurals>
+    <plurals name="years_overcame">
+        <item quantity="one">مشکل لمحہ آپ نے پار کیا</item>
+        <item quantity="other">مشکل لمحے آپ نے پار کیے</item>
+    </plurals>
+    <plurals name="years_stars">
+        <item quantity="one">دن فوکس کے ساتھ</item>
+        <item quantity="other">دن فوکس کے ساتھ</item>
+    </plurals>
+    <string name="years_share">دنوں کی تصویر شیئر کریں</string>
+    <string name="years_share_detail">اس میں صرف دنوں کی تعداد ہے۔ آپ نے جو کیا وہ آپ اور اللہ کے درمیان رہتا ہے۔</string>
+    <plurals name="years_picture">
+        <item quantity="one">دن صبر کے ساتھ</item>
+        <item quantity="other">دن صبر کے ساتھ</item>
+    </plurals>
+    <string name="move_title">دوسرے فون پر منتقل کریں</string>
+    <string name="move_row_detail">اپنے دن، اپنی تلاوت اور اپنی ڈائری ساتھ لے جائیں</string>
+    <string name="move_intro">صبر آپ کی ہر چیز ایک بند فائل میں رکھتا ہے۔ اسے جس طرح چاہیں نئے فون پر بھیجیں اور وہاں کھولیں۔ یہ اینڈرائیڈ سے آئی فون اور واپس دونوں طرف چلتی ہے۔</string>
+    <string name="move_password">فائل کا پاس ورڈ</string>
+    <string name="move_password_detail">کم از کم %1$d حروف یا ہندسے۔ اسے لکھ لیں: اس کے بغیر کوئی فائل نہیں کھول سکتا، صبر بھی نہیں۔</string>
+    <string name="move_password_show">پاس ورڈ دکھائیں</string>
+    <string name="move_from">میرا پرانا فون</string>
+    <string name="move_to">میرا نیا فون</string>
+    <string name="move_write">فائل محفوظ کریں</string>
+    <string name="move_open">فائل کھولیں</string>
+    <string name="move_busy">ایک لمحہ۔ تالا جان بوجھ کر مضبوط بنایا گیا ہے۔</string>
+    <string name="move_written">فائل محفوظ ہو گئی۔ اسے نئے فون پر بھیجیں، وہاں صبر کھولیں اور دوسرے فون پر منتقل کریں چنیں۔</string>
+    <string name="move_joined">الحمد للہ، سب کچھ یہاں ہے۔ اب آپ فائل حذف کر سکتے ہیں۔</string>
+    <string name="move_wrong">یہ پاس ورڈ اس فائل کو نہیں کھولتا۔ دوبارہ کوشش کریں؛ بڑے اور چھوٹے حروف الگ ہیں۔</string>
+    <string name="move_unknown">یہ صبر کی فائل نہیں، یا راستے میں خراب ہو گئی۔</string>
+    <string name="move_failed">یہ نہیں ہو سکا۔ کوئی اور فولڈر چن کر دوبارہ کوشش کریں۔</string>
+    <string name="move_what">کیا ساتھ جاتا ہے</string>
+    <string name="move_what_detail">آپ کے دن اور ستارے، تلاوت، ذکر، جو آپ نے محفوظ کیا، ڈائری، احادیث نے جو سیکھا، نماز کے اوقات، اور گارڈ کی ترتیب۔</string>
+    <string name="move_what_stays">نئے فون پر کچھ ضائع یا کمزور نہیں ہوتا۔ اجازتیں اور بھروسے کے شخص کا کوڈ وہاں دوبارہ ترتیب دینا ہوں گے۔</string>
+    <string name="talk_title">اس پر بات کریں</string>
+    <string name="talk_detail">گھر والوں یا دوستوں کو بھیجیں، شروع کرنے کے لیے تین سوالوں کے ساتھ</string>
+    <string name="talk_questions">کیا ہم اس پر بات کریں؟\n1. کون سے الفاظ آپ کے ساتھ رہ گئے؟\n2. یہ ہماری زندگی سے کہاں ملتا ہے؟\n3. اس ہفتے ہم کون سا ایک چھوٹا کام کر سکتے ہیں؟\n\nشرعی حکم کے لیے ہم کسی عالم سے پوچھیں۔</string>
 </resources>

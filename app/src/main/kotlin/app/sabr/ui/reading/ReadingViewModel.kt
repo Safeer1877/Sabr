@@ -68,6 +68,8 @@ class ReadingViewModel(application: Application) : AndroidViewModel(application)
         returnsTo = from
     }
 
+    fun openSura(number: Int, from: Destination) = open(quran.value?.let { it.suras[number - 1].first }, from)
+
     fun openMoment(from: Destination) {
         momentFrom = from
         momentCard = 0

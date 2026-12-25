@@ -1,11 +1,13 @@
 package app.sabr.ui.screens
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +25,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.AnnotatedString
@@ -31,39 +34,89 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.sabr.R
+import app.sabr.core.journey.DayPart
 import app.sabr.core.practice.Practice
+import app.sabr.core.practice.Step
+import app.sabr.core.prayer.PrayerName
+import app.sabr.prayer.label
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.WindowColors
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.SoftButton
+import app.sabr.ui.design.rememberTapFeedback
 import app.sabr.ui.reading.quranStyle
-import app.sabr.ui.reading.withQuietNotes
+import app.sabr.ui.reading.withoutNotes
 import app.sabr.ui.today
 
 /** How the first of today's cards begins: enough to want to read on, and never cut within a sentence. */
 class WordsOfToday(val text: String, val source: String, val isQuran: Boolean)
 
+/** The one good thing that fits now: a prayer that began, adhkar, pages that are left, or the moment. */
+class StepOfNow(
+    val step: Step = Step.MOMENT,
+    val part: DayPart = DayPart.AFTERNOON,
+    val prayer: PrayerName? = null,
+    val pagesLeft: Int = 0,
+)
+
+/** The single button of Home. What it says changes with the hour, and it always opens what it says. */
+@Composable
+fun StepButton(now: StepOfNow, hadMoment: Boolean, isMain: Boolean, onOpen: () -> Unit) {
+    val label = when (now.step) {
+        Step.PRAYER -> stringResource(R.string.step_prayer, now.prayer?.let { stringResource(it.label()) }.orEmpty())
+        Step.MORNING -> stringResource(R.string.step_morning)
+        Step.EVENING -> stringResource(R.string.step_evening)
+        Step.KAHF -> stringResource(R.string.step_kahf)
+        Step.PAGES -> pluralStringResource(R.plurals.step_pages, now.pagesLeft, now.pagesLeft)
+        Step.MOMENT -> stringResource(if (hadMoment) R.string.moment_open_again else R.string.moment_open_today)
+    }
+    val wide = Modifier
+        .fillMaxWidth()
+        .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.sm)
+        .testTag(TestTags.HOME_STEP)
+    val isDone = now.step == Step.MOMENT && hadMoment
+    if (isMain && !isDone) PrimaryButton(label, onOpen, wide) else SoftButton(label, onOpen, wide)
+}
+
 /**
  * What Home is for: the words of the day, and a light for each of the last seven days the user was here. A
- * day without light is only dark. Nothing is lost by it, and nothing is said about it.
+ * day without light is only dark. Nothing is lost by it, and nothing is said about it. A tap opens them whole.
  */
 @Composable
-fun MomentOfToday(practice: Practice, words: WordsOfToday?, isMain: Boolean, onOpen: () -> Unit) {
+fun MomentOfToday(practice: Practice, words: WordsOfToday?, onOpen: () -> Unit) {
     val colors = LocalWindowColors.current
     val today = today()
     val hadMoment = practice.on(today).hadMoment
-    val hasRoom = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp().value } >= ROOMY
+    // Large letters need more of the screen, so they count like a lower one.
+    val hasRoom = with(LocalDensity.current) {
+        LocalWindowInfo.current.containerSize.height.toDp().value / fontScale
+    } >= ROOMY
+    val feedback = rememberTapFeedback()
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.moment_open_today)) {
+                feedback()
+                onOpen()
+            }
+            .testTag(TestTags.MOMENT_OPEN)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         if (words != null && hasRoom) {
             Spacer(Modifier.height(Spacing.xs))
             Text(
-                if (words.isQuran) AnnotatedString(words.text.keepingMarks()) else withQuietNotes(words.text),
+                if (words.isQuran) {
+                    AnnotatedString(
+                        words.text.keepingMarks(),
+                    )
+                } else {
+                    AnnotatedString(words.text.withoutNotes())
+                },
                 style = when {
                     words.isQuran -> quranStyle(QURAN_SIZE)
                     else -> MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content)
@@ -78,9 +131,6 @@ fun MomentOfToday(practice: Practice, words: WordsOfToday?, isMain: Boolean, onO
             )
         }
         WeekOfLights(practice, today, hadMoment)
-        val label = stringResource(if (hadMoment) R.string.moment_open_again else R.string.moment_open_today)
-        val wide = Modifier.fillMaxWidth().testTag(TestTags.MOMENT_OPEN)
-        if (isMain && !hadMoment) PrimaryButton(label, onOpen, wide) else SoftButton(label, onOpen, wide)
     }
 }
 

@@ -318,7 +318,6 @@
     <string name="guard_night_detail">الساعات المتأخرة هي الأصعب. دع هذه التطبيقات تنام أيضًا.</string>
     <string name="guard_night_from">من</string>
     <string name="guard_night_until">إلى</string>
-    <string name="guard_section_ally">شخص تثق به</string>
     <string name="guard_limits">الحارس عون وليس ضمانًا. التطبيقات تتغير، ولا يوجد فحص صور كامل. لا يرى ما بداخل التطبيقات التي تمنع لقطات الشاشة، ولا ما في ملف العمل أو المساحة الثانية.</string>
     <string name="guard_short_video_closed">أغلق صبر المقاطع القصيرة</string>
 
@@ -973,5 +972,123 @@
     <string name="pause_door_title">صبر يمسك هذا الباب</string>
     <string name="pause_door_detail">طلبتَ هذا وأنت قوي. إن كنت ما زلت تريد فتحه فأوقف «أمسِك الباب» في الحارس. يُفتح بعد مدة انتظارك المعتادة.</string>
     <string name="pause_door_open">افتح الحارس</string>
-    <string name="minutes_short">%d دقيقة</string>
+
+    <string name="step_prayer">حان وقت %1$s</string>
+    <string name="step_morning">قل أذكار الصباح</string>
+    <string name="step_evening">قل أذكار المساء</string>
+    <string name="step_kahf">اقرأ سورة الكهف في يوم الجمعة</string>
+    <plurals name="step_pages">
+        <item quantity="one">اقرأ صفحة اليوم</item>
+        <item quantity="two">اقرأ صفحتي اليوم</item>
+        <item quantity="few">اقرأ %1$d صفحات اليوم</item>
+        <item quantity="many">اقرأ %1$d صفحة اليوم</item>
+        <item quantity="other">اقرأ %1$d صفحة اليوم</item>
+        <item quantity="zero">اقرأ %1$d صفحة اليوم</item>
+    </plurals>
+    <string name="years_title">سنواتك مع صبر</string>
+    <string name="years_open">شاهد سنواتك مع صبر</string>
+    <plurals name="years_days">
+        <item quantity="one">يوم زرت فيه صبر</item>
+        <item quantity="two">يومان زرت فيهما صبر</item>
+        <item quantity="few">أيام زرت فيها صبر</item>
+        <item quantity="many">يومًا زرت فيها صبر</item>
+        <item quantity="other">يوم زرت فيها صبر</item>
+        <item quantity="zero">يوم زرت فيها صبر</item>
+    </plurals>
+    <string name="years_since">معًا منذ %1$s</string>
+    <string name="years_row_detail">كم مضى عليك هنا، وماذا اجتمع لك</string>
+    <string name="years_stations">الطريق حتى الآن</string>
+    <string name="years_stations_detail">كل يوم تفتح فيه صبر يُحسب مرة واحدة. واليوم الفائت لا يُنقص شيئًا.</string>
+    <plurals name="years_next">
+        <item quantity="one">بقي يوم واحد للنور التالي</item>
+        <item quantity="two">بقي يومان للنور التالي</item>
+        <item quantity="few">بقيت %1$d أيام للنور التالي</item>
+        <item quantity="many">بقي %1$d يومًا للنور التالي</item>
+        <item quantity="other">بقي %1$d يوم للنور التالي</item>
+        <item quantity="zero">بقي %1$d يوم للنور التالي</item>
+    </plurals>
+    <string name="station_1">اليوم الأول</string>
+    <string name="station_7">سبعة أيام</string>
+    <string name="station_30">ثلاثون يومًا</string>
+    <string name="station_100">100 يوم</string>
+    <string name="station_200">200 يوم</string>
+    <string name="station_365">سنة كاملة من الأيام</string>
+    <string name="station_730">سنتان</string>
+    <string name="station_1095">ثلاث سنوات</string>
+    <string name="station_1825">خمس سنوات</string>
+    <string name="station_3650">عشر سنوات</string>
+    <string name="years_sum">ما اجتمع لك</string>
+    <string name="years_sum_detail">لا يرى هذا أحد غيرك. تقبّل الله منك.</string>
+    <plurals name="years_pages">
+        <item quantity="one">صفحة من القرآن</item>
+        <item quantity="two">صفحتان من القرآن</item>
+        <item quantity="few">صفحات من القرآن</item>
+        <item quantity="many">صفحة من القرآن</item>
+        <item quantity="other">صفحة من القرآن</item>
+        <item quantity="zero">صفحة من القرآن</item>
+    </plurals>
+    <plurals name="years_rounds">
+        <item quantity="one">ختمة للقرآن</item>
+        <item quantity="two">ختمتان للقرآن</item>
+        <item quantity="few">ختمات للقرآن</item>
+        <item quantity="many">ختمة للقرآن</item>
+        <item quantity="other">ختمة للقرآن</item>
+        <item quantity="zero">ختمة للقرآن</item>
+    </plurals>
+    <plurals name="years_dhikr">
+        <item quantity="one">ذكر لله</item>
+        <item quantity="two">ذكران لله</item>
+        <item quantity="few">أذكار لله</item>
+        <item quantity="many">ذكرًا لله</item>
+        <item quantity="other">ذكر لله</item>
+        <item quantity="zero">ذكر لله</item>
+    </plurals>
+    <plurals name="years_overcame">
+        <item quantity="one">لحظة صعبة تجاوزتها</item>
+        <item quantity="two">لحظتان صعبتان تجاوزتهما</item>
+        <item quantity="few">لحظات صعبة تجاوزتها</item>
+        <item quantity="many">لحظة صعبة تجاوزتها</item>
+        <item quantity="other">لحظة صعبة تجاوزتها</item>
+        <item quantity="zero">لحظة صعبة تجاوزتها</item>
+    </plurals>
+    <plurals name="years_stars">
+        <item quantity="one">يوم مع تفعيل التركيز</item>
+        <item quantity="two">يومان مع تفعيل التركيز</item>
+        <item quantity="few">أيام مع تفعيل التركيز</item>
+        <item quantity="many">يومًا مع تفعيل التركيز</item>
+        <item quantity="other">يوم مع تفعيل التركيز</item>
+        <item quantity="zero">يوم مع تفعيل التركيز</item>
+    </plurals>
+    <string name="years_share">شارك صورة للأيام</string>
+    <string name="years_share_detail">لا تُظهر إلا عدد الأيام. أما عملك فيبقى بينك وبين الله.</string>
+    <plurals name="years_picture">
+        <item quantity="one">يوم مع صبر</item>
+        <item quantity="two">يومان مع صبر</item>
+        <item quantity="few">أيام مع صبر</item>
+        <item quantity="many">يومًا مع صبر</item>
+        <item quantity="other">يوم مع صبر</item>
+        <item quantity="zero">يوم مع صبر</item>
+    </plurals>
+    <string name="move_title">الانتقال إلى هاتف آخر</string>
+    <string name="move_row_detail">خذ معك أيامك وقراءتك ومذكراتك</string>
+    <string name="move_intro">يضع صبر كل ما يخصّك في ملف واحد مقفل. أرسله إلى هاتفك الجديد بأي طريقة وافتحه هناك. يعمل بين أندرويد وآيفون في الاتجاهين.</string>
+    <string name="move_password">كلمة مرور للملف</string>
+    <string name="move_password_detail">%1$d أحرف أو أرقام على الأقل. اكتبها عندك: بدونها لا يستطيع أحد فتح الملف، ولا حتى صبر.</string>
+    <string name="move_password_show">أظهر كلمة المرور</string>
+    <string name="move_from">هاتفي القديم</string>
+    <string name="move_to">هاتفي الجديد</string>
+    <string name="move_write">احفظ الملف</string>
+    <string name="move_open">افتح الملف</string>
+    <string name="move_busy">لحظة واحدة. القفل قوي عن قصد.</string>
+    <string name="move_written">حُفظ الملف. أرسله إلى هاتفك الجديد، وافتح صبر هناك واختر الانتقال إلى هاتف آخر.</string>
+    <string name="move_joined">الحمد لله، كل شيء هنا. يمكنك حذف الملف الآن.</string>
+    <string name="move_wrong">كلمة المرور لا تفتح هذا الملف. حاول مرة أخرى؛ الأحرف الكبيرة والصغيرة مختلفة.</string>
+    <string name="move_unknown">هذا ليس ملفًا من صبر، أو أنه تلف في الطريق.</string>
+    <string name="move_failed">لم ينجح ذلك. اختر مجلدًا آخر وحاول مجددًا.</string>
+    <string name="move_what">ما الذي ينتقل</string>
+    <string name="move_what_detail">أيامك ونجومك، وقراءتك، وأذكارك، وما حفظته، ومذكراتك، وما تعلّمته الأحاديث عنك، وأوقات صلاتك، وإعداد الحارس.</string>
+    <string name="move_what_stays">لا يضيع شيء من الهاتف الجديد ولا يضعف. أما الأذونات ورمز الشخص الموثوق فتُعدّ هناك من جديد.</string>
+    <string name="talk_title">تحدّثوا عنه</string>
+    <string name="talk_detail">أرسله إلى أهلك أو أصدقائك مع ثلاثة أسئلة للبداية</string>
+    <string name="talk_questions">هل نتحدث عنه؟\n1. أي الكلمات بقيت معك؟\n2. أين يلامس أيامنا؟\n3. ما الشيء الصغير الذي يمكننا فعله هذا الأسبوع؟\n\nوأما الأحكام فلنسأل عنها أهل العلم.</string>
 </resources>

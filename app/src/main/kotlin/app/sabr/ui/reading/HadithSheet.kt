@@ -29,6 +29,8 @@ import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.Sheet
 import app.sabr.ui.design.TALL_SHEET
+import app.sabr.ui.screens.Chevron
+import app.sabr.ui.screens.SettingRow
 import app.sabr.ui.screens.shareText
 
 /** One hadith, whole: its words, where it stands, how sound it is, and what the scholars take from it. */
@@ -59,6 +61,9 @@ fun BoxScope.HadithSheet(place: FindPlace, id: Int?, actions: FindActions, onClo
                 ShareHadith(hadith)
             }
             lesson?.let { Lesson(it) }
+        }
+        TalkRow("${hadith.text}\n\n${sourceOf(hadith)}")
+        Column(Modifier.padding(horizontal = Spacing.lg)) {
             Text(
                 stringResource(R.string.hadith_credit, hadith.id),
                 style = MaterialTheme.typography.labelMedium,
@@ -75,6 +80,19 @@ fun ShareHadith(hadith: Hadith) {
     RoundButton(Icons.Filled.Share, stringResource(R.string.share), {
         context.shareText("${hadith.text}\n\n${hadith.source}\n${hadith.grade}\n\n$credit")
     })
+}
+
+/** Begins a talk in the group people already have, about the very words, with their source beside them. */
+@Composable
+fun TalkRow(words: String) {
+    val context = LocalContext.current
+    val questions = stringResource(R.string.talk_questions)
+    SettingRow(
+        title = stringResource(R.string.talk_title),
+        detail = stringResource(R.string.talk_detail),
+        onClick = { context.shareText("$words\n\n$questions") },
+        trailing = { Chevron() },
+    )
 }
 
 @Composable

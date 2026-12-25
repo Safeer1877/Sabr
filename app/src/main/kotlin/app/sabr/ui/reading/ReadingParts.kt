@@ -85,6 +85,9 @@ fun withQuietNotes(text: String): AnnotatedString {
     }
 }
 
+/** For the few words on Home, where the notes cannot be opened. */
+fun String.withoutNotes(): String = replace(NOTE, "")
+
 private val NOTE = Regex("""\[\d+]""")
 
 @Composable

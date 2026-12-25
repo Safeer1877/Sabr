@@ -279,7 +279,6 @@
     <string name="guard_night_detail">The late hours are the hardest. Let these apps sleep too.</string>
     <string name="guard_night_from">From</string>
     <string name="guard_night_until">Until</string>
-    <string name="guard_section_ally">Someone you trust</string>
     <string name="guard_limits">Guard is a help, not a guarantee. Apps change, and no picture check is perfect. It cannot see inside apps that forbid screenshots, or in a work profile or second space.</string>
     <string name="guard_short_video_closed">Sabr closed short videos</string>
 
@@ -895,7 +894,7 @@
     <string name="notification_guard_off_text">Reels, pictures and resting apps are open again. Tap to switch it back on.</string>
     <string name="guard_day">Time for a day</string>
     <string name="guard_day_detail">How long these apps may be open in one day, all of them together. Then they rest until midnight.</string>
-    <string name="guard_day_used">%1$d of %2$d minutes used today. Then these apps rest until midnight.</string>
+    <string name="guard_day_used">Minutes used today: %1$d of %2$d. Then these apps rest until midnight.</string>
     <string name="guard_day_almost">One minute left for this app today</string>
     <string name="guard_section_door">If I want to undo it</string>
     <string name="guard_door">Hold the door</string>
@@ -905,4 +904,88 @@
     <string name="pause_door_title">Sabr is holding this door</string>
     <string name="pause_door_detail">You asked for this when you felt strong. If you still want to open it, turn off “Hold the door” in Guard. It opens after your usual wait.</string>
     <string name="pause_door_open">Open Guard</string>
+
+
+    <string name="step_prayer">It is time for %1$s</string>
+    <string name="step_morning">Say the morning adhkar</string>
+    <string name="step_evening">Say the evening adhkar</string>
+    <string name="step_kahf">Read Al-Kahf this Friday</string>
+    <plurals name="step_pages">
+        <item quantity="one">Read today\'s page</item>
+        <item quantity="other">Read today\'s %1$d pages</item>
+    </plurals>
+    <string name="years_title">Your years with Sabr</string>
+    <string name="years_open">See your years with Sabr</string>
+    <plurals name="years_days">
+        <item quantity="one">day you came by</item>
+        <item quantity="other">days you came by</item>
+    </plurals>
+    <string name="years_since">Together since %1$s</string>
+    <string name="years_row_detail">How long you have been here, and what it added up to</string>
+    <string name="years_stations">The way so far</string>
+    <string name="years_stations_detail">Every day you open Sabr counts once. A missed day takes nothing away.</string>
+    <plurals name="years_next">
+        <item quantity="one">One more day to the next light</item>
+        <item quantity="other">%1$d more days to the next light</item>
+    </plurals>
+    <string name="station_1">The first day</string>
+    <string name="station_7">A week of days</string>
+    <string name="station_30">A month of days</string>
+    <string name="station_100">100 days</string>
+    <string name="station_200">200 days</string>
+    <string name="station_365">A year of days</string>
+    <string name="station_730">Two years</string>
+    <string name="station_1095">Three years</string>
+    <string name="station_1825">Five years</string>
+    <string name="station_3650">Ten years</string>
+    <string name="years_sum">What it added up to</string>
+    <string name="years_sum_detail">Only you see this. May Allah accept it.</string>
+    <plurals name="years_pages">
+        <item quantity="one">page of the Qur\'an</item>
+        <item quantity="other">pages of the Qur\'an</item>
+    </plurals>
+    <plurals name="years_rounds">
+        <item quantity="one">time through the whole Qur\'an</item>
+        <item quantity="other">times through the whole Qur\'an</item>
+    </plurals>
+    <plurals name="years_dhikr">
+        <item quantity="one">remembrance of Allah</item>
+        <item quantity="other">remembrances of Allah</item>
+    </plurals>
+    <plurals name="years_overcame">
+        <item quantity="one">hard moment you got through</item>
+        <item quantity="other">hard moments you got through</item>
+    </plurals>
+    <plurals name="years_stars">
+        <item quantity="one">day with focus on</item>
+        <item quantity="other">days with focus on</item>
+    </plurals>
+    <string name="years_share">Share a picture of the days</string>
+    <string name="years_share_detail">It shows only the number of days. What you did stays between you and Allah.</string>
+    <plurals name="years_picture">
+        <item quantity="one">day with Sabr</item>
+        <item quantity="other">days with Sabr</item>
+    </plurals>
+    <string name="move_title">Move to another phone</string>
+    <string name="move_row_detail">Take your days, your reading and your diary with you</string>
+    <string name="move_intro">Sabr puts everything that is yours into one locked file. Send it to your new phone in any way you like and open it there. It works from Android to iPhone and back.</string>
+    <string name="move_password">A password for the file</string>
+    <string name="move_password_detail">Letters and numbers, at least %1$d. Write it down: without it nobody can open the file, not even Sabr.</string>
+    <string name="move_password_show">Show the password</string>
+    <string name="move_from">My old phone</string>
+    <string name="move_to">My new phone</string>
+    <string name="move_write">Save the file</string>
+    <string name="move_open">Open the file</string>
+    <string name="move_busy">One moment. The lock is made strong on purpose.</string>
+    <string name="move_written">The file is saved. Send it to your new phone, open Sabr there and choose Move to another phone.</string>
+    <string name="move_joined">Alhamdulillah, everything is here. You can delete the file now.</string>
+    <string name="move_wrong">That password does not open this file. Try again; capital and small letters are different.</string>
+    <string name="move_unknown">This is not a file from Sabr, or it was damaged on the way.</string>
+    <string name="move_failed">That did not work. Choose another folder and try again.</string>
+    <string name="move_what">What comes along</string>
+    <string name="move_what_detail">Your days and stars, reading, dhikr, what you kept, your diary, what the hadiths learned, your prayer times, and how you set up Guard.</string>
+    <string name="move_what_stays">Nothing on the new phone is lost or made weaker. Permissions, and your trusted person\'s code, have to be set up there again.</string>
+    <string name="talk_title">Talk about it</string>
+    <string name="talk_detail">Send it to family or friends, with three questions to begin with</string>
+    <string name="talk_questions">Shall we talk about it?\n1. Which words stay with you?\n2. Where does it meet our own days?\n3. What is one small thing we can do this week?\n\nFor rulings, let us ask someone of knowledge.</string>
 </resources>

@@ -18,6 +18,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -38,11 +39,13 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.sabr.R
@@ -157,6 +160,9 @@ private fun rememberHop(selected: Tab): () -> Float {
 
 @Composable
 private fun RowScope.TabItem(tab: Tab, isSelected: Boolean, position: () -> Float, onOpen: (Tab) -> Unit) {
+    // Five words share one line, so they grow only as far as there is room for them.
+    val density = LocalDensity.current
+    val letters = Density(density.density, density.fontScale.coerceAtMost(LARGEST_LABEL))
     Box(
         contentAlignment = Alignment.TopCenter,
         modifier = Modifier
@@ -170,16 +176,18 @@ private fun RowScope.TabItem(tab: Tab, isSelected: Boolean, position: () -> Floa
             ) { onOpen(tab) }
             .testTag(TestTags.tab(tab.name)),
     ) {
-        Text(
-            stringResource(tab.label),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
-            color = LocalWindowColors.current.groundInk,
-            maxLines = 1,
-            modifier = Modifier
-                .padding(top = LABEL_TOP.dp)
-                .graphicsLayer { alpha = LABEL_FAR + (1f - LABEL_FAR) * nearness(position(), tab.ordinal) },
-        )
+        CompositionLocalProvider(LocalDensity provides letters) {
+            Text(
+                stringResource(tab.label),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                color = LocalWindowColors.current.groundInk,
+                maxLines = 1,
+                modifier = Modifier
+                    .padding(top = LABEL_TOP.dp)
+                    .graphicsLayer { alpha = LABEL_FAR + (1f - LABEL_FAR) * nearness(position(), tab.ordinal) },
+            )
+        }
     }
 }
 
@@ -327,3 +335,6 @@ private const val HILL_WIDTH = 0.62f
 private const val HOP_DAMPING = 0.38f
 private const val HOP_STIFFNESS = 420f
 private const val HOP_SPEED = 26f
+
+/** How much larger than usual the words below the horizon become, whatever the phone is set to. */
+private const val LARGEST_LABEL = 1.25f

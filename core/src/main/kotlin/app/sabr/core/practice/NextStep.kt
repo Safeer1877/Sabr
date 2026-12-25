@@ -45,13 +45,21 @@ data class Habits(
         val rest = EACH_DAY.pow(passed)
         val faded = weights.mapValues { it.value * rest }
         val left = offers.filterValues { it.day < today }
-        return left.entries.fold(copy(weights = faded, offers = offers - left.keys, day = today)) { habits, (step, offer) ->
+        return left.entries.fold(
+            copy(weights = faded, offers = offers - left.keys, day = today),
+        ) { habits, (step, offer) ->
             habits.add(step, offer.part, LEFT)
         }
     }
 
     fun offer(step: Step, part: DayPart, today: Long): Habits =
-        if (step == Step.PRAYER || step in offers || taken[step] == today) this else copy(offers = offers + (step to Offer(part, today)))
+        if (step == Step.PRAYER || step in offers || taken[step] == today) {
+            this
+        } else {
+            copy(
+                offers = offers + (step to Offer(part, today)),
+            )
+        }
 
     fun take(step: Step, part: DayPart, today: Long): Habits =
         copy(offers = offers - step, taken = taken + (step to today)).add(step, part, TAKEN)
