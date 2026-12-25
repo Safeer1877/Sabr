@@ -1,5 +1,23 @@
 # Progress log
 
+## 1.0.0, preview 8 (v20)
+
+What was decided and why: [V20.md](V20.md).
+
+**Fixed**
+- The word sabr stood behind the text of the last welcome page.
+- Android refuses the Guard permission to an app installed from a file. Sabr now leads through the way out in three steps, and comes back to the right one.
+- A Guard switch looked on without that permission, while Reels and TikTok stayed open. It now says that it is waiting, and leads to the permission.
+- On Friday the beginning of Dhuhr was shown as if Jumu'ah were prayed then. Both are shown: when the time begins, and when the user's own mosque prays.
+- The places overwrote each other's room for the floating object, so it could hang at the wrong height after a swipe.
+
+**New**
+- Five places: Home, Prayer, Qur'an, Hadith, Heart. Guard and settings are inside Heart, which begins with "I'm struggling right now". The moment of the day leads on Home.
+- One language of touch through the whole app, off, gentle or full.
+- Prayer: the times of the user's own mosque, high latitudes, more methods, "Find me". Calculated times are compared with independent implementations for places all over the world.
+- Qur'an: scroll or turn pages; words light up under the finger or by themselves, and the last one is the bookmark; a page counts only when its end was reached; thirty lanterns, a daily goal and the week on a page of their own.
+- Hadith: choose one or several needs, then a feed of cards with living drawings; like, keep, share as a picture or as text; it learns on the phone, encrypted, visible and erasable; it rests after twelve cards; four calculated sounds without instruments, off until chosen.
+
 ## 1.0.0, preview 7
 
 **Fixed**

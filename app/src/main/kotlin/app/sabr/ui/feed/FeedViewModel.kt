@@ -49,9 +49,16 @@ class FeedViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Begins anew with what is chosen now. */
     fun open(language: String) {
+        job?.cancel()
         shown.clear()
         feed = null
         add(language)
+    }
+
+    /** Puts it together again when the app was closed in between, or speaks another language now. */
+    fun keep(language: String) {
+        val isOnItsWay = feed == null && job?.isActive == true
+        if (!isOnItsWay && feed?.language != language) open(language)
     }
 
     fun more() = feed?.let { add(it.language) }
@@ -89,12 +96,17 @@ class FeedViewModel(application: Application) : AndroidViewModel(application) {
         tastes.update { it.toggleLike(card.id) }
     }
 
-    /** Takes the card away, and with it the others about the same that would still have come. */
+    /**
+     * Takes the card away, and with it the others about the same that would still have come. Whoever chose
+     * the subject keeps those others.
+     */
     fun less(card: FeedCard) {
         learn(card, Signal.NOT_NOW)
         val now = feed ?: return
         val at = now.cards.indexOf(card)
-        val rest = now.cards.filterIndexed { index, other -> index < at || other.subject != card.subject }
+        val rest = now.cards.filterIndexed { index, other ->
+            index < at || other != card && (other.subject != card.subject || card.subject in needs)
+        }
         feed = Feed(now.hadiths, rest, now.language, now.hasMore)
     }
 

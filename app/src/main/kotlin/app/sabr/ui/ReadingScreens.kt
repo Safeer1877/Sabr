@@ -228,8 +228,7 @@ private fun FeedPage(
     val practice by reading.practice.collectAsStateWithLifecycle()
     val taste by feed.taste.collectAsStateWithLifecycle()
     val bed by feed.bed.bed.collectAsStateWithLifecycle()
-    // Put together again when the app was closed in between, or speaks another language now.
-    LaunchedEffect(place.language) { if (feed.feed?.language != place.language) feed.open(place.language) }
+    LaunchedEffect(place.language) { feed.keep(place.language) }
     LifecycleResumeEffect(feed) {
         // Never under the Qur'an.
         if (!reading.player.state.value.isPlaying) feed.bed.start()

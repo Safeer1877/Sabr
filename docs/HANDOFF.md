@@ -47,17 +47,26 @@ core/
   reminder/          ReminderPlan and Courtesy: which reminder is due, and when to stay quiet
   prayer/            PrayerSettings, PrayerCalculator (adhan-java), CityDirectory, HijriDate
   journey/           The private journal's model
+  practice/          Dhikr, pages read, the word where the reader stopped, what was kept
+  quran/, hadith/    The texts, search, allowed pauses (Beginning), the light along the words (ReadingTrail), the thirty parts (QuranWay)
+  feed/              HadithFeed (what comes next), HadithTaste (what was learned), DailyCards (the moment of the day)
+  touch/             Feelings: what everything feels like, for both apps
   protection/        AllyLock (PBKDF2 code of a trusted person), 24-hour wait without it
 app/
   guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, ImageShield (PhoneStrain), PauseController
   prayer/            PrayerStore
   reminder/          ReminderScheduler (exact alarms, no location), ReminderNotifier (channels, chime, adhan)
   journey/           JourneyStore (AES-GCM, key in AndroidKeyStore)
-  content/           Verses, adhkar and their sources, from TSV assets
+  content/           The books: verses, translations, hadiths, adhkar and their sources, from assets
+  recitation/, sound/ The reciter (files the user tapped for), and the quiet sounds under the feed
   widget/            Home screen widget
   ui/window/         The window behind every screen: sky, light, 3D shapes, stars (OpenGL ES 3)
   ui/design/         Controls and motion, all drawn from the light's own colours
+  ui/reading/        Qur'an and hadith pages; ReadingLight and LitAyahs are the words that light up
+  ui/feed/           The feed: LivingScene (drawings by code), FeedCardView, PicturePainter (pictures to share)
   ui/screens/        The five places (Places, Horizon) and the pages one step further in
+scripts/signs/       Draws the signs of the needs (assets/hadith/signs.tsv)
+scripts/sounds/      Calculates the quiet sounds (res/raw/bed_*.ogg)
 scripts/window/      Builds assets/window/shapes.bin (numbers, arch, moon, beads, needle, the word)
 tools/image-model/   Rebuilds and measures the picture model, see IMAGE-SHIELD.md
 ```
@@ -80,6 +89,11 @@ Rules for this part:
 - **The city list is searched, not read.** `scripts/build-cities.py` folds the spellings; `CityDirectory` folds only what the user types, the same way. Change both together (`CityDirectoryTest`).
 - **Android and iPhone share** shapes, cities, verses, texts and the typeface. Change the Android file, then run `scripts/ios-strings.py`.
 - **Compose animations finish at once when the phone's animations are off.** Never use one as a timer.
+- **The feed must send people back into their day.** It rests after twelve cards and never goes on by itself. What it learns stays on the phone, encrypted (`TasteStore`), can be seen and erased, and never leaves in a log or a backup.
+- **A shared picture holds the whole hadith and its source.** A text that is too long goes on in another picture, cut only at the end of a sentence (`inParts`).
+- **Punishments, warfare and detailed rulings are never shown in the feed** to someone who did not ask (`apart` in `subjects.tsv`). They can be found by searching.
+- **No living being is ever drawn, and no instrument is ever heard.** No sound plays together with the Qur'an.
+- **Only `cache/shared_pictures` can be read by another app**, one file at a time, when the user shares it.
 - **Qur'an, hadith and adhkar come only from verified, licensed sources**, never from memory.
 
 ### Version 0.1.3 (commit `eeaecb7`, released)
