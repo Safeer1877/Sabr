@@ -21,8 +21,10 @@ class GuidanceTest {
             journey.with(Moment(Instant.parse("2026-03-0${day}T00:00:00Z").plusSeconds(hour * 3_600L), kind, trigger))
         }
 
+    private val now = Instant.parse("2026-03-10T00:00:00Z")
+
     private fun suggest(journey: Journey, settings: ProtectionSettings = this.settings) =
-        Guidance.suggest(journey, settings, ZoneOffset.UTC)
+        Guidance.suggest(journey, settings, ZoneOffset.UTC, now)
 
     @Test
     fun `nothing is suggested without a real pattern`() {
@@ -49,7 +51,7 @@ class GuidanceTest {
 
     @Test
     fun `someone who only needed a site is not told that something is hard for them`() {
-        assertEquals(Pattern(null, null), journey(23, Trigger.NEEDS_SITE, 9).pattern(ZoneOffset.UTC))
+        assertEquals(Pattern(null, null), journey(23, Trigger.NEEDS_SITE, 9).pattern(ZoneOffset.UTC, now))
     }
 
     @Test

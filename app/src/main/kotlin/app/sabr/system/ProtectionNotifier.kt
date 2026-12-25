@@ -51,7 +51,18 @@ class ProtectionNotifier(private val context: Context) {
 
     fun showRearmed() = showAlert(R.string.notification_rearmed_title, R.string.notification_rearmed_text)
 
-    private fun showAlert(title: Int, text: Int) {
+    fun showGuardOff() = showAlert(
+        R.string.notification_guard_off_title,
+        R.string.notification_guard_off_text,
+        GUARD_NOTIFICATION_ID,
+    )
+
+    /** It is back on, so the warning has nothing to say any more. */
+    fun hideGuardOff() {
+        context.getSystemService<NotificationManager>()?.cancel(GUARD_NOTIFICATION_ID)
+    }
+
+    private fun showAlert(title: Int, text: Int, id: Int = REVOKED_NOTIFICATION_ID) {
         if (!context.canNotify()) return
         val notification = NotificationCompat.Builder(context, ALERT_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_focus)
@@ -60,7 +71,7 @@ class ProtectionNotifier(private val context: Context) {
             .setContentIntent(openApp())
             .setAutoCancel(true)
             .build()
-        context.getSystemService<NotificationManager>()?.notify(REVOKED_NOTIFICATION_ID, notification)
+        context.getSystemService<NotificationManager>()?.notify(id, notification)
     }
 
     private fun openApp(): PendingIntent = PendingIntent.getActivity(
@@ -73,6 +84,9 @@ class ProtectionNotifier(private val context: Context) {
     companion object {
         const val STATUS_NOTIFICATION_ID = 1
         private const val REVOKED_NOTIFICATION_ID = 2
+
+        /** The reminders have the two numbers in between. */
+        private const val GUARD_NOTIFICATION_ID = 5
 
         /** Apart from the lasting notice, so that hiding that one does not hide a warning. */
         private const val ALERT_CHANNEL_ID = "alerts"

@@ -269,7 +269,7 @@
         <item quantity="one">%d app chosen</item>
         <item quantity="other">%d apps chosen</item>
     </plurals>
-    <string name="guard_paused_apps_intro">These apps close at prayer time and at night, if you turn those on. Calls, messages, alarms and settings always stay open.</string>
+    <string name="guard_paused_apps_intro">These apps close at prayer time, at night, and when their time for the day is over, whichever you turn on. Calls, messages, alarms and settings always stay open.</string>
     <string name="guard_app_rests">Rests</string>
     <string name="guard_app_open">Always open</string>
     <string name="guard_pause_prayer">Rest at prayer time</string>
@@ -890,4 +890,19 @@
     <string name="share_arabic_detail">The words as they were said, above the meaning.</string>
     <string name="share_picture">The picture you are about to share</string>
 
+
+    <string name="notification_guard_off_title">Sabr Guard was switched off</string>
+    <string name="notification_guard_off_text">Reels, pictures and resting apps are open again. Tap to switch it back on.</string>
+    <string name="guard_day">Time for a day</string>
+    <string name="guard_day_detail">How long these apps may be open in one day, all of them together. Then they rest until midnight.</string>
+    <string name="guard_day_used">%1$d of %2$d minutes used today. Then these apps rest until midnight.</string>
+    <string name="guard_day_almost">One minute left for this app today</string>
+    <string name="guard_section_door">If I want to undo it</string>
+    <string name="guard_door">Hold the door</string>
+    <string name="guard_door_detail">Closes the pages of Android where Sabr could be switched off or removed in seconds. To open them, turn this off here. That waits like everything else, so you are never locked in.</string>
+    <string name="pause_day_title">That was today\'s time</string>
+    <string name="pause_day_detail">You decided how much of your day these apps may have. They open again at midnight. The rest of today is yours.</string>
+    <string name="pause_door_title">Sabr is holding this door</string>
+    <string name="pause_door_detail">You asked for this when you felt strong. If you still want to open it, turn off “Hold the door” in Guard. It opens after your usual wait.</string>
+    <string name="pause_door_open">Open Guard</string>
 </resources>

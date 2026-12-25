@@ -37,6 +37,7 @@ import app.sabr.core.feed.HadithTaste
 import app.sabr.core.filter.Allowlist
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
+import app.sabr.core.guard.Pause
 import app.sabr.core.guard.ShieldLevel
 import app.sabr.core.journey.Entry
 import app.sabr.core.journey.Journey
@@ -570,7 +571,16 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun dhikr() = draw("dhikr") { DhikrScreen(practice, reflections, {}, {}) }
 
     @Test
-    fun pause() = draw("pause") { PauseScreen(PrayerName.ASR, "15:42", reflections, {}, {}) }
+    fun pause() = drawPause("pause", Pause.Prayer(PrayerName.ASR, Instant.EPOCH, Instant.EPOCH))
+
+    @Test
+    fun pauseDayDone() = drawPause("pause-day", Pause.DayDone(Instant.EPOCH))
+
+    @Test
+    fun door() = drawPause("pause-door", null)
+
+    private fun drawPause(name: String, pause: Pause?) =
+        draw(name) { PauseScreen(pause, "15:42", reflections, {}, {}, {}) }
 
     @Test
     fun look() = drawPlace(
@@ -653,6 +663,8 @@ class ScreenRenderingTest(private val language: String, private val light: Light
 
     private fun draw(name: String, tab: Tab? = null, needsBooks: Boolean = false, screen: @Composable () -> Unit) {
         RuntimeEnvironment.setQualifiers("+$language")
+        val textScale = System.getenv("TEXT_SCALE")?.toFloat()
+        textScale?.let(RuntimeEnvironment::setFontScale)
         compose.activityRule.scenario.recreate()
         compose.mainClock.autoAdvance = false
         compose.activityRule.scenario.onActivity { activity ->
@@ -683,7 +695,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
             compose.mainClock.advanceTimeBy(SETTLE_MILLIS)
             compose.runOnUiThread { shadowOf(Looper.getMainLooper()).idle() }
         }
-        val folder = File("build/screens/$language-${light.name.lowercase()}").apply { mkdirs() }
+        val folder = File("build/screens/$language-${light.name.lowercase()}${textScale ?: ""}").apply { mkdirs() }
         compose.activityRule.scenario.onActivity { activity ->
             val view = activity.window.decorView
             val picture = createBitmap(view.width, view.height)

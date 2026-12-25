@@ -3,6 +3,7 @@ package app.sabr.core.journey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -10,6 +11,7 @@ import java.time.ZoneOffset
 class JourneyTest {
 
     private val lateNight = Instant.parse("2026-03-01T23:30:00Z")
+    private val soon = lateNight.plusSeconds(86_400)
 
     @Test
     fun `a journey survives storage, whatever the user writes`() {
@@ -29,17 +31,25 @@ class JourneyTest {
         assertNull(Journey.decode(""))
     }
 
+    private fun noted(vararg triggers: Trigger) = triggers.foldIndexed(Journey()) { index, journey, trigger ->
+        journey.with(Moment(lateNight.plusSeconds(index.toLong()), MomentKind.OVERCAME, trigger))
+    }
+
+    @Test
+    fun `what was hard long ago is not held against anyone`() {
+        val journey = noted(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE, Trigger.ALONE)
+        assertEquals(Trigger.ALONE, journey.pattern(ZoneOffset.UTC, lateNight.plus(Duration.ofDays(60))).trigger)
+        assertEquals(Pattern(null, null), journey.pattern(ZoneOffset.UTC, lateNight.plus(Duration.ofDays(120))))
+    }
+
     @Test
     fun `a pattern is only named when the user's own notes really show one`() {
-        fun journey(vararg triggers: Trigger) = triggers.foldIndexed(Journey()) { index, journey, trigger ->
-            journey.with(Moment(lateNight.plusSeconds(index.toLong()), MomentKind.OVERCAME, trigger))
-        }
-        assertEquals(Pattern(null, null), journey(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE).pattern(ZoneOffset.UTC))
+        assertEquals(Pattern(null, null), noted(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE).pattern(ZoneOffset.UTC, soon))
         assertEquals(
             Pattern(DayPart.LATE_NIGHT, Trigger.ALONE),
-            journey(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE, Trigger.SAD).pattern(ZoneOffset.UTC),
+            noted(Trigger.ALONE, Trigger.ALONE, Trigger.ALONE, Trigger.SAD).pattern(ZoneOffset.UTC, soon),
         )
-        assertNull(journey(Trigger.ALONE, Trigger.ALONE, Trigger.SAD, Trigger.SAD).pattern(ZoneOffset.UTC).trigger)
+        assertNull(noted(Trigger.ALONE, Trigger.ALONE, Trigger.SAD, Trigger.SAD).pattern(ZoneOffset.UTC, soon).trigger)
     }
 
     @Test

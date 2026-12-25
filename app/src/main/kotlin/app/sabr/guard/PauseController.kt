@@ -8,7 +8,11 @@ import java.time.Instant
 import java.time.ZoneId
 
 /** Whether the user's chosen apps should rest right now. */
-class PauseController(private val prayers: PrayerStore, private val now: () -> Instant) {
+class PauseController(
+    private val prayers: PrayerStore,
+    private val dayUse: DayUseStore,
+    private val now: () -> Instant,
+) {
 
     @Volatile
     private var prayedAt: Instant? = null
@@ -18,7 +22,7 @@ class PauseController(private val prayers: PrayerStore, private val now: () -> I
         val zone = ZoneId.systemDefault()
         val calculator = prayers.calculator.value?.takeIf { guard.pauseAtPrayer }
         val times = calculator?.timesAround(instant, zone).orEmpty()
-        return PauseSchedule.current(guard, times, instant, zone, prayedAt)
+        return PauseSchedule.current(guard, times, instant, zone, prayedAt, dayUse.usedToday)
     }
 
     /** The user says they have prayed, so their apps are theirs again. Sabr takes them at their word. */

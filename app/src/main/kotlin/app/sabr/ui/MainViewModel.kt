@@ -105,6 +105,8 @@ data class SabrUiState(
     val hasCity: Boolean = false,
     /** Filled in on the unlock page after "This is a mistake". Kept in memory only, until that page is left. */
     val siteToUnlock: String = "",
+    /** How long the resting apps were open today. */
+    val minutesUsedToday: Int = 0,
 )
 
 private data class LocalUiState(
@@ -207,6 +209,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             isGuardAllowed = container.guardStatus.isAllowed(),
             hasCity = container.prayers.settings.value != null,
             siteToUnlock = localState.siteToUnlock,
+            minutesUsedToday = container.dayUse.usedToday.toMinutes().toInt(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), initialState())
 

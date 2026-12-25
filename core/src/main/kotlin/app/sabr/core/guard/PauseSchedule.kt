@@ -18,6 +18,9 @@ sealed interface Pause {
         val isJumuah: Boolean = false,
     ) : Pause
     data class Night(override val until: Instant) : Pause
+
+    /** The time the user gave these apps for one day is used up. */
+    data class DayDone(override val until: Instant) : Pause
 }
 
 object PauseSchedule {
@@ -34,7 +37,15 @@ object PauseSchedule {
         now: Instant,
         zone: ZoneId,
         prayedAt: Instant? = null,
-    ): Pause? = prayerPause(settings, prayers, now, prayedAt) ?: nightPause(settings.night, now.atZone(zone))
+        usedToday: Duration = Duration.ZERO,
+    ): Pause? = prayerPause(settings, prayers, now, prayedAt)
+        ?: nightPause(settings.night, now.atZone(zone))
+        ?: dayPause(settings.dayMinutes, usedToday, now.atZone(zone))
+
+    private fun dayPause(minutes: Int?, used: Duration, now: ZonedDateTime): Pause? {
+        if (minutes == null || used < Duration.ofMinutes(minutes.toLong())) return null
+        return Pause.DayDone(now.toLocalDate().plusDays(1).atStartOfDay(now.zone).toInstant())
+    }
 
     private fun prayerPause(settings: GuardSettings, prayers: List<PrayerTime>, now: Instant, prayedAt: Instant?): Pause? {
         if (!settings.pauseAtPrayer) return null

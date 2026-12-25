@@ -6,9 +6,11 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
+import android.provider.Settings
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.graphics.get
+import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.sabr.core.guard.GuardSettings
@@ -71,6 +73,7 @@ class GuardTest {
         closesShortVideosAndLeavesOtherScreensAlone()
         coversABlockedPageAndKeepsTheAddressBarFree()
         coversOnlyTheExplicitPicture()
+        holdsTheDoorToSabrAndToNothingElse()
         aChosenAppRestsAtNight()
     }
 
@@ -132,6 +135,35 @@ class GuardTest {
         val runs = RedIsExplicit.runs.get() - before
         assertTrue("The model ran $runs times on a screen that did not change", runs <= FEW_RUNS)
     }
+
+    /** On Android's own pages, with the words they have on this version of Android. */
+    private fun holdsTheDoorToSabrAndToNothingElse() {
+        val title = TestEnvironment.context.getString(R.string.pause_door_title)
+        openAppInfo(TestEnvironment.context.packageName)
+        Thread.sleep(SETTLE_MILLIS)
+        assertFalse("The door was held without being asked for", isShowing(title))
+
+        strengthen { copy(holdsDoor = true) }
+        openAppInfo(TestEnvironment.context.packageName)
+        waitUntil("the door to be held") { isShowing(title) }
+
+        openAppInfo(standIn)
+        waitUntil("the page about another app") { !isShowing(title) }
+        Thread.sleep(SETTLE_MILLIS)
+        assertFalse("The page about another app was closed", isShowing(title))
+
+        TestEnvironment.context.startActivity(
+            Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+        )
+        Thread.sleep(SETTLE_MILLIS)
+        assertFalse("The list of helpers was closed", isShowing(title))
+    }
+
+    private fun openAppInfo(packageName: String) = TestEnvironment.context.startActivity(
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+    )
 
     private fun aChosenAppRestsAtNight() {
         val now = LocalTime.now().toSecondOfDay() / SECONDS_PER_MINUTE

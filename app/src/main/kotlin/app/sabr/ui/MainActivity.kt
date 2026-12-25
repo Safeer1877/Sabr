@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
             ACTION_REQUEST_TURN_OFF -> viewModel.requestTurnOff()
             ACTION_TURN_ON -> viewModel.setActivationRequested(true)
             ACTION_OPEN -> Destination.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_PAGE) }
-                ?.takeIf { it in fromReminders }?.let(viewModel::navigate)
+                ?.takeIf { it in fromOutside }?.let(viewModel::navigate)
             ACTION_UNLOCK -> intent.getStringExtra(EXTRA_SITE)?.let(viewModel::openUnlock)
         }
     }
@@ -89,8 +89,8 @@ class MainActivity : ComponentActivity() {
         private const val ACTION_OPEN = "app.sabr.action.OPEN"
         private const val EXTRA_PAGE = "page"
 
-        /** The only pages a reminder leads to. */
-        private val fromReminders = setOf(Destination.PRAYER, Destination.ADHKAR, Destination.MOMENT)
+        /** The only pages that a reminder or the door leads to. */
+        private val fromOutside = setOf(Destination.PRAYER, Destination.ADHKAR, Destination.MOMENT, Destination.GUARD)
 
         /** Opens the [page] that a reminder is about. */
         fun openIntent(context: Context, page: Destination): Intent =

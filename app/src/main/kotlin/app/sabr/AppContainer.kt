@@ -12,6 +12,7 @@ import app.sabr.core.protection.ProtectionStateMachine
 import app.sabr.core.protection.SignedStateCodec
 import app.sabr.filter.AndroidBlocklistAssets
 import app.sabr.filter.FilterRulesLoader
+import app.sabr.guard.DayUseStore
 import app.sabr.guard.GuardRules
 import app.sabr.guard.GuardStatusRegistry
 import app.sabr.guard.PauseController
@@ -91,7 +92,8 @@ class AppContainer(private val context: Context) {
     val reminderScheduler = ReminderScheduler(context, prayers, reminders, reminderNotifier) {
         practice.value.value.on(LocalDate.now().toEpochDay())
     }
-    val pauses = PauseController(prayers, Instant::now)
+    val dayUse = DayUseStore(context)
+    val pauses = PauseController(prayers, dayUse, Instant::now)
     val journeys: JourneyStore by lazy {
         JourneyStore(context, diskWriter) { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) }
     }

@@ -264,7 +264,7 @@
         <item quantity="one">%d ایپ چنی گئی</item>
         <item quantity="other">%d ایپس چنی گئیں</item>
     </plurals>
-    <string name="guard_paused_apps_intro">یہ ایپس نماز کے وقت اور رات کو بند ہو جاتی ہیں، اگر آپ وہ آن کریں۔ کال، پیغام، الارم اور سیٹنگز ہمیشہ کھلی رہتی ہیں۔</string>
+    <string name="guard_paused_apps_intro">یہ ایپس نماز کے وقت، رات کو، اور دن کا وقت پورا ہونے پر بند ہو جاتی ہیں، جو بھی آپ آن کریں۔ کال، پیغام، الارم اور سیٹنگز ہمیشہ کھلی رہتی ہیں۔</string>
     <string name="guard_app_rests">آرام کرے گی</string>
     <string name="guard_app_open">ہمیشہ کھلی</string>
     <string name="guard_pause_prayer">نماز کے وقت آرام</string>
@@ -866,4 +866,20 @@
     <string name="share_arabic">عربی بھی شامل کریں</string>
     <string name="share_arabic_detail">اصل الفاظ، ترجمے کے اوپر۔</string>
     <string name="share_picture">وہ تصویر جو آپ شیئر کرنے والے ہیں</string>
+
+    <string name="notification_guard_off_title">صبر گارڈ بند کر دیا گیا</string>
+    <string name="notification_guard_off_text">ریلز، تصویریں اور آرام والی ایپس پھر کھلی ہیں۔ دوبارہ آن کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="guard_day">دن بھر کا وقت</string>
+    <string name="guard_day_detail">یہ ایپس ایک دن میں سب ملا کر کتنی دیر کھل سکتی ہیں۔ پھر آدھی رات تک آرام کرتی ہیں۔</string>
+    <string name="guard_day_used">آج %2$d میں سے %1$d منٹ استعمال ہوئے۔ پھر یہ ایپس آدھی رات تک آرام کرتی ہیں۔</string>
+    <string name="guard_day_almost">آج اس ایپ کے لیے ایک منٹ باقی ہے</string>
+    <string name="guard_section_door">اگر میں اسے ختم کرنا چاہوں</string>
+    <string name="guard_door">دروازہ تھامے رکھیں</string>
+    <string name="guard_door_detail">اینڈرائیڈ کے وہ صفحے بند کرتا ہے جہاں سے صبر سیکنڈوں میں بند یا ہٹایا جا سکتا ہے۔ انہیں کھولنے کے لیے اسے یہاں بند کریں۔ اس میں بھی باقی سب کی طرح انتظار ہے، آپ کبھی قید نہیں ہوتے۔</string>
+    <string name="pause_day_title">آج کا وقت پورا ہوا</string>
+    <string name="pause_day_detail">آپ نے خود طے کیا تھا کہ یہ ایپس آپ کے دن کا کتنا حصہ لیں۔ یہ آدھی رات کو پھر کھلیں گی۔ باقی دن آپ کا ہے۔</string>
+    <string name="pause_door_title">صبر نے یہ دروازہ تھام رکھا ہے</string>
+    <string name="pause_door_detail">آپ نے یہ تب مانگا تھا جب آپ مضبوط تھے۔ اگر اب بھی کھولنا چاہیں تو گارڈ میں ”دروازہ تھامے رکھیں“ بند کریں۔ یہ آپ کے معمول کے انتظار کے بعد کھلے گا۔</string>
+    <string name="pause_door_open">گارڈ کھولیں</string>
+    <string name="minutes_short">%d منٹ</string>
 </resources>

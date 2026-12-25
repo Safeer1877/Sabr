@@ -48,10 +48,14 @@ data class GuardSettings(
     val night: NightWindow? = null,
     /** Package names of apps whose pictures the user does not want checked. */
     val uncheckedApps: Set<String> = emptySet(),
+    /** How many minutes a day [pausedApps] may be open, all together. Null: as long as one likes. */
+    val dayMinutes: Int? = null,
+    /** Whether Android's own pages on which Sabr can be switched off or removed are closed, see [Door]. */
+    val holdsDoor: Boolean = false,
 ) {
     val isAnythingOn: Boolean
         get() = hideShortVideos || checkBrowsers || shieldLevel != ShieldLevel.OFF ||
-            (pausedApps.isNotEmpty() && (pauseAtPrayer || night != null))
+            holdsDoor || (pausedApps.isNotEmpty() && (pauseAtPrayer || night != null || dayMinutes != null))
 
     fun checksPicturesIn(packageName: String): Boolean = shieldLevel != ShieldLevel.OFF && packageName !in uncheckedApps
 
@@ -61,17 +65,26 @@ data class GuardSettings(
             (checkBrowsers && !other.checkBrowsers) ||
             other.shieldLevel < shieldLevel ||
             (shieldLevel != ShieldLevel.OFF && !uncheckedApps.containsAll(other.uncheckedApps)) ||
-            !other.pausedApps.containsAll(pausedApps) ||
+            (holdsDoor && !other.holdsDoor) ||
+            givesLessRest(other)
+
+    private fun givesLessRest(other: GuardSettings): Boolean =
+        !other.pausedApps.containsAll(pausedApps) ||
             (pauseAtPrayer && !other.pauseAtPrayer) ||
-            (night != null && other.night?.covers(night) != true)
+            (night != null && other.night?.covers(night) != true) ||
+            (dayMinutes != null && (other.dayMinutes == null || other.dayMinutes > dayMinutes))
 
     fun sanitized(): GuardSettings = copy(
         pausedApps = pausedApps.filterTo(LinkedHashSet(), ::isPackageName),
         night = night?.takeIf(NightWindow::isValid),
         uncheckedApps = uncheckedApps.filterTo(LinkedHashSet(), ::isPackageName),
+        dayMinutes = dayMinutes?.coerceIn(DAY_CHOICES.first(), DAY_CHOICES.last()),
     )
 
     companion object {
+        val DAY_CHOICES = listOf(15, 30, 60, 120)
+        const val DAY_USUAL = 30
+
         private val packagePattern = Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")
 
         fun isPackageName(value: String): Boolean = packagePattern.matches(value)

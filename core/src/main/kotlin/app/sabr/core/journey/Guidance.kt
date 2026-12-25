@@ -2,6 +2,7 @@ package app.sabr.core.journey
 
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.protection.ProtectionSettings
+import java.time.Instant
 import java.time.ZoneId
 
 /** Something that would help this user, going by their own notes. It only ever makes protection stronger. */
@@ -24,8 +25,13 @@ object Guidance {
     private const val SHORT_WAIT = 15
 
     /** The one suggestion that fits best, or null when the notes do not honestly show one. */
-    fun suggest(journey: Journey, settings: ProtectionSettings, zone: ZoneId): Suggestion? {
-        val pattern = journey.pattern(zone)
+    fun suggest(
+        journey: Journey,
+        settings: ProtectionSettings,
+        zone: ZoneId,
+        now: Instant = Instant.now(),
+    ): Suggestion? {
+        val pattern = journey.pattern(zone, now)
         val guard = settings.guard
         val loosened = journey.moments.takeLast(RECENT).count { it.kind == MomentKind.LOOSENED }
         return when {

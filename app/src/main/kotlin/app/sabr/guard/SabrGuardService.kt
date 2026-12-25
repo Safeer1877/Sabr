@@ -21,6 +21,7 @@ class SabrGuardService : AccessibilityService() {
         engine = GuardEngine(this, appContainer)
         appContainer.guardStatus.update { it.copy(isConnected = true) }
         appContainer.events.record(ServiceEvent.GUARD_CONNECTED)
+        appContainer.notifier.hideGuardOff()
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
@@ -45,5 +46,13 @@ class SabrGuardService : AccessibilityService() {
         running.stop()
         appContainer.guardStatus.update { it.copy(isConnected = false) }
         appContainer.events.record(ServiceEvent.GUARD_DISCONNECTED)
+        sayIfSwitchedOff()
+    }
+
+    /** Someone switched Guard off in Android's settings while it still had work to do (invariant S3). */
+    private fun sayIfSwitchedOff() {
+        val settings = appContainer.protection.currentProtection().settings
+        val isNeeded = settings.isOn && settings.guard.isAnythingOn
+        if (isNeeded && !appContainer.guardStatus.isAllowed()) appContainer.notifier.showGuardOff()
     }
 }

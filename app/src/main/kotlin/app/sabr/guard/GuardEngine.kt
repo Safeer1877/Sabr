@@ -39,7 +39,8 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         null
     }
     private val shortVideos = ShortVideoGuard(service, main) { container.guardRules.shortVideos }
-    private val rests = RestGuard(service, main) { container.pauses.current(it) }
+    private val rests = RestGuard(service, main, container.dayUse) { container.pauses.current(it) }
+    private val door = DoorGuard(service, main)
     private val ignoredPackages = setOfNotNull(service.packageName, SYSTEM_UI, homePackage(service))
     private val check = Runnable(::runCheck)
     private var nextCheckAt = Long.MAX_VALUE
@@ -90,10 +91,11 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         // Touching a cover makes Sabr's own overlay the active window. The page under it has not changed.
         if (root?.window?.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) return
         if (!settings.isGuarding || root == null || packageName == null) {
+            container.dayUse.onLeft()
             clear()
             return
         }
-        if (rests.restIfDue(packageName, settings.guard) || closeShortVideo(root, packageName, settings.guard)) {
+        if (closeWhatIsNotWanted(root, packageName, settings.guard)) {
             clear()
             // Look again, in case the app is still there and stays silent.
             schedule(AFTER_CLOSING_DELAY)
@@ -115,8 +117,10 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         schedule(QUIET_DELAY)
     }
 
-    private fun closeShortVideo(root: AccessibilityNodeInfo, packageName: String, guard: GuardSettings): Boolean =
-        guard.hideShortVideos && shortVideos.closeIfShown(root, packageName)
+    private fun closeWhatIsNotWanted(root: AccessibilityNodeInfo, packageName: String, guard: GuardSettings): Boolean =
+        guard.holdsDoor && door.closeIfAtDoor(root, packageName) ||
+            rests.restIfDue(packageName, guard) ||
+            guard.hideShortVideos && shortVideos.closeIfShown(root, packageName)
 
     private fun coverPage(root: AccessibilityNodeInfo, packageName: String, settings: ProtectionSettings) {
         val bar = container.guardRules.addressBars[packageName]?.let { ScreenReader(root, packageName).address(it) }

@@ -21,6 +21,8 @@ class GuardStateTest {
         pauseAtPrayer = true,
         night = NightWindow(1_320, 300),
         uncheckedApps = setOf("com.example.bank"),
+        dayMinutes = 30,
+        holdsDoor = true,
     )
 
     @Test
@@ -36,12 +38,16 @@ class GuardStateTest {
             full.copy(night = NightWindow(1_320, 240)),
             full.copy(night = NightWindow(1_380, 360)),
             full.copy(uncheckedApps = full.uncheckedApps + "com.example.gallery"),
+            full.copy(dayMinutes = 60),
+            full.copy(dayMinutes = null),
+            full.copy(holdsDoor = false),
         )
         lesser.forEach { assertTrue("$it", full.weakens(it)) }
         assertFalse(full.weakens(full))
         assertFalse(full.weakens(full.copy(uncheckedApps = emptySet())))
         assertFalse(full.weakens(full.copy(night = NightWindow(1_260, 360), pausedApps = full.pausedApps + "a.b")))
         assertFalse(GuardSettings().weakens(full))
+        assertFalse(full.weakens(full.copy(dayMinutes = 15)))
     }
 
     @Test
@@ -69,9 +75,31 @@ class GuardStateTest {
         val encoder = Base64.getUrlEncoder().withoutPadding()
         val stored = encoder.encodeToString(bytes) + "." + encoder.encodeToString(signer.sign(bytes))
         val state = (codec.decode(stored) as StoredState.Valid).state
-        val expected = full.copy(pausedApps = setOf("com.example.game"), uncheckedApps = emptySet())
+        val expected = full.copy(
+            pausedApps = setOf("com.example.game"),
+            uncheckedApps = emptySet(),
+            dayMinutes = null,
+            holdsDoor = false,
+        )
         assertEquals(expected, state.settings.guard)
         assertEquals(expected, state.pendingChange?.target?.guard)
+    }
+
+    @Test
+    fun `states saved up to preview 8 still decode, with the door open and no limit for a day`() {
+        val fields = "true|1700000000000|30|false|false|false||true|true|STRICT|com.example.game|true|1320,300||com.example.bank"
+        val bytes = "sabr-state-4|$fields|$fields|5|1|1800000".toByteArray()
+        val encoder = Base64.getUrlEncoder().withoutPadding()
+        val stored = encoder.encodeToString(bytes) + "." + encoder.encodeToString(signer.sign(bytes))
+        val state = (codec.decode(stored) as StoredState.Valid).state
+        val expected = full.copy(pausedApps = setOf("com.example.game"), dayMinutes = null, holdsDoor = false)
+        assertEquals(expected, state.settings.guard)
+        assertEquals(expected, state.pendingChange?.target?.guard)
+    }
+
+    @Test
+    fun `settings that cannot be trusted never hold the door`() {
+        assertFalse(ProtectionSettings.fullyProtected(0, isDeviceOwner = false).guard.holdsDoor)
     }
 
     @Test

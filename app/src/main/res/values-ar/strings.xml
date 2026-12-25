@@ -308,7 +308,7 @@
         <item quantity="many">اختير %d تطبيقًا</item>
         <item quantity="other">اختير %d تطبيق</item>
     </plurals>
-    <string name="guard_paused_apps_intro">تُغلق هذه التطبيقات وقت الصلاة وفي الليل إذا فعّلت ذلك. تبقى المكالمات والرسائل والمنبّه والإعدادات مفتوحة دائمًا.</string>
+    <string name="guard_paused_apps_intro">تُغلق هذه التطبيقات وقت الصلاة، وفي الليل، وعند انتهاء وقتها اليومي، حسب ما تفعّله. تبقى المكالمات والرسائل والمنبّه والإعدادات مفتوحة دائمًا.</string>
     <string name="guard_app_rests">يرتاح</string>
     <string name="guard_app_open">مفتوح دائمًا</string>
     <string name="guard_pause_prayer">الراحة وقت الصلاة</string>
@@ -958,4 +958,20 @@
     <string name="share_arabic">أضف النص العربي</string>
     <string name="share_arabic_detail">الألفاظ كما قيلت، فوق المعنى.</string>
     <string name="share_picture">الصورة التي ستشاركها</string>
+
+    <string name="notification_guard_off_title">أُوقف حارس صبر</string>
+    <string name="notification_guard_off_text">عادت المقاطع القصيرة والصور والتطبيقات مفتوحة. اضغط لتشغيله من جديد.</string>
+    <string name="guard_day">وقت محدد كل يوم</string>
+    <string name="guard_day_detail">كم تبقى هذه التطبيقات مفتوحة في اليوم، كلها معًا. ثم ترتاح حتى منتصف الليل.</string>
+    <string name="guard_day_used">استُخدم اليوم %1$d من %2$d دقيقة. ثم ترتاح هذه التطبيقات حتى منتصف الليل.</string>
+    <string name="guard_day_almost">بقيت دقيقة واحدة لهذا التطبيق اليوم</string>
+    <string name="guard_section_door">إن أردتُ التراجع</string>
+    <string name="guard_door">أمسِك الباب</string>
+    <string name="guard_door_detail">يغلق صفحات أندرويد التي يمكن منها إيقاف صبر أو إزالته في ثوانٍ. لفتحها أوقف هذا من هنا. ينتظر ذلك كغيره، فلا تُحبس أبدًا.</string>
+    <string name="pause_day_title">انتهى وقت اليوم</string>
+    <string name="pause_day_detail">أنت قررت كم تأخذ هذه التطبيقات من يومك. تُفتح من جديد عند منتصف الليل. وما بقي من اليوم لك.</string>
+    <string name="pause_door_title">صبر يمسك هذا الباب</string>
+    <string name="pause_door_detail">طلبتَ هذا وأنت قوي. إن كنت ما زلت تريد فتحه فأوقف «أمسِك الباب» في الحارس. يُفتح بعد مدة انتظارك المعتادة.</string>
+    <string name="pause_door_open">افتح الحارس</string>
+    <string name="minutes_short">%d دقيقة</string>
 </resources>

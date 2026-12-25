@@ -18,6 +18,8 @@ import app.sabr.core.window.Light
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
 import app.sabr.prayer.clock
+import app.sabr.ui.Destination
+import app.sabr.ui.MainActivity
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.Touch
@@ -33,7 +35,7 @@ class PauseActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val pause = intent.pause()
         val prayer = (pause as? Pause.Prayer)?.name
-        val until = clock(pause.until)
+        val until = pause?.let { clock(it.until) }.orEmpty()
         // Each prayer has its own light, and the doorway stands open in it.
         val light = prayer?.let { Light.of(it) } ?: Light.ISHA
         val bars = if (light.isDark) {
@@ -53,15 +55,18 @@ class PauseActivity : ComponentActivity() {
                         { stage.compose(page = 0f, isRightToLeft = false, horizon = null, isAtPlaces = false) },
                     ) {
                         PauseScreen(
-                            prayer = prayer,
+                            pause = pause,
                             until = until,
                             reflections = appContainer.reflections,
                             onPrayed = {
                                 if (pause is Pause.Prayer) appContainer.pauses.markPrayed(pause)
                                 finish()
                             },
+                            onOpenGuard = {
+                                startActivity(MainActivity.openIntent(this@PauseActivity, Destination.GUARD))
+                                finish()
+                            },
                             onClose = ::goHome,
-                            isJumuah = (pause as? Pause.Prayer)?.isJumuah == true,
                         )
                     }
                 }
@@ -87,21 +92,42 @@ class PauseActivity : ComponentActivity() {
         private const val EXTRA_PRAYER = "prayer"
         private const val EXTRA_AT = "at"
         private const val EXTRA_UNTIL = "until"
+        private const val EXTRA_JUMUAH = "jumuah"
+        private const val EXTRA_KIND = "kind"
+        private const val DAY_DONE = "day"
+        private const val DOOR = "door"
 
         fun intent(context: Context, pause: Pause): Intent {
             val intent = Intent(context, PauseActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .putExtra(EXTRA_UNTIL, pause.until.toEpochMilli())
             if (pause is Pause.Prayer) {
-                intent.putExtra(EXTRA_PRAYER, pause.name.name).putExtra(EXTRA_AT, pause.at.toEpochMilli())
+                intent.putExtra(EXTRA_PRAYER, pause.name.name)
+                    .putExtra(EXTRA_AT, pause.at.toEpochMilli())
+                    .putExtra(EXTRA_JUMUAH, pause.isJumuah)
             }
+            if (pause is Pause.DayDone) intent.putExtra(EXTRA_KIND, DAY_DONE)
             return intent
         }
 
-        private fun Intent.pause(): Pause {
+        /** Shown instead of a page of Android that the user asked Sabr to keep closed. */
+        fun doorIntent(context: Context): Intent = Intent(context, PauseActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .putExtra(EXTRA_KIND, DOOR)
+
+        /** Null at the door. */
+        private fun Intent.pause(): Pause? {
+            val kind = getStringExtra(EXTRA_KIND)
+            if (kind == DOOR) return null
             val until = Instant.ofEpochMilli(getLongExtra(EXTRA_UNTIL, 0))
+            if (kind == DAY_DONE) return Pause.DayDone(until)
             val prayer = PrayerName.entries.firstOrNull { it.name == getStringExtra(EXTRA_PRAYER) } ?: return Pause.Night(until)
-            return Pause.Prayer(prayer, Instant.ofEpochMilli(getLongExtra(EXTRA_AT, 0)), until)
+            return Pause.Prayer(
+                prayer,
+                Instant.ofEpochMilli(getLongExtra(EXTRA_AT, 0)),
+                until,
+                getBooleanExtra(EXTRA_JUMUAH, false),
+            )
         }
     }
 }

@@ -14,6 +14,7 @@ object TestTags {
     const val SETTINGS_OPEN = "settings_open"
     const val CITY_FIELD = "city_field"
     const val GUARD_SHORT_VIDEOS = "guard_short_videos"
+    const val GUARD_DOOR = "guard_door"
     const val BEADS = "beads"
     const val DHIKR_OPEN = "dhikr_open"
     const val REASONS = "reasons"

@@ -16,12 +16,20 @@ com.instagram.android  id  clips_viewer
 com.instagram.android  selected-id  clips_tab
 
 com.facebook.katana  selected-label  Reels
+com.facebook.katana  selected-label  ريلز
+com.facebook.katana  selected-label  ریلز
 com.facebook.lite    selected-label  Reels
+com.facebook.lite    selected-label  ريلز
+com.facebook.lite    selected-label  ریلز
 com.snapchat.android selected-label  Spotlight
+com.snapchat.android selected-label  سبوتلايت
 
 com.zhiliaoapp.musically     app
 com.zhiliaoapp.musically.go  app
 com.ss.android.ugc.trill     app
+com.kwai.bulldog             app  # SnackVideo
+in.mohalla.video             app  # Moj
+com.eterno.shortvideos       app  # Josh
 
 web address youtube.com/shorts
 web address instagram.com/reels

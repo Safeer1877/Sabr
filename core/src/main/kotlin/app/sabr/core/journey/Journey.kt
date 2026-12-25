@@ -1,5 +1,6 @@
 package app.sabr.core.journey
 
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -101,13 +102,23 @@ data class Journey(
         return days.firstNotNullOfOrNull(byDay::get)
     }
 
-    fun pattern(zone: ZoneId): Pattern {
-        val hard = moments.filter { it.trigger != Trigger.NEEDS_SITE }
+    /** Only what was noted lately counts. People change, and nobody should be held to how they were. */
+    fun pattern(zone: ZoneId, now: Instant = Instant.now()): Pattern {
+        val lately = now - LATELY
+        val hard = moments.filter { it.trigger != Trigger.NEEDS_SITE && it.at.isAfter(lately) }
         return Pattern(
             dayPart = mostCommon(hard.map { DayPart.of(it.at, zone) }),
             trigger = mostCommon(hard.mapNotNull { it.trigger }),
         )
     }
+
+    /** This record and [other] as one, such as after a change of phones. A lock on either of them stays. */
+    fun joined(other: Journey): Journey = Journey(
+        intention = intention.ifEmpty { other.intention },
+        moments = (moments + other.moments).distinct().sortedBy { it.at }.takeLast(MAX_MOMENTS),
+        entries = (entries + other.entries).distinctBy { it.at }.sortedBy { it.at }.takeLast(MAX_ENTRIES),
+        isLocked = isLocked || other.isLocked,
+    )
 
     fun encode(): String = buildString {
         append(VERSION).append('\n').append(encoder.encodeToString(intention.toByteArray()))
@@ -135,6 +146,7 @@ data class Journey(
         private const val MAX_ENTRIES = 2_000
         private const val MONTHS_BACK = 6L
         private const val MIN_FOR_PATTERN = 4
+        private val LATELY: Duration = Duration.ofDays(90)
         private const val VERSION = "sabr-journey-2"
 
         /** Before there was a diary. */

@@ -74,12 +74,15 @@ class SignedStateCodec(private val signer: StateSigner) {
         add(guard.night?.let { "${it.startMinute}$LIST_SEPARATOR${it.endMinute}" }.orEmpty())
         add(settings.allyLock?.let { "${it.salt}$LIST_SEPARATOR${it.hash}" }.orEmpty())
         add(guard.uncheckedApps.sorted().joinToString(LIST_SEPARATOR))
+        add(guard.dayMinutes?.toString().orEmpty())
+        add(guard.holdsDoor.toString())
     }
 
     private fun deserialize(text: String): ProtectionState? {
         val fields = text.split(FIELD_SEPARATOR)
         val layout = when (fields.firstOrNull()) {
             FORMAT_VERSION -> Layout(SETTINGS_FIELD_COUNT)
+            PICTURE_APPS_FORMAT_VERSION -> Layout(PICTURE_APPS_SETTINGS_FIELD_COUNT)
             GUARD_FORMAT_VERSION -> Layout(GUARD_SETTINGS_FIELD_COUNT)
             ALLOWLIST_FORMAT_VERSION -> Layout(ALLOWLIST_SETTINGS_FIELD_COUNT)
             LEGACY_FORMAT_VERSION -> Layout(LEGACY_SETTINGS_FIELD_COUNT)
@@ -130,6 +133,8 @@ class SignedStateCodec(private val signer: StateSigner) {
             } else {
                 emptySet()
             },
+            dayMinutes = if (layout.hasDoor) fields[start + DAY_MINUTES_FIELD].ifEmpty { null }?.toInt() else null,
+            holdsDoor = layout.hasDoor && fields[start + DOOR_FIELD].toBooleanStrict(),
         )
     }
 
@@ -153,21 +158,25 @@ class SignedStateCodec(private val signer: StateSigner) {
         val hasAllowlist = settingsFieldCount > ALLOWLIST_FIELD
         val hasGuard = settingsFieldCount > ALLY_FIELD
         val hasUncheckedApps = settingsFieldCount > UNCHECKED_APPS_FIELD
+        val hasDoor = settingsFieldCount > DOOR_FIELD
     }
 
     private companion object {
         /**
          * Version 2 added the allowlist, version 3 the in-app guard and ally lock, version 4 the
-         * apps left out of the picture check. Older states still decode.
+         * apps left out of the picture check, version 5 the time for a day and the door. Older states
+         * still decode.
          */
-        const val FORMAT_VERSION = "sabr-state-4"
+        const val FORMAT_VERSION = "sabr-state-5"
+        const val PICTURE_APPS_FORMAT_VERSION = "sabr-state-4"
         const val GUARD_FORMAT_VERSION = "sabr-state-3"
         const val ALLOWLIST_FORMAT_VERSION = "sabr-state-2"
         const val LEGACY_FORMAT_VERSION = "sabr-state-1"
         const val FIELD_SEPARATOR = "|"
         const val LIST_SEPARATOR = ","
         const val SIGNATURE_SEPARATOR = '.'
-        const val SETTINGS_FIELD_COUNT = 15
+        const val SETTINGS_FIELD_COUNT = 17
+        const val PICTURE_APPS_SETTINGS_FIELD_COUNT = 15
         const val GUARD_SETTINGS_FIELD_COUNT = 14
         const val ALLOWLIST_SETTINGS_FIELD_COUNT = 7
         const val LEGACY_SETTINGS_FIELD_COUNT = 6
@@ -176,6 +185,8 @@ class SignedStateCodec(private val signer: StateSigner) {
         const val GUARD_FIELD = 7
         const val ALLY_FIELD = 13
         const val UNCHECKED_APPS_FIELD = 14
+        const val DAY_MINUTES_FIELD = 15
+        const val DOOR_FIELD = 16
         val encoder: Base64.Encoder = Base64.getUrlEncoder().withoutPadding()
         val decoder: Base64.Decoder = Base64.getUrlDecoder()
     }

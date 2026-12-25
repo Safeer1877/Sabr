@@ -27,6 +27,10 @@ class ScreenReader(private val root: AccessibilityNodeInfo, private val packageN
         return if (bar.isFocused || text.isBlank()) null else AddressBar(text, bar.region())
     }
 
+    /** Everything that is written on the screen. */
+    fun texts(): List<String> =
+        visibleNodes.flatMap { listOfNotNull(it.text, it.contentDescription) }.map(CharSequence::toString)
+
     /** Where pictures and videos are drawn, as far as the app says. */
     fun pictures(): List<ScreenRegion> = visibleNodes.filter(::isPicture).map { it.region() }
 
@@ -57,11 +61,12 @@ class ScreenReader(private val root: AccessibilityNodeInfo, private val packageN
     /** Labels often read "Reels" or "Reels, tab 3 of 5", but "Reels about cats" is something else. */
     private fun isLabel(text: CharSequence?, label: String): Boolean {
         val value = text?.toString().orEmpty()
-        return value.equals(label, ignoreCase = true) || value.startsWith("$label,", ignoreCase = true)
+        return value.equals(label, ignoreCase = true) || commas.any { value.startsWith("$label$it", ignoreCase = true) }
     }
 
     private companion object {
         const val MAX_NODES = 1_200
+        val commas = listOf(",", "،")
         val pictureTypes = listOf("ImageView", "widget.Image", "VideoView", "SurfaceView", "TextureView", "ImageButton")
     }
 }

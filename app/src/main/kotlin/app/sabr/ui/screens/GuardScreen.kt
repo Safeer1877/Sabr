@@ -79,8 +79,16 @@ fun GuardScreen(
             onWaiting = onWaiting,
         )
         SectionTitle(stringResource(R.string.guard_section_rest))
-        RestGroup(guard, state.hasCity, onWaiting, onChange, onNavigate)
-        SectionTitle(stringResource(R.string.guard_section_ally))
+        RestGroup(state, onWaiting, onChange, onNavigate)
+        SectionTitle(stringResource(R.string.guard_section_door))
+        SwitchRow(
+            title = stringResource(R.string.guard_door),
+            detail = stringResource(R.string.guard_door_detail),
+            checked = guard.holdsDoor,
+            onCheckedChange = { onChange(guard.copy(holdsDoor = it)) },
+            onWaiting = onWaiting,
+            modifier = Modifier.testTag(TestTags.GUARD_DOOR),
+        )
         AllyRow(state.settings.allyLock != null, onNavigate)
         Paragraph(stringResource(R.string.guard_limits), Modifier.padding(top = Spacing.md))
     }
@@ -155,12 +163,13 @@ private fun ShieldLevel.label(): Int = when (this) {
 
 @Composable
 private fun RestGroup(
-    guard: GuardSettings,
-    hasCity: Boolean,
+    state: SabrUiState,
     onWaiting: (() -> Unit)?,
     onChange: (GuardSettings) -> Unit,
     onNavigate: (Destination) -> Unit,
 ) {
+    val guard = state.settings.guard
+    val hasCity = state.hasCity
     RowGroup {
         SettingRow(
             title = stringResource(R.string.guard_paused_apps),
@@ -198,6 +207,36 @@ private fun RestGroup(
                 onChange(guard.copy(night = night.copy(endMinute = it)))
             }
         }
+        DayGroup(guard, state.minutesUsedToday, onWaiting, onChange)
+    }
+}
+
+@Composable
+private fun DayGroup(
+    guard: GuardSettings,
+    minutesUsed: Int,
+    onWaiting: (() -> Unit)?,
+    onChange: (GuardSettings) -> Unit,
+) {
+    val minutes = guard.dayMinutes
+    SwitchRow(
+        title = stringResource(R.string.guard_day),
+        detail = if (minutes == null) {
+            stringResource(R.string.guard_day_detail)
+        } else {
+            stringResource(R.string.guard_day_used, minutesUsed.coerceAtMost(minutes), minutes)
+        },
+        checked = minutes != null,
+        onCheckedChange = { onChange(guard.copy(dayMinutes = if (it) GuardSettings.DAY_USUAL else null)) },
+        onWaiting = onWaiting,
+    )
+    if (minutes != null) {
+        ChoicePills(
+            options = GuardSettings.DAY_CHOICES,
+            selected = minutes,
+            label = { stringResource(R.string.strength_cooldown_minutes, it) },
+            onSelect = { onChange(guard.copy(dayMinutes = it)) },
+        )
     }
 }
 

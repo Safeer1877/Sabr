@@ -7,6 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 
@@ -41,6 +42,16 @@ class PauseScheduleTest {
         assertEquals(Pause.Night(Instant.parse("2026-03-02T00:00:00Z")), pauseAt("2026-03-01T17:30:00Z"))
         assertEquals(Pause.Night(Instant.parse("2026-03-02T00:00:00Z")), pauseAt("2026-03-01T23:59:59Z"))
         assertNull(pauseAt("2026-03-02T00:00:00Z"))
+    }
+
+    @Test
+    fun `when the time for a day is used up the apps rest until midnight`() {
+        val limited = GuardSettings(dayMinutes = 30)
+        val now = Instant.parse("2026-03-01T12:00:00Z")
+        fun after(minutes: Long) =
+            PauseSchedule.current(limited, emptyList(), now, zone, usedToday = Duration.ofMinutes(minutes))
+        assertNull(after(29))
+        assertEquals(Pause.DayDone(Instant.parse("2026-03-01T19:00:00Z")), after(30))
     }
 
     @Test

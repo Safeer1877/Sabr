@@ -1,5 +1,6 @@
 package app.sabr.core.practice
 
+import app.sabr.core.journey.DayPart
 import java.util.BitSet
 
 /** The good of one day. [day] counts from 1 January 1970 in the user's own time zone. */
@@ -15,8 +16,22 @@ data class PracticeDay(
     val hadMoment: Boolean = false,
     /** Pages of the Qur'an that were read to their end. */
     val pages: Int = 0,
+    /** Al-Kahf was opened, which is read on Fridays. */
+    val openedKahf: Boolean = false,
 ) {
     val dhikrCount: Int get() = dhikr.values.sum()
+
+    internal fun joined(other: PracticeDay): PracticeDay = PracticeDay(
+        day = day,
+        dhikr = (dhikr.keys + other.dhikr.keys).associateWith { maxOf(dhikr[it] ?: 0, other.dhikr[it] ?: 0) },
+        dhikrSeconds = maxOf(dhikrSeconds, other.dhikrSeconds),
+        ayahs = maxOf(ayahs, other.ayahs),
+        hadMorning = hadMorning || other.hadMorning,
+        hadEvening = hadEvening || other.hadEvening,
+        hadMoment = hadMoment || other.hadMoment,
+        pages = maxOf(pages, other.pages),
+        openedKahf = openedKahf || other.openedKahf,
+    )
 }
 
 enum class SavedKind { AYAH, HADITH }
@@ -65,17 +80,22 @@ data class Practice(
     /** Pages of the Qur'an the user wants to read each day, or 0 for no goal. */
     val pageGoal: Int = 0,
     val beads: BeadPlace = BeadPlace(),
+    /** What the days that are no longer in [days] added up to. */
+    val past: Past = Past(),
+    val habits: Habits = Habits(),
 ) {
     fun on(day: Long): PracticeDay = days[day] ?: PracticeDay(day)
 
-    fun visit(day: Long): Practice = if (day in days) this else change(day) { this }
+    fun visit(day: Long): Practice {
+        val awake = copy(habits = habits.wake(day))
+        return if (day in days) awake else awake.change(day) { this }
+    }
 
-    fun change(day: Long, edit: PracticeDay.() -> PracticeDay): Practice =
-        copy(
-            days = (days + (day to on(day).edit())).entries.sortedBy { it.key }.takeLast(
-                MAX_DAYS,
-            ).associate { it.toPair() },
-        )
+    fun change(day: Long, edit: PracticeDay.() -> PracticeDay): Practice {
+        val sorted = (days + (day to on(day).edit())).toSortedMap().values
+        val old = sorted.take((sorted.size - MAX_DAYS).coerceAtLeast(0))
+        return copy(days = sorted.drop(old.size).associateBy { it.day }, past = old.fold(past, Past::with))
+    }
 
     /** Adds [times] of one remembrance, and the seconds since the bead before it unless that was a rest. */
     fun count(day: Long, key: String, times: Int = 1, seconds: Int = 0): Practice = change(day) {
@@ -85,7 +105,7 @@ data class Practice(
         )
     }
 
-    fun totalOf(key: String): Int = days.values.sumOf { it.dhikr[key] ?: 0 }
+    fun totalOf(key: String): Int = (past.dhikr[key] ?: 0) + days.values.sumOf { it.dhikr[key] ?: 0 }
 
     /**
      * Days in a row that the user came by, up to [today]. One missed day in seven does not end it:
@@ -126,18 +146,51 @@ data class Practice(
         return if (read.size >= ofPages) copy(pages = emptySet(), rounds = rounds + 1) else copy(pages = read)
     }
 
+    /** This record and [other] as one, such as after a change of phones. A day that both know counts once. */
+    fun joined(other: Practice): Practice {
+        val longer = if (other.past.days > past.days) other else this
+        // What the longer past covers is not counted a second time.
+        val from = if (longer.past.days == 0) Long.MIN_VALUE else longer.days.keys.minOrNull() ?: Long.MIN_VALUE
+        val all = (days.keys + other.days.keys).filter { it >= from }.sorted().map { on(it).joined(other.on(it)) }
+        val old = all.take((all.size - MAX_DAYS).coerceAtLeast(0))
+        val isFurther = rounds > other.rounds || rounds == other.rounds && pages.size >= other.pages.size
+        val reading = if (isFurther) this else other
+        return copy(
+            days = all.drop(old.size).associateBy { it.day },
+            past = old.fold(longer.past, Past::with),
+            saved = (other.saved + saved).distinctBy { it.kind to it.id }.sortedBy { it.atMillis }.takeLast(MAX_SAVED),
+            pages = if (rounds == other.rounds) pages + other.pages else reading.pages,
+            rounds = reading.rounds,
+            lastAyah = if (lastAyah > 0) lastAyah else other.lastAyah,
+            lastWord = if (lastAyah > 0) lastWord else other.lastWord,
+            pageGoal = if (pageGoal > 0) pageGoal else other.pageGoal,
+            beads = if (beads == BeadPlace()) other.beads else beads,
+            habits = if (habits == Habits()) other.habits else habits,
+        )
+    }
+
     fun encode(): String = buildString {
         append(VERSION).append('\n')
         append("R $lastAyah $rounds ").append(pages.hex()).append(" $lastWord $pageGoal\n")
         append("B ${beads.remembrance} ${beads.count} ${if (beads.isOwn) 1 else 0}\n")
+        past.since?.let {
+            append("P $it ${past.days} ${past.pages} ${past.ayahs} ${past.dhikrSeconds} ${past.dhikr.text()}\n")
+        }
+        habits.weights.forEach { (key, weight) -> append("N ${key.first.name} ${key.second.name} $weight\n") }
+        habits.offers.forEach { (step, offer) -> append("O ${step.name} ${offer.part.name} ${offer.day}\n") }
+        habits.taken.forEach { (step, day) -> append("T ${step.name} $day\n") }
+        if (habits.day > 0) append("Z ${habits.day}\n")
         days.values.forEach { day ->
-            val flags = listOf(day.hadMorning, day.hadEvening, day.hadMoment).joinToString("") { if (it) "1" else "0" }
+            val flags = listOf(day.hadMorning, day.hadEvening, day.hadMoment, day.openedKahf).joinToString("") { if (it) "1" else "0" }
             append("D ${day.day} $flags ${day.dhikrSeconds} ${day.ayahs} ")
-            append(day.dhikr.entries.joinToString(",") { "${it.key}=${it.value}" }.ifEmpty { NONE })
+            append(day.dhikr.text())
             append(" ${day.pages}\n")
         }
         saved.forEach { append("S ${it.kind.name} ${it.id} ${it.atMillis}\n") }
     }
+
+    private fun Map<String, Int>.text(): String =
+        entries.joinToString(",") { "${it.key}=${it.value}" }.ifEmpty { NONE }
 
     private fun Set<Int>.hex(): String {
         val bits = BitSet().apply { this@hex.forEach(::set) }
@@ -147,7 +200,7 @@ data class Practice(
     companion object {
         private const val VERSION = "sabr-practice-1"
         private const val NONE = "-"
-        private const val MAX_DAYS = 1_100
+        const val MAX_DAYS = 1_100
         private const val MAX_SAVED = 1_000
         private const val LONGEST_BREATH = 60
         private const val DAYS_PER_WEEK = 7
@@ -177,6 +230,27 @@ data class Practice(
                 pageGoal = fields.getOrNull(5)?.toInt() ?: 0,
             )
             "B" -> copy(beads = BeadPlace(fields[1].toInt(), fields[2].toInt(), fields[3] == "1"))
+            "P" -> copy(
+                past = Past(
+                    since = fields[1].toLong(),
+                    days = fields[2].toInt(),
+                    pages = fields[3].toInt(),
+                    ayahs = fields[4].toInt(),
+                    dhikrSeconds = fields[5].toInt(),
+                    dhikr = dhikr(fields[6]),
+                ),
+            )
+            "N" -> {
+                val key = Step.valueOf(fields[1]) to DayPart.valueOf(fields[2])
+                val weight = fields[3].toFloat().coerceIn(-Habits.STRONGEST, Habits.STRONGEST)
+                copy(habits = habits.copy(weights = habits.weights + (key to weight)))
+            }
+            "O" -> {
+                val offer = Step.valueOf(fields[1]) to Offer(DayPart.valueOf(fields[2]), fields[3].toLong())
+                copy(habits = habits.copy(offers = habits.offers + offer))
+            }
+            "T" -> copy(habits = habits.copy(taken = habits.taken + (Step.valueOf(fields[1]) to fields[2].toLong())))
+            "Z" -> copy(habits = habits.copy(day = fields[1].toLong()))
             "S" -> copy(saved = saved + Saved(SavedKind.valueOf(fields[1]), fields[2].toInt(), fields[3].toLong()))
             "D" -> {
                 val day = PracticeDay(
@@ -187,6 +261,7 @@ data class Practice(
                     hadMorning = fields[2][0] == '1',
                     hadEvening = fields[2][1] == '1',
                     hadMoment = fields[2][2] == '1',
+                    openedKahf = fields[2].getOrNull(3) == '1',
                     pages = fields.getOrNull(6)?.toInt() ?: 0,
                 )
                 copy(days = days + (day.day to day))

@@ -1,0 +1,25 @@
+# What Android writes on the pages where an app can be stopped, removed or cut off.
+# Sabr first asks the phone's own settings for these words, in any language. This list is for
+# phones that do not give them. It only counts on a page that is about Sabr.
+
+Force stop
+Uninstall
+Clear data
+Clear storage
+Disconnect
+Do you want to uninstall this app?
+
+فرض الإيقاف
+إيقاف إجباري
+إلغاء التثبيت
+إزالة التثبيت
+محو البيانات
+قطع الاتصال
+هل تريد إزالة هذا التطبيق؟
+هل تريد إلغاء تثبيت هذا التطبيق؟
+
+زبردستی روکیں
+ان انسٹال کریں
+اَن انسٹال کریں
+ڈیٹا صاف کریں
+منقطع کریں

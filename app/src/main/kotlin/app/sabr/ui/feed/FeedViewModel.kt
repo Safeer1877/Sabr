@@ -52,6 +52,7 @@ class FeedViewModel(application: Application) : AndroidViewModel(application) {
         job?.cancel()
         shown.clear()
         feed = null
+        if (needs.isNotEmpty()) tastes.update { it.learn(needs, Signal.CHOSEN, today()) }
         add(language)
     }
 

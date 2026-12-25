@@ -6,6 +6,9 @@ enum class Signal(val weight: Float) {
     KEPT(weight = 1.2f),
     SHARED(weight = 1.2f),
 
+    /** The reader chose this need themselves. Nothing else says so plainly what they are looking for. */
+    CHOSEN(weight = 0.8f),
+
     /** The explanation was opened. */
     OPENED(weight = 0.5f),
 
@@ -70,6 +73,16 @@ data class HadithTaste(
         repeat(days.coerceAtMost(LONGEST_FADE).toInt()) { rest *= EACH_DAY }
         return copy(weights = weights.mapValues { it.value * rest }.filterValues { it !in -TRACE..TRACE }, day = today)
     }
+
+    /** This and [other] as one, such as after a change of phones. What was learned here counts more. */
+    fun joined(other: HadithTaste): HadithTaste = HadithTaste(
+        weights = other.weights + weights,
+        seen = (other.seen.keys + seen.keys).associateWith { maxOf(other.seen[it] ?: 0, seen[it] ?: 0) }
+            .entries.sortedBy { it.value }.takeLast(MOST_SEEN).associate { it.toPair() },
+        liked = other.liked + liked,
+        isLearning = isLearning && other.isLearning,
+        day = maxOf(day, other.day),
+    )
 
     fun encode(): String = buildString {
         append(VERSION).append('\n')

@@ -25,7 +25,7 @@ class ShortVideoGuard(
         if (now - lastClosedAt < SETTLE_MILLIS) return true
         attempts = if (now - lastClosedAt < SAME_VISIT_MILLIS) attempts + 1 else 1
         lastClosedAt = now
-        val isStuck = attempts >= ATTEMPTS_BEFORE_HOME
+        val isStuck = attempts >= ATTEMPTS_BEFORE_HOME || rules.isWholeApp(packageName)
         main.post {
             service.performGlobalAction(
                 if (isStuck) AccessibilityService.GLOBAL_ACTION_HOME else AccessibilityService.GLOBAL_ACTION_BACK,

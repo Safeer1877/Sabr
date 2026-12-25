@@ -23,6 +23,9 @@ class ShortVideoRules private constructor(
 ) {
     val packages: Set<String> get() = appRules.keys
 
+    /** True for apps that are nothing but short videos. Stepping back does not leave them. */
+    fun isWholeApp(packageName: String): Boolean = appRules[packageName].orEmpty().any { it.kind == Kind.APP }
+
     fun matches(packageName: String, screen: ScreenQuery): Boolean =
         appRules[packageName].orEmpty().any { rule ->
             when (rule.kind) {
