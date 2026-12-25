@@ -17,6 +17,8 @@ FOLDERS = {"en": "values", "ar": "values-ar", "ur": "values-ur"}
 def plain(text):
     """What an Android resource says, without Android's own escapes."""
     text = html.unescape(re.sub(r"\s+", " ", text)).strip()
+    if len(text) > 1 and text[0] == text[-1] == '"':
+        text = text[1:-1]  # Android's way to keep a space at the end.
     text = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda found: chr(int(found[1], 16)), text)
     return text.replace("\\n", "\n").replace("\\'", "'").replace('\\"', '"')
 

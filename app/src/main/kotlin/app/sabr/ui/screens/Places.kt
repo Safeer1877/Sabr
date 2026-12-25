@@ -33,6 +33,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,6 +56,7 @@ import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.window.FollowScroll
+import app.sabr.ui.window.LocalPlaceIndex
 
 /** The five places side by side, to swipe between. Every page keeps its own scroll. */
 @Composable
@@ -71,7 +73,9 @@ fun Places(
         scrolls[before].value + (scrolls[after].value - scrolls[before].value) * (position - before)
     }
     Box(Modifier.fillMaxSize()) {
-        HorizontalPager(pager, beyondViewportPageCount = 1) { index -> page(Tab.entries[index], scrolls[index]) }
+        HorizontalPager(pager, beyondViewportPageCount = 1) { index ->
+            CompositionLocalProvider(LocalPlaceIndex provides index) { page(Tab.entries[index], scrolls[index]) }
+        }
         AnimatedVisibility(visible = !header.isHidden, enter = fadeIn(), exit = fadeOut()) { TopBar(header) }
     }
 }
@@ -129,17 +133,26 @@ private fun DrawScope.drawSunrise(ink: Color) {
     )
 }
 
-/** A page below one of the objects. Its text melts away under the title and above the horizon. */
+/**
+ * A page below one of the objects. Its text melts away under the title and above the horizon. What is in
+ * [foot] stays where it is, however far the page is scrolled.
+ */
 @Composable
-fun PlacePage(scroll: ScrollState, content: @Composable ColumnScope.() -> Unit) = Column(
-    modifier = Modifier
-        .fillMaxSize()
-        .aboveHorizon()
-        .edgeFade(top = PLACE_FADE_TOP.dp, bottom = PLACE_FADE_BOTTOM.dp)
-        .verticalScroll(scroll)
-        .padding(bottom = PLACE_FADE_BOTTOM.dp),
-    content = content,
-)
+fun PlacePage(
+    scroll: ScrollState,
+    foot: @Composable ColumnScope.() -> Unit = {},
+    content: @Composable ColumnScope.() -> Unit,
+) = Column(Modifier.fillMaxSize().aboveHorizon()) {
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .edgeFade(top = PLACE_FADE_TOP.dp, bottom = PLACE_FADE_BOTTOM.dp)
+            .verticalScroll(scroll)
+            .padding(bottom = PLACE_FADE_BOTTOM.dp),
+        content = content,
+    )
+    foot()
+}
 
 /**
  * The part of the screen between the title and the horizon. A page must end there, not run on behind

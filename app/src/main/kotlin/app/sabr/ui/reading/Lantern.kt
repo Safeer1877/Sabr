@@ -58,7 +58,7 @@ fun Lantern(share: Float, isCurrent: Boolean, modifier: Modifier = Modifier) {
 }
 
 /** Built once for a size and then kept, because thirty of them may be on their way over the screen. */
-private class LanternShape {
+internal class LanternShape {
     private var size = Size.Zero
     val glass = Path()
     val frame = Path()

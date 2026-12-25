@@ -229,7 +229,6 @@
 
     <string name="save">Save</string>
     <string name="tab_home">Home</string>
-    <string name="tab_guard">Guard</string>
     <string name="tab_prayer">Prayer</string>
     <string name="tab_heart">Heart</string>
     <string name="guard_layers">Layers on: %1$d of %2$d</string>
@@ -291,8 +290,6 @@
     <string name="guard_setup_control">You can take the permission back at any time in Android\'s settings.</string>
     <string name="guard_setup_how">Tap the button. Then tap Installed apps or Downloaded apps, tap Sabr Guard, turn it on and choose Allow.</string>
     <string name="guard_setup_agree">I agree, open settings</string>
-    <string name="guard_setup_grey_title">Is the switch grey, or does it say Restricted setting?</string>
-    <string name="guard_setup_grey">Android does this for apps installed outside the Play Store. Try the switch once, then open App info, tap ⋮ at the top, choose Allow restricted settings, and come back.</string>
     <string name="guard_setup_app_info">Open App info</string>
     <string name="setup_guard_title">Turn Sabr Guard on</string>
     <string name="setup_guard_detail">You asked Sabr to help inside your apps. It needs the accessibility permission for that.</string>
@@ -554,21 +551,13 @@
     <string name="quran_page_part">Page %1$d, part %2$d</string>
     <string name="quran_find">Find a sura or an ayah</string>
     <string name="quran_find_detail">By name, number, or what it is about</string>
-    <string name="hadith_find">Ask the hadith</string>
-    <string name="hadith_find_detail">What the Prophet ﷺ said about what is on your mind</string>
-    <string name="kept_title">Kept for later</string>
     <string name="kept_none">Tap the heart on an ayah or a hadith to keep it</string>
     <string name="kept_empty">Nothing here yet. Tap the heart on an ayah or a hadith, and it waits for you here.</string>
     <plurals name="kept_count">
-        <item quantity="one">%d ayah or hadith</item>
-        <item quantity="other">%d ayahs and hadiths</item>
+        <item quantity="one">%d kept</item>
+        <item quantity="other">%d kept</item>
     </plurals>
     <string name="quran_journey">Your Qur\'an journey</string>
-    <string name="quran_journey_empty">Each light is one page, each row one of the thirty parts. Tap one to open it. It lights up when you have read it.</string>
-    <plurals name="quran_pages_read">
-        <item quantity="one">You have read %1$d page of %2$d.</item>
-        <item quantity="other">You have read %1$d pages of %2$d.</item>
-    </plurals>
     <plurals name="quran_rounds">
         <item quantity="one">You have read the whole Qur\'an, alhamdulillah. A new round has begun.</item>
         <item quantity="other">You have read the whole Qur\'an %d times, alhamdulillah. A new round has begun.</item>
@@ -628,8 +617,6 @@
     <string name="hadith_teaches">What it teaches</string>
     <string name="hadith_credit">From HadeethEnc.com, number %d</string>
     <string name="moment_title">A moment for today</string>
-    <string name="moment_new">A few words chosen for you</string>
-    <string name="moment_seen">Seen today. New ones come tomorrow.</string>
     <string name="moment_next">Next</string>
     <string name="moment_open">Read in the Qur\'an</string>
     <string name="moment_enough">That is enough for today</string>
@@ -759,7 +746,6 @@
     <string name="heart_settings_detail">Strength, waiting time, look, language and reminders</string>
 
     <string name="ask_title">Find a hadith</string>
-    <string name="ask_detail">Search all of them in your own words</string>
     <string name="hadith_kept_title">Hadiths you kept</string>
     <string name="ayahs_kept_title">Ayahs you kept</string>
 
@@ -824,7 +810,6 @@
     <string name="guide_finger_detail">Words light up as you draw your finger along them. The last one is your bookmark.</string>
     <string name="guide_itself_detail">The light goes on by itself at your pace, and the page moves with it.</string>
     <string name="guide_none_detail">Only the text. A page counts once you have reached its end and had time to read it.</string>
-    <string name="reader_pace">Pace</string>
     <string name="pace_slower">Slower</string>
     <string name="pace_faster">Faster</string>
     <string name="pace_words">Words a minute: %d</string>
@@ -832,8 +817,8 @@
     <string name="pages_scroll">Scroll</string>
     <string name="pages_turn">Turn pages</string>
     <string name="way_part">Part %d</string>
-    <string name="way_pages">%1$d of %2$d pages</string>
-    <string name="way_today">Today: %1$d of %2$d pages</string>
+    <string name="way_pages">Pages: %1$d of %2$d</string>
+    <string name="way_today">Pages today: %1$d of %2$d</string>
     <string name="way_today_free">Pages read today: %d</string>
     <string name="way_goal">How much each day</string>
     <string name="way_goal_none">No goal</string>
@@ -851,5 +836,58 @@
     </plurals>
 
 
+
+
+    <string name="topic_remembrance">Remembrance</string>
+    <string name="topic_supplication">Du\'a</string>
+    <string name="topic_paradise">Paradise</string>
+    <string name="topic_charity">Charity</string>
+    <string name="topic_manners">Manners</string>
+    <string name="topic_prophet">The Prophet</string>
+    <string name="topic_knowledge">Knowledge</string>
+    <string name="hadith_needs">What do you need today?</string>
+    <string name="hadith_needs_detail">Touch one thing or several.</string>
+    <string name="hadith_needs_more">More needs</string>
+    <string name="hadith_needs_fewer">Fewer</string>
+    <string name="hadith_for_you">Hadiths for you</string>
+    <plurals name="hadith_show">
+        <item quantity="one">Show hadiths about this</item>
+        <item quantity="other">Show hadiths about these %d</item>
+    </plurals>
+    <string name="hadith_ask_detail">Search in your own words</string>
+    <string name="feed_for_you">For you</string>
+    <string name="feed_comma">", "</string>
+    <string name="feed_read_all">Tap to read the whole hadith</string>
+    <string name="feed_like">Like</string>
+    <string name="feed_unlike">Remove like</string>
+    <string name="feed_explain">Explanation</string>
+    <string name="feed_more_of_card">More options</string>
+    <string name="feed_less">Less like this</string>
+    <string name="feed_less_detail">The feed shows you this subject less often.</string>
+    <string name="feed_share_text">Share as text</string>
+    <string name="feed_share_text_detail">The whole hadith with its source, to paste or send.</string>
+    <string name="feed_rest">Pause here for a moment</string>
+    <string name="feed_rest_detail">Which one of these do you want to live by today?</string>
+    <string name="feed_more">Show 12 more</string>
+    <string name="feed_learned_title">What your feed has learned</string>
+    <string name="feed_learned_detail">What you like, keep, share and read slowly comes more often. All of this stays on your phone, locked. Nobody else can see it, not even us.</string>
+    <string name="feed_learned_nothing">Nothing yet. Read a few hadiths and look here again.</string>
+    <string name="feed_learning">Keep learning</string>
+    <string name="feed_learning_detail">When this is off, the feed stays as it is now.</string>
+    <string name="feed_forget">Forget everything it learned</string>
+    <string name="bed_title">A quiet sound</string>
+    <string name="bed_detail">Plays softly while you read, and stops when you leave. No instruments.</string>
+    <string name="bed_none">Silence</string>
+    <string name="bed_rain">Rain</string>
+    <string name="bed_sea">The sea</string>
+    <string name="bed_night">A quiet night</string>
+    <string name="bed_hum">Humming</string>
+    <string name="bed_hum_detail">Made by a computer to sound like low voices. Nobody is singing.</string>
+    <string name="share_title">Share as a picture</string>
+    <string name="share_story">Story</string>
+    <string name="share_post">Post</string>
+    <string name="share_arabic">Add the Arabic</string>
+    <string name="share_arabic_detail">The words as they were said, above the meaning.</string>
+    <string name="share_picture">The picture you are about to share</string>
 
 </resources>

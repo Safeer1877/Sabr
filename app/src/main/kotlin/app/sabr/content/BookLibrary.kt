@@ -1,6 +1,8 @@
 package app.sabr.content
 
 import android.content.Context
+import app.sabr.core.feed.HadithFeed
+import app.sabr.core.feed.Subjects
 import app.sabr.core.hadith.HadithLesson
 import app.sabr.core.hadith.Hadiths
 import app.sabr.core.quran.Quran
@@ -36,6 +38,15 @@ class BookLibrary(private val context: Context, private val scope: CoroutineScop
 
     /** Everything QuranEnc publishes, in the order of its list. */
     val translations: List<TranslationInfo> by lazy { TranslationInfo.list(asset("quran/translations.tsv")) }
+
+    /** What puts the feed together, in one language. */
+    suspend fun feed(language: String): HadithFeed {
+        val hadiths = hadiths(language)
+        val topics = topics()
+        return checkNotNull(
+            open("f-$language") { HadithFeed(hadiths, topics, Subjects(asset("hadith/subjects.tsv"), topics)) },
+        )
+    }
 
     suspend fun quran(): Quran = quran.await()
 

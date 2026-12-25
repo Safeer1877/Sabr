@@ -18,6 +18,7 @@ import app.sabr.guard.PauseController
 import app.sabr.hardened.HardenedModeController
 import app.sabr.journey.JourneyStore
 import app.sabr.journey.PracticeStore
+import app.sabr.journey.TasteStore
 import app.sabr.prayer.PrayerStore
 import app.sabr.protection.AndroidMonotonicClock
 import app.sabr.protection.KeystoreStateSigner
@@ -29,6 +30,7 @@ import app.sabr.recitation.RecitationStore
 import app.sabr.reminder.ReminderNotifier
 import app.sabr.reminder.ReminderScheduler
 import app.sabr.reminder.ReminderStore
+import app.sabr.sound.BedPlayer
 import app.sabr.system.BlockCounter
 import app.sabr.system.BypassAppDetector
 import app.sabr.system.DeviceHealthInspector
@@ -96,6 +98,9 @@ class AppContainer(private val context: Context) {
     val practice: PracticeStore by lazy {
         PracticeStore(context, diskWriter) { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) }
     }
+    val taste: TasteStore by lazy {
+        TasteStore(context, diskWriter) { events.record(ServiceEvent.STATE_SAVE_FAILED, it.summary()) }
+    }
     val starter = ProtectionStarter(context)
     val bypassApps = BypassAppDetector(context.packageManager)
     val hardenedMode = HardenedModeController(context, bypassApps)
@@ -107,6 +112,8 @@ class AppContainer(private val context: Context) {
     val recitation: RecitationPlayer by lazy {
         RecitationPlayer(context, books, recitations, applicationScope) { reader.look.value.reciter }
     }
+
+    val bed: BedPlayer by lazy { BedPlayer(context, applicationScope) }
 
     fun onApplicationStarted() {
         recordCrashes()

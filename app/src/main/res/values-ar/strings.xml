@@ -260,7 +260,6 @@
 
     <string name="save">حفظ</string>
     <string name="tab_home">الرئيسية</string>
-    <string name="tab_guard">الحارس</string>
     <string name="tab_prayer">الصلاة</string>
     <string name="tab_heart">القلب</string>
     <string name="guard_layers">الطبقات المفعّلة: %1$d من %2$d</string>
@@ -330,8 +329,6 @@
     <string name="guard_setup_control">يمكنك سحب الإذن في أي وقت من إعدادات أندرويد.</string>
     <string name="guard_setup_how">اضغط الزر. ثم اضغط «التطبيقات المثبّتة» أو «التطبيقات التي تم تنزيلها»، ثم «حارس صبر»، وفعّله واختر «سماح».</string>
     <string name="guard_setup_agree">أوافق، افتح الإعدادات</string>
-    <string name="guard_setup_grey_title">هل المفتاح رمادي أو تظهر عبارة «إعداد محظور»؟</string>
-    <string name="guard_setup_grey">يفعل أندرويد هذا مع التطبيقات المثبّتة من خارج متجر Play. جرّب المفتاح مرة، ثم افتح معلومات التطبيق، واضغط ⋮ في الأعلى، واختر «السماح بالإعدادات المحظورة»، ثم عُد إلى هنا.</string>
     <string name="guard_setup_app_info">فتح معلومات التطبيق</string>
     <string name="setup_guard_title">تشغيل حارس صبر</string>
     <string name="setup_guard_detail">طلبت من صبر أن يعينك داخل تطبيقاتك. يحتاج لذلك إلى إذن إمكانية الوصول.</string>
@@ -609,29 +606,17 @@
     <string name="quran_page_part">الصفحة %1$d، الجزء %2$d</string>
     <string name="quran_find">ابحث عن سورة أو آية</string>
     <string name="quran_find_detail">بالاسم أو الرقم أو الموضوع</string>
-    <string name="hadith_find">ابحث في الحديث</string>
-    <string name="hadith_find_detail">ما قاله النبي ﷺ فيما يشغلك</string>
-    <string name="kept_title">المحفوظات</string>
     <string name="kept_none">المس القلب عند آية أو حديث لحفظه</string>
     <string name="kept_empty">لا شيء هنا بعد. المس القلب عند آية أو حديث فتجده هنا.</string>
     <plurals name="kept_count">
-        <item quantity="zero">لا آيات ولا أحاديث</item>
-        <item quantity="one">آية أو حديث واحد</item>
-        <item quantity="two">اثنان من الآيات والأحاديث</item>
-        <item quantity="few">%d من الآيات والأحاديث</item>
-        <item quantity="many">%d من الآيات والأحاديث</item>
-        <item quantity="other">%d من الآيات والأحاديث</item>
+        <item quantity="zero">لا شيء</item>
+        <item quantity="one">محفوظ واحد</item>
+        <item quantity="two">محفوظان</item>
+        <item quantity="few">%d محفوظات</item>
+        <item quantity="many">%d محفوظًا</item>
+        <item quantity="other">%d محفوظ</item>
     </plurals>
     <string name="quran_journey">رحلتك مع القرآن</string>
-    <string name="quran_journey_empty">كل ضوء صفحة، وكل سطر جزء من الأجزاء الثلاثين. المس أي ضوء لتفتح صفحته، ويضيء حين تقرؤها.</string>
-    <plurals name="quran_pages_read">
-        <item quantity="zero">لم تقرأ بعد أي صفحة من %2$d.</item>
-        <item quantity="one">قرأت صفحة واحدة من %2$d.</item>
-        <item quantity="two">قرأت صفحتين من %2$d.</item>
-        <item quantity="few">قرأت %1$d صفحات من %2$d.</item>
-        <item quantity="many">قرأت %1$d صفحة من %2$d.</item>
-        <item quantity="other">قرأت %1$d صفحة من %2$d.</item>
-    </plurals>
     <plurals name="quran_rounds">
         <item quantity="zero">بدأت ختمة جديدة.</item>
         <item quantity="one">ختمت القرآن، الحمد لله. وبدأت ختمة جديدة.</item>
@@ -699,8 +684,6 @@
     <string name="hadith_teaches">من فوائد الحديث</string>
     <string name="hadith_credit">من موسوعة الأحاديث HadeethEnc.com، رقم %d</string>
     <string name="moment_title">لحظة اليوم</string>
-    <string name="moment_new">كلمات قليلة اخترناها لك</string>
-    <string name="moment_seen">رأيتها اليوم. والجديد غدًا.</string>
     <string name="moment_next">التالي</string>
     <string name="moment_open">اقرأها في المصحف</string>
     <string name="moment_enough">هذا يكفي لليوم</string>
@@ -830,7 +813,6 @@
     <string name="heart_settings_detail">القوة ومدة الانتظار والمظهر واللغة والتذكيرات</string>
 
     <string name="ask_title">ابحث عن حديث</string>
-    <string name="ask_detail">ابحث فيها كلها بكلماتك</string>
     <string name="hadith_kept_title">أحاديث حفظتها</string>
     <string name="ayahs_kept_title">آيات حفظتها</string>
 
@@ -893,7 +875,6 @@
     <string name="guide_finger_detail">تضيء الكلمات حين تمرّر إصبعك عليها، وآخرها هو علامتك.</string>
     <string name="guide_itself_detail">يمضي الضوء من نفسه بسرعتك، وتتحرك الصفحة معه.</string>
     <string name="guide_none_detail">النص فقط. تُحسب الصفحة حين تصل إلى آخرها ويمضي وقت يكفي لقراءتها.</string>
-    <string name="reader_pace">السرعة</string>
     <string name="pace_slower">أبطأ</string>
     <string name="pace_faster">أسرع</string>
     <string name="pace_words">كلمات في الدقيقة: %d</string>
@@ -921,4 +902,60 @@
         <item quantity="many">%d صفحة</item>
         <item quantity="other">%d صفحة</item>
     </plurals>
+
+    <string name="topic_remembrance">الذكر</string>
+    <string name="topic_supplication">الدعاء</string>
+    <string name="topic_paradise">الجنة</string>
+    <string name="topic_charity">الصدقة</string>
+    <string name="topic_manners">الأخلاق</string>
+    <string name="topic_prophet">النبي ﷺ</string>
+    <string name="topic_knowledge">العلم</string>
+    <string name="hadith_needs">ماذا تحتاج اليوم؟</string>
+    <string name="hadith_needs_detail">المس شيئًا واحدًا أو أكثر.</string>
+    <string name="hadith_needs_more">المزيد</string>
+    <string name="hadith_needs_fewer">أقل</string>
+    <string name="hadith_for_you">أحاديث لك</string>
+    <plurals name="hadith_show">
+        <item quantity="zero">اعرض الأحاديث</item>
+        <item quantity="one">اعرض أحاديث عن هذا</item>
+        <item quantity="two">اعرض أحاديث عن هذين</item>
+        <item quantity="few">اعرض أحاديث عن هذه الـ%d</item>
+        <item quantity="many">اعرض أحاديث عن هذه الـ%d</item>
+        <item quantity="other">اعرض أحاديث عن هذه الـ%d</item>
+    </plurals>
+    <string name="hadith_ask_detail">ابحث بكلماتك</string>
+    <string name="feed_for_you">لك</string>
+    <string name="feed_comma">"، "</string>
+    <string name="feed_read_all">المس لقراءة الحديث كاملًا</string>
+    <string name="feed_like">أعجبني</string>
+    <string name="feed_unlike">إلغاء الإعجاب</string>
+    <string name="feed_explain">الشرح</string>
+    <string name="feed_more_of_card">خيارات أخرى</string>
+    <string name="feed_less">أقل من هذا</string>
+    <string name="feed_less_detail">يظهر لك هذا الموضوع أقل.</string>
+    <string name="feed_share_text">شارك كنص</string>
+    <string name="feed_share_text_detail">الحديث كاملًا مع مصدره، للنسخ أو الإرسال.</string>
+    <string name="feed_rest">توقف هنا لحظة</string>
+    <string name="feed_rest_detail">أيها تريد أن تعمل به اليوم؟</string>
+    <string name="feed_more">اعرض 12 أخرى</string>
+    <string name="feed_learned_title">ما تعلّمته صفحتك</string>
+    <string name="feed_learned_detail">ما يعجبك وما تحفظه وتشاركه وتقرؤه على مهل يظهر أكثر. كل هذا يبقى مقفلًا في هاتفك. لا يراه أحد، ولا حتى نحن.</string>
+    <string name="feed_learned_nothing">لا شيء بعد. اقرأ بعض الأحاديث ثم عد إلى هنا.</string>
+    <string name="feed_learning">استمر في التعلّم</string>
+    <string name="feed_learning_detail">عند إيقافه تبقى الصفحة كما هي الآن.</string>
+    <string name="feed_forget">انسَ كل ما تعلّمته</string>
+    <string name="bed_title">صوت هادئ</string>
+    <string name="bed_detail">يُسمع بهدوء وأنت تقرأ، ويتوقف عند خروجك. بلا آلات موسيقية.</string>
+    <string name="bed_none">صمت</string>
+    <string name="bed_rain">مطر</string>
+    <string name="bed_sea">البحر</string>
+    <string name="bed_night">ليل هادئ</string>
+    <string name="bed_hum">همهمة</string>
+    <string name="bed_hum_detail">صنعها الحاسوب لتشبه أصواتًا خافتة. لا أحد يغني.</string>
+    <string name="share_title">شارك كصورة</string>
+    <string name="share_story">قصة</string>
+    <string name="share_post">منشور</string>
+    <string name="share_arabic">أضف النص العربي</string>
+    <string name="share_arabic_detail">الألفاظ كما قيلت، فوق المعنى.</string>
+    <string name="share_picture">الصورة التي ستشاركها</string>
 </resources>

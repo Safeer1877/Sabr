@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.sabr.R
@@ -14,12 +15,17 @@ import app.sabr.content.BookLibrary
 import app.sabr.content.ReaderLook
 import app.sabr.core.feed.Card
 import app.sabr.core.feed.DailyCards
+import app.sabr.core.feed.Signal
 import app.sabr.core.hadith.Hadiths
 import app.sabr.core.journey.Journey
 import app.sabr.core.practice.SavedKind
 import app.sabr.core.quran.Quran
 import app.sabr.core.quran.Translation
 import app.sabr.core.quran.beginning
+import app.sabr.ui.feed.FeedActions
+import app.sabr.ui.feed.FeedScreen
+import app.sabr.ui.feed.FeedState
+import app.sabr.ui.feed.FeedViewModel
 import app.sabr.ui.reading.AskScreen
 import app.sabr.ui.reading.FindActions
 import app.sabr.ui.reading.FindPlace
@@ -74,11 +80,23 @@ internal fun QuranPlace(viewModel: MainViewModel, scroll: ScrollState, reading: 
 }
 
 @Composable
-internal fun HadithPlace(viewModel: MainViewModel, scroll: ScrollState, reading: ReadingViewModel = viewModel()) {
+internal fun HadithPlace(
+    viewModel: MainViewModel,
+    scroll: ScrollState,
+    reading: ReadingViewModel = viewModel(),
+    feed: FeedViewModel = viewModel(),
+) {
     val practice by reading.practice.collectAsStateWithLifecycle()
+    val language = stringResource(R.string.content_language)
     HadithScreen(
-        practice,
+        feed.needs,
+        practice.saved.count { it.kind == SavedKind.HADITH },
         HadithActions(
+            onChoose = { feed.needs = it },
+            onShow = {
+                feed.open(language)
+                viewModel.navigate(Destination.FEED)
+            },
             onAsk = {
                 reading.question = ""
                 viewModel.navigate(Destination.ASK)
@@ -119,6 +137,7 @@ internal fun ReadingScreens(
             onBack = { go(Destination.READER) },
         )
         Screen.MOMENT -> Moment(rememberFindPlace(quran, look, reading), viewModel, companion, reading)
+        Screen.FEED -> FeedPage(rememberFindPlace(quran, look, reading), viewModel, reading)
         else -> Lists(screen, rememberFindPlace(quran, look, reading), viewModel, reading)
     }
 }
@@ -197,6 +216,47 @@ private fun Lists(screen: Screen, place: FindPlace, viewModel: MainViewModel, re
         Screen.ASK -> AskScreen(place, reading.question, actions)
         else -> FindScreen(place, reading.question, actions)
     }
+}
+
+@Composable
+private fun FeedPage(
+    place: FindPlace,
+    viewModel: MainViewModel,
+    reading: ReadingViewModel,
+    feed: FeedViewModel = viewModel(),
+) {
+    val practice by reading.practice.collectAsStateWithLifecycle()
+    val taste by feed.taste.collectAsStateWithLifecycle()
+    val bed by feed.bed.bed.collectAsStateWithLifecycle()
+    // Put together again when the app was closed in between, or speaks another language now.
+    LaunchedEffect(place.language) { if (feed.feed?.language != place.language) feed.open(place.language) }
+    LifecycleResumeEffect(feed) {
+        // Never under the Qur'an.
+        if (!reading.player.state.value.isPlaying) feed.bed.start()
+        onPauseOrDispose { feed.bed.stop() }
+    }
+    FeedScreen(
+        place,
+        FeedState(feed.feed, feed.needs, taste, practice, bed),
+        FeedActions(
+            onSaw = feed::saw,
+            onLearn = feed::learn,
+            onLike = feed::toggleLike,
+            onKeep = { card ->
+                if (!practice.isSaved(SavedKind.HADITH, card.id)) feed.learn(card, Signal.KEPT)
+                reading.toggleSaved(SavedKind.HADITH, card.id)
+            },
+            onLess = feed::less,
+            onMore = { feed.more() },
+            onBed = { choice ->
+                reading.player.close()
+                feed.bed.choose(choice)
+            },
+            onLearning = feed::setLearning,
+            onForget = feed::forget,
+            onBack = { viewModel.navigate(Destination.HADITH) },
+        ),
+    )
 }
 
 @Composable

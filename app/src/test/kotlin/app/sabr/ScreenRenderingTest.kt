@@ -9,6 +9,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
@@ -16,9 +20,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
 import app.sabr.content.BookLibrary
@@ -26,6 +32,8 @@ import app.sabr.content.Guide
 import app.sabr.content.ReaderLook
 import app.sabr.content.ReflectionLibrary
 import app.sabr.core.feed.DailyCards
+import app.sabr.core.feed.FeedCard
+import app.sabr.core.feed.HadithTaste
 import app.sabr.core.filter.Allowlist
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
@@ -59,6 +67,7 @@ import app.sabr.recitation.Recitation
 import app.sabr.recitation.RecitationStore
 import app.sabr.recitation.Reciter
 import app.sabr.reminder.ReminderStore
+import app.sabr.sound.Bed
 import app.sabr.system.DeviceHealth
 import app.sabr.system.SetupStep
 import app.sabr.ui.CooldownUi
@@ -68,6 +77,15 @@ import app.sabr.ui.Look
 import app.sabr.ui.PrayerDay
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.SabrUiState
+import app.sabr.ui.feed.BedSheet
+import app.sabr.ui.feed.Feed
+import app.sabr.ui.feed.FeedActions
+import app.sabr.ui.feed.FeedScreen
+import app.sabr.ui.feed.FeedState
+import app.sabr.ui.feed.LearnedSheet
+import app.sabr.ui.feed.LivingScene
+import app.sabr.ui.feed.SceneKind
+import app.sabr.ui.feed.ShareSheet
 import app.sabr.ui.reading.AskScreen
 import app.sabr.ui.reading.AyahSheet
 import app.sabr.ui.reading.FindActions
@@ -152,6 +170,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.TimeZone
+import androidx.compose.foundation.Canvas as ComposeCanvas
 
 /**
  * Draws every new screen in each language without an emulator, and keeps the pictures in
@@ -424,6 +443,23 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     }
 
     @Test
+    @Config(qualifiers = "w1200dp-h800dp-mdpi")
+    fun scenes() = draw("scenes") {
+        Column {
+            SceneKind.entries.chunked(4).forEach { row ->
+                Row(Modifier.weight(1f)) {
+                    row.forEach { kind ->
+                        val scene = LivingScene(kind, 7)
+                        ComposeCanvas(
+                            Modifier.weight(1f).fillMaxSize().padding(4.dp).clipToBounds(),
+                        ) { with(scene) { draw(6f) } }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     fun ayah() = draw("ayah") {
         val explanation = runBlocking { books.translation(BookLibrary.EXPLANATION) }.takeIf { language == "ar" }
         Box { AyahSheet(OpenBook(quran, meaning, credit = credit, explanation = explanation), 262, true, {}, {}, {}) }
@@ -436,7 +472,48 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun askHadith() = draw("find-hadith", needsBooks = true) { AskScreen(place, "", FindActions()) }
 
     @Test
-    fun hadiths() = drawPlace("hadith-place", Tab.HADITH) { HadithScreen(reader, HadithActions(), it) }
+    fun hadiths() = drawPlace("hadith-place", Tab.HADITH) { HadithScreen(emptySet(), 0, HadithActions(), it) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1500dp-xhdpi")
+    fun hadithsChosen() = drawPlace("hadith-place-chosen", Tab.HADITH) {
+        HadithScreen(setOf("patience", "worry", "paradise"), 3, HadithActions(), it)
+    }
+
+    @Test
+    fun feed() = drawFeed("feed", 4309 to "heart", 3298 to "patience")
+
+    @Test
+    @Config(qualifiers = "w411dp-h1900dp-xhdpi")
+    fun feedLong() = drawFeed("feed-long", 3298 to "gratitude", 5845 to "quran", 3702 to "desire")
+
+    @Test
+    fun feedRest() = drawFeed("feed-rest", hasMore = true)
+
+    @Test
+    fun feedShare() = draw("feed-share", needsBooks = true) {
+        Box { ShareSheet(place, FeedCard(5845, "speech"), feedOf(5845 to "speech"), {}) {} }
+    }
+
+    @Test
+    fun feedSound() = draw("feed-sound") { Box { BedSheet(isOpen = true, Bed.SEA, {}) {} } }
+
+    @Test
+    fun feedLearned() = draw("feed-learned") {
+        val taste = HadithTaste(mapOf("patience" to 4.2f, "heart" to 2.6f, "parents" to 1.3f))
+        Box { LearnedSheet(isOpen = true, taste, FeedActions()) {} }
+    }
+
+    private fun feedOf(vararg shown: Pair<Int, String>, hasMore: Boolean = false): Feed {
+        val cards = shown.map { (id, subject) -> FeedCard(id, subject) }
+        return Feed(runBlocking { books.hadiths(language) }, cards, language, hasMore)
+    }
+
+    private fun drawFeed(name: String, vararg shown: Pair<Int, String>, hasMore: Boolean = false) = draw(name) {
+        val taste = HadithTaste(liked = shown.take(1).map { it.first }.toSet())
+        val feed = remember { feedOf(*shown, hasMore = hasMore) }
+        FeedScreen(place, FeedState(feed, emptySet(), taste, Practice(), Bed.NONE), FeedActions())
+    }
 
     @Test
     fun hadithFound() = draw("find-found", needsBooks = true) {

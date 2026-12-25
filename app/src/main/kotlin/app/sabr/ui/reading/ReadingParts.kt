@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +42,7 @@ import app.sabr.core.touch.Pulse
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.design.rememberFeeling
+import app.sabr.ui.feed.Signs
 import app.sabr.ui.screens.keepingMarks
 
 /** The letters the Qur'an is written in here: Amiri Quran, made for exactly this text. */
@@ -118,7 +116,7 @@ fun RoundButton(
 /** Keeps something for later, or lets it go again. */
 @Composable
 fun KeepButton(isKept: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) = RoundButton(
-    icon = if (isKept) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+    icon = if (isKept) Signs.kept else Signs.keep,
     label = stringResource(if (isKept) R.string.keep_undo else R.string.keep),
     onClick = onToggle,
     modifier = modifier,

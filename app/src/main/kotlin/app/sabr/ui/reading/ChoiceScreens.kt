@@ -204,7 +204,7 @@ fun RecitersScreen(selected: Reciter, store: RecitationStore, onSelect: (Reciter
 }
 
 @Composable
-private fun ChoiceRow(
+fun ChoiceRow(
     title: String,
     detail: String,
     isSelected: Boolean,

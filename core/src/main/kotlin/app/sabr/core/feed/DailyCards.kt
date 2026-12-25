@@ -33,6 +33,9 @@ object DailyCards {
         Trigger.SCROLLING to listOf("time", "desire", "heart"),
     )
 
+    /** The topics that fit what someone's own notes say is hard for them. */
+    fun helpful(hardest: Trigger?): List<String> = help[hardest].orEmpty()
+
     fun of(day: Long, hardest: Trigger?, topics: Topics, quran: Quran, hadiths: Hadiths): List<Card> {
         val chance = Random(day)
         val cards = themes(hardest, topics, chance).map { cardsOf(it, quran, hadiths, chance) }

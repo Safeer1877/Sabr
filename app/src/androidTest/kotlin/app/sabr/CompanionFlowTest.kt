@@ -3,6 +3,7 @@ package app.sabr
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
@@ -64,8 +65,26 @@ class CompanionFlowTest {
         assertFalse("The journal must not be readable on disk", storedJournal().contains("TIRED", ignoreCase = true))
     }
 
-    private fun storedJournal(): String =
-        File(TestEnvironment.context.noBackupFilesDir, "journey").takeIf {
+    @Test
+    fun hadithsForAChosenNeedCanBeLikedAndWhatIsLearnedCannotBeRead() {
+        val taste = TestEnvironment.container.taste
+        open(Tab.HADITH)
+        compose.onNodeWithText(string(R.string.topic_patience)).performScrollTo().performClick()
+        compose.onNodeWithTag(TestTags.HADITH_SHOW).performClick()
+        compose.waitUntil(WAIT_MILLIS) {
+            compose.onAllNodesWithTag(TestTags.FEED_LIKE).fetchSemanticsNodes().isNotEmpty()
+        }
+        val before = taste.value.value.liked
+        compose.onAllNodesWithTag(TestTags.FEED_LIKE).onFirst().performClick()
+        TestEnvironment.waitUntil("the like to be kept") { taste.value.value.liked != before }
+        TestEnvironment.waitUntil("what was learned to be saved") { stored("taste").isNotEmpty() }
+        assertFalse("What the feed learned must not be readable on disk", stored("taste").contains("patience"))
+    }
+
+    private fun storedJournal(): String = stored("journey")
+
+    private fun stored(name: String): String =
+        File(TestEnvironment.context.noBackupFilesDir, name).takeIf {
             it.exists()
         }?.readBytes()?.toString(Charsets.ISO_8859_1).orEmpty()
 

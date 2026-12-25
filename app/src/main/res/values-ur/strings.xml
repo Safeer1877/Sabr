@@ -224,7 +224,6 @@
 
     <string name="save">محفوظ کریں</string>
     <string name="tab_home">ہوم</string>
-    <string name="tab_guard">گارڈ</string>
     <string name="tab_prayer">نماز</string>
     <string name="tab_heart">دل</string>
     <string name="guard_layers">آن حفاظتیں: %2$d میں سے %1$d</string>
@@ -286,8 +285,6 @@
     <string name="guard_setup_control">آپ جب چاہیں اینڈرائیڈ کی سیٹنگز سے یہ اجازت واپس لے سکتے ہیں۔</string>
     <string name="guard_setup_how">بٹن پر ٹیپ کریں۔ پھر Installed apps یا Downloaded apps پر، پھر «صبر گارڈ» پر ٹیپ کریں، اسے آن کریں اور Allow چنیں۔</string>
     <string name="guard_setup_agree">منظور ہے، سیٹنگز کھولیں</string>
-    <string name="guard_setup_grey_title">کیا سوئچ مدھم ہے یا Restricted setting لکھا ہے؟</string>
-    <string name="guard_setup_grey">اینڈرائیڈ Play Store کے باہر سے انسٹال کی گئی ایپس کے ساتھ ایسا کرتا ہے۔ ایک بار سوئچ آزمائیں، پھر App info کھولیں، اوپر ⋮ پر ٹیپ کریں، Allow restricted settings چنیں اور واپس آئیں۔</string>
     <string name="guard_setup_app_info">App info کھولیں</string>
     <string name="setup_guard_title">صبر گارڈ آن کریں</string>
     <string name="setup_guard_detail">آپ نے صبر سے ایپس کے اندر مدد مانگی ہے۔ اس کے لیے اسے Accessibility اجازت چاہیے۔</string>
@@ -541,21 +538,13 @@
     <string name="quran_page_part">صفحہ %1$d، پارہ %2$d</string>
     <string name="quran_find">سورت یا آیت تلاش کریں</string>
     <string name="quran_find_detail">نام، نمبر یا موضوع سے</string>
-    <string name="hadith_find">حدیث میں تلاش کریں</string>
-    <string name="hadith_find_detail">جو بات آپ کے دل میں ہے، اس پر نبی ﷺ نے کیا فرمایا</string>
-    <string name="kept_title">محفوظ کی ہوئی</string>
     <string name="kept_none">کسی آیت یا حدیث پر دل کو چھوئیں تو وہ یہاں محفوظ ہو جائے گی</string>
     <string name="kept_empty">ابھی یہاں کچھ نہیں۔ کسی آیت یا حدیث پر دل کو چھوئیں، وہ یہاں آپ کا انتظار کرے گی۔</string>
     <plurals name="kept_count">
-        <item quantity="one">%d آیت یا حدیث</item>
-        <item quantity="other">%d آیات اور احادیث</item>
+        <item quantity="one">%d محفوظ</item>
+        <item quantity="other">%d محفوظ</item>
     </plurals>
     <string name="quran_journey">قرآن کا سفر</string>
-    <string name="quran_journey_empty">ہر روشنی ایک صفحہ ہے اور ہر سطر ایک پارہ۔ کسی پر چھوئیں تو وہ صفحہ کھلے گا۔ پڑھنے پر وہ روشن ہو جاتی ہے۔</string>
-    <plurals name="quran_pages_read">
-        <item quantity="one">آپ نے %2$d میں سے %1$d صفحہ پڑھا ہے۔</item>
-        <item quantity="other">آپ نے %2$d میں سے %1$d صفحات پڑھے ہیں۔</item>
-    </plurals>
     <plurals name="quran_rounds">
         <item quantity="one">آپ نے پورا قرآن پڑھ لیا، الحمد للہ۔ نیا دور شروع ہو گیا۔</item>
         <item quantity="other">آپ نے پورا قرآن %d بار پڑھ لیا، الحمد للہ۔ نیا دور شروع ہو گیا۔</item>
@@ -615,8 +604,6 @@
     <string name="hadith_teaches">اس سے کیا سیکھتے ہیں</string>
     <string name="hadith_credit">از HadeethEnc.com، نمبر %d</string>
     <string name="moment_title">آج کا لمحہ</string>
-    <string name="moment_new">آپ کے لیے چنے ہوئے چند الفاظ</string>
-    <string name="moment_seen">آج دیکھ لیا۔ نئے کل آئیں گے۔</string>
     <string name="moment_next">اگلا</string>
     <string name="moment_open">قرآن میں پڑھیں</string>
     <string name="moment_enough">آج کے لیے اتنا کافی ہے</string>
@@ -742,7 +729,6 @@
     <string name="heart_settings_detail">مضبوطی، انتظار کا وقت، انداز، زبان اور یاد دہانیاں</string>
 
     <string name="ask_title">حدیث تلاش کریں</string>
-    <string name="ask_detail">اپنے الفاظ میں سب میں تلاش کریں</string>
     <string name="hadith_kept_title">آپ کی محفوظ حدیثیں</string>
     <string name="ayahs_kept_title">آپ کی محفوظ آیات</string>
 
@@ -805,7 +791,6 @@
     <string name="guide_finger_detail">انگلی پھیرنے پر الفاظ روشن ہوتے ہیں۔ آخری لفظ آپ کا نشان ہے۔</string>
     <string name="guide_itself_detail">روشنی آپ کی رفتار سے خود چلتی ہے، اور صفحہ اس کے ساتھ۔</string>
     <string name="guide_none_detail">صرف متن۔ صفحہ تب شمار ہوتا ہے جب آپ آخر تک پہنچیں اور پڑھنے کا وقت گزرے۔</string>
-    <string name="reader_pace">رفتار</string>
     <string name="pace_slower">آہستہ</string>
     <string name="pace_faster">تیز</string>
     <string name="pace_words">فی منٹ الفاظ: %d</string>
@@ -829,4 +814,56 @@
         <item quantity="one">%d صفحہ</item>
         <item quantity="other">%d صفحے</item>
     </plurals>
+
+    <string name="topic_remembrance">ذکر</string>
+    <string name="topic_supplication">دعا</string>
+    <string name="topic_paradise">جنت</string>
+    <string name="topic_charity">صدقہ</string>
+    <string name="topic_manners">اخلاق</string>
+    <string name="topic_prophet">نبی ﷺ</string>
+    <string name="topic_knowledge">علم</string>
+    <string name="hadith_needs">آج آپ کو کس چیز کی ضرورت ہے؟</string>
+    <string name="hadith_needs_detail">ایک یا زیادہ چیزیں چھوئیں۔</string>
+    <string name="hadith_needs_more">مزید</string>
+    <string name="hadith_needs_fewer">کم</string>
+    <string name="hadith_for_you">آپ کے لیے احادیث</string>
+    <plurals name="hadith_show">
+        <item quantity="one">اس کے بارے میں احادیث دکھائیں</item>
+        <item quantity="other">ان %d کے بارے میں احادیث دکھائیں</item>
+    </plurals>
+    <string name="hadith_ask_detail">اپنے الفاظ میں تلاش کریں</string>
+    <string name="feed_for_you">آپ کے لیے</string>
+    <string name="feed_comma">"، "</string>
+    <string name="feed_read_all">پوری حدیث پڑھنے کے لیے چھوئیں</string>
+    <string name="feed_like">پسند کریں</string>
+    <string name="feed_unlike">پسند ہٹائیں</string>
+    <string name="feed_explain">تشریح</string>
+    <string name="feed_more_of_card">مزید اختیارات</string>
+    <string name="feed_less">ایسی کم دکھائیں</string>
+    <string name="feed_less_detail">یہ موضوع آپ کو کم دکھایا جائے گا۔</string>
+    <string name="feed_share_text">متن کی صورت میں شیئر کریں</string>
+    <string name="feed_share_text_detail">پوری حدیث حوالے کے ساتھ، بھیجنے کے لیے۔</string>
+    <string name="feed_rest">یہاں ذرا ٹھہریں</string>
+    <string name="feed_rest_detail">ان میں سے آج آپ کس پر عمل کرنا چاہیں گے؟</string>
+    <string name="feed_more">مزید 12 دکھائیں</string>
+    <string name="feed_learned_title">آپ کی فیڈ نے کیا سیکھا</string>
+    <string name="feed_learned_detail">جو آپ پسند کریں، محفوظ کریں، شیئر کریں یا ٹھہر کر پڑھیں وہ زیادہ آتا ہے۔ یہ سب آپ کے فون میں بند رہتا ہے۔ کوئی اسے نہیں دیکھ سکتا، ہم بھی نہیں۔</string>
+    <string name="feed_learned_nothing">ابھی کچھ نہیں۔ چند احادیث پڑھیں اور پھر یہاں دیکھیں۔</string>
+    <string name="feed_learning">سیکھنا جاری رکھیں</string>
+    <string name="feed_learning_detail">بند ہونے پر فیڈ ویسی ہی رہے گی جیسی اب ہے۔</string>
+    <string name="feed_forget">سب سیکھا ہوا مٹا دیں</string>
+    <string name="bed_title">ہلکی آواز</string>
+    <string name="bed_detail">پڑھتے وقت آہستہ بجتی ہے اور باہر جانے پر رک جاتی ہے۔ کوئی ساز نہیں۔</string>
+    <string name="bed_none">خاموشی</string>
+    <string name="bed_rain">بارش</string>
+    <string name="bed_sea">سمندر</string>
+    <string name="bed_night">پرسکون رات</string>
+    <string name="bed_hum">گنگناہٹ</string>
+    <string name="bed_hum_detail">کمپیوٹر نے دھیمی آوازوں جیسی بنائی ہے۔ کوئی نہیں گا رہا۔</string>
+    <string name="share_title">تصویر کی صورت میں شیئر کریں</string>
+    <string name="share_story">اسٹوری</string>
+    <string name="share_post">پوسٹ</string>
+    <string name="share_arabic">عربی بھی شامل کریں</string>
+    <string name="share_arabic_detail">اصل الفاظ، ترجمے کے اوپر۔</string>
+    <string name="share_picture">وہ تصویر جو آپ شیئر کرنے والے ہیں</string>
 </resources>

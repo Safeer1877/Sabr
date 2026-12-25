@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only this one folder can be read by the app that the user shares a picture with. -->
+<paths>
+    <cache-path
+        name="pictures"
+        path="shared_pictures/" />
+</paths>

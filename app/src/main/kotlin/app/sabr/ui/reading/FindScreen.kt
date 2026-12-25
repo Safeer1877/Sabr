@@ -126,8 +126,11 @@ private fun Results(
     if (found == null) return Waiting()
     LazyColumn(Modifier.fillMaxSize().edgeFade(top = 10.dp), contentPadding = PaddingValues(bottom = Spacing.xl)) {
         if (question.isBlank()) {
-            item { TopicPills(isHadith, actions.onQuestion) }
-            if (!isHadith) item { SectionTitle(stringResource(R.string.find_suras)) }
+            // The hadiths have a place of their own for the needs.
+            if (!isHadith) {
+                item { TopicPills(actions.onQuestion) }
+                item { SectionTitle(stringResource(R.string.find_suras)) }
+            }
         }
         if (isHadith) item { Paragraph(stringResource(R.string.hadith_note)) }
         if (found.isEmpty && found.question.isNotBlank()) item { Paragraph(stringResource(R.string.find_nothing)) }
@@ -139,22 +142,19 @@ private fun Results(
     }
 }
 
-/** What people need help with, ready to be tapped. For hadiths all of them are in view, as there is no other list. */
+/** What people need help with, ready to be tapped. */
 @Composable
-private fun TopicPills(isAll: Boolean, onChoose: (String) -> Unit) {
+private fun TopicPills(onChoose: (String) -> Unit) {
     SectionTitle(stringResource(R.string.find_topics))
-    val rows = if (isAll) TopicName.entries.chunked(TOPICS_IN_ROW) else listOf(TopicName.entries)
-    rows.forEach { row ->
-        Row(
-            modifier = Modifier
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-        ) {
-            row.forEach { topic ->
-                val name = stringResource(topic.label)
-                SoftButton(name, { onChoose(name) })
-            }
+    Row(
+        modifier = Modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        TopicName.entries.filterNot { it.isForHadiths }.forEach { topic ->
+            val name = stringResource(topic.label)
+            SoftButton(name, { onChoose(name) })
         }
     }
 }
@@ -189,8 +189,11 @@ private fun SuraRow(sura: Sura, onOpen: () -> Unit) {
     }
 }
 
-/** The needs that can be tapped, under the keys of the topics in the app's own list. */
-enum class TopicName(val label: Int) {
+/**
+ * The needs that can be tapped, under the keys of the app's own lists. Those that are [isForHadiths] are only
+ * in the list of the hadiths: no ayahs have been chosen for them.
+ */
+enum class TopicName(val label: Int, val isForHadiths: Boolean = false) {
     DESIRE(R.string.topic_desire),
     REPENTANCE(R.string.topic_repentance),
     PATIENCE(R.string.topic_patience),
@@ -215,12 +218,22 @@ enum class TopicName(val label: Int) {
     QURAN(R.string.topic_quran),
     ALCOHOL(R.string.topic_alcohol),
     FASTING(R.string.topic_fasting),
+    REMEMBRANCE(R.string.topic_remembrance, isForHadiths = true),
+    SUPPLICATION(R.string.topic_supplication, isForHadiths = true),
+    PARADISE(R.string.topic_paradise, isForHadiths = true),
+    CHARITY(R.string.topic_charity, isForHadiths = true),
+    MANNERS(R.string.topic_manners, isForHadiths = true),
+    PROPHET(R.string.topic_prophet, isForHadiths = true),
+    KNOWLEDGE(R.string.topic_knowledge, isForHadiths = true),
     ;
 
     /** Its name in the list of topics. */
     val key: String get() = name.lowercase()
+
+    companion object {
+        fun of(key: String): TopicName? = entries.firstOrNull { it.key == key }
+    }
 }
 
 private const val TYPING_MILLIS = 260L
-private const val TOPICS_IN_ROW = 6
 private const val SURA_SIZE = 21

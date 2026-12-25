@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -31,6 +32,8 @@ import app.sabr.core.window.Scene
 import app.sabr.core.window.ScenePlace
 import app.sabr.core.window.Subject
 import app.sabr.core.window.Water
+import kotlin.math.ceil
+import kotlin.math.floor
 
 /**
  * What the screens tell the window. A screen says how far it has scrolled or that the number should
@@ -45,6 +48,23 @@ class WindowStage {
     /** The same for a page that is not one of the places. */
     var pageScroll by mutableFloatStateOf(0f)
     var height by mutableFloatStateOf(DEFAULT_HEIGHT)
+        private set
+
+    /** The same for each of the places. Several of them are laid out at once, so that one can swipe. */
+    private val heights = mutableStateMapOf<Int, Float>()
+
+    /** Keeps [height] dp free for the object of a place, or of a page that stands alone when [place] is null. */
+    fun makeRoom(place: Int?, height: Float) {
+        if (place == null) this.height = height else heights[place] = height
+    }
+
+    /** Between two places the room changes as smoothly as the finger moves. */
+    private fun heightAt(page: Float): Float {
+        val before = heights[floor(page).toInt()]
+        val after = heights[ceil(page).toInt()]
+        val part = page - floor(page)
+        return if (before == null || after == null) before ?: after ?: height else before + (after - before) * part
+    }
 
     /** What the object must stay below, for a page with something of its own at the top. */
     var top by mutableFloatStateOf(0f)
@@ -108,7 +128,7 @@ class WindowStage {
             if (isAtPlaces) page else greetingPage,
             isRightToLeft,
             if (isAtPlaces) scroll else pageScroll,
-            height,
+            if (isAtPlaces) heightAt(page) else height,
             top,
             horizon,
         ),
@@ -138,6 +158,9 @@ class Beads {
 
 val LocalWindowStage = staticCompositionLocalOf { WindowStage() }
 
+/** Which of the places on the horizon this is, or null on any other page. */
+val LocalPlaceIndex = staticCompositionLocalOf<Int?> { null }
+
 /**
  * Room at the top of a page for what floats in the window. [share] is its part of the screen's height,
  * and [above] is how far below the top of the screen the page begins.
@@ -150,10 +173,11 @@ fun StageSpace(
     top: Dp = stageTop(),
 ) {
     val stage = LocalWindowStage.current
+    val place = LocalPlaceIndex.current
     val density = LocalDensity.current
     val height = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } * share
     SideEffect {
-        stage.height = height.value
+        stage.makeRoom(place, height.value)
         stage.top = top.value
     }
     Spacer(modifier.fillMaxWidth().height((height - above).coerceAtLeast(0.dp)))
@@ -171,6 +195,7 @@ fun StageAbove(
     below: @Composable () -> Unit,
 ) {
     val stage = LocalWindowStage.current
+    val place = LocalPlaceIndex.current
     val density = LocalDensity.current
     val screen = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
     val top = stageTop()
@@ -181,7 +206,7 @@ fun StageAbove(
         val words = rest.map { it.measure(free) }
         val left = available.roundToPx() - words.sumOf { it.height }
         val height = left.coerceIn((most * LEAST).roundToPx(), most.roundToPx())
-        stage.height = height.toDp().value + above.value
+        stage.makeRoom(place, height.toDp().value + above.value)
         val room = space.map { it.measure(Constraints.fixed(limits.maxWidth, height)) }
         // What is left over goes between the words and whatever stands last, at the bottom.
         val spare = (left - height).coerceAtLeast(0)

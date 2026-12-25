@@ -23,6 +23,10 @@ object TestTags {
 
     const val QURAN_READ = "quran_read"
     const val HADITH_ASK = "hadith_ask"
+    const val HADITH_SHOW = "hadith_show"
+    const val FEED = "feed"
+    const val FEED_LIKE = "feed_like"
+    const val FEED_REST = "feed_rest"
     const val READER = "reader"
     const val QURAN_WAY = "quran_way"
     const val READER_LOOK = "reader_look"
