@@ -12,11 +12,13 @@ iOS does not let an ordinary app filter other apps' traffic the way Android's lo
 | Patience | Same countdown as Android | At least 7 minutes, monotonic clock, resets on reboot or when the app leaves the screen. |
 | Integrity | HMAC-SHA256 with a key in the Keychain (this device only) | Edited settings fail verification and are treated as fully protected. |
 
-Everything else in the app is the same as on Android: the floating number and its seven lights, the five places on the horizon, the Qur'an with translations and recitation, the hadith search, prayer times, qibla, reminders without your location, the adhkar, the dhikr record, the diary, and Arabic and Urdu.
+Everything else in the app is the same as on Android: the floating number and its seven lights, the five places on the horizon with Guard and the settings inside Heart, the Qur'an whose words light up as they are read, with translations and recitation, the thirty lanterns, hadiths by need as a feed of cards to like, keep and share, prayer times and the times of the user's own mosque, qibla, reminders, the adhkar, the dhikr record, the diary, and Arabic and Urdu.
 
-What the user writes, reads and counts is encrypted with a key that stays in the Keychain of that phone, and it is left out of backups. The diary can also be locked with Face ID, Touch ID or the phone's code.
+What the user writes, reads and counts, and what the feed has learned, is encrypted with a key that stays in the Keychain of that phone, and it is left out of backups. The diary can also be locked with Face ID, Touch ID or the phone's code.
 
 The app goes online only for what the user taps: a translation from quranenc.com or a recitation from everyayah.com, both through `Books/Web.swift`. With the second shield on, iPhone itself sends DNS to CleanBrowsing.
+
+"Find me" asks iPhone once, roughly, where the phone is, and only to pick the nearest city from the list in the app. The place itself is neither kept nor sent.
 
 If iPhone takes Sabr's Screen Time access away, the light behind the number goes out and Home says so, with a button that asks for access again.
 
@@ -29,6 +31,7 @@ ios/Sabr/
   Design/            Colours, type, controls and rows
   App/               The five places, the horizon bar, pages, what is remembered
   Books/             Reading the books in the app, and the files the user downloads
+  Feed/              The hadith feed: its cards, their living drawings, pictures to share, and the soft sounds
   Pages/             One file for each place and page
 ios/SabrTests/       Unit tests, and PictureTests, which walks through every screen for scripts/ios-ci.sh
 ```

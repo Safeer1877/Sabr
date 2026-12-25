@@ -9,6 +9,7 @@ What was decided and why: [V20.md](V20.md).
 - Android refuses the Guard permission to an app installed from a file. Sabr now leads through the way out in three steps, and comes back to the right one.
 - A Guard switch looked on without that permission, while Reels and TikTok stayed open. It now says that it is waiting, and leads to the permission.
 - On Friday the beginning of Dhuhr was shown as if Jumu'ah were prayed then. Both are shown: when the time begins, and when the user's own mosque prays.
+- A hadith with one very long sentence could run over the edge of its picture. Its letters now become smaller until it fits.
 - The places overwrote each other's room for the floating object, so it could hang at the wrong height after a swipe.
 
 **New**
