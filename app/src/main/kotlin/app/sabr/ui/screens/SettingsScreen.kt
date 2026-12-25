@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import app.sabr.R
@@ -49,16 +50,13 @@ fun SettingsScreen(state: SabrUiState, onNavigate: (Destination) -> Unit, onLook
 
 /** How protection is doing, in one line. */
 @Composable
-private fun protectionSummary(state: SabrUiState): String {
-    val layers = state.guardLayers()
-    return when {
-        !state.settings.hasBegun -> stringResource(R.string.protection_row_begin)
-        state.isTampered -> stringResource(R.string.protection_row_needs_you)
-        !state.settings.isOn -> stringResource(R.string.home_status_off)
-        rememberNeedsUser(state) || state.health.pendingSteps.isNotEmpty() ->
-            stringResource(R.string.protection_row_needs_you)
-        else -> stringResource(R.string.guard_layers, layers.count { it }, layers.size)
-    }
+private fun protectionSummary(state: SabrUiState): String = when {
+    !state.settings.hasBegun -> stringResource(R.string.protection_row_begin)
+    state.isTampered -> stringResource(R.string.protection_row_needs_you)
+    !state.settings.isOn -> stringResource(R.string.home_status_off)
+    rememberNeedsUser(state) || state.health.pendingSteps.isNotEmpty() ->
+        stringResource(R.string.protection_row_needs_you)
+    else -> pluralStringResource(R.plurals.protection_days, state.dayNumber, state.dayNumber)
 }
 
 @Composable

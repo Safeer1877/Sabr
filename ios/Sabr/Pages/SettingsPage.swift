@@ -32,9 +32,7 @@ struct SettingsPage: View {
     private var protection: String {
         if model.needsUser { return Say.text("protection_row_needs_you") }
         guard model.settings.hasBegun else { return Say.text("protection_row_begin") }
-        guard model.isOn else { return Say.text("home_status_off") }
-        let layers = GuardLayers(model)
-        return Say.text("guard_layers", [layers.lit, layers.all.count])
+        return model.isOn ? Say.count("protection_days", model.dayNumber) : Say.text("home_status_off")
     }
 
     /// How strongly the phone answers the finger. Each choice can be felt at once.
