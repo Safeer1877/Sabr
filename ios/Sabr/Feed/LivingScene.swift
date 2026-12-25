@@ -393,7 +393,7 @@ final class LivingScene {
         for (index, vine) in vines.enumerated() {
             var page = page
             // The lower one stands behind the names of those who passed the words on.
-            if index == 1 { page.context.opacity = 0.45 }
+            if index == 0 { page.context.opacity = 0.45 }
             let end = vine.at(grown).place
             let stem = Path { $0.addLines(zip(vine.points, vine.lengths).filter { $0.1 < vine.length * grown }.map(\.0) + [end]) }
             page.context.stroke(stem, with: .color(gold.opacity(0.75)), style: page.round(1.8 * unit))

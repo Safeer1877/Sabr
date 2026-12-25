@@ -541,7 +541,7 @@ class LivingScene(val kind: SceneKind, seed: Int) {
         val grown = (0.35f + time / 5f).coerceAtMost(1f)
         vines.forEachIndexed { index, vine ->
             // The lower one stands behind the names of those who passed the words on.
-            val strength = if (index == 0) 1f else 0.45f
+            val strength = if (index == 0) 0.45f else 1f
             val measure = PathMeasure().apply { setPath(vine, false) }
             path.reset()
             measure.getSegment(0f, measure.length * grown, path)
