@@ -46,13 +46,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.sabr.R
+import app.sabr.core.touch.Feelings
 import app.sabr.core.window.Horizon
 import app.sabr.ui.Destination
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.TestTags
 import app.sabr.ui.WindowColors
+import app.sabr.ui.design.rememberFeeling
 import app.sabr.ui.design.rememberMotionEnabled
-import app.sabr.ui.design.rememberTapFeedback
 import kotlin.math.abs
 import kotlin.math.exp
 
@@ -62,11 +63,6 @@ enum class Tab(val destination: Destination, val label: Int, internal val silhou
         Destination.HOME,
         R.string.tab_home,
         "M2.5 24V12.5L12 4.5l9.5 8V24h-6.5v-6a3 3 0 0 0-6 0v6Z",
-    ),
-    GUARD(
-        Destination.GUARD,
-        R.string.tab_guard,
-        "M3 24V13C3 8 7.5 3.5 12 1.5 16.5 3.5 21 8 21 13v11h-4.5V13.6c0-2.6-2.2-4.8-4.5-6.2-2.3 1.4-4.5 3.6-4.5 6.2V24Z",
     ),
     PRAYER(
         Destination.PRAYER,
@@ -78,6 +74,12 @@ enum class Tab(val destination: Destination, val label: Int, internal val silhou
         Destination.QURAN,
         R.string.tab_quran,
         "M11 7.2C8.6 5.2 5.2 4.4 1.2 4.6V20.4c4-.2 7.4.7 9.8 3.2ZM13 7.2c2.4-2 5.8-2.8 9.8-2.6V20.4c-4-.2-7.4.7-9.8 3.2Z",
+    ),
+    HADITH(
+        Destination.HADITH,
+        R.string.tab_hadith,
+        "M12 1a2.1 2.1 0 0 1 .9 4L18.6 9H20v2.4h-1.1l-1 9.6H19v3H5v-3h1.1l-1-9.6H4V9h1.4L11.1 5A2.1 2.1 0 0 1 12 1Z" +
+            "M12 12.2c-1.5 2-2.3 3.1-2.3 4.5a2.3 2.3 0 0 0 4.6 0c0-1.4-.8-2.5-2.3-4.5Z",
     ),
     HEART(
         Destination.HEART,
@@ -137,15 +139,17 @@ fun HorizonBar(
     }
 }
 
-/** A small jump of the place that was just reached: up, down onto the ground, and still. */
+/** A small jump of the place that was just reached, however it was reached, which the finger also feels. */
 @Composable
 private fun rememberHop(selected: Tab): () -> Float {
     val moves = rememberMotionEnabled()
+    val feel = rememberFeeling(Feelings.place)
     val hop = remember { Animatable(0f) }
     val last = remember { arrayOf(selected) }
     LaunchedEffect(selected) {
         if (last[0] == selected) return@LaunchedEffect
         last[0] = selected
+        feel()
         if (moves) hop.animateTo(0f, spring(dampingRatio = HOP_DAMPING, stiffness = HOP_STIFFNESS), HOP_SPEED)
     }
     return { hop.value }
@@ -153,7 +157,6 @@ private fun rememberHop(selected: Tab): () -> Float {
 
 @Composable
 private fun RowScope.TabItem(tab: Tab, isSelected: Boolean, position: () -> Float, onOpen: (Tab) -> Unit) {
-    val feedback = rememberTapFeedback()
     Box(
         contentAlignment = Alignment.TopCenter,
         modifier = Modifier
@@ -164,10 +167,7 @@ private fun RowScope.TabItem(tab: Tab, isSelected: Boolean, position: () -> Floa
                 role = Role.Tab,
                 interactionSource = null,
                 indication = null,
-            ) {
-                feedback()
-                onOpen(tab)
-            }
+            ) { onOpen(tab) }
             .testTag(TestTags.tab(tab.name)),
     ) {
         Text(

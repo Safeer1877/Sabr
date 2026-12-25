@@ -19,16 +19,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.core.content.getSystemService
 import app.sabr.R
 import app.sabr.core.prayer.City
+import app.sabr.core.touch.Feelings
 import app.sabr.core.window.Subject
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
 import kotlin.math.abs
@@ -55,8 +55,7 @@ fun QiblaScreen(city: City, qiblaDegrees: Double, onBack: () -> Unit) {
         }
         val turn = (qiblaDegrees.toFloat() - heading + HALF_TURN).mod(FULL_TURN) - HALF_TURN
         val isFacing = abs(turn) <= FACING_DEGREES
-        val haptics = LocalHapticFeedback.current
-        LaunchedEffect(isFacing) { if (isFacing) haptics.performHapticFeedback(HapticFeedbackType.LongPress) }
+        FeelTheWay(turn, isFacing)
         SideEffect { stage.needle = Subject.Needle(turn, isFacing) }
         StageSpace(share = NEEDLE_SHARE)
         Text(
@@ -70,6 +69,20 @@ fun QiblaScreen(city: City, qiblaDegrees: Double, onBack: () -> Unit) {
             style = MaterialTheme.typography.headlineSmall,
         )
         Paragraph(stringResource(R.string.qibla_note))
+    }
+}
+
+/** The qibla can be found with the eyes closed: ticks that come closer together and firmer, and a knock when it is there. */
+@Composable
+private fun FeelTheWay(turn: Float, isFacing: Boolean) {
+    val touch = LocalTouch.current
+    val step = (abs(turn) / STEP_DEGREES).toInt()
+    val nearness = 1f - abs(turn) / NEAR_DEGREES
+    LaunchedEffect(isFacing, step) {
+        when {
+            isFacing -> touch.play(Feelings.qiblaFound)
+            nearness > 0f -> touch.play(Feelings.qiblaNear(nearness))
+        }
     }
 }
 
@@ -107,6 +120,10 @@ private fun City.declination(): Float =
 /** The header above it already takes a part of the screen. */
 private const val NEEDLE_SHARE = 0.4f
 private const val FACING_DEGREES = 5f
+
+/** From here on the way can be felt, with one tick for every few degrees. */
+private const val NEAR_DEGREES = 60f
+private const val STEP_DEGREES = 6f
 private const val HALF_TURN = 180f
 private const val FULL_TURN = 360f
 private const val MATRIX = 9

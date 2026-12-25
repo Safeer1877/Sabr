@@ -60,13 +60,15 @@ fun SetupScreen(health: DeviceHealth, onDone: () -> Unit) {
         if (now == null) {
             SetupEnd(isComplete = health.pendingSteps.isEmpty(), steps.size, onDone)
         } else {
+            val way = rememberGuardWay()
             val ask = askFor(now)
+            val isGuard = now == SetupStep.GUARD
             StepPage(
                 place = steps.indexOf(now),
                 count = steps.size,
                 onBack = onDone,
-                button = now.copy().action,
-                onNext = ask,
+                button = if (isGuard) way.button else now.copy().action,
+                onNext = if (isGuard) way::open else ask,
                 buttonTag = TestTags.SETUP_CARD,
                 extra = {
                     QuietButton(
@@ -75,7 +77,7 @@ fun SetupScreen(health: DeviceHealth, onDone: () -> Unit) {
                         Modifier.fillMaxWidth().padding(bottom = Spacing.sm),
                     )
                 },
-            ) { PermissionStep(now) }
+            ) { PermissionStep(now, way) }
         }
     }
 }
@@ -95,24 +97,24 @@ private fun askFor(step: SetupStep): () -> Unit {
 }
 
 @Composable
-private fun PermissionStep(step: SetupStep) {
+private fun PermissionStep(step: SetupStep, way: GuardWay) {
     val copy = step.copy()
     Spacer(Modifier.height(Spacing.lg))
     UnderStage(stringResource(copy.title), stringResource(copy.detail))
     Spacer(Modifier.height(Spacing.sm))
-    PhoneSketch(step.sketch())
-    Paragraph(stringResource(copy.how))
-    if (step == SetupStep.GUARD) GuardFacts()
+    if (step == SetupStep.GUARD) {
+        GuardWaySteps(way)
+        GuardFacts()
+    } else {
+        PhoneSketch(step.sketch())
+        Paragraph(stringResource(copy.how))
+    }
 }
 
 @Composable
 private fun SetupStep.sketch(): Sketch = when (this) {
     SetupStep.NOTIFICATIONS, SetupStep.BATTERY -> Sketch.Question(stringResource(R.string.setup_allow))
-    SetupStep.GUARD -> Sketch.Way(
-        listOf(stringResource(R.string.sketch_installed_apps)),
-        stringResource(R.string.sketch_guard),
-    )
-    SetupStep.ALWAYS_ON -> Sketch.Way(
+    SetupStep.GUARD, SetupStep.ALWAYS_ON -> Sketch.Way(
         listOf(stringResource(R.string.app_name) + " ⚙"),
         stringResource(R.string.sketch_always_on),
     )

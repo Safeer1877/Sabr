@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.core.practice.Practice
 import app.sabr.core.protection.Milestones
+import app.sabr.core.touch.Feelings
+import app.sabr.system.SetupStep
 import app.sabr.ui.CooldownUi
 import app.sabr.ui.Destination
 import app.sabr.ui.SabrUiState
@@ -45,9 +47,8 @@ import app.sabr.ui.TestTags
 import app.sabr.ui.design.HoldAction
 import app.sabr.ui.design.HoldToTurnOff
 import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.design.SoftButton
 import app.sabr.ui.design.edgeFade
-import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.design.rememberFeeling
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageAbove
 import kotlinx.coroutines.delay
@@ -61,14 +62,15 @@ class HomeActions(
 )
 
 /**
- * Home holds only what matters in the moment: the days, floating in the window; a hand to hold in a
- * hard moment; and, quietly, the way to turn focus off.
+ * Home holds only what matters in the moment: the days, floating in the window; the words of today; and,
+ * quietly, the way to turn focus off.
  */
 @Composable
 fun HomeScreen(
     state: SabrUiState,
     actions: HomeActions,
     practice: Practice = Practice(),
+    words: WordsOfToday? = null,
     scroll: ScrollState = rememberScrollState(),
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().aboveHorizon()) {
@@ -88,7 +90,10 @@ fun HomeScreen(
                     HomeNotices(state, actions)
                 }
                 Column {
-                    DailyRow(practice) { actions.onNavigate(Destination.MOMENT) }
+                    // What needs the user comes first, and the words wait behind the button.
+                    MomentOfToday(practice, words.takeUnless { state.hasNotice() }, isMain = state.settings.isOn) {
+                        actions.onNavigate(Destination.MOMENT)
+                    }
                     HomeButtons(state, actions)
                 }
             }
@@ -100,7 +105,7 @@ fun HomeScreen(
 @Composable
 private fun Modifier.spinOnTap(top: Dp): Modifier {
     val stage = LocalWindowStage.current
-    val feedback = rememberTapFeedback()
+    val feedback = rememberFeeling(Feelings.drop(TAP_WEIGHT))
     return pointerInput(stage, top) {
         detectTapGestures { place ->
             feedback()
@@ -158,10 +163,7 @@ private fun HomeButtons(state: SabrUiState, actions: HomeActions) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        val struggling = stringResource(R.string.home_struggling)
-        val onStruggling = { actions.onNavigate(Destination.CALM) }
         if (state.settings.isOn) {
-            PrimaryButton(struggling, onStruggling, wide)
             HoldToTurnOff(
                 text = stringResource(R.string.home_hold),
                 action = HoldAction(
@@ -175,10 +177,13 @@ private fun HomeButtons(state: SabrUiState, actions: HomeActions) {
             )
         } else {
             PrimaryButton(stringResource(R.string.home_turn_on), actions.onTurnOn, wide)
-            SoftButton(struggling, onStruggling, wide)
         }
     }
 }
+
+/** What Home has to say besides the days, apart from a short stall that mostly ends by itself. */
+private fun SabrUiState.hasNotice(): Boolean = isTampered || !isFilterReady || health.problems.isNotEmpty() ||
+    cooldown?.isLongWait == true || settings.isOn && (health.pendingSteps.isNotEmpty() || !isProtectionRunning)
 
 /** Anything that needs the user shows here in one short line, never as a wall of settings. */
 @Composable
@@ -192,6 +197,8 @@ private fun HomeNotices(state: SabrUiState, actions: HomeActions) {
             showStall = true
         }
     }
+    // What the guard was asked to do is worth words of its own: the user believes that it already works.
+    val isGuardWaiting = SetupStep.GUARD in state.health.pendingSteps
     val steps = state.health.pendingSteps.size
     Column {
         AnimatedVisibility(
@@ -206,7 +213,12 @@ private fun HomeNotices(state: SabrUiState, actions: HomeActions) {
         state.cooldown?.takeIf { it.isLongWait }?.let { WaitingChange(it, actions) }
         if (!state.isFilterReady) Notice(stringResource(R.string.home_status_error_detail))
         if (state.isTampered) Notice(stringResource(R.string.home_status_tampered))
-        if (state.settings.isOn && steps > 0) {
+        if (state.settings.isOn && isGuardWaiting) {
+            Notice(
+                stringResource(R.string.home_guard_waiting),
+                onClick = { actions.onNavigate(Destination.GUARD_SETUP) },
+            )
+        } else if (state.settings.isOn && steps > 0) {
             Notice(
                 pluralStringResource(R.plurals.setup_steps_left, steps, steps),
                 onClick = { actions.onNavigate(Destination.SETUP) },

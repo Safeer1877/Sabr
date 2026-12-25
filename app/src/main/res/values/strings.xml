@@ -241,7 +241,7 @@
     <string name="guard_service_summary">Covers explicit pictures and closes endless short videos</string>
     <string name="guard_service_description">Sabr Guard looks at the app on your screen so it can cover explicit pictures, close Reels and Shorts, check the address in your browser and let your chosen apps rest at prayer time and at night. It does all of this on your phone. It never saves, records or sends anything it sees.</string>
     <string name="guard_needs_focus">Guard rests while focus is off. Tap to turn focus on.</string>
-    <string name="guard_needs_permission">Guard needs one permission before it can work. Tap to finish.</string>
+    <string name="guard_needs_permission">Guard needs one permission before it can work.</string>
     <string name="guard_shield">Cover explicit pictures</string>
     <string name="guard_shield_standard">Standard</string>
     <string name="guard_shield_strict">Strict</string>
@@ -615,7 +615,7 @@
     <string name="keep">Keep for later</string>
     <string name="keep_undo">Do not keep any more</string>
     <string name="share">Share</string>
-    <string name="find_title">What are you looking for?</string>
+    <string name="find_title">Find in the Qur\'an</string>
     <string name="find_hint_quran">Yasin, 2:255, patience</string>
     <string name="find_hint_hadith">I feel alone</string>
     <string name="find_topics">What people often need</string>
@@ -737,4 +737,37 @@
     <string name="sketch_always_on">Always-on VPN</string>
 
 
+
+    <string name="guard_way_try_title">First, let Android say no</string>
+    <string name="guard_way_try">You installed Sabr from a file, so Android wants to be sure that you trust it. It only offers you that choice after it has refused once. Open the settings, tap Installed apps, then Sabr Guard. When it says that access was denied, come back here.</string>
+    <string name="guard_way_allow_title">Now say that you trust Sabr</string>
+    <string name="guard_way_allow">On the page that opens, tap ⋮ in the top corner and choose Allow restricted settings. Android asks for your fingerprint or PIN. Then come back here.</string>
+    <string name="guard_way_allow_missing">I cannot find that choice</string>
+    <string name="guard_way_switch_title">Last, turn Sabr Guard on</string>
+    <string name="guard_way_still_denied">It still says access denied</string>
+    <string name="guard_way_open">Open settings</string>
+    <string name="guard_way_step">Step %1$d of %2$d</string>
+    <string name="sketch_restricted">Allow restricted settings</string>
+    <string name="guard_waiting">Not working yet. Android still has to allow it. Tap to finish.</string>
+    <string name="guard_waiting_state">Waiting for permission</string>
+    <string name="home_guard_waiting">What you asked Guard to do in your apps is not working yet. Android still has to allow it. Tap to finish.</string>
+    <string name="moment_open_today">Open today\'s moment</string>
+    <string name="moment_open_again">See today\'s moment again</string>
+    <string name="tab_hadith">Hadith</string>
+    <string name="heart_guard">Guard</string>
+    <string name="heart_settings">Settings</string>
+    <string name="heart_settings_detail">Strength, waiting time, look, language and reminders</string>
+
+    <string name="ask_title">Find a hadith</string>
+    <string name="ask_detail">Search all of them in your own words</string>
+    <string name="hadith_kept_title">Hadiths you kept</string>
+    <string name="ayahs_kept_title">Ayahs you kept</string>
+
+    <string name="touch_title">What you feel</string>
+    <string name="touch_detail">Beads, words, water and your heartbeat, each with a touch of its own</string>
+    <string name="touch_off">Off</string>
+    <string name="touch_gentle">Gentle</string>
+    <string name="touch_full">Full</string>
+
+    <string name="heart_own">Your protection</string>
 </resources>

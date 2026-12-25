@@ -1,6 +1,5 @@
 package app.sabr.ui.screens
 
-import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -45,7 +44,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -57,9 +55,11 @@ import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.content.Meaning
 import app.sabr.content.ReflectionLibrary
+import app.sabr.core.touch.Feelings
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.pressDepth
 import app.sabr.ui.design.rememberPress
@@ -251,7 +251,7 @@ private fun PressedBead(count: Int, onCount: () -> Unit) {
         colors.isDark -> colors.onInk
         else -> colors.ink
     }
-    val view = LocalView.current
+    val touch = LocalTouch.current
     val interaction = remember { MutableInteractionSource() }
     val press = rememberPress(interaction)
     Box(
@@ -266,9 +266,7 @@ private fun PressedBead(count: Int, onCount: () -> Unit) {
                 role = Role.Button,
             ) {
                 val next = count + 1
-                view.performHapticFeedback(
-                    if (next % ROUND == 0) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.KEYBOARD_TAP,
-                )
+                touch.play(if (next % ROUND == 0) Feelings.roundDone else Feelings.bead(next % ROUND, ROUND))
                 onCount()
             }
             .testTag(TestTags.TASBIH),

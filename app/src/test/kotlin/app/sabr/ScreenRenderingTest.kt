@@ -43,6 +43,7 @@ import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.quran.Quran
 import app.sabr.core.reminder.DailyReminder
 import app.sabr.core.reminder.ReminderSettings
 import app.sabr.core.window.Light
@@ -62,10 +63,13 @@ import app.sabr.ui.Look
 import app.sabr.ui.PrayerDay
 import app.sabr.ui.SabrTheme
 import app.sabr.ui.SabrUiState
+import app.sabr.ui.reading.AskScreen
 import app.sabr.ui.reading.AyahSheet
 import app.sabr.ui.reading.FindActions
 import app.sabr.ui.reading.FindPlace
 import app.sabr.ui.reading.FindScreen
+import app.sabr.ui.reading.HadithActions
+import app.sabr.ui.reading.HadithScreen
 import app.sabr.ui.reading.HadithSheet
 import app.sabr.ui.reading.KeptScreen
 import app.sabr.ui.reading.MomentActions
@@ -77,6 +81,7 @@ import app.sabr.ui.reading.ReaderActions
 import app.sabr.ui.reading.ReaderScreen
 import app.sabr.ui.reading.RecitersScreen
 import app.sabr.ui.reading.TranslationsScreen
+import app.sabr.ui.reading.placeOf
 import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
@@ -89,7 +94,11 @@ import app.sabr.ui.screens.DiaryActions
 import app.sabr.ui.screens.DiaryScreen
 import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
+import app.sabr.ui.screens.GuardStep
+import app.sabr.ui.screens.GuardWay
+import app.sabr.ui.screens.GuardWaySteps
 import app.sabr.ui.screens.HeartScreen
+import app.sabr.ui.screens.HeartState
 import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.HorizonActions
@@ -105,11 +114,13 @@ import app.sabr.ui.screens.PrayerSettingsScreen
 import app.sabr.ui.screens.RemindersActions
 import app.sabr.ui.screens.RemindersScreen
 import app.sabr.ui.screens.RemindersState
+import app.sabr.ui.screens.ScreenColumn
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.SetupScreen
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import app.sabr.ui.screens.WelcomeActions
+import app.sabr.ui.screens.WordsOfToday
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
 import kotlinx.coroutines.CoroutineScope
@@ -164,7 +175,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     @Test
     fun homeWithSetupLeft() = drawHome(
         "home-setup",
-        state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.GUARD, SetupStep.NOTIFICATIONS))),
+        state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.BATTERY, SetupStep.NOTIFICATIONS))),
     )
 
     @Test
@@ -187,11 +198,19 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         CooldownScreen(waiting, 12, guard, reflections, CooldownActions({}, {}, {}, { _, _ -> }, {}))
 
     @Test
-    fun guard() = drawPlace("guard", Tab.GUARD) { GuardScreen(state(), {}, {}, it) }
+    fun guard() = draw("guard") { GuardScreen(state().copy(isGuardAllowed = true), {}, {}, {}) }
+
+    @Test
+    fun guardWithoutPermission() = draw("guard-waiting") { GuardScreen(waitingForGuard(), {}, {}, {}) }
+
+    @Test
+    fun homeWithoutPermission() = drawHome("home-guard-waiting", waitingForGuard())
+
+    private fun waitingForGuard() = state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.GUARD)))
 
     @Test
     @Config(qualifiers = "w411dp-h1800dp-xhdpi")
-    fun settings() = draw("settings") { SettingsScreen(state(), {}, {}, {}) }
+    fun settings() = draw("settings") { SettingsScreen(state(), {}, {}, {}, {}) }
 
     @Test
     fun welcome() = drawWelcome("welcome", 0)
@@ -256,6 +275,21 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun guardSetup() = draw("guard-setup") { GuardSetupScreen(isAllowed = false) {} }
 
     @Test
+    fun guardWayTry() = drawWay("guard-way-1", GuardStep.TRY)
+
+    @Test
+    fun guardWayAllow() = drawWay("guard-way-2", GuardStep.ALLOW)
+
+    @Test
+    fun guardWaySwitch() = drawWay("guard-way-3", GuardStep.SWITCH)
+
+    private fun drawWay(name: String, step: GuardStep) = draw(name) {
+        val context = LocalContext.current
+        val way = remember { GuardWay(context, canRestrict = true, step, isLong = true) }
+        ScreenColumn { GuardWaySteps(way) }
+    }
+
+    @Test
     fun ally() = draw("ally") { AllyScreen(hasAlly = false, {}, {}, {}) }
 
     @Test
@@ -268,12 +302,15 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun prayerSettings() = draw("prayer-settings") { PrayerSettingsScreen(prayer, {}, {}) }
 
     @Test
-    fun heart() = drawPlace("heart", Tab.HEART) { HeartScreen(journey, practice, reflections, {}, {}, it) }
+    fun heart() = drawPlace(
+        "heart",
+        Tab.HEART,
+    ) { HeartScreen(HeartState(journey, practice, state()), reflections, {}, {}, it) }
 
     private val books by lazy {
         BookLibrary(ApplicationProvider.getApplicationContext(), CoroutineScope(Dispatchers.Default))
     }
-    private val quran by lazy { runBlocking { books.quran() } }
+    private val quran: Quran by lazy { runBlocking { books.quran() } }
     private val meaningKey by lazy { BookLibrary.usual(language) }
     private val meaning by lazy { meaningKey?.let { key -> runBlocking { books.translation(key) } } }
     private val credit by lazy { books.translations.find { it.key == meaningKey }?.title }
@@ -317,17 +354,19 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     }
 
     @Test
-    fun findSura() = draw("find", needsBooks = true) { FindScreen(place, "", isHadith = false, FindActions()) }
+    fun findSura() = draw("find", needsBooks = true) { FindScreen(place, "", FindActions()) }
 
     @Test
-    fun askHadith() = draw("find-hadith", needsBooks = true) { FindScreen(place, "", isHadith = true, FindActions()) }
+    fun askHadith() = draw("find-hadith", needsBooks = true) { AskScreen(place, "", FindActions()) }
+
+    @Test
+    fun hadiths() = drawPlace("hadith-place", Tab.HADITH) { HadithScreen(reader, HadithActions(), it) }
 
     @Test
     fun hadithFound() = draw("find-found", needsBooks = true) {
-        FindScreen(
+        AskScreen(
             place,
             mapOf("ar" to "الحزن", "ur" to "غم")[language] ?: "I feel sad",
-            isHadith = true,
             FindActions(),
         )
     }
@@ -336,7 +375,10 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun hadith() = draw("hadith", needsBooks = true) { Box { HadithSheet(place, 3298, FindActions()) {} } }
 
     @Test
-    fun kept() = draw("kept", needsBooks = true) { KeptScreen(place, reader, { _, _ -> }, FindActions()) }
+    fun kept() = draw(
+        "kept",
+        needsBooks = true,
+    ) { KeptScreen(place, reader, SavedKind.HADITH, { _, _ -> }, FindActions()) }
 
     @Test
     fun translations() = draw("translations") { TranslationsScreen(books, meaningKey, {}, {}) }
@@ -378,7 +420,11 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun pause() = draw("pause") { PauseScreen(PrayerName.ASR, "15:42", reflections, {}, {}) }
 
     @Test
-    fun look() = drawPlace("look", Tab.HOME, isLookOpen = true) { HomeScreen(state(), HomeActions(), visited, it) }
+    fun look() = drawPlace(
+        "look",
+        Tab.HOME,
+        isLookOpen = true,
+    ) { HomeScreen(state(), HomeActions(), visited, words, it) }
 
     @Test
     fun calm() = draw("calm") { CalmScreen(reflections, "For my children.", {}, {}, {}) }
@@ -391,10 +437,17 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         var scroll: ScrollState? = null
         drawPlace(name, Tab.HOME) {
             scroll = it
-            HomeScreen(state, HomeActions(), visited, it)
+            HomeScreen(state, HomeActions(), visited, words, it)
         }
         assertEquals("Home scrolls", 0, scroll?.maxValue)
     }
+
+    private val words
+        @Composable get() = WordsOfToday(
+            if (language == "ar") quran.beginning(262) else meaning!!.get(5985)!!.text,
+            placeOf(quran, if (language == "ar") 262 else 5985),
+            isQuran = language == "ar",
+        )
 
     private val practice by lazy {
         val key = reflections.remembrances.first().key
@@ -424,7 +477,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     ) =
         draw(name, tab) {
             Box {
-                val header = PlacesHeader(stringResource(tab.label), isLookOpen, {}, {})
+                val header = PlacesHeader(stringResource(tab.label), isLookOpen) {}
                 Places(rememberPagerState(tab.ordinal) { Tab.entries.size }, header) { shown, scroll ->
                     if (shown == tab) page(scroll)
                 }

@@ -24,7 +24,7 @@ import uharfbuzz as hb
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from shapely.affinity import scale, translate
+from shapely.affinity import rotate, scale, translate
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -135,6 +135,29 @@ def leaf(width, height, lines):
     return sheet.difference(unary_union(cuts)) if cuts else sheet
 
 
+def panel(low, high, height, window=None):
+    """One side of the lamp, low wide at its foot and high at its top, with an opening for the light."""
+    whole = Polygon([(-low / 2, 0), (low / 2, 0), (high / 2, height), (-high / 2, height)])
+    return whole.difference(window) if window else whole
+
+
+def star_window(width, height, frame, bar):
+    """A pointed opening with an eight-pointed star of thin bars in it, as in a lattice."""
+    radius = width - frame * 2
+    spring = height - frame - radius * math.sqrt(3) / 2
+    left, right = Point(-radius / 2, spring).buffer(radius, quad_segs=60), Point(radius / 2, spring).buffer(radius, quad_segs=60)
+    top = left.intersection(right).intersection(box(-width, spring, width, height * 2))
+    opening = unary_union([top, box(-radius / 2, frame, radius / 2, spring + 0.01)])
+    middle, reach = (0, frame + (height - frame * 2) * 0.46), radius * 0.36
+    square = box(-reach, -reach, reach, reach)
+    star = unary_union([rotate(square, turn, origin=(0, 0)) for turn in (0, 45)])
+    star = translate(star.difference(star.buffer(-bar, join_style=2)), *middle)
+    rays = [LineString([middle, (math.cos(a) * height, middle[1] + math.sin(a) * height)]) for a in (math.pi * k / 4 for k in range(8))]
+    core = star.convex_hull.buffer(-bar)
+    lattice = unary_union([star, unary_union([ray.buffer(bar / 2) for ray in rays]).difference(core)])
+    return opening.difference(lattice)
+
+
 def word(font_bytes, text, glyph_set, order):
     """Arabic letters joined the way the font joins them."""
     font = hb.Font(hb.Face(font_bytes))
@@ -168,6 +191,13 @@ def main(font_path, target):
     shapes["needle"] = build(needle, 40, 60, 14, 30, 10)
     shapes["leaf"] = build(leaf(330, 440, 6), 5, 7, 0, 0, 9)
     shapes["cover"] = build(leaf(350, 466, 0), 9, 13, 0, 0, 10)
+    shapes["pane"] = build(panel(190, 220, 330, star_window(196, 330, 20, 9)), 3, 8, 0, 0, 7)
+    shapes["roof"] = build(panel(258, 74, 200), 6, 10, 0, 0, 9)
+    shapes["foot"] = build(panel(150, 224, 62), 6, 10, 0, 0, 9)
+    drop = [(math.sin(t) * 62 * math.sin(t / 2) ** 1.6, math.cos(t) * -96) for t in (math.pi * 2 * k / 120 for k in range(120))]
+    shapes["flame"] = build(scale(Polygon(drop).buffer(0), 1, -1, origin=(0, 0)), 26, 27, 0, 0, 6)
+    ring = Point(0, 0).buffer(52, quad_segs=40).difference(Point(0, 0).buffer(33, quad_segs=40))
+    shapes["ring"] = build(ring, 9, 10, 0, 0, 7)
 
     with open(target, "wb") as out:
         out.write(b"SWS1" + struct.pack("<H", len(shapes)))

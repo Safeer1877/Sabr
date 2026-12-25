@@ -46,7 +46,9 @@ class ReadingViewModel(application: Application) : AndroidViewModel(application)
         private set
     var momentCard by mutableIntStateOf(0)
     var question by mutableStateOf("")
-    var isAskingHadith by mutableStateOf(false)
+
+    /** Whether the list of what was kept shows ayahs or hadiths. */
+    var shownKept by mutableStateOf(SavedKind.AYAH)
 
     init {
         viewModelScope.launch { mutableQuran.value = books.quran() }

@@ -44,7 +44,6 @@ import app.sabr.core.quran.surasNamed
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.ChoicePills
 import app.sabr.ui.design.SoftButton
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.screens.Paragraph
@@ -68,16 +67,24 @@ class FindPlace(
 
 class FindActions(
     val onQuestion: (String) -> Unit = {},
-    val onHadith: (Boolean) -> Unit = {},
     val onAyah: (Int) -> Unit = {},
     val isKept: (Hadith) -> Boolean = { false },
     val onKeep: (Hadith) -> Unit = {},
     val onBack: () -> Unit = {},
 )
 
-/** One place to ask: for a sura or an ayah, or for what the Prophet, peace be upon him, said about something. */
+/** Finds a sura by its name, or an ayah by its place, its words or its meaning. */
 @Composable
-fun FindScreen(place: FindPlace, question: String, isHadith: Boolean, actions: FindActions) {
+fun FindScreen(place: FindPlace, question: String, actions: FindActions) =
+    SearchPage(place, question, isHadith = false, actions)
+
+/** Finds what the Prophet, peace be upon him, said about something. */
+@Composable
+fun AskScreen(place: FindPlace, question: String, actions: FindActions) =
+    SearchPage(place, question, isHadith = true, actions)
+
+@Composable
+private fun SearchPage(place: FindPlace, question: String, isHadith: Boolean, actions: FindActions) {
     var found by remember { mutableStateOf<Found?>(null) }
     var opened by rememberSaveable { mutableStateOf<Int?>(null) }
     LaunchedEffect(question, isHadith, place.translation) {
@@ -87,18 +94,12 @@ fun FindScreen(place: FindPlace, question: String, isHadith: Boolean, actions: F
     BackHandler(onBack = actions.onBack)
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-            ScreenHeader(stringResource(R.string.find_title), actions.onBack)
+            ScreenHeader(stringResource(if (isHadith) R.string.ask_title else R.string.find_title), actions.onBack)
             SearchField(
                 question,
                 stringResource(if (isHadith) R.string.find_hint_hadith else R.string.find_hint_quran),
                 Modifier.testTag(TestTags.FIND_FIELD),
                 actions.onQuestion,
-            )
-            ChoicePills(
-                options = listOf(false, true),
-                selected = isHadith,
-                label = { stringResource(if (it) R.string.hadith_name else R.string.tab_quran) },
-                onSelect = actions.onHadith,
             )
             Results(place, found, question, isHadith, actions) { opened = it.id }
         }

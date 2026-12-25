@@ -146,6 +146,7 @@ class WindowMotion(shapes: Map<String, Shape>) {
             day = day.all,
             number = number.all,
             beads = beads.all,
+            time = time,
         )
         return Pose(
             width = width,
@@ -269,6 +270,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         val day: List<Wheels.Wheel>,
         val number: List<Wheels.Wheel>,
         val beads: List<Wheels.Wheel>,
+        val time: Float,
     ) {
         val material = scene.material ?: scene.light.material
 
@@ -294,6 +296,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         )
         is Subject.Word -> listOfNotNull(whole(now, "sabr", now.width * 0.74f, now.spin))
         is Subject.Moon -> listOfNotNull(whole(now, "moon", now.size * 0.92f, now.spin))
+        is Subject.Arches -> arches(now, now.base(), now.alpha, now.layers)
         is Subject.Doorway -> arches(
             now,
             now.base(),
@@ -310,9 +313,9 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         if (abs(aside) > 0.98f || alpha < 0.01f) return@flatMap emptyList()
         when (index) {
             0 -> line(now, now.base(aside, now.spin), now.day, now.size, now.width * 0.85f, alpha)
-            1 -> arches(now, now.base(aside), alpha, now.layers)
-            2 -> now.scene.sun?.let { sun(now, now.base(aside), alpha, it) } ?: moonAside(now, aside, alpha)
-            3 -> book(now, now.base(aside), alpha)
+            1 -> now.scene.sun?.let { sun(now, now.base(aside), alpha, it) } ?: moonAside(now, aside, alpha)
+            2 -> book(now, now.base(aside), alpha)
+            3 -> lamp(now, now.base(aside), alpha)
             else -> string(now, now.base(aside), alpha)
         }
     }
@@ -443,6 +446,48 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
     private fun leaf(name: String, side: FloatArray, height: Float, alpha: Float, now: Moment, lit: Float) =
         Placed(name, Matrix.chain(side, Matrix.move(0f, 0f, height)), alpha, 220f, now.material, lit)
 
+    /**
+     * A lamp with six sides, each with a star in its window, and the flame in the middle. It hangs from its
+     * ring and turns slowly, so that light and lattice pass over each other.
+     */
+    private fun lamp(now: Moment, base: FloatArray, alpha: Float): List<Placed> {
+        val hung = Matrix.chain(
+            base,
+            Matrix.turnY(now.time * 0.16f),
+            Matrix.scale(now.size * 1.12f / LAMP),
+            Matrix.move(0f, -LAMP * 0.47f),
+        )
+        fun side(index: Int, name: String, low: Float, out: Float, lean: Float, lit: Float): Placed {
+            val model = Matrix.chain(
+                hung,
+                Matrix.turnY(index * TURN / SIDES),
+                Matrix.move(0f, low, out),
+                Matrix.turnX(lean),
+            )
+            return Placed(name, model, alpha, PANE, now.material, lit)
+        }
+        val sides = (0 until SIDES).flatMap { index ->
+            listOf(
+                side(index, "foot", FOOT_LOW, 130f, 0.8f, lit = 0.6f),
+                side(index, "pane", PANE_LOW, 165f, 0.08f, lit = 0.86f),
+                side(index, "roof", PANE_LOW + PANE - 2f, 224f, -0.93f, lit = 0.72f),
+            )
+        }
+        val ring = Placed("ring", Matrix.chain(hung, Matrix.move(0f, LAMP - 62f)), alpha, 60f, now.material, lit = 0.8f)
+        val knob =
+            Placed(BEAD, Matrix.chain(hung, Matrix.move(0f, LAMP - 138f), Matrix.scale(33f)), alpha, 1f, now.material)
+        // The flame is never quite still, and it is all light.
+        val flicker = 1f + 0.05f * sin(now.time * 7.3f) + 0.04f * sin(now.time * 11.9f + 1f)
+        val flame = Matrix.chain(
+            hung,
+            Matrix.move(0f, PANE_LOW + 142f),
+            Matrix.turnY(now.time * -0.16f),
+            Matrix.turnZ(0.05f * sin(now.time * 2.1f)),
+            Matrix.scale(1.15f, 1.15f * flicker, 1.15f),
+        )
+        return sides + Placed("flame", flame, alpha, FLAME, Material.PORCELAIN, lit = 1f, warmth = 1f) + ring + knob
+    }
+
     /** A string of 33 beads round the count. The bead at the top has just been counted. */
     private fun string(now: Moment, base: FloatArray, alpha: Float): List<Placed> {
         val radius = now.width * 0.262f
@@ -507,6 +552,14 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
         private const val REST = 0.16f
         private const val UNDER = 0.62f
         private const val COVER = 0.35f
+
+        /** The lamp: its height with the ring, its sides, and where its windows begin. */
+        private const val LAMP = 640f
+        private const val SIDES = 6
+        private const val PANE = 330f
+        private const val FOOT_LOW = 0f
+        private const val FLAME = 96f
+        private const val PANE_LOW = 44f
         private const val GAP = 58f
         private const val LETTER = 720f
         private const val AXLE = 300f

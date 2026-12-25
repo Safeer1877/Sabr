@@ -29,11 +29,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -80,7 +76,7 @@ fun Places(
     }
 }
 
-class PlacesHeader(val title: String, val isHidden: Boolean, val onLook: () -> Unit, val onSettings: () -> Unit)
+class PlacesHeader(val title: String, val isHidden: Boolean, val onLook: () -> Unit)
 
 @Composable
 private fun TopBar(header: PlacesHeader) {
@@ -95,15 +91,6 @@ private fun TopBar(header: PlacesHeader) {
             Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         }
         LookButton(header.onLook)
-        val settings = stringResource(R.string.settings_title)
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .clickable(role = Role.Button, onClick = header.onSettings)
-                .testTag(TestTags.SETTINGS_OPEN),
-        ) { Icon(Icons.Filled.Settings, contentDescription = settings, modifier = Modifier.size(24.dp)) }
     }
 }
 

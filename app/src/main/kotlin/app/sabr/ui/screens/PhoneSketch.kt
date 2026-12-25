@@ -3,6 +3,7 @@ package app.sabr.ui.screens
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -32,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -50,8 +52,11 @@ sealed interface Sketch {
     /** A small window that asks something, with the [answer] to tap. */
     data class Question(val answer: String) : Sketch
 
-    /** A way through Android's settings: rows to tap, and the switch at the end. */
-    data class Way(val rows: List<String>, val switch: String) : Sketch
+    /** A way through Android's settings: rows to tap, and mostly a switch at the end. */
+    data class Way(val rows: List<String>, val switch: String?) : Sketch
+
+    /** The App info page of Sabr, with the menu in its corner and the [choice] in it. */
+    data class Menu(val choice: String) : Sketch
 }
 
 /**
@@ -84,16 +89,19 @@ fun PhoneSketch(sketch: Sketch, modifier: Modifier = Modifier) {
     ) {
         when (sketch) {
             is Sketch.Question -> QuestionSketch(sketch.answer, time)
+            is Sketch.Menu -> MenuSketch(sketch.choice, time)
             is Sketch.Way -> {
-                val steps = sketch.rows.size + 1
+                val steps = sketch.rows.size + if (sketch.switch == null) 0 else 1
                 sketch.rows.forEachIndexed { index, text ->
                     SketchRow(text, { time.value.within(index, steps) }) { Chevron() }
                 }
-                SketchRow(sketch.switch, { time.value.within(steps - 1, steps) }) {
-                    val isOn by remember(steps) {
-                        derivedStateOf { !moves || time.value.within(steps - 1, steps) > TOUCHED }
+                if (sketch.switch != null) {
+                    SketchRow(sketch.switch, { time.value.within(steps - 1, steps) }) {
+                        val isOn by remember(steps) {
+                            derivedStateOf { !moves || time.value.within(steps - 1, steps) > TOUCHED }
+                        }
+                        SabrSwitch(checked = isOn)
                     }
-                    SabrSwitch(checked = isOn)
                 }
             }
         }
@@ -102,6 +110,30 @@ fun PhoneSketch(sketch: Sketch, modifier: Modifier = Modifier) {
 
 /** Where [step] of [steps] is within the whole picture: 0 before it, 1 when it is over. */
 private fun Float.within(step: Int, steps: Int): Float = (this * (steps + REST) - step).coerceIn(0f, 1f)
+
+/** First the three dots are tapped, then what they open. */
+@Composable
+private fun MenuSketch(choice: String, time: State<Float>) {
+    val colors = LocalWindowColors.current
+    SketchRow(stringResource(R.string.app_name), { time.value.within(0, 2) }) {
+        Text("⋮", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(horizontal = Spacing.sm))
+    }
+    val isOpen by remember { derivedStateOf { time.value == STILL || time.value.within(0, 2) > TOUCHED } }
+    val shown by animateFloatAsState(if (isOpen) 1f else 0f, label = "menu")
+    Text(
+        choice,
+        style = MaterialTheme.typography.titleMedium,
+        color = colors.onInk,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
+            .graphicsLayer { alpha = shown }
+            .fingertip({ time.value.within(1, 2) }, colors)
+            .clip(MaterialTheme.shapes.small)
+            .background(colors.ink)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
+    )
+}
 
 @Composable
 private fun ColumnScope.QuestionSketch(answer: String, time: State<Float>) {

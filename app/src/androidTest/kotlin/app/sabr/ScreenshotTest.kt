@@ -35,13 +35,13 @@ class ScreenshotTest {
         capture("01-onboarding")
         TestEnvironment.container.protection.turnOn()
         compose.waitUntil(HOME_ARRIVES_MILLIS) {
-            compose.onAllNodesWithTag(TestTags.SETTINGS_OPEN).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(TestTags.MOMENT_OPEN).fetchSemanticsNodes().isNotEmpty()
         }
         capture("02-home")
         openCalm()
         capture("03-calm")
         compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
-        compose.onNodeWithTag(TestTags.SETTINGS_OPEN).performClick()
+        openFromHeart(TestTags.SETTINGS_OPEN)
         capture("04-settings")
         compose.onNodeWithText(string(R.string.strength_hardened)).performScrollTo().performClick()
         capture("05-hardened")
@@ -55,25 +55,36 @@ class ScreenshotTest {
         openCalm()
         capture("08-calm-light")
         compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
-        compose.onNodeWithTag(TestTags.SETTINGS_OPEN).performClick()
+        openFromHeart(TestTags.SETTINGS_OPEN)
         capture("09-settings-light")
         goBack()
         openCountdown()
         capture("10-countdown-light")
         compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
         Tab.entries.drop(1).forEachIndexed { index, tab ->
-            compose.onNodeWithTag(TestTags.tab(tab.name)).performClick()
+            open(tab)
             capture("${index + 11}-${tab.name.lowercase()}-light")
         }
+        openFromHeart(TestTags.GUARD_OPEN)
+        capture("15-guard-light")
     }
 
     private fun string(id: Int) = TestEnvironment.context.getString(id)
 
+    private fun open(tab: Tab) = compose.onNodeWithTag(TestTags.tab(tab.name)).performClick()
+
+    private fun openFromHeart(tag: String) {
+        open(Tab.HEART)
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
+    }
+
     private fun openCalm() {
+        open(Tab.HEART)
         compose.onNodeWithText(string(R.string.home_struggling)).performScrollTo().performClick()
     }
 
     private fun openCountdown() {
+        open(Tab.HOME)
         compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
     }
 

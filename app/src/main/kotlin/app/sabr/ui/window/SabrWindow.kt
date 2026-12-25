@@ -139,8 +139,8 @@ private fun DrawScope.paintWindow(scene: Scene, colors: WindowColors, measurer: 
     val text = when (val subject = scene.subject) {
         is Subject.Places -> listOf(
             scene.day,
-            "",
             scene.sun?.time.orEmpty(),
+            "",
             "",
             scene.beads,
         )[scene.place.page.toInt().coerceIn(0, 4)]

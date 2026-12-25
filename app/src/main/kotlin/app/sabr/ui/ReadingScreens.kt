@@ -15,12 +15,17 @@ import app.sabr.content.ReaderLook
 import app.sabr.core.feed.Card
 import app.sabr.core.feed.DailyCards
 import app.sabr.core.hadith.Hadiths
+import app.sabr.core.journey.Journey
 import app.sabr.core.practice.SavedKind
 import app.sabr.core.quran.Quran
 import app.sabr.core.quran.Translation
+import app.sabr.core.quran.beginning
+import app.sabr.ui.reading.AskScreen
 import app.sabr.ui.reading.FindActions
 import app.sabr.ui.reading.FindPlace
 import app.sabr.ui.reading.FindScreen
+import app.sabr.ui.reading.HadithActions
+import app.sabr.ui.reading.HadithScreen
 import app.sabr.ui.reading.KeptScreen
 import app.sabr.ui.reading.MomentActions
 import app.sabr.ui.reading.MomentScreen
@@ -34,17 +39,15 @@ import app.sabr.ui.reading.RecitationActions
 import app.sabr.ui.reading.RecitersScreen
 import app.sabr.ui.reading.TranslationsScreen
 import app.sabr.ui.reading.Waiting
+import app.sabr.ui.reading.placeOf
+import app.sabr.ui.reading.sourceOf
+import app.sabr.ui.screens.WordsOfToday
 import java.time.ZoneId
 
 @Composable
 internal fun QuranPlace(viewModel: MainViewModel, scroll: ScrollState, reading: ReadingViewModel = viewModel()) {
     val quran by reading.quran.collectAsStateWithLifecycle()
     val practice by reading.practice.collectAsStateWithLifecycle()
-    val find = { isHadith: Boolean ->
-        reading.question = ""
-        reading.isAskingHadith = isHadith
-        viewModel.navigate(Destination.FIND)
-    }
     QuranScreen(
         quran,
         practice,
@@ -53,15 +56,39 @@ internal fun QuranPlace(viewModel: MainViewModel, scroll: ScrollState, reading: 
                 reading.open(it, Destination.QURAN)
                 viewModel.navigate(Destination.READER)
             },
-            onFind = { find(false) },
-            onHadith = { find(true) },
-            onKept = { viewModel.navigate(Destination.KEPT) },
+            onFind = {
+                reading.question = ""
+                viewModel.navigate(Destination.FIND)
+            },
+            onKept = {
+                reading.shownKept = SavedKind.AYAH
+                viewModel.navigate(Destination.KEPT)
+            },
         ),
         scroll,
     )
 }
 
-/** Everything that opens from the place of the Qur'an, and the daily moment. */
+@Composable
+internal fun HadithPlace(viewModel: MainViewModel, scroll: ScrollState, reading: ReadingViewModel = viewModel()) {
+    val practice by reading.practice.collectAsStateWithLifecycle()
+    HadithScreen(
+        practice,
+        HadithActions(
+            onAsk = {
+                reading.question = ""
+                viewModel.navigate(Destination.ASK)
+            },
+            onKept = {
+                reading.shownKept = SavedKind.HADITH
+                viewModel.navigate(Destination.KEPT)
+            },
+        ),
+        scroll,
+    )
+}
+
+/** Everything that opens from the places of the Qur'an and the hadiths, and the daily moment. */
 @Composable
 internal fun ReadingScreens(
     screen: Screen,
@@ -135,19 +162,21 @@ private fun Lists(screen: Screen, place: FindPlace, viewModel: MainViewModel, re
     val here = Destination.valueOf(screen.name)
     val actions = FindActions(
         onQuestion = { reading.question = it },
-        onHadith = { reading.isAskingHadith = it },
         onAyah = {
             reading.open(it, here)
             viewModel.navigate(Destination.READER)
         },
         isKept = { practice.isSaved(SavedKind.HADITH, it.id) },
         onKeep = { reading.toggleSaved(SavedKind.HADITH, it.id) },
-        onBack = { viewModel.navigate(Destination.QURAN) },
+        onBack = {
+            val isHadith = screen == Screen.ASK || screen == Screen.KEPT && reading.shownKept == SavedKind.HADITH
+            viewModel.navigate(if (isHadith) Destination.HADITH else Destination.QURAN)
+        },
     )
-    if (screen == Screen.KEPT) {
-        KeptScreen(place, practice, reading::toggleSaved, actions)
-    } else {
-        FindScreen(place, reading.question, reading.isAskingHadith, actions)
+    when (screen) {
+        Screen.KEPT -> KeptScreen(place, practice, reading.shownKept, reading::toggleSaved, actions)
+        Screen.ASK -> AskScreen(place, reading.question, actions)
+        else -> FindScreen(place, reading.question, actions)
     }
 }
 
@@ -160,14 +189,7 @@ private fun Moment(
 ) {
     val practice by reading.practice.collectAsStateWithLifecycle()
     val journey by companion.journey.collectAsStateWithLifecycle()
-    // The cards stay as they were when the page was opened, whatever is written or whichever day begins.
-    val day = remember { today() }
-    val hardest = remember { journey.pattern(ZoneId.systemDefault()).trigger }
-    val today by produceState<Pair<Hadiths, List<Card>>?>(null, place.language) {
-        val hadiths = place.books.hadiths(place.language)
-        value = hadiths to DailyCards.of(day, hardest, place.books.topics(), place.quran, hadiths)
-    }
-    val (hadiths, cards) = today ?: return Waiting()
+    val (hadiths, cards) = rememberCardsOfToday(place, journey) ?: return Waiting()
     val credit = place.books.translations.find { it.key == place.translationKey }?.title
     LaunchedEffect(Unit) { companion.visit() }
     MomentScreen(
@@ -190,6 +212,40 @@ private fun Moment(
     )
 }
 
+/** The cards stay as they were when the page was opened, whatever is written or whichever day begins. */
+@Composable
+private fun rememberCardsOfToday(place: FindPlace, journey: Journey): Pair<Hadiths, List<Card>>? {
+    val day = remember { today() }
+    val hardest = remember { journey.pattern(ZoneId.systemDefault()).trigger }
+    val cards by produceState<Pair<Hadiths, List<Card>>?>(null, place.language) {
+        val hadiths = place.books.hadiths(place.language)
+        value = hadiths to DailyCards.of(day, hardest, place.books.topics(), place.quran, hadiths)
+    }
+    return cards
+}
+
+/** How the first of today's cards that is short enough for Home begins. Null until it has been read. */
+@Composable
+internal fun rememberWordsOfToday(companion: CompanionViewModel, reading: ReadingViewModel): WordsOfToday? {
+    val quran = reading.quran.collectAsStateWithLifecycle().value ?: return null
+    val look by reading.look.collectAsStateWithLifecycle()
+    val journey by companion.journey.collectAsStateWithLifecycle()
+    val place = rememberFindPlace(quran, look, reading)
+    val (hadiths, cards) = rememberCardsOfToday(place, journey) ?: return null
+    val isArabic = place.language == "ar"
+    val (card, words) = cards.firstNotNullOfOrNull { card ->
+        val words = when (card) {
+            is Card.Ayah -> if (isArabic) quran.beginning(card.number) else place.translation?.get(card.number)?.text
+            is Card.OfHadith -> hadiths[card.id]?.text
+        }
+        words?.beginning(HOME_LETTERS)?.takeIf { it.length <= HOME_MOST }?.let { card to it }
+    } ?: return null
+    return when (card) {
+        is Card.Ayah -> WordsOfToday(words, placeOf(quran, card.number), isQuran = isArabic)
+        is Card.OfHadith -> WordsOfToday(words, sourceOf(hadiths[card.id] ?: return null), isQuran = false)
+    }
+}
+
 /** Searching goes through a meaning in the user's language, even when they read the Arabic alone. */
 @Composable
 private fun rememberFindPlace(quran: Quran, look: ReaderLook, reading: ReadingViewModel): FindPlace {
@@ -207,3 +263,8 @@ private fun ReaderLook.meaningKey(language: String): String? = when (translation
     ReaderLook.NONE -> null
     else -> translation
 }
+
+private const val HOME_LETTERS = 100
+
+/** More than this does not fit between the days and the button. */
+private const val HOME_MOST = 135

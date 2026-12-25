@@ -64,6 +64,7 @@ import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.protection.Beginning
 import app.sabr.core.protection.Hope
 import app.sabr.core.reminder.DailyReminder
+import app.sabr.core.touch.Feelings
 import app.sabr.core.window.Subject
 import app.sabr.prayer.PrayerStore
 import app.sabr.reminder.ReminderStore
@@ -73,9 +74,8 @@ import app.sabr.ui.TestTags
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.drawBall
 import app.sabr.ui.design.edgeFade
-import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.design.rememberFeeling
 import app.sabr.ui.reading.RoundButton
-import app.sabr.ui.reading.name
 import app.sabr.ui.window.FollowPage
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
@@ -145,12 +145,18 @@ private fun ShowInWindow(step: Welcome, minutes: Int) {
     val stage = LocalWindowStage.current
     val digits = sculpted(minutes)
     val hasRoom = hasRoomForWishes()
+    val isArches = stage.isGreetingArches
     SideEffect {
         stage.greeting = when (step) {
-            Welcome.HELLO, Welcome.TURN_ON -> Subject.Word
+            Welcome.HELLO -> Subject.Word
             Welcome.WAIT -> Subject.Number(digits)
-            Welcome.WISHES -> if (hasRoom) Subject.Places else Subject.Nothing
-            Welcome.REMINDERS -> Subject.Nothing
+            Welcome.WISHES -> when {
+                !hasRoom -> Subject.Nothing
+                isArches -> Subject.Arches
+                else -> Subject.Places
+            }
+            // Both are pages to read, with nothing in the window behind their words.
+            Welcome.REMINDERS, Welcome.TURN_ON -> Subject.Nothing
         }
     }
 }
@@ -234,7 +240,7 @@ private fun ColumnScope.Hello() {
     val stage = LocalWindowStage.current
     val density = LocalDensity.current.density
     val top = stepTop()
-    val feedback = rememberTapFeedback()
+    val feedback = rememberFeeling(Feelings.drop(TOUCH))
     Box(
         Modifier.pointerInput(top) {
             detectTapGestures { finger ->
@@ -257,13 +263,15 @@ private fun ColumnScope.Hello() {
 private fun ColumnScope.Wishes(chosen: Set<Hope>, onChange: (Set<Hope>) -> Unit) {
     val stage = LocalWindowStage.current
     var last by rememberSaveable { mutableStateOf(Hope.PICTURES) }
+    val place = last.place()
     val page by animateFloatAsState(
-        last.place().ordinal.toFloat(),
+        (place ?: Tab.HOME).ordinal.toFloat(),
         spring(stiffness = Spring.StiffnessLow),
         label = "hope",
     )
     SideEffect {
         stage.greetingPage = page
+        stage.isGreetingArches = place == null
         stage.greetingLayers = arches(chosen)
     }
     if (hasRoomForWishes()) {
@@ -365,9 +373,9 @@ private fun arches(chosen: Set<Hope>): List<Boolean> {
     return listOf(true, eyes, Hope.SCROLLING in chosen, eyes, false, false)
 }
 
-/** The place in Sabr where a hope is at home. */
-private fun Hope.place(): Tab = when (this) {
-    Hope.PICTURES, Hope.SCROLLING -> Tab.GUARD
+/** The place in Sabr where a hope is at home. The guard has no place of its own, only its arches. */
+private fun Hope.place(): Tab? = when (this) {
+    Hope.PICTURES, Hope.SCROLLING -> null
     Hope.PRAYER -> Tab.PRAYER
     Hope.QURAN -> Tab.QURAN
 }

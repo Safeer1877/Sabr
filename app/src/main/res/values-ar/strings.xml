@@ -272,7 +272,7 @@
     <string name="guard_service_summary">يغطي الصور الإباحية ويغلق المقاطع القصيرة اللانهائية</string>
     <string name="guard_service_description">ينظر حارس صبر إلى التطبيق المفتوح على شاشتك ليغطي الصور الإباحية، ويغلق Reels وShorts، ويفحص العنوان في متصفحك، ويُريح التطبيقات التي تختارها وقت الصلاة وفي الليل. يفعل كل ذلك على هاتفك، ولا يحفظ ما يراه ولا يسجّله ولا يرسله أبدًا.</string>
     <string name="guard_needs_focus">الحارس متوقف ما دام التركيز متوقفًا. اضغط لتشغيل التركيز.</string>
-    <string name="guard_needs_permission">يحتاج الحارس إلى إذن واحد ليعمل. اضغط للإكمال.</string>
+    <string name="guard_needs_permission">يحتاج الحارس إلى إذن واحد قبل أن يعمل.</string>
     <string name="guard_shield">تغطية الصور الإباحية</string>
     <string name="guard_shield_standard">عادي</string>
     <string name="guard_shield_strict">صارم</string>
@@ -686,7 +686,7 @@
     <string name="keep">احفظ</string>
     <string name="keep_undo">أزل من المحفوظات</string>
     <string name="share">شارك</string>
-    <string name="find_title">عمّ تبحث؟</string>
+    <string name="find_title">ابحث في القرآن</string>
     <string name="find_hint_quran">يس، 2:255، الصبر</string>
     <string name="find_hint_hadith">أشعر بالوحدة</string>
     <string name="find_topics">ما يحتاجه الناس كثيرًا</string>
@@ -808,4 +808,37 @@
     <string name="sketch_installed_apps">التطبيقات المثبتة</string>
     <string name="sketch_guard">حارس صبر</string>
     <string name="sketch_always_on">شبكة VPN دائمة التشغيل</string>
+
+    <string name="guard_way_try_title">أولاً، دع أندرويد يرفض</string>
+    <string name="guard_way_try">ثبّتَّ صبر من ملف، لذا يريد أندرويد التأكد من أنك تثق به. ولا يعرض عليك هذا الخيار إلا بعد أن يرفض مرة. افتح الإعدادات، واضغط على التطبيقات المثبتة، ثم حارس صبر. وعندما يقول إن الوصول مرفوض، ارجع إلى هنا.</string>
+    <string name="guard_way_allow_title">الآن قل إنك تثق بصبر</string>
+    <string name="guard_way_allow">في الصفحة التي ستُفتح، اضغط على ⋮ في الزاوية العليا واختر السماح بالإعدادات المقيّدة. سيطلب أندرويد بصمتك أو رمز PIN. ثم ارجع إلى هنا.</string>
+    <string name="guard_way_allow_missing">لا أجد هذا الخيار</string>
+    <string name="guard_way_switch_title">أخيراً، شغّل حارس صبر</string>
+    <string name="guard_way_still_denied">ما زال يقول إن الوصول مرفوض</string>
+    <string name="guard_way_open">افتح الإعدادات</string>
+    <string name="guard_way_step">الخطوة %1$d من %2$d</string>
+    <string name="sketch_restricted">السماح بالإعدادات المقيّدة</string>
+    <string name="guard_waiting">لا يعمل بعد. ما زال على أندرويد السماح به. اضغط للإكمال.</string>
+    <string name="guard_waiting_state">بانتظار الإذن</string>
+    <string name="home_guard_waiting">ما طلبته من الحارس داخل تطبيقاتك لا يعمل بعد. ما زال على أندرويد السماح به. اضغط للإكمال.</string>
+    <string name="moment_open_today">افتح لحظة اليوم</string>
+    <string name="moment_open_again">شاهد لحظة اليوم مرة أخرى</string>
+    <string name="tab_hadith">الحديث</string>
+    <string name="heart_guard">الحارس</string>
+    <string name="heart_settings">الإعدادات</string>
+    <string name="heart_settings_detail">القوة ومدة الانتظار والمظهر واللغة والتذكيرات</string>
+
+    <string name="ask_title">ابحث عن حديث</string>
+    <string name="ask_detail">ابحث فيها كلها بكلماتك</string>
+    <string name="hadith_kept_title">أحاديث حفظتها</string>
+    <string name="ayahs_kept_title">آيات حفظتها</string>
+
+    <string name="touch_title">ما تشعر به</string>
+    <string name="touch_detail">الخرز والكلمات والماء ونبض قلبك، لكلٍّ منها لمسته</string>
+    <string name="touch_off">إيقاف</string>
+    <string name="touch_gentle">خفيف</string>
+    <string name="touch_full">كامل</string>
+
+    <string name="heart_own">حمايتك</string>
 </resources>

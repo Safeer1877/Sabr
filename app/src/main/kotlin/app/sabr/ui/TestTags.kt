@@ -10,6 +10,7 @@ object TestTags {
     const val VERSE = "verse"
     const val TASBIH = "tasbih"
     const val SETUP_CARD = "setup_card"
+    const val GUARD_OPEN = "guard_open"
     const val SETTINGS_OPEN = "settings_open"
     const val CITY_FIELD = "city_field"
     const val GUARD_SHORT_VIDEOS = "guard_short_videos"
@@ -21,7 +22,7 @@ object TestTags {
     const val LOOK_OPEN = "look_open"
 
     const val QURAN_READ = "quran_read"
-    const val HADITH_OPEN = "hadith_open"
+    const val HADITH_ASK = "hadith_ask"
     const val READER = "reader"
     const val READER_LOOK = "reader_look"
     const val PAGE_READ = "page_read"

@@ -1,7 +1,6 @@
 package app.sabr.ui.design
 
 import android.provider.Settings
-import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -24,10 +23,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.sabr.core.touch.Feelings
+import app.sabr.core.touch.Pulse
 
 /** False when the user turned animations off in Android's accessibility or developer settings. */
 @Composable
@@ -38,14 +38,15 @@ fun rememberMotionEnabled(): Boolean {
     }
 }
 
-/** A light tap the finger can feel. It follows the phone's own touch-feedback setting. */
+/** A light tap the finger can feel. */
 @Composable
-fun rememberTapFeedback(): () -> Unit {
-    val view = LocalView.current
-    return remember(view) {
-        val tap: () -> Unit = { view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
-        tap
-    }
+fun rememberTapFeedback(): () -> Unit = rememberFeeling(Feelings.tap)
+
+/** Lets the finger feel [feeling], as strongly as the user likes it. */
+@Composable
+fun rememberFeeling(feeling: List<Pulse>): () -> Unit {
+    val touch = LocalTouch.current
+    return remember(touch, feeling) { { touch.play(feeling) } }
 }
 
 /** How far a control is pushed in, from 0 (resting) to 1 (pressed). It springs back with a little life. */

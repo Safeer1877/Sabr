@@ -53,8 +53,10 @@ import app.sabr.R
 import app.sabr.core.protection.Beginning
 import app.sabr.core.protection.Milestones
 import app.sabr.core.quran.Quran
+import app.sabr.core.touch.Feelings
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
+import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.rememberMotionEnabled
 import app.sabr.ui.screens.AlwaysOnReminderDialog
 import app.sabr.ui.screens.HORIZON_HEIGHT
@@ -91,14 +93,19 @@ fun SabrApp(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val activation = rememberActivation(state, viewModel)
     val stage = remember { WindowStage() }
+    val touch = LocalTouch.current
     var isLookOpen by rememberSaveable { mutableStateOf(false) }
     val screen = state.screen()
     stage.beads.show(practice.beads)
-    val shownDay = rememberShownDay(state, appearance, onMilestone = { stage.spins++ })
+    val shownDay = rememberShownDay(state, appearance, onMilestone = {
+        stage.spins++
+        touch.play(Feelings.milestone)
+    })
     val pager = rememberPagerState(initialPage = (screen.tab ?: Tab.HOME).ordinal) { Tab.entries.size }
     KeepPageAndTabTogether(pager, screen.tab, viewModel::navigate)
 
     if (screen != Screen.CALM) stage.breathSince = 0L else if (stage.breathSince == 0L) stage.breathSince = System.nanoTime()
+    stage.isWelcome = !state.isOnboarded
     stage.scene = Scene(
         light = look.light,
         material = look.look.material,
@@ -118,9 +125,7 @@ fun SabrApp(
                 viewModel.navigate(Destination.HOME)
                 isLookOpen = true
             }, viewModel, activation) {
-                val header = PlacesHeader(state.title(pager), isLookOpen, { isLookOpen = true }) {
-                    viewModel.navigate(Destination.SETTINGS)
-                }
+                val header = PlacesHeader(state.title(pager), isLookOpen) { isLookOpen = true }
                 LaunchedEffect(isLookOpen) { if (isLookOpen) viewModel.navigate(Destination.HOME) }
                 Places(pager, header) { tab, scroll -> Place(tab, state, viewModel, activation, day, scroll) }
             }
@@ -189,7 +194,8 @@ private fun rememberShownDay(state: SabrUiState, appearance: AppearanceStore, on
 
 /** What hangs in the window on each screen. Pages that are read have only the air. */
 private fun Screen.subject(state: SabrUiState, stage: WindowStage): Subject = when (this) {
-    Screen.HOME, Screen.GUARD, Screen.PRAYER, Screen.QURAN, Screen.HEART -> Subject.Places
+    Screen.HOME, Screen.PRAYER, Screen.QURAN, Screen.HADITH, Screen.HEART -> Subject.Places
+    Screen.GUARD -> Subject.Arches
     Screen.ONBOARDING, Screen.SETUP -> stage.greeting
     Screen.COOLDOWN -> Subject.Number(countdownText(state.cooldown))
     Screen.CALM -> Subject.Breath(stage.breathSince)

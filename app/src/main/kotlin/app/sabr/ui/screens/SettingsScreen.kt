@@ -14,9 +14,13 @@ import androidx.compose.ui.res.vectorResource
 import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.core.protection.ProtectionSettings
+import app.sabr.core.touch.Feelings
+import app.sabr.core.touch.TouchStrength
 import app.sabr.system.OemBackgroundGuide
 import app.sabr.ui.Destination
 import app.sabr.ui.SabrUiState
+import app.sabr.ui.design.ChoicePills
+import app.sabr.ui.design.LocalTouch
 
 /**
  * Everything that is not the streak and the switch: how strong protection is, the device's
@@ -28,8 +32,8 @@ fun SettingsScreen(
     onChange: (ProtectionSettings) -> Unit,
     onNavigate: (Destination) -> Unit,
     onLook: () -> Unit,
+    onBack: () -> Unit,
 ) {
-    val onBack = { onNavigate(Destination.HOME) }
     BackHandler(onBack = onBack)
     ScreenColumn {
         ScreenHeader(stringResource(R.string.settings_title), onBack)
@@ -61,6 +65,7 @@ fun SettingsScreen(
         }
         IconsSection()
         LookSection(onLook)
+        TouchSection()
         AboutSection(onNavigate)
     }
 }
@@ -176,6 +181,26 @@ private fun LookSection(onLook: () -> Unit) {
             )
         }
     }
+}
+
+/** How strongly the phone answers the finger. Each choice can be felt at once. */
+@Composable
+private fun TouchSection() {
+    val touch = LocalTouch.current
+    if (!touch.isThere) return
+    RowGroup {
+        SettingRow(stringResource(R.string.touch_title), stringResource(R.string.touch_detail))
+        ChoicePills(TouchStrength.entries, touch.strength, { stringResource(it.label()) }, {
+            touch.choose(it)
+            touch.play(Feelings.kept)
+        })
+    }
+}
+
+private fun TouchStrength.label(): Int = when (this) {
+    TouchStrength.OFF -> R.string.touch_off
+    TouchStrength.GENTLE -> R.string.touch_gentle
+    TouchStrength.FULL -> R.string.touch_full
 }
 
 @Composable

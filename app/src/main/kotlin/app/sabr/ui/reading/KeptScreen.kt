@@ -36,16 +36,20 @@ import app.sabr.ui.screens.ScreenHeader
 fun KeptScreen(
     place: FindPlace,
     practice: Practice,
+    kind: SavedKind,
     onToggle: (SavedKind, Int) -> Unit,
     actions: FindActions,
 ) {
     val hadiths by produceState<Hadiths?>(null, place.language) { value = place.books.hadiths(place.language) }
-    val shown = remember { practice.saved.asReversed() }
+    val shown = remember { practice.saved.filter { it.kind == kind }.asReversed() }
     var opened by rememberSaveable { mutableStateOf<Int?>(null) }
     BackHandler(onBack = actions.onBack)
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-            ScreenHeader(stringResource(R.string.kept_title), actions.onBack)
+            ScreenHeader(
+                stringResource(if (kind == SavedKind.AYAH) R.string.ayahs_kept_title else R.string.hadith_kept_title),
+                actions.onBack,
+            )
             if (shown.isEmpty()) Paragraph(stringResource(R.string.kept_empty))
             LazyColumn(
                 Modifier.fillMaxSize().edgeFade(top = 10.dp),

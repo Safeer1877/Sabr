@@ -1,6 +1,5 @@
 package app.sabr.ui.screens
 
-import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -17,7 +16,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -33,29 +31,44 @@ import app.sabr.content.ReflectionLibrary
 import app.sabr.core.journey.Journey
 import app.sabr.core.practice.BeadPlace
 import app.sabr.core.practice.Practice
+import app.sabr.core.touch.Feelings
+import app.sabr.system.SetupStep
 import app.sabr.ui.Destination
 import app.sabr.ui.LocalWindowColors
+import app.sabr.ui.SabrUiState
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import app.sabr.ui.design.LocalTouch
+import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.today
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
 
-/** Help for the heart: beads to count on, the way back after a slip, daily remembrance and the diary. */
+class HeartState(val journey: Journey, val practice: Practice, val app: SabrUiState)
+
+/**
+ * Help for the heart, and everything that is the user's own: a hand in a hard moment, beads to count on,
+ * the way back after a slip, the diary, and the guard and the settings.
+ */
 @Composable
 fun HeartScreen(
-    journey: Journey,
-    practice: Practice,
+    state: HeartState,
     reflections: ReflectionLibrary,
     onBead: () -> Unit,
     onNavigate: (Destination) -> Unit,
     scroll: ScrollState = rememberScrollState(),
 ) {
+    val practice = state.practice
     val today = practice.on(today())
     PlacePage(scroll) {
         BeadSpace(practice.beads, onBead)
         BeadWords(practice, reflections) { onNavigate(Destination.DHIKR) }
-        RowGroup(Modifier.padding(top = Spacing.md)) {
+        PrimaryButton(
+            stringResource(R.string.home_struggling),
+            { onNavigate(Destination.CALM) },
+            Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.md),
+        )
+        RowGroup {
             SettingRow(
                 title = stringResource(R.string.tawbah_row),
                 detail = stringResource(R.string.tawbah_row_detail),
@@ -76,19 +89,45 @@ fun HeartScreen(
                 trailing = { Chevron() },
             )
             SettingRow(
-                title = stringResource(R.string.moment_title),
-                detail = stringResource(if (today.hadMoment) R.string.moment_seen else R.string.moment_new),
-                onClick = { onNavigate(Destination.MOMENT) },
-                trailing = { Chevron() },
-            )
-            SettingRow(
                 title = stringResource(R.string.diary_title),
-                detail = journey.summary(),
+                detail = state.journey.summary(),
                 onClick = { onNavigate(Destination.JOURNEY) },
                 trailing = { Chevron() },
             )
         }
+        SectionTitle(stringResource(R.string.heart_own))
+        OwnRows(state.app, onNavigate)
         Paragraph(stringResource(R.string.heart_intro), Modifier.padding(top = Spacing.md))
+    }
+}
+
+/** The guard inside other apps and the settings, which belong to nobody but the user. */
+@Composable
+private fun OwnRows(app: SabrUiState, onNavigate: (Destination) -> Unit) {
+    val layers = app.guardLayers()
+    RowGroup {
+        SettingRow(
+            title = stringResource(R.string.heart_guard),
+            detail = stringResource(
+                if (SetupStep.GUARD in app.health.pendingSteps) {
+                    R.string.guard_needs_permission
+                } else {
+                    R.string.guard_layers
+                },
+                layers.count { it },
+                layers.size,
+            ),
+            onClick = { onNavigate(Destination.GUARD) },
+            trailing = { Chevron() },
+            modifier = Modifier.testTag(TestTags.GUARD_OPEN),
+        )
+        SettingRow(
+            title = stringResource(R.string.heart_settings),
+            detail = stringResource(R.string.heart_settings_detail),
+            onClick = { onNavigate(Destination.SETTINGS) },
+            trailing = { Chevron() },
+            modifier = Modifier.testTag(TestTags.SETTINGS_OPEN),
+        )
     }
 }
 
@@ -143,19 +182,18 @@ private fun BeadWords(practice: Practice, reflections: ReflectionLibrary, onOpen
 @Composable
 private fun BeadSpace(place: BeadPlace, onBead: () -> Unit) {
     val stage = LocalWindowStage.current
-    val view = LocalView.current
+    val touch = LocalTouch.current
     val top = placeTop()
     val count = stringResource(R.string.tasbih_count, place.count)
     val label = stringResource(R.string.tasbih_tap)
     val now by rememberUpdatedState(place)
     val next by rememberUpdatedState(onBead)
     val move = {
-        val isLast = now.next().isRoundDone
+        val after = now.next()
+        val isLast = after.isRoundDone
         next()
         stage.nudges++
-        view.performHapticFeedback(
-            if (isLast) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.KEYBOARD_TAP,
-        )
+        touch.play(if (isLast) Feelings.roundDone else Feelings.bead(after.count, BeadPlace.ROUND))
         isLast
     }
     StageSpace(

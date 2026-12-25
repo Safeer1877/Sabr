@@ -50,12 +50,14 @@ import app.sabr.core.hadith.Hadith
 import app.sabr.core.hadith.Hadiths
 import app.sabr.core.practice.Practice
 import app.sabr.core.practice.SavedKind
+import app.sabr.core.touch.Feelings
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.edgeFade
+import app.sabr.ui.design.rememberFeeling
 import app.sabr.ui.screens.ScreenHeader
 import app.sabr.ui.screens.keepingMarks
 import app.sabr.ui.screens.shareText
@@ -87,10 +89,14 @@ fun MomentScreen(
     val pager = rememberPagerState(startAt) { cards.size + 1 }
     val scope = rememberCoroutineScope()
     val stage = LocalWindowStage.current
+    val feel = rememberFeeling(Feelings.page)
     BackHandler(onBack = actions.onBack)
     LaunchedEffect(pager.settledPage) {
         actions.onCard(pager.settledPage)
-        if (pager.settledPage > 0) stage.nudges++
+        if (pager.settledPage > 0) {
+            stage.nudges++
+            feel()
+        }
         if (pager.settledPage == cards.size) actions.onSeen()
     }
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {

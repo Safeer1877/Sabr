@@ -1,6 +1,5 @@
 package app.sabr.ui.design
 
-import android.view.HapticFeedbackConstants
 import android.view.View
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -72,6 +71,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import app.sabr.core.touch.Feelings
 import app.sabr.core.window.Water
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
@@ -266,10 +266,14 @@ private fun ChoicePill(text: String, isSelected: Boolean, role: Role = Role.Radi
  * just as the number does. The row around it owns the tap and its accessibility semantics.
  */
 @Composable
-fun SabrSwitch(checked: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun SabrSwitch(checked: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, isWaiting: Boolean = false) {
     val colors = LocalWindowColors.current
     val on by animateFloatAsState(
-        if (checked) 1f else 0f,
+        when {
+            !checked -> 0f
+            isWaiting -> HALF_WAY
+            else -> 1f
+        },
         spring(dampingRatio = 0.5f, stiffness = 300f),
         label = "switch",
     )
@@ -362,7 +366,7 @@ class HoldAction(
 @Composable
 fun HoldToTurnOff(text: String, action: HoldAction, modifier: Modifier = Modifier) {
     val colors = LocalWindowColors.current
-    val view = LocalView.current
+    val touch = LocalTouch.current
     val scope = rememberCoroutineScope()
     val hold = remember { Animatable(0f) }
     var corner by remember { mutableStateOf(Offset.Zero) }
@@ -379,7 +383,7 @@ fun HoldToTurnOff(text: String, action: HoldAction, modifier: Modifier = Modifie
                 }
             }
             .onGloballyPositioned { corner = it.positionInRoot() }
-            .holdGesture(HoldGesture(scope, hold, view, action) { corner })
+            .holdGesture(HoldGesture(scope, hold, touch, action) { corner })
             .drawBehind { drawHold(hold.value, colors.ink) }
             .padding(horizontal = Spacing.md),
     ) {
@@ -404,7 +408,7 @@ private fun DrawScope.drawHold(held: Float, ink: Color) {
 private class HoldGesture(
     val scope: CoroutineScope,
     val hold: Animatable<Float, AnimationVector1D>,
-    val view: View,
+    val touch: Touch,
     val action: HoldAction,
     val corner: () -> Offset,
 )
@@ -412,7 +416,6 @@ private class HoldGesture(
 private fun Modifier.holdGesture(gesture: HoldGesture): Modifier = pointerInput(Unit) {
     awaitEachGesture {
         val finger = awaitFirstDown().position
-        gesture.view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
         var finished = false
         val job: Job = gesture.scope.launch {
             launch {
@@ -420,6 +423,8 @@ private fun Modifier.holdGesture(gesture: HoldGesture): Modifier = pointerInput(
             }
             launch {
                 while (true) {
+                    // Every ring that goes out is felt, and each a little more than the last.
+                    gesture.touch.play(Feelings.drop(gesture.hold.value))
                     gesture.action.onPulse(gesture.corner() + finger, gesture.hold.value)
                     delay(Water.EVERY_MILLIS)
                 }
@@ -427,7 +432,7 @@ private fun Modifier.holdGesture(gesture: HoldGesture): Modifier = pointerInput(
             // The animation ends at once on a phone with animations off, but the hold must still be a hold.
             delay(HOLD_MILLIS.toLong())
             finished = true
-            gesture.view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            gesture.touch.play(Feelings.decided)
             gesture.action.onDone()
             coroutineContext.cancelChildren()
         }
@@ -445,6 +450,7 @@ private fun Modifier.holdGesture(gesture: HoldGesture): Modifier = pointerInput(
 fun SlideToConfirm(label: String, onConfirm: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalWindowColors.current
     val view = LocalView.current
+    val touch = LocalTouch.current
     val scope = rememberCoroutineScope()
     val drag = remember { Animatable(0f) }
     val density = LocalDensity.current
@@ -481,7 +487,7 @@ fun SlideToConfirm(label: String, onConfirm: () -> Unit, modifier: Modifier = Mo
                     translationX = drag.value * side
                 }
                 .size(SLIDE_HEIGHT.dp)
-                .slideGesture(travelPx, SlideGesture(scope, drag, view, onConfirm)),
+                .slideGesture(travelPx, SlideGesture(scope, drag, view, touch, onConfirm)),
         ) {
             val radius = size.minDimension / 2 - 6.dp.toPx()
             drawBall(center, radius, lit = 0.35f + 0.65f * drag.value / travelPx, colors)
@@ -493,6 +499,7 @@ private class SlideGesture(
     val scope: CoroutineScope,
     val drag: Animatable<Float, AnimationVector1D>,
     val view: View,
+    val touch: Touch,
     val onConfirm: () -> Unit,
 )
 
@@ -503,7 +510,7 @@ private fun Modifier.slideGesture(travelPx: Float, gesture: SlideGesture): Modif
             gesture.scope.launch {
                 if (drag.value >= travelPx * CONFIRM_AT) {
                     drag.animateTo(travelPx, spring(stiffness = 600f))
-                    gesture.view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                    gesture.touch.play(Feelings.decided)
                     gesture.onConfirm()
                 } else {
                     drag.animateTo(0f, spring(dampingRatio = 0.5f, stiffness = 400f))
@@ -514,7 +521,12 @@ private fun Modifier.slideGesture(travelPx: Float, gesture: SlideGesture): Modif
     ) { change, amount ->
         change.consume()
         val forward = if (gesture.view.layoutDirection == View.LAYOUT_DIRECTION_RTL) -amount else amount
-        gesture.scope.launch { drag.snapTo((drag.value + forward).coerceIn(0f, travelPx)) }
+        gesture.scope.launch {
+            val before = drag.value
+            drag.snapTo((before + forward).coerceIn(0f, travelPx))
+            val notch = { at: Float -> (at / travelPx * NOTCHES).toInt() }
+            if (notch(before) != notch(drag.value)) gesture.touch.play(Feelings.bead(notch(drag.value), NOTCHES))
+        }
     }
 }
 
@@ -541,3 +553,9 @@ private const val SWITCH_HEIGHT = 42
 private const val HOLD_MILLIS = 1_600
 private const val SLIDE_HEIGHT = 68
 private const val CONFIRM_AT = 0.85f
+
+/** A switch that was turned on but cannot work yet stands in the middle, and its light is weak. */
+private const val HALF_WAY = 0.45f
+
+/** How often the slide is felt on its way to the end. */
+private const val NOTCHES = 9

@@ -37,13 +37,16 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.sabr.R
+import app.sabr.core.touch.Feelings
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.OnGround
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.SabrSwitch
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberTapFeedback
@@ -162,7 +165,10 @@ fun SettingRow(
     )
 }
 
-/** A row whose whole width flips the switch, not only the switch itself. */
+/**
+ * A row whose whole width flips the switch, not only the switch itself. While something still keeps it from
+ * working, [onWaiting] leads there: the row then says so, and the switch does not look as if it were on.
+ */
 @Composable
 fun SwitchRow(
     title: String,
@@ -171,8 +177,10 @@ fun SwitchRow(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onWaiting: (() -> Unit)? = null,
 ) {
-    val feedback = rememberTapFeedback()
+    if (checked && onWaiting != null) return WaitingRow(title, modifier, onWaiting)
+    val touch = LocalTouch.current
     RowLayout(
         title = title,
         detail = detail,
@@ -185,9 +193,21 @@ fun SwitchRow(
             interactionSource = null,
             indication = ripple(color = LocalWindowColors.current.ink),
         ) {
-            feedback()
+            touch.play(if (it) Feelings.turnedOn else Feelings.turnedOff)
             onCheckedChange(it)
         },
+    )
+}
+
+@Composable
+private fun WaitingRow(title: String, modifier: Modifier, onClick: () -> Unit) {
+    val waiting = stringResource(R.string.guard_waiting_state)
+    SettingRow(
+        title = title,
+        detail = stringResource(R.string.guard_waiting),
+        onClick = onClick,
+        modifier = modifier.semantics { stateDescription = waiting },
+        trailing = { SabrSwitch(checked = true, isWaiting = true) },
     )
 }
 

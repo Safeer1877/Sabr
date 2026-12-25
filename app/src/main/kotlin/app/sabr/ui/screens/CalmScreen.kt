@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,9 +35,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
+import app.sabr.core.touch.Feelings
 import app.sabr.core.window.Breathing
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.SoftButton
@@ -118,6 +121,16 @@ private fun BreathWord() {
             delay(LOOK_MILLIS)
         }
     }
+    // The breath can be felt too, so the eyes may close. It stops with the page.
+    val touch = LocalTouch.current
+    LaunchedEffect(step) {
+        when (step) {
+            Breathing.Step.IN -> touch.play(Feelings.breathIn)
+            Breathing.Step.HOLD -> Unit
+            Breathing.Step.OUT -> touch.play(Feelings.breathOut)
+        }
+    }
+    DisposableEffect(touch) { onDispose { touch.stop() } }
     val colors = LocalWindowColors.current
     // The light behind the word is almost white at its fullest, so white words carry their own dusk.
     val dusk = with(LocalDensity.current) {

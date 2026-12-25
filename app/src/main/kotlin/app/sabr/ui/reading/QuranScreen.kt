@@ -28,13 +28,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.core.practice.Practice
+import app.sabr.core.practice.SavedKind
 import app.sabr.core.quran.Quran
+import app.sabr.core.touch.Feelings
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.WindowColors
 import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.design.rememberFeeling
 import app.sabr.ui.screens.Chevron
 import app.sabr.ui.screens.Paragraph
 import app.sabr.ui.screens.PlacePage
@@ -50,7 +52,6 @@ class QuranActions(
     /** Opens the reader at an ayah, or where the user stopped. */
     val onRead: (Int?) -> Unit = {},
     val onFind: () -> Unit = {},
-    val onHadith: () -> Unit = {},
     val onKept: () -> Unit = {},
 )
 
@@ -86,16 +87,9 @@ fun QuranScreen(
                 onClick = actions.onFind,
                 trailing = { Chevron() },
             )
+            val kept = practice.saved.count { it.kind == SavedKind.AYAH }
             SettingRow(
-                title = stringResource(R.string.hadith_find),
-                detail = stringResource(R.string.hadith_find_detail),
-                onClick = actions.onHadith,
-                trailing = { Chevron() },
-                modifier = Modifier.testTag(TestTags.HADITH_OPEN),
-            )
-            val kept = practice.saved.size
-            SettingRow(
-                title = stringResource(R.string.kept_title),
+                title = stringResource(R.string.ayahs_kept_title),
                 detail = if (kept == 0) {
                     stringResource(R.string.kept_none)
                 } else {
@@ -123,7 +117,7 @@ fun QuranScreen(
 @Composable
 private fun BookSpace(onOpen: () -> Unit) {
     val stage = LocalWindowStage.current
-    val feedback = rememberTapFeedback()
+    val feedback = rememberFeeling(Feelings.page)
     val top = placeTop()
     val label = stringResource(R.string.quran_open)
     StageSpace(

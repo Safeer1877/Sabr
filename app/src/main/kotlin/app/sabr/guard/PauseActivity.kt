@@ -9,6 +9,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import app.sabr.appContainer
 import app.sabr.core.guard.Pause
@@ -18,6 +19,8 @@ import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
 import app.sabr.prayer.clock
 import app.sabr.ui.SabrTheme
+import app.sabr.ui.design.LocalTouch
+import app.sabr.ui.design.Touch
 import app.sabr.ui.screens.PauseScreen
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
@@ -41,23 +44,25 @@ class PauseActivity : ComponentActivity() {
         enableEdgeToEdge(bars, bars)
         setContent {
             val stage = remember { WindowStage() }
-            SabrTheme(light) {
-                BackHandler(onBack = ::goHome)
-                stage.scene = Scene(light, subject = if (prayer != null) Subject.Doorway else Subject.Moon)
-                SabrWindow(
-                    stage,
-                    { stage.compose(page = 0f, isRightToLeft = false, horizon = null, isAtPlaces = false) },
-                ) {
-                    PauseScreen(
-                        prayer = prayer,
-                        until = until,
-                        reflections = appContainer.reflections,
-                        onPrayed = {
-                            if (pause is Pause.Prayer) appContainer.pauses.markPrayed(pause)
-                            finish()
-                        },
-                        onClose = ::goHome,
-                    )
+            CompositionLocalProvider(LocalTouch provides remember { Touch(this) }) {
+                SabrTheme(light) {
+                    BackHandler(onBack = ::goHome)
+                    stage.scene = Scene(light, subject = if (prayer != null) Subject.Doorway else Subject.Moon)
+                    SabrWindow(
+                        stage,
+                        { stage.compose(page = 0f, isRightToLeft = false, horizon = null, isAtPlaces = false) },
+                    ) {
+                        PauseScreen(
+                            prayer = prayer,
+                            until = until,
+                            reflections = appContainer.reflections,
+                            onPrayed = {
+                                if (pause is Pause.Prayer) appContainer.pauses.markPrayed(pause)
+                                finish()
+                            },
+                            onClose = ::goHome,
+                        )
+                    }
                 }
             }
         }

@@ -39,6 +39,7 @@ enum class Destination {
     GUARD,
     PRAYER,
     QURAN,
+    HADITH,
     HEART,
     COOLDOWN,
     CALM,
@@ -65,6 +66,7 @@ enum class Destination {
     TRANSLATIONS,
     RECITERS,
     FIND,
+    ASK,
     KEPT,
     MOMENT,
 }
@@ -110,10 +112,8 @@ private data class LocalUiState(
     val reminderMentionsLockdown: Boolean = false,
     val activationRequested: Boolean = false,
     val isDeviceOwner: Boolean = false,
-    /** Where the city picker goes back to. */
-    val cityReturnsTo: Destination = Destination.PRAYER,
-    /** Where the page of reminders goes back to. */
-    val remindersReturnTo: Destination = Destination.PRAYER,
+    /** From where the pages with more than one way in were opened. */
+    val openedFrom: Map<Destination, Destination> = emptyMap(),
     val siteToUnlock: String = "",
 )
 
@@ -316,13 +316,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun navigate(destination: Destination) {
-        val from = local.value.destination
         val before = local.value
-        val isFromPlace = from == Destination.PRAYER || from == Destination.SETTINGS
+        val from = before.destination
+        val isWayIn = from in waysIn[destination].orEmpty()
         local.value = before.copy(
             destination = destination,
-            cityReturnsTo = if (destination == Destination.CITY) from else before.cityReturnsTo,
-            remindersReturnTo = if (destination == Destination.REMINDERS && isFromPlace) from else before.remindersReturnTo,
+            openedFrom = if (isWayIn) before.openedFrom + (destination to from) else before.openedFrom,
             siteToUnlock = "",
         )
     }
@@ -333,11 +332,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** Whether the city is chosen for the sake of the reminders. */
-    val isCityForReminders: Boolean get() = local.value.cityReturnsTo == Destination.REMINDERS
+    val isCityForReminders: Boolean get() = local.value.openedFrom[Destination.CITY] == Destination.REMINDERS
 
-    fun leaveCityPicker() = navigate(local.value.cityReturnsTo)
-
-    val remindersReturnTo: Destination get() = local.value.remindersReturnTo
+    /** Back to where [page] was opened from, or else to the first of its ways in. */
+    fun leave(page: Destination) = navigate(local.value.openedFrom[page] ?: waysIn.getValue(page).first())
 
     private fun applyHardening(before: ProtectionSettings, after: ProtectionSettings) {
         val wasHardened = before.isOn && before.hardenedMode
@@ -372,6 +370,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private companion object {
+        /** The pages that can be opened from more than one other page, with the usual way in first. */
+        val waysIn = mapOf(
+            Destination.SETTINGS to listOf(Destination.HEART, Destination.HOME, Destination.GUARD),
+            Destination.GUARD to listOf(Destination.HEART, Destination.HOME),
+            Destination.GUARD_SETUP to listOf(Destination.GUARD, Destination.HOME, Destination.HEART),
+            Destination.REMINDERS to listOf(Destination.PRAYER, Destination.SETTINGS),
+            Destination.CITY to
+                listOf(Destination.PRAYER, Destination.PRAYER_SETTINGS, Destination.REMINDERS, Destination.GUARD),
+        )
         const val MAX_HOST_LENGTH = 253
         const val STOP_TIMEOUT_MILLIS = 5_000L
     }

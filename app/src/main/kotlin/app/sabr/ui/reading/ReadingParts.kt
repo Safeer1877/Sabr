@@ -40,9 +40,11 @@ import app.sabr.core.hadith.Hadith
 import app.sabr.core.quran.Quran
 import app.sabr.core.quran.Sura
 import app.sabr.core.quran.beginning
+import app.sabr.core.touch.Feelings
+import app.sabr.core.touch.Pulse
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
-import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.design.rememberFeeling
 import app.sabr.ui.screens.keepingMarks
 
 /** The letters the Qur'an is written in here: Amiri Quran, made for exactly this text. */
@@ -93,8 +95,14 @@ fun Waiting() = Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center)
 }
 
 @Composable
-fun RoundButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val feedback = rememberTapFeedback()
+fun RoundButton(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    feeling: List<Pulse> = Feelings.tap,
+) {
+    val feedback = rememberFeeling(feeling)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -114,6 +122,7 @@ fun KeepButton(isKept: Boolean, onToggle: () -> Unit, modifier: Modifier = Modif
     label = stringResource(if (isKept) R.string.keep_undo else R.string.keep),
     onClick = onToggle,
     modifier = modifier,
+    feeling = if (isKept) Feelings.letGo else Feelings.kept,
 )
 
 /** An ayah in a list: where it is, how it begins, and what it means. */

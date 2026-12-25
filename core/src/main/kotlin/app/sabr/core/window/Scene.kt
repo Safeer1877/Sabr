@@ -20,6 +20,9 @@ sealed interface Subject {
     /** An arrow lying in the window. [turn] is in degrees, clockwise from straight ahead. */
     data class Needle(val turn: Float, val isFacing: Boolean) : Subject
 
+    /** One arch for each layer of protection, on the page of the guard. */
+    data object Arches : Subject
+
     data object Doorway : Subject
 
     data object Moon : Subject

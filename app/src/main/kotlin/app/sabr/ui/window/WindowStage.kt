@@ -69,6 +69,12 @@ class WindowStage {
     /** Which of the five places the welcome shows when it greets with one of them. */
     var greetingPage by mutableFloatStateOf(0f)
 
+    /** While the welcome is open the window shows what it asks for, not what is set. */
+    var isWelcome by mutableStateOf(false)
+
+    /** Whether the welcome shows the arches of the guard instead of a place. */
+    var isGreetingArches by mutableStateOf(true)
+
     /** Lights the arches the user asks for in the welcome, before anything protects yet. */
     var greetingLayers by mutableStateOf(emptyList<Boolean>())
 
@@ -86,7 +92,7 @@ class WindowStage {
     /** The whole scene of this moment. */
     fun compose(page: Float, isRightToLeft: Boolean, horizon: Float?, isAtPlaces: Boolean): Scene = scene.copy(
         held = held,
-        layers = if (isAtPlaces) scene.layers else greetingLayers,
+        layers = if (isWelcome) greetingLayers else scene.layers,
         beads = sculpted(beads.place.count),
         beadsLit = beads.place.count,
         beadSteps = beads.steps,

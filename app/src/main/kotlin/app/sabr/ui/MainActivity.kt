@@ -9,6 +9,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,12 +18,15 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.sabr.appContainer
+import app.sabr.ui.design.LocalTouch
+import app.sabr.ui.design.Touch
 import app.sabr.ui.screens.LookChoice
 
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
     private val appearance by lazy { AppearanceStore(this) }
+    private val touch by lazy { Touch(this) }
     private var look by mutableStateOf(Look())
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,7 +48,9 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
                 onDispose { }
             }
-            SabrTheme(light) { SabrApp(viewModel, day, LookChoice(look, light, ::changeLook), appearance) }
+            CompositionLocalProvider(LocalTouch provides touch) {
+                SabrTheme(light) { SabrApp(viewModel, day, LookChoice(look, light, ::changeLook), appearance) }
+            }
         }
     }
 

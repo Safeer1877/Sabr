@@ -33,6 +33,7 @@ import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HardenedScreen
 import app.sabr.ui.screens.HeartScreen
+import app.sabr.ui.screens.HeartState
 import app.sabr.ui.screens.HelpAction
 import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
@@ -61,18 +62,19 @@ internal class Activation(val wasDeclined: Boolean, val begin: (Beginning?) -> U
 internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab: Tab? = null) {
     ONBOARDING(0),
     HOME(TAB, tab = Tab.HOME),
-    GUARD(TAB, tab = Tab.GUARD),
     PRAYER(TAB, tab = Tab.PRAYER),
     QURAN(TAB, tab = Tab.QURAN),
+    HADITH(TAB, tab = Tab.HADITH),
     HEART(TAB, tab = Tab.HEART),
+    GUARD(PAGE),
     COOLDOWN(PAGE, isCalm = true),
     CALM(PAGE, isCalm = true),
     SETTINGS(PAGE),
     SETUP(PAGE),
-    GUARD_SETUP(PAGE),
-    PAUSED_APPS(PAGE),
-    PICTURE_APPS(PAGE),
-    ALLY(PAGE),
+    GUARD_SETUP(SUBPAGE),
+    PAUSED_APPS(SUBPAGE),
+    PICTURE_APPS(SUBPAGE),
+    ALLY(SUBPAGE),
     ALLY_GATE(SUBPAGE),
     PRAYER_SETTINGS(PAGE),
     REMINDERS(PAGE),
@@ -87,6 +89,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     CREDITS(SUBPAGE),
     ALLOWLIST(SUBPAGE),
     FIND(PAGE),
+    ASK(PAGE),
     KEPT(PAGE),
     MOMENT(PAGE, isCalm = true),
     READER(SUBPAGE),
@@ -125,6 +128,7 @@ internal fun Place(
         Tab.HOME -> HomeScreen(
             state = state,
             practice = companion.practice.collectAsStateWithLifecycle().value,
+            words = rememberWordsOfToday(companion, reading),
             actions = HomeActions(
                 onTurnOn = { activation.begin(null) },
                 onTurnOff = viewModel::requestTurnOff,
@@ -139,25 +143,16 @@ internal fun Place(
             ),
             scroll = scroll,
         )
-        Tab.GUARD -> {
-            val journey by companion.journey.collectAsStateWithLifecycle()
-            val suggestion = Guidance.suggest(journey, state.settings, ZoneId.systemDefault())
-            GuardScreen(state, onChange = viewModel::changeGuard, onNavigate = go, scroll = scroll) {
-                suggestion?.let { SuggestionNotice(it) { viewModel.accept(it) } }
-            }
-        }
         Tab.PRAYER -> {
             val settings by companion.prayers.settings.collectAsStateWithLifecycle()
             PrayerScreen(settings, day, onNavigate = go, scroll = scroll)
         }
         Tab.QURAN -> QuranPlace(viewModel, scroll)
+        Tab.HADITH -> HadithPlace(viewModel, scroll)
         Tab.HEART -> {
             val journey by companion.journey.collectAsStateWithLifecycle()
             val practice by companion.practice.collectAsStateWithLifecycle()
-            HeartScreen(journey, practice, companion.reflections, companion::nextBead, onNavigate = {
-                if (it == Destination.MOMENT) reading.openMoment(Destination.HEART)
-                go(it)
-            }, scroll = scroll)
+            HeartScreen(HeartState(journey, practice, state), companion.reflections, companion::nextBead, go, scroll)
         }
     }
 }
@@ -187,7 +182,13 @@ internal fun CurrentScreen(
                 actions = cooldownActions(viewModel, companion),
             )
         }
-        Screen.SETTINGS -> SettingsScreen(state, viewModel::requestChange, go, onLook)
+        Screen.SETTINGS -> SettingsScreen(
+            state,
+            viewModel::requestChange,
+            go,
+            onLook,
+            onBack = { viewModel.leave(Destination.SETTINGS) },
+        )
         Screen.SETUP -> SetupScreen(health = state.health, onDone = { go(Destination.HOME) })
         Screen.DIAGNOSTICS -> DiagnosticsScreen(events = viewModel.events, onBack = { go(Destination.SETTINGS) })
         Screen.CREDITS -> CreditsScreen(viewModel.reflections.credits, onBack = { go(Destination.SETTINGS) })
@@ -207,10 +208,10 @@ internal fun CurrentScreen(
             onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
             onBack = { go(Destination.SETTINGS) },
         )
-        Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
+        Screen.GUARD, Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
             GuardScreens(screen, state, viewModel)
         Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY, Screen.REMINDERS -> PrayerScreens(screen, viewModel)
-        Screen.READER, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.KEPT, Screen.MOMENT ->
+        Screen.READER, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.ASK, Screen.KEPT, Screen.MOMENT ->
             ReadingScreens(screen, viewModel, companion)
         else -> HeartScreens(screen, viewModel)
     }
@@ -267,12 +268,30 @@ private fun cooldownActions(viewModel: MainViewModel, companion: CompanionViewMo
 }
 
 @Composable
-private fun GuardScreens(screen: Screen, state: SabrUiState, viewModel: MainViewModel) {
+private fun GuardScreens(
+    screen: Screen,
+    state: SabrUiState,
+    viewModel: MainViewModel,
+    companion: CompanionViewModel = viewModel(),
+) {
     val guard = state.settings.guard
     val isCodeWrong by viewModel.allyGate.isCodeWrong.collectAsStateWithLifecycle()
     val onBack = { viewModel.navigate(Destination.GUARD) }
     when (screen) {
-        Screen.GUARD_SETUP -> GuardSetupScreen(isAllowed = state.isGuardAllowed, onBack = onBack)
+        Screen.GUARD -> {
+            val journey by companion.journey.collectAsStateWithLifecycle()
+            val suggestion = Guidance.suggest(journey, state.settings, ZoneId.systemDefault())
+            GuardScreen(
+                state,
+                onChange = viewModel::changeGuard,
+                onNavigate = viewModel::navigate,
+                onBack = { viewModel.leave(Destination.GUARD) },
+            ) { suggestion?.let { SuggestionNotice(it) { viewModel.accept(it) } } }
+        }
+        Screen.GUARD_SETUP -> GuardSetupScreen(
+            state.isGuardAllowed,
+            onBack = { viewModel.leave(Destination.GUARD_SETUP) },
+        )
         Screen.PAUSED_APPS -> PausedAppsScreen(
             chosen = guard.pausedApps,
             onSave = {
@@ -317,7 +336,7 @@ private fun PrayerScreens(screen: Screen, viewModel: MainViewModel, companion: C
                     if (prayer == null) viewModel.navigate(Destination.CITY) else companion.remind(it)
                 },
                 onChange = companion.reminders::save,
-                onBack = { viewModel.navigate(viewModel.remindersReturnTo) },
+                onBack = { viewModel.leave(Destination.REMINDERS) },
             ),
         )
         screen == Screen.CITY -> CityScreen(
@@ -325,9 +344,9 @@ private fun PrayerScreens(screen: Screen, viewModel: MainViewModel, companion: C
             onPick = {
                 companion.pickCity(it)
                 if (viewModel.isCityForReminders) companion.remind(true)
-                viewModel.leaveCityPicker()
+                viewModel.leave(Destination.CITY)
             },
-            onBack = viewModel::leaveCityPicker,
+            onBack = { viewModel.leave(Destination.CITY) },
         )
         prayer != null && screen == Screen.PRAYER_SETTINGS ->
             PrayerSettingsScreen(prayer, onSave = companion.prayers::save, onNavigate = viewModel::navigate)
@@ -353,7 +372,7 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
                 companion.record(MomentKind.OVERCAME)
                 viewModel.navigate(Destination.HOME)
             },
-            onDone = { viewModel.navigate(Destination.HOME) },
+            onDone = onBack,
         )
         Screen.TAWBAH -> TawbahScreen(companion.reflections, onDone = { trigger ->
             companion.record(MomentKind.SLIPPED, trigger)

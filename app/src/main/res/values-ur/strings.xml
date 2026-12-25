@@ -236,7 +236,7 @@
     <string name="guard_service_summary">فحش تصویریں ڈھانپتا ہے اور نہ ختم ہونے والی مختصر ویڈیوز بند کرتا ہے</string>
     <string name="guard_service_description">صبر گارڈ آپ کی اسکرین پر کھلی ایپ کو دیکھتا ہے تاکہ فحش تصویریں ڈھانپ سکے، Reels اور Shorts بند کر سکے، براؤزر میں پتہ جانچ سکے اور آپ کی چنی ہوئی ایپس کو نماز کے وقت اور رات کو آرام دے سکے۔ یہ سب آپ کے فون پر ہی ہوتا ہے۔ یہ جو دیکھتا ہے اسے کبھی محفوظ، ریکارڈ یا ارسال نہیں کرتا۔</string>
     <string name="guard_needs_focus">جب تک فوکس بند ہے گارڈ بھی بند ہے۔ فوکس آن کرنے کے لیے ٹیپ کریں۔</string>
-    <string name="guard_needs_permission">گارڈ کو کام کرنے کے لیے ایک اجازت چاہیے۔ مکمل کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="guard_needs_permission">گارڈ کو کام کرنے سے پہلے ایک اجازت چاہیے۔</string>
     <string name="guard_shield">فحش تصویریں ڈھانپیں</string>
     <string name="guard_shield_standard">عام</string>
     <string name="guard_shield_strict">سخت</string>
@@ -602,7 +602,7 @@
     <string name="keep">محفوظ کریں</string>
     <string name="keep_undo">محفوظ سے ہٹائیں</string>
     <string name="share">شیئر کریں</string>
-    <string name="find_title">آپ کیا تلاش کر رہے ہیں؟</string>
+    <string name="find_title">قرآن میں تلاش کریں</string>
     <string name="find_hint_quran">یٰس، 2:255، صبر</string>
     <string name="find_hint_hadith">میں تنہا محسوس کرتا ہوں</string>
     <string name="find_topics">جس کی لوگوں کو اکثر ضرورت ہوتی ہے</string>
@@ -720,4 +720,37 @@
     <string name="sketch_installed_apps">انسٹال شدہ ایپس</string>
     <string name="sketch_guard">صبر گارڈ</string>
     <string name="sketch_always_on">ہمیشہ آن VPN</string>
+
+    <string name="guard_way_try_title">پہلے اینڈرائیڈ کو انکار کرنے دیں</string>
+    <string name="guard_way_try">آپ نے صبر ایک فائل سے انسٹال کیا ہے، اس لیے اینڈرائیڈ یقین کرنا چاہتا ہے کہ آپ کو اس پر بھروسا ہے۔ وہ یہ اختیار ایک بار انکار کرنے کے بعد ہی دکھاتا ہے۔ سیٹنگز کھولیں، انسٹال کردہ ایپس پر ٹیپ کریں، پھر صبر گارڈ پر۔ جب وہ کہے کہ رسائی سے انکار کر دیا گیا، تو یہاں واپس آئیں۔</string>
+    <string name="guard_way_allow_title">اب بتائیں کہ آپ کو صبر پر بھروسا ہے</string>
+    <string name="guard_way_allow">جو صفحہ کھلے اس کے اوپر کونے میں ⋮ پر ٹیپ کریں اور محدود سیٹنگز کی اجازت دیں کو منتخب کریں۔ اینڈرائیڈ آپ کا فنگر پرنٹ یا پن مانگے گا۔ پھر یہاں واپس آئیں۔</string>
+    <string name="guard_way_allow_missing">مجھے یہ اختیار نہیں مل رہا</string>
+    <string name="guard_way_switch_title">آخر میں صبر گارڈ آن کریں</string>
+    <string name="guard_way_still_denied">اب بھی رسائی سے انکار لکھا آ رہا ہے</string>
+    <string name="guard_way_open">سیٹنگز کھولیں</string>
+    <string name="guard_way_step">مرحلہ %1$d از %2$d</string>
+    <string name="sketch_restricted">محدود سیٹنگز کی اجازت دیں</string>
+    <string name="guard_waiting">ابھی کام نہیں کر رہا۔ اینڈرائیڈ کی اجازت باقی ہے۔ مکمل کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="guard_waiting_state">اجازت کا انتظار ہے</string>
+    <string name="home_guard_waiting">آپ نے گارڈ سے ایپس کے اندر جو چاہا تھا وہ ابھی کام نہیں کر رہا۔ اینڈرائیڈ کی اجازت باقی ہے۔ مکمل کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="moment_open_today">آج کا لمحہ کھولیں</string>
+    <string name="moment_open_again">آج کا لمحہ دوبارہ دیکھیں</string>
+    <string name="tab_hadith">حدیث</string>
+    <string name="heart_guard">گارڈ</string>
+    <string name="heart_settings">سیٹنگز</string>
+    <string name="heart_settings_detail">مضبوطی، انتظار کا وقت، انداز، زبان اور یاد دہانیاں</string>
+
+    <string name="ask_title">حدیث تلاش کریں</string>
+    <string name="ask_detail">اپنے الفاظ میں سب میں تلاش کریں</string>
+    <string name="hadith_kept_title">آپ کی محفوظ حدیثیں</string>
+    <string name="ayahs_kept_title">آپ کی محفوظ آیات</string>
+
+    <string name="touch_title">لمس کا احساس</string>
+    <string name="touch_detail">دانے، الفاظ، پانی اور دل کی دھڑکن، ہر ایک کا اپنا احساس</string>
+    <string name="touch_off">بند</string>
+    <string name="touch_gentle">ہلکا</string>
+    <string name="touch_full">پورا</string>
+
+    <string name="heart_own">آپ کی حفاظت</string>
 </resources>
