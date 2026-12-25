@@ -170,7 +170,8 @@ final class LivingScene {
     private func dune(_ page: Ground, _ top: Double, _ high: Double, _ waves: Double, _ shift: Double, _ light: Int, _ dark: Int) {
         let dune = page.ground(Self.steps) { along in
             // Steep on the side away from the wind, long on the other.
-            top - high * (sin(along * .pi * 2 * waves + shift) + 0.32 * sin(along * .pi * 4 * waves + shift * 2 + 0.7))
+            let across = along * Double.pi * 2 * waves, small = sin(across * 2 + shift * 2 + 0.7)
+            return top - high * (sin(across + shift) + 0.32 * small)
         }
         page.context.fill(dune, with: page.down([rgb(light), rgb(dark)], from: top - high, to: top + 0.14))
     }
@@ -349,8 +350,9 @@ final class LivingScene {
 
     private func wave(_ page: Ground, _ time: Double, _ height: Double, _ depth: Double, _ index: Double) {
         let wave = page.ground(Self.steps) { along in
-            let swell = sin(along * .pi * (5 - 2.4 * depth) + time * (0.35 + 0.25 * depth) + index * 2)
-            return height - (0.003 + 0.011 * depth) * (swell + 0.35 * sin(along * .pi * 11 - time * 0.8 + index))
+            let across = along * Double.pi, pace = time * (0.35 + 0.25 * depth)
+            let long: Double = across * (5 - 2.4 * depth) + pace + index * 2, short: Double = across * 11 - time * 0.8 + index
+            return height - (0.003 + 0.011 * depth) * (sin(long) + 0.35 * sin(short))
         }
         let deep = Color(red: mix(0x12, 0x04, depth), green: mix(0x49, 0x14, depth), blue: mix(0x6A, 0x2A, depth))
         page.context.fill(wave, with: page.down([deep.opacity(0.62), deep.opacity(0.2)], from: height, to: 1))
