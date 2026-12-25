@@ -15,6 +15,10 @@ final class NothingIsLeftOutTests: XCTestCase {
     }
 
     /// It stands in thousands of hadiths, and another typeface would let it run into the lines around it.
+    func testTheNumberOfAHadithIsWrittenAsItsPublisherWritesIt() throws {
+        XCTAssertTrue(try XCTUnwrap(Books.english[3298]).credit.hasSuffix(" 3298"))
+    }
+
     func testTheTypefaceHasTheSignOfTheBlessing() {
         var sign: UniChar = 0xFDFA, glyph: CGGlyph = 0
         XCTAssertTrue(CTFontGetGlyphsForCharacters(Typeface.font(16, weight: 500), &sign, &glyph, 1))

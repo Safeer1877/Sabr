@@ -22,6 +22,12 @@ What was decided and why: [V20.md](V20.md).
 
 **Proven in CI** ([run 51767816129](https://github.com/Safeer1877/Sabr/actions/runs/51767816129), commit 426b26c): Android 8, 9, 11, 13, 15 and 16, the restart and always-on tests, and a walk through the shrunken release with its picture check. Not proven, because only a real phone can show it: how the sounds and the touch feel, Guard inside the real social apps, "Find me", and sharing into other apps.
 
+iPhone ([run 51787928496](https://github.com/Safeer1877/Sabr/actions/runs/51787928496), commit b2a3f49): the unit tests, that nothing is cut short for want of room, every page and the cards to share in English, Arabic and Urdu, every page on a small iPhone and a selection on an iPad mini in English, and the Release build for a real iPhone. It has not run on a real iPhone.
+
+After preview 8, for the next one (Android in [run 51787895749](https://github.com/Safeer1877/Sabr/actions/runs/51787895749)):
+- The feed for chosen needs opens at once. It read every hadith first, which kept the loading sign up for seconds on iPhone in Arabic and Urdu.
+- iPhone: the first search is quicker, the feed and the search can no longer build the word index at the same moment, and the number of a hadith is written as 3298, not 3,298.
+
 ## 1.0.0, preview 7
 
 **Fixed**

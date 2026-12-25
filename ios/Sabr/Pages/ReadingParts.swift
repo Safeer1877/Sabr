@@ -17,7 +17,10 @@ extension Hadith {
         return Say.text("hadith_source", [source.trimmingCharacters(in: ends), grade.trimmingCharacters(in: ends)])
     }
 
-    var credit: String { Say.text("hadith_credit", [id]) }
+    /// The number is a name to look it up by, so it stands there as 3298 and not as 3,298.
+    var credit: String {
+        Say.text("hadith_credit", [id]).replacingOccurrences(of: id.formatted(), with: id.formatted(.number.grouping(.never)))
+    }
     /// Whole, as it is sent to someone.
     var shareable: String { "\(text)\n\n\(source)\n\(grade)\n\n\(credit)" }
 }
