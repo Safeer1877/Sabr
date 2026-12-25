@@ -3,22 +3,22 @@ package app.sabr.core.protection
 import app.sabr.core.cooldown.Cooldown
 import app.sabr.core.guard.ShieldLevel
 
-/** What someone hopes for from Sabr. Each answer sets something up, so that nobody has to look for it. */
-enum class Hope { PICTURES, SCROLLING, PRAYER, QURAN }
+/** What should stay away, besides the websites, which are guarded in any case. */
+enum class Care { PICTURES, SCROLLING }
 
-/** The answers of the welcome. */
+/** The answers given when protection is turned on for the first time. */
 data class Beginning(
-    val wishes: Set<Hope> = emptySet(),
+    val cares: Set<Care> = emptySet(),
     val waitMinutes: Int = Cooldown.MINIMUM_MINUTES,
 ) {
-    /** Adds what was wished for to [settings]. It only ever makes protection stronger. */
+    /** Adds what was chosen to [settings]. It only ever makes protection stronger. */
     fun strengthen(settings: ProtectionSettings): ProtectionSettings {
         val guard = settings.guard
-        val isAboutPictures = Hope.PICTURES in wishes
+        val isAboutPictures = Care.PICTURES in cares
         return settings.copy(
             cooldownMinutes = maxOf(settings.cooldownMinutes, waitMinutes),
             guard = guard.copy(
-                hideShortVideos = guard.hideShortVideos || Hope.SCROLLING in wishes,
+                hideShortVideos = guard.hideShortVideos || Care.SCROLLING in cares,
                 checkBrowsers = guard.checkBrowsers || isAboutPictures,
                 shieldLevel = if (isAboutPictures) {
                     maxOf(

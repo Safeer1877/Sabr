@@ -63,7 +63,7 @@ class StepOfNow(
 
 /** The single button of Home. What it says changes with the hour, and it always opens what it says. */
 @Composable
-fun StepButton(now: StepOfNow, hadMoment: Boolean, isMain: Boolean, onOpen: () -> Unit) {
+fun StepButton(now: StepOfNow, hadMoment: Boolean, onOpen: () -> Unit) {
     val label = when (now.step) {
         Step.PRAYER -> stringResource(R.string.step_prayer, now.prayer?.let { stringResource(it.label()) }.orEmpty())
         Step.MORNING -> stringResource(R.string.step_morning)
@@ -77,7 +77,7 @@ fun StepButton(now: StepOfNow, hadMoment: Boolean, isMain: Boolean, onOpen: () -
         .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.sm)
         .testTag(TestTags.HOME_STEP)
     val isDone = now.step == Step.MOMENT && hadMoment
-    if (isMain && !isDone) PrimaryButton(label, onOpen, wide) else SoftButton(label, onOpen, wide)
+    if (isDone) SoftButton(label, onOpen, wide) else PrimaryButton(label, onOpen, wide)
 }
 
 /**

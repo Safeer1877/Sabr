@@ -50,7 +50,11 @@ struct RootView: View {
                 horizon
                 LookSheet(day: Numerals.sculpted(day))
             } else {
-                WelcomePage(startAt: firstStep).transition(.calm)
+                WelcomePage(startAt: firstStep) { hopes in
+                    practices.change { $0.hope(for: hopes) }
+                    Task { await model.welcome() }
+                }
+                .transition(.calm)
             }
         }
         .foregroundColor(colors.ink)
@@ -146,7 +150,7 @@ struct RootView: View {
     private var horizon: some View {
         VStack {
             Spacer(minLength: 0)
-            HorizonBar(position: all.position, isOn: isShining)
+            HorizonBar(position: all.position)
                 .underWater(all.stage)
                 .offset(y: isAtPlaces ? 0 : HorizonBar.height * 1.25 + room.bottom)
                 .animation(isStill ? nil : .spring(response: 0.39, dampingFraction: 0.85), value: isAtPlaces)
@@ -167,8 +171,11 @@ struct RootView: View {
     private var light: Light { appearance.look.followsSky ? prayers.day.sky : appearance.look.light }
     private var colors: WindowColors { WindowColors(light) }
     private var isAtPlaces: Bool { model.isOnboarded && router.page == nil && !model.isCoolingDown }
-    /// The light in the window is honest: it goes out while iPhone does not let Sabr filter.
-    private var isShining: Bool { model.isOn && !model.isAccessMissing }
+    /// Protection is being turned on for the first time.
+    private var isBeginning: Bool { router.page == .guarding && !model.settings.hasBegun && !model.isCoolingDown }
+    /// Only the page of protection speaks of it. There the light is honest: it goes out while iPhone does not
+    /// let Sabr filter.
+    private var isShining: Bool { router.page != .guarding || isBeginning || model.isOn && !model.isAccessMissing }
 
     private var outlook: Outlook {
         Outlook(
@@ -178,7 +185,7 @@ struct RootView: View {
             horizon: Float(room.size.height - room.bottom - HorizonBar.height),
             isRightToLeft: isRightToLeft,
             isAtPlaces: isAtPlaces,
-            isWelcome: !model.isOnboarded
+            isWelcome: !model.isOnboarded || isBeginning
         )
     }
 
@@ -198,9 +205,9 @@ struct RootView: View {
         scene.subject = subject
         scene.moves = !isStill
         scene.drifts = !isSavingPower
-        scene.isOn = isShining || !model.isOnboarded
+        scene.isOn = isShining
         scene.day = Numerals.sculpted(day)
-        scene.stars = model.isOnboarded ? model.starCount : 0
+        scene.stars = model.isOnboarded ? today : 0
         scene.layers = GuardLayers(model).all
         scene.sun = prayers.day.sun
         scene.read = Float(practices.practice.pages.count) / Float(Quran.pages)
@@ -223,15 +230,15 @@ struct RootView: View {
 
     // MARK: - The day
 
-    /// While focus is off, the stars that remain are shown.
-    private var today: Int { model.isOn ? model.dayNumber : model.starCount }
+    /// The days the user came by, which nothing takes away.
+    private var today: Int { max(1, Story(practices.practice, today: Day.today).daysCame) }
 
     /// When a new day has come since Sabr was last open, the user first sees the day they knew, and then
     /// watches it roll over.
     private var day: Int {
         if let shownDay { return shownDay }
         let last = appearance.lastSeenDay
-        return model.isOn && last > 0 && last < today ? last : today
+        return last > 0 && last < today ? last : today
     }
 
     private func rollToToday() async {
@@ -240,13 +247,13 @@ struct RootView: View {
             shownDay = day
             try? await Task.sleep(nanoseconds: Self.rollAfter)
             if Task.isCancelled { return }
-            if model.isOn, Milestones.next(from: today) == today {
+            if Story.stations.contains(today) {
                 all.stage.spins += 1
                 Touch.play(Feelings.milestone)
             }
         }
         shownDay = today
-        if model.isOn { appearance.lastSeenDay = today }
+        appearance.lastSeenDay = today
     }
 
     private func feelTheHand() {

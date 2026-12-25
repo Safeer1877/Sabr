@@ -20,41 +20,23 @@
     <string name="tile_on_subtitle">دن %d</string>
     <string name="tile_off_subtitle">بند</string>
 
-    <string name="onboarding_title">ثابت قدم رہیں</string>
     <string name="onboarding_vpn_declined">اس فون پر فلٹر کرنے کے لیے صبر کو VPN کی اجازت چاہیے۔ آپ کے فون سے کچھ باہر نہیں جاتا۔</string>
 
-    <string name="home_status_on">فوکس آن ہے</string>
-    <string name="home_status_off">فوکس بند ہے</string>
     <string name="home_status_error">حفاظت میں خرابی</string>
     <string name="home_status_error_detail">بلاک لسٹ لوڈ نہیں ہو سکی، اس لیے آپ کی حفاظت کے لیے صبر تمام ویب سائٹس روک رہا ہے۔ ایپ دوبارہ انسٹال کرنے سے یہ ٹھیک ہو جائے گا۔</string>
     <string name="home_status_tampered">صبر اپنی محفوظ سیٹنگز کی تصدیق نہیں کر سکا، اس لیے سب سے مضبوط سیٹنگز پر چلا گیا: حفاظت آن، اور کچھ بھی کمزور کرنے سے پہلے 60 منٹ کا انتظار۔ آپ انہیں بدل سکتے ہیں، اور ہر کمزور تبدیلی انتظار سے گزرے گی۔</string>
-    <plurals name="home_streak">
-        <item quantity="one">ثابت قدمی کا %d دن</item>
-        <item quantity="other">ثابت قدمی کے %d دن</item>
-    </plurals>
     <plurals name="home_blocked_today">
         <item quantity="one">آج %d سائٹ روکی گئی</item>
         <item quantity="other">آج %d سائٹس روکی گئیں</item>
     </plurals>
-    <string name="home_turn_on">فوکس آن کریں</string>
-    <string name="home_hold">فوکس بند کرنے کے لیے دبائے رکھیں</string>
     <string name="home_off_detail">آپ کے ستارے یہیں ہیں۔ آپ لوٹیں گے تو روشنی بھی لوٹ آئے گی۔</string>
     <string name="home_milestone_reached">آپ دن %d تک پہنچ گئے، الحمد للہ۔</string>
     <string name="switch_on">آن</string>
-    <plurals name="home_streak_label">
-        <item quantity="one">ثابت قدمی کا دن</item>
-        <item quantity="other">ثابت قدمی کے دن</item>
-    </plurals>
-    <plurals name="home_stars">
-        <item quantity="one">آپ کے آسمان میں %d ستارہ۔</item>
-        <item quantity="other">آپ کے آسمان میں %d ستارے۔</item>
-    </plurals>
     <plurals name="home_milestone_left">
         <item quantity="one">دن %2$d تک %1$d دن باقی۔</item>
         <item quantity="other">دن %2$d تک %1$d دن باقی۔</item>
     </plurals>
     <string name="settings_title">سیٹنگز</string>
-    <string name="section_today">آج</string>
     <string name="setup_continue">جاری رکھیں</string>
     <string name="cooldown_slide">تبدیلی لاگو کرنے کے لیے سلائیڈ کریں</string>
     <string name="home_struggling">میں ابھی مشکل میں ہوں</string>
@@ -153,22 +135,18 @@
     <string name="credits_title">اعتراف اور لائسنس</string>
     <string name="credits_detail">وہ لوگ جن کے کام پر صبر قائم ہے۔</string>
 
-    <string name="turn_off">فوکس بند کریں</string>
-
     <string name="cooldown_title">ایک گہرا سانس لیں</string>
     <string name="cooldown_subtitle">اسی اسکرین پر رہیں۔ یہاں سے جانے پر انتظار دوبارہ شروع ہو گا۔</string>
     <string name="cooldown_remaining_description">باقی وقت: %1$d:%2$02d</string>
     <string name="cooldown_ready">انتظار مکمل ہو گیا۔</string>
     <string name="cooldown_confirm">تبدیلی لاگو کریں</string>
     <string name="cooldown_stay">محفوظ رہیں</string>
-    <string name="cooldown_change_off">فوکس بند ہو رہا ہے</string>
     <string name="cooldown_change_weaken">حفاظت کمزور ہو رہی ہے</string>
     <plurals name="cooldown_streak">
         <item quantity="one">آپ %d دن ثابت قدم رہے ہیں۔ یہ بچانے کے لائق ہے۔</item>
         <item quantity="other">آپ %d دن ثابت قدم رہے ہیں۔ یہ بچانے کے لائق ہے۔</item>
     </plurals>
 
-    <string name="after_off_title">فوکس بند ہے</string>
     <string name="after_off_always_on">Always-on VPN ابھی بھی صبر کے لیے آن ہے۔ اسے VPN سیٹنگز میں بند کریں تاکہ اینڈرائیڈ صبر کو دوبارہ نہ چلائے۔</string>
     <string name="after_off_always_on_lockdown">Always-on VPN اور Block connections without VPN ابھی بھی صبر کے لیے آن ہیں۔ انہیں VPN سیٹنگز میں بند کریں، ورنہ ویب سائٹس نہیں کھلیں گی۔</string>
     <string name="after_off_open_settings">VPN سیٹنگز کھولیں</string>
@@ -229,13 +207,10 @@
     <string name="guard_layers">آن حفاظتیں: %2$d میں سے %1$d</string>
     <string name="guard_layers_detail">ہر حفاظت جو آپ آن کریں، آپ کے گرد ایک محراب بڑھا دیتی ہے۔</string>
     <string name="guard_websites">فحش ویب سائٹس</string>
-    <string name="guard_websites_detail">فوکس آن ہو تو ہر ایپ میں بند رہتی ہیں۔</string>
 
     <string name="guard_service_label">صبر گارڈ</string>
     <string name="guard_service_summary">فحش تصویریں ڈھانپتا ہے اور نہ ختم ہونے والی مختصر ویڈیوز بند کرتا ہے</string>
     <string name="guard_service_description">صبر گارڈ آپ کی اسکرین پر کھلی ایپ کو دیکھتا ہے تاکہ فحش تصویریں ڈھانپ سکے، Reels اور Shorts بند کر سکے، براؤزر میں پتہ جانچ سکے اور آپ کی چنی ہوئی ایپس کو نماز کے وقت اور رات کو آرام دے سکے۔ یہ سب آپ کے فون پر ہی ہوتا ہے۔ یہ جو دیکھتا ہے اسے کبھی محفوظ، ریکارڈ یا ارسال نہیں کرتا۔</string>
-    <string name="guard_needs_focus">جب تک فوکس بند ہے گارڈ بھی بند ہے۔ فوکس آن کرنے کے لیے ٹیپ کریں۔</string>
-    <string name="guard_needs_permission">گارڈ کو کام کرنے سے پہلے ایک اجازت چاہیے۔</string>
     <string name="guard_shield">فحش تصویریں ڈھانپیں</string>
     <string name="guard_shield_standard">عام</string>
     <string name="guard_shield_strict">سخت</string>
@@ -464,7 +439,6 @@
     <string name="suggest_short_videos">آپ کے نوٹس بتاتے ہیں کہ یہ اکثر سکرولنگ سے شروع ہوتا ہے۔ کیا Reels اور Shorts چھپا دیں؟</string>
     <string name="suggest_ally">آپ کے نوٹس بتاتے ہیں کہ یہ اکثر تنہائی میں ہوتا ہے۔ کوئی بھروسے والا آپ کے ساتھ چابی رکھ سکتا ہے۔</string>
     <string name="suggest_ally_do">کسی کو چنیں</string>
-    <string name="suggest_longer">حال ہی میں فوکس کئی بار بند ہوا۔ 15 منٹ کا انتظار آپ کو زیادہ مہلت دیتا ہے۔</string>
     <string name="suggest_longer_do">اب سے 15 منٹ انتظار</string>
     <string name="dhikr_title">آپ کا ذکر</string>
     <string name="dhikr_open">آپ کا ریکارڈ اور دوسرے اذکار</string>
@@ -676,23 +650,15 @@
     <string name="notification_daily_channel">روزانہ کی یاد دہانیاں</string>
 
     <string name="welcome_begin">شروع کریں</string>
-    <string name="welcome_intro">صبر آپ کی نظر کی حفاظت کرتا ہے، نماز یاد دلاتا ہے اور مشکل لمحوں میں آپ کے ساتھ رہتا ہے۔ ترتیب میں تقریباً ایک منٹ لگتا ہے۔</string>
     <string name="welcome_touch">اوپر روشنی کو چھوئیں</string>
     <string name="welcome_step">مرحلہ %1$d از %2$d</string>
     <string name="welcome_wishes">آپ کیا چاہتے ہیں؟</string>
     <string name="welcome_wishes_detail">جتنے چاہیں منتخب کریں۔ صبر خود کو ان کے مطابق ترتیب دے گا، اور آپ بعد میں سب کچھ بدل سکتے ہیں۔</string>
-    <string name="wish_pictures">میری نظر کی حفاظت</string>
-    <string name="wish_pictures_detail">فحش ویب سائٹس بند کرتا ہے اور ایپس کے اندر فحش تصاویر ڈھانپ دیتا ہے</string>
-    <string name="wish_scrolling">لامتناہی اسکرولنگ سے نجات</string>
     <string name="wish_scrolling_detail">ریلز، شارٹس اور ایسے صفحات بند کرتا ہے، باقی ایپ کو نہیں چھیڑتا</string>
     <string name="wish_prayer">وقت پر نماز</string>
-    <string name="wish_prayer_detail">نماز کے اوقات، قبلہ اور یاد دہانی، انٹرنیٹ کے بغیر</string>
     <string name="wish_quran">قرآن سے قربت</string>
-    <string name="wish_quran_detail">پڑھیں، سنیں اور ہر روز چند الفاظ ساتھ لے جائیں</string>
     <string name="welcome_wait">بند کرنے میں کتنا وقت لگے؟</string>
     <string name="welcome_wait_detail">صبر فوراً آن ہوتا ہے۔ بند ہونے میں اتنا وقت لگتا ہے، کیونکہ اکثر خواہشات چند منٹ میں گزر جاتی ہیں۔ آپ کبھی پھنسے نہیں رہتے۔</string>
-    <string name="welcome_reminders">چھوٹی یاد دہانیاں</string>
-    <string name="welcome_reminders_detail">آپ تک صرف وہی پہنچے گا جو آپ یہاں آن کریں۔</string>
     <string name="welcome_ready">اینڈرائیڈ کا ایک سوال</string>
     <string name="welcome_ready_detail">آپ کا فون پوچھے گا کہ کیا صبر VPN ترتیب دے سکتا ہے۔ OK پر ٹیپ کریں۔ صبر اسے صرف اسی فون پر فحش ویب سائٹس روکنے کے لیے استعمال کرتا ہے۔ آپ جو دیکھتے ہیں وہ کسی کو نہیں بھیجا جاتا۔</string>
     <string name="welcome_key">پھر آپ کے فون کے اوپر ایک چھوٹی چابی نظر آئے گی۔ اس کا مطلب ہے کہ صبر آپ کی حفاظت کر رہا ہے۔</string>
@@ -700,7 +666,6 @@
     <string name="welcome_control">اختیار آپ کے پاس رہتا ہے: انتظار کر کے بند کریں یا جب چاہیں ہٹا دیں۔ نہ اکاؤنٹ، نہ اشتہار۔</string>
     <string name="welcome_turn_on">میں سمجھ گیا، آن کریں</string>
     <string name="setup_not_now">ابھی نہیں</string>
-    <string name="setup_go_home">صبر میں چلیں</string>
     <string name="setup_partly_title">صبر آپ کی حفاظت کر رہا ہے</string>
     <string name="setup_partly_detail">جو آپ نے چھوڑا وہ ترتیبات میں آپ کا منتظر ہے۔ اس کے ساتھ صبر زیادہ مضبوط ہے۔</string>
     <string name="sketch_installed_apps">انسٹال شدہ ایپس</string>
@@ -719,13 +684,9 @@
     <string name="sketch_restricted">محدود سیٹنگز کی اجازت دیں</string>
     <string name="guard_waiting">ابھی کام نہیں کر رہا۔ اینڈرائیڈ کی اجازت باقی ہے۔ مکمل کرنے کے لیے ٹیپ کریں۔</string>
     <string name="guard_waiting_state">اجازت کا انتظار ہے</string>
-    <string name="home_guard_waiting">آپ نے گارڈ سے ایپس کے اندر جو چاہا تھا وہ ابھی کام نہیں کر رہا۔ اینڈرائیڈ کی اجازت باقی ہے۔ مکمل کرنے کے لیے ٹیپ کریں۔</string>
     <string name="moment_open_today">آج کا لمحہ کھولیں</string>
     <string name="moment_open_again">آج کا لمحہ دوبارہ دیکھیں</string>
     <string name="tab_hadith">حدیث</string>
-    <string name="heart_guard">گارڈ</string>
-    <string name="heart_settings">سیٹنگز</string>
-    <string name="heart_settings_detail">مضبوطی، انتظار کا وقت، انداز، زبان اور یاد دہانیاں</string>
 
     <string name="ask_title">حدیث تلاش کریں</string>
     <string name="hadith_kept_title">آپ کی محفوظ حدیثیں</string>
@@ -736,8 +697,6 @@
     <string name="touch_off">بند</string>
     <string name="touch_gentle">ہلکا</string>
     <string name="touch_full">پورا</string>
-
-    <string name="heart_own">آپ کی حفاظت</string>
 
     <string name="prayer_jumuah">جمعہ</string>
     <string name="prayer_jumuah_ask">آپ کی مسجد میں جمعہ کس وقت ہوتا ہے؟</string>
@@ -931,10 +890,6 @@
         <item quantity="one">مشکل لمحہ آپ نے پار کیا</item>
         <item quantity="other">مشکل لمحے آپ نے پار کیے</item>
     </plurals>
-    <plurals name="years_stars">
-        <item quantity="one">دن فوکس کے ساتھ</item>
-        <item quantity="other">دن فوکس کے ساتھ</item>
-    </plurals>
     <string name="years_share">دنوں کی تصویر شیئر کریں</string>
     <string name="years_share_detail">اس میں صرف دنوں کی تعداد ہے۔ آپ نے جو کیا وہ آپ اور اللہ کے درمیان رہتا ہے۔</string>
     <plurals name="years_picture">
@@ -963,4 +918,55 @@
     <string name="talk_title">اس پر بات کریں</string>
     <string name="talk_detail">گھر والوں یا دوستوں کو بھیجیں، شروع کرنے کے لیے تین سوالوں کے ساتھ</string>
     <string name="talk_questions">کیا ہم اس پر بات کریں؟\n1. کون سے الفاظ آپ کے ساتھ رہ گئے؟\n2. یہ ہماری زندگی سے کہاں ملتا ہے؟\n3. اس ہفتے ہم کون سا ایک چھوٹا کام کر سکتے ہیں؟\n\nشرعی حکم کے لیے ہم کسی عالم سے پوچھیں۔</string>
+
+    <string name="home_greeting">السلام علیکم</string>
+    <string name="home_days_detail">%1$s۔ %2$s</string>
+    <string name="home_needs_you">آپ کی سیٹنگز میں کچھ آپ کی توجہ چاہتا ہے۔</string>
+    <string name="settings_needs_you">سیٹنگز۔ وہاں کچھ آپ کی توجہ چاہتا ہے۔</string>
+    <string name="protection_title">حفاظت</string>
+    <string name="protection_row_begin">فحش تصاویر، ویڈیوز اور ویب سائٹس دور رکھیں۔ یہ تب تک بند ہے جب تک آپ نہ چاہیں۔</string>
+    <string name="protection_row_needs_you">پوری طرح کام کرنے کے لیے اسے آپ کی ضرورت ہے۔</string>
+    <plurals name="protection_days">
+        <item quantity="one">%d دن سے آن ہے</item>
+        <item quantity="other">%d دن سے آن ہے</item>
+    </plurals>
+    <string name="protection_strength_detail">بند ہونے میں کتنا وقت لگے، مزید فلٹر، اور وہ سائٹس جو آپ نے کھولیں</string>
+    <string name="protection_turn_off_title">اسے بند کرنا</string>
+    <string name="protection_turn_off_detail">نیچے کا بٹن دبائے رکھیں تو انتظار شروع ہو جائے گا۔ آپ کسی بھی لمحے اپنا ارادہ بدل سکتے ہیں۔</string>
+    <string name="protect_title">آپ کن چیزوں کو دور رکھنا چاہتے ہیں؟</string>
+    <string name="protect_detail">فحش ویب سائٹس ہر ایپ میں ہمیشہ بند رہتی ہیں۔ چنیں کہ اور کیا دور رہے۔</string>
+    <string name="wish_pictures">فحش تصاویر</string>
+    <string name="wish_pictures_detail">دوسری ایپس میں نظر آئیں تو انہیں ڈھانپ دیتا ہے</string>
+    <string name="wish_scrolling">نہ ختم ہونے والی مختصر ویڈیوز</string>
+    <string name="wish_prayer_detail">آپ کے شہر کے لیے نماز کے اوقات اور قبلہ، بغیر انٹرنیٹ</string>
+    <string name="wish_quran_detail">روزانہ ایک صفحہ، وہیں سے جہاں آپ رکے تھے</string>
+    <string name="wish_dhikr">اللہ کا ذکر</string>
+    <string name="wish_dhikr_detail">صبح و شام کے اذکار، اپنے وقت پر سب سے پہلے پیش ہوتے ہیں</string>
+    <string name="welcome_intro">آپ کی نماز، قرآن اور اللہ کے ذکر کا خاموش ساتھی۔ نہ اکاؤنٹ، نہ اشتہار، اور جو آپ کا ہے وہ اسی فون پر رہتا ہے۔</string>
+    <string name="welcome_city">آپ کہاں نماز پڑھتے ہیں؟</string>
+    <string name="welcome_city_detail">صرف آپ کی نماز کے اوقات نکالنے کے لیے، اور یہ اسی فون پر رہتا ہے۔ آپ یہ بعد میں بھی کر سکتے ہیں۔</string>
+    <string name="welcome_city_other">کوئی اور شہر</string>
+    <string name="welcome_first_day">آپ کا پہلا دن</string>
+    <string name="welcome_first_day_detail">اللہ اس میں اور اس کے بعد ہر دن میں برکت دے۔</string>
+    <string name="welcome_gear">اوپر گیئر میں آپ کی یاد دہانیاں، صبر کا انداز، اور اُن چیزوں سے حفاظت ہے جو آپ نہیں دیکھنا چاہتے۔ جب تک آپ نہ چاہیں، وہاں کچھ بھی آن نہیں۔</string>
+    <string name="welcome_start">بسم اللہ</string>
+    <string name="home_status_off">حفاظت بند ہے</string>
+    <string name="home_turn_on">حفاظت آن کریں</string>
+    <string name="home_hold">حفاظت بند کرنے کے لیے دبائے رکھیں</string>
+    <string name="turn_off">حفاظت بند کریں</string>
+    <string name="cooldown_change_off">حفاظت بند ہو رہی ہے</string>
+    <string name="after_off_title">حفاظت بند ہے</string>
+    <string name="guard_websites_detail">حفاظت آن ہو تو ہر ایپ میں بند رہتی ہیں۔</string>
+    <string name="suggest_longer">حال ہی میں حفاظت کئی بار بند ہوئی۔ 15 منٹ کا انتظار آپ کو زیادہ مہلت دیتا ہے۔</string>
+    <plurals name="years_stars">
+        <item quantity="one">دن حفاظت کے ساتھ</item>
+        <item quantity="other">دن حفاظت کے ساتھ</item>
+    </plurals>
+
+    <plurals name="widget_days">
+        <item quantity="one">صبر کے ساتھ %d دن</item>
+        <item quantity="other">صبر کے ساتھ %d دن</item>
+    </plurals>
+
+    <string name="guard_needs_permission">صبر ابھی آپ کی ایپس کے اندر کام نہیں کر سکتا۔ ایک اجازت باقی ہے۔</string>
 </resources>

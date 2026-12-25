@@ -1,16 +1,14 @@
 import SwiftUI
 
-/// Help for the heart, and everything that is the user's own: a hand in a hard moment, beads to count on, the
-/// way back after a slip, the diary, and the guard and the settings.
+/// Help for the heart: a hand in a hard moment, beads to count on, the way back after a slip, and the diary.
 struct HeartPage: View {
-    @EnvironmentObject private var model: ProtectionModel
     @EnvironmentObject private var journeys: JourneyStore
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var stage: WindowStage
 
     var body: some View {
-        let today = practices.today, layers = GuardLayers(model)
+        let today = practices.today
         PlacePage(tab: .heart) {
             BeadSpace()
             VStack(alignment: .leading, spacing: 0) {
@@ -19,11 +17,6 @@ struct HeartPage: View {
                 SettingRow(title: Say.text("adhkar_title"), detail: Say.text(adhkar(today))) { router.open(.adhkar) }
                 SettingRow(title: Say.text("diary_title"), detail: diary) { router.open(.journey) }
                 SettingRow(title: Say.text("years_title"), detail: Say.text("years_row_detail")) { router.open(.years) }
-                SectionTitle(Say.text("heart_own"))
-                SettingRow(
-                    title: Say.text("heart_guard"), detail: Say.text("guard_layers", [layers.lit, layers.all.count])
-                ) { router.open(.guarding) }
-                SettingRow(title: Say.text("heart_settings"), detail: Say.text("heart_settings_detail")) { router.open(.settings) }
                 Paragraph(Say.text("heart_intro")).padding(.top, Spacing.md)
             }
             .underWater(stage)

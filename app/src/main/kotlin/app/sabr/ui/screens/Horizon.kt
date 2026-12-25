@@ -1,7 +1,6 @@
 package app.sabr.ui.screens
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -103,22 +102,20 @@ class HorizonActions(val onOpen: (Tab) -> Unit, val onDrag: (Float) -> Unit = {}
 fun HorizonBar(
     selected: Tab,
     position: () -> Float,
-    isOn: Boolean,
     actions: HorizonActions,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalWindowColors.current
     val isRightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     val silhouettes = remember { Tab.entries.map { PathParser().parsePathString(it.silhouette).toPath() } }
-    val power by animateFloatAsState(if (isOn) 1f else 0f, spring(stiffness = 60f), label = "dawn")
     val hop = rememberHop(selected)
     Box(modifier.fillMaxWidth()) {
         Canvas(Modifier.matchParentSize()) {
             val places = Places(position(), isRightToLeft, size.width)
-            drawGround(places, colors, power)
+            drawGround(places, colors)
             silhouettes.forEachIndexed { index, path ->
                 val jump = if (index == selected.ordinal) hop() else 0f
-                drawSilhouette(path, places.stand(index, jump, density), places, colors, power)
+                drawSilhouette(path, places.stand(index, jump, density), places, colors)
             }
         }
         Row(
@@ -222,7 +219,7 @@ private class Places(val position: Float, private val isRightToLeft: Boolean, va
 }
 
 @Suppress("MagicNumber") // The light and shadow of the horizon, by eye.
-private fun DrawScope.drawGround(places: Places, colors: WindowColors, power: Float) {
+private fun DrawScope.drawGround(places: Places, colors: WindowColors) {
     val steps = 64
     val line = Path()
     for (step in 0..steps) {
@@ -237,12 +234,12 @@ private fun DrawScope.drawGround(places: Places, colors: WindowColors, power: Fl
         close()
     }
     val dawn = Offset(places.dawn, places.line(places.dawn, density))
-    drawDawn(dawn, size.width * 0.2f, colors, power)
+    drawDawn(dawn, size.width * 0.2f, colors)
     drawPath(ground, colors.ground)
     clipPath(ground) {
         val reach = size.width * 0.24f
         scale(1f, 34.dp.toPx() / reach, dawn) {
-            val glow = colors.light.copy(alpha = if (colors.isDark) 0.275f * power else 0.5f)
+            val glow = colors.light.copy(alpha = if (colors.isDark) 0.275f else 0.5f)
             drawCircle(Brush.radialGradient(listOf(glow, glow.copy(alpha = 0f)), dawn, reach), reach, dawn)
         }
     }
@@ -257,8 +254,8 @@ private fun DrawScope.drawGround(places: Places, colors: WindowColors, power: Fl
 
 /** The light that stands behind the place the user is in, above the ground. */
 @Suppress("MagicNumber")
-private fun DrawScope.drawDawn(dawn: Offset, reach: Float, colors: WindowColors, power: Float) {
-    val strength = (if (colors.isDark) 0.5f else 0.75f) * (0.35f + 0.65f * power)
+private fun DrawScope.drawDawn(dawn: Offset, reach: Float, colors: WindowColors) {
+    val strength = (if (colors.isDark) 0.5f else 0.75f)
     scale(1f, 54.dp.toPx() / reach, dawn) {
         drawCircle(
             Brush.radialGradient(
@@ -282,7 +279,6 @@ private fun DrawScope.drawSilhouette(
     stand: Stand,
     places: Places,
     colors: WindowColors,
-    power: Float,
 ) {
     val near = stand.near
     val hop = stand.hop
@@ -294,7 +290,7 @@ private fun DrawScope.drawSilhouette(
     val scale = (1.08f + near * 0.2f) * density
     val away = ((x - places.dawn) / size.width * 2.4f).coerceIn(-1.3f, 1.3f)
     val shade = if (colors.isDark) Color.Black else colors.groundInk
-    val strength = (0.16f + 0.34f * near) * (0.55f + 0.45f * power)
+    val strength = (0.16f + 0.34f * near)
     withTransform({
         translate(x + away * up, y + up * 0.35f)
         transform(
@@ -317,7 +313,7 @@ private fun DrawScope.drawSilhouette(
         translate(-12f, -24f)
     }) {
         val ink = colors.groundInk
-        val lit = lerp(ink, colors.light, 0.45f * near * power * if (colors.isDark) 1f else 0f)
+        val lit = lerp(ink, colors.light, 0.45f * near * if (colors.isDark) 1f else 0f)
         drawPath(path, Brush.verticalGradient(0.35f to ink, 1f to lit, endY = 24f), alpha = 0.55f + 0.45f * near)
     }
 }

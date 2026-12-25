@@ -33,11 +33,9 @@ import app.sabr.ui.screens.DhikrScreen
 import app.sabr.ui.screens.DiagnosticsScreen
 import app.sabr.ui.screens.DiaryActions
 import app.sabr.ui.screens.DiaryScreen
-import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.HardenedScreen
 import app.sabr.ui.screens.HeartScreen
-import app.sabr.ui.screens.HeartState
 import app.sabr.ui.screens.HelpAction
 import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
@@ -48,6 +46,9 @@ import app.sabr.ui.screens.PausedAppsScreen
 import app.sabr.ui.screens.PictureAppsScreen
 import app.sabr.ui.screens.PrayerScreen
 import app.sabr.ui.screens.PrayerSettingsScreen
+import app.sabr.ui.screens.ProtectScreen
+import app.sabr.ui.screens.ProtectionActions
+import app.sabr.ui.screens.ProtectionScreen
 import app.sabr.ui.screens.QiblaScreen
 import app.sabr.ui.screens.RemindersActions
 import app.sabr.ui.screens.RemindersScreen
@@ -55,16 +56,18 @@ import app.sabr.ui.screens.RemindersState
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.SetupScreen
 import app.sabr.ui.screens.StepOfNow
+import app.sabr.ui.screens.StrengthScreen
 import app.sabr.ui.screens.SuggestionNotice
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import app.sabr.ui.screens.WelcomeActions
 import app.sabr.ui.screens.YearsActions
 import app.sabr.ui.screens.YearsScreen
+import app.sabr.ui.screens.rememberNeedsUser
 import app.sabr.ui.screens.shareText
 import java.time.ZoneId
 
-/** [begin] turns focus on. The very first time it also sets up what the user wished for. */
+/** [begin] turns protection on. The very first time it also sets up what should stay away. */
 internal class Activation(val wasDeclined: Boolean, val begin: (Beginning?) -> Unit)
 
 /** Where the user is. Deeper screens slide in from the side; the calm moments rise gently into view. */
@@ -75,16 +78,18 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     QURAN(TAB, tab = Tab.QURAN),
     HADITH(TAB, tab = Tab.HADITH),
     HEART(TAB, tab = Tab.HEART),
-    GUARD(PAGE),
-    COOLDOWN(PAGE, isCalm = true),
+    GUARD(SUBPAGE),
+    PROTECT(SUBPAGE),
+    STRENGTH(DEEPEST),
+    COOLDOWN(DEEPEST, isCalm = true),
     CALM(PAGE, isCalm = true),
     SETTINGS(PAGE),
-    SETUP(PAGE),
-    GUARD_SETUP(SUBPAGE),
-    PAUSED_APPS(SUBPAGE),
-    PICTURE_APPS(SUBPAGE),
-    ALLY(SUBPAGE),
-    ALLY_GATE(SUBPAGE),
+    SETUP(DEEPEST),
+    GUARD_SETUP(DEEPEST),
+    PAUSED_APPS(DEEPEST),
+    PICTURE_APPS(DEEPEST),
+    ALLY(DEEPEST),
+    ALLY_GATE(DEEPEST),
     PRAYER_SETTINGS(PAGE),
     MOSQUE(SUBPAGE),
     REMINDERS(PAGE),
@@ -94,10 +99,10 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     ADHKAR(PAGE),
     DHIKR(PAGE),
     JOURNEY(PAGE),
-    HARDENED(SUBPAGE),
+    HARDENED(INNERMOST),
     DIAGNOSTICS(SUBPAGE),
     CREDITS(SUBPAGE),
-    ALLOWLIST(SUBPAGE),
+    ALLOWLIST(INNERMOST),
     FIND(PAGE),
     ASK(PAGE),
     FEED(PAGE),
@@ -115,6 +120,7 @@ private const val TAB = 1
 private const val PAGE = 2
 private const val SUBPAGE = 3
 private const val DEEPEST = 4
+private const val INNERMOST = 5
 private const val LONGER_WAIT_MINUTES = 15
 
 /** The sura that is read on Fridays. */
@@ -123,6 +129,8 @@ private const val KAHF = 18
 internal fun SabrUiState.screen(): Screen = when {
     !isOnboarded -> Screen.ONBOARDING
     destination == Destination.COOLDOWN && cooldown == null -> Screen.HOME
+    // Whoever never turned protection on is led through it first.
+    destination == Destination.GUARD && !settings.hasBegun -> Screen.PROTECT
     !hasCity && destination in NEEDS_CITY -> Screen.PRAYER
     else -> Screen.valueOf(destination.name)
 }
@@ -135,27 +143,19 @@ internal fun Place(
     tab: Tab,
     state: SabrUiState,
     viewModel: MainViewModel,
-    activation: Activation,
     day: PrayerDay,
     scroll: ScrollState,
     companion: CompanionViewModel = viewModel(),
     reading: ReadingViewModel = viewModel(),
 ) {
-    val context = LocalContext.current
     val go = viewModel::navigate
     when (tab) {
         Tab.HOME -> HomeScreen(
-            state = state,
             practice = companion.practice.collectAsStateWithLifecycle().value,
+            needsUser = rememberNeedsUser(state),
             words = rememberWordsOfToday(companion, reading),
             step = rememberNextStep(day, companion),
             actions = HomeActions(
-                onTurnOn = { activation.begin(null) },
-                onTurnOff = viewModel::requestTurnOff,
-                onRestart = {
-                    if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin(null)
-                },
-                onCancelChange = viewModel::cancelCooldown,
                 onNavigate = {
                     if (it == Destination.MOMENT) reading.openMoment(Destination.HOME)
                     go(it)
@@ -176,7 +176,7 @@ internal fun Place(
         Tab.HEART -> {
             val journey by companion.journey.collectAsStateWithLifecycle()
             val practice by companion.practice.collectAsStateWithLifecycle()
-            HeartScreen(HeartState(journey, practice, state), companion.reflections, companion::nextBead, go, scroll)
+            HeartScreen(journey, practice, companion.reflections, companion::nextBead, go, scroll)
         }
     }
 }
@@ -231,8 +231,7 @@ internal fun CurrentScreen(
     val go = viewModel::navigate
     when (screen) {
         Screen.ONBOARDING -> OnboardingScreen(
-            wasDeclined = activation.wasDeclined,
-            WelcomeActions(companion.prayers, companion.reminders, onTurnOn = activation.begin),
+            WelcomeActions(companion.prayers, companion::finishWelcome),
         )
         Screen.COOLDOWN -> state.cooldown?.let { cooldown ->
             CooldownScreen(
@@ -243,33 +242,19 @@ internal fun CurrentScreen(
                 actions = cooldownActions(viewModel, companion),
             )
         }
-        Screen.SETTINGS -> SettingsScreen(
-            state,
-            viewModel::requestChange,
-            go,
-            onLook,
-            onBack = { viewModel.leave(Destination.SETTINGS) },
-        )
-        Screen.SETUP -> SetupScreen(health = state.health, onDone = { go(Destination.HOME) })
+        Screen.SETTINGS -> SettingsScreen(state, go, onLook, onBack = { viewModel.leave(Destination.SETTINGS) })
+        Screen.SETUP -> SetupScreen(health = state.health, onDone = { go(Destination.GUARD) })
         Screen.DIAGNOSTICS -> DiagnosticsScreen(events = viewModel.events, onBack = { go(Destination.SETTINGS) })
         Screen.CREDITS -> CreditsScreen(viewModel.reflections.credits, onBack = { go(Destination.SETTINGS) })
-        Screen.ALLOWLIST -> AllowlistScreen(
-            allowedHosts = state.settings.allowedHosts,
-            suggestedSite = state.siteToUnlock,
-            onAllow = viewModel::requestAllowSite,
-            onRemove = {
-                viewModel.requestChange(
-                    state.settings.copy(allowedHosts = state.settings.allowedHosts - it),
-                )
-            },
-            onBack = { go(Destination.SETTINGS) },
+        Screen.PROTECT -> ProtectScreen(
+            state.settings,
+            activation.wasDeclined,
+            activation.begin,
+            onBack = { viewModel.leave(Destination.GUARD) },
         )
-        Screen.HARDENED -> HardenedScreen(
-            state = state,
-            onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
-            onBack = { go(Destination.SETTINGS) },
-        )
-        Screen.GUARD, Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
+        Screen.GUARD -> Protection(state, viewModel, activation, companion)
+        Screen.STRENGTH, Screen.ALLOWLIST, Screen.HARDENED -> StrengthScreens(screen, state, viewModel)
+        Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
             GuardScreens(screen, state, viewModel)
         Screen.PRAYER_SETTINGS, Screen.MOSQUE, Screen.QIBLA, Screen.CITY, Screen.REMINDERS -> PrayerScreens(
             screen,
@@ -280,6 +265,55 @@ internal fun CurrentScreen(
         Screen.YEARS -> Years(state.stars, viewModel, companion)
         Screen.MOVE -> MoveScreen(onBack = { viewModel.leave(Destination.MOVE) })
         else -> HeartScreens(screen, viewModel)
+    }
+}
+
+/** The page of protection, and what it takes to turn it on again. */
+@Composable
+private fun Protection(
+    state: SabrUiState,
+    viewModel: MainViewModel,
+    activation: Activation,
+    companion: CompanionViewModel,
+) {
+    val context = LocalContext.current
+    val journey by companion.journey.collectAsStateWithLifecycle()
+    val suggestion = Guidance.suggest(journey, state.settings, ZoneId.systemDefault())
+    val actions = ProtectionActions(
+        onGuard = viewModel::changeGuard,
+        onTurnOn = { activation.begin(null) },
+        onTurnOff = viewModel::requestTurnOff,
+        onRestart = {
+            if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin(null)
+        },
+        onCancelChange = viewModel::cancelCooldown,
+        onNavigate = viewModel::navigate,
+        onBack = { viewModel.leave(Destination.GUARD) },
+    )
+    ProtectionScreen(state, actions) { suggestion?.let { SuggestionNotice(it) { viewModel.accept(it) } } }
+}
+
+@Composable
+private fun StrengthScreens(screen: Screen, state: SabrUiState, viewModel: MainViewModel) {
+    val go = viewModel::navigate
+    when (screen) {
+        Screen.ALLOWLIST -> AllowlistScreen(
+            allowedHosts = state.settings.allowedHosts,
+            suggestedSite = state.siteToUnlock,
+            onAllow = viewModel::requestAllowSite,
+            onRemove = {
+                viewModel.requestChange(
+                    state.settings.copy(allowedHosts = state.settings.allowedHosts - it),
+                )
+            },
+            onBack = { go(Destination.STRENGTH) },
+        )
+        Screen.HARDENED -> HardenedScreen(
+            state = state,
+            onToggle = { enabled -> viewModel.requestChange(state.settings.copy(hardenedMode = enabled)) },
+            onBack = { go(Destination.STRENGTH) },
+        )
+        else -> StrengthScreen(state, viewModel::requestChange, go, onBack = { go(Destination.GUARD) })
     }
 }
 
@@ -327,7 +361,7 @@ private fun cooldownActions(viewModel: MainViewModel, companion: CompanionViewMo
             viewModel.confirmCooldown()
         },
         onStay = onStay,
-        onLeave = { viewModel.navigate(Destination.HOME) },
+        onLeave = { viewModel.navigate(Destination.GUARD) },
         onHelp = { reason, help ->
             onStay(reason)
             when (help) {
@@ -345,26 +379,11 @@ private fun cooldownActions(viewModel: MainViewModel, companion: CompanionViewMo
 }
 
 @Composable
-private fun GuardScreens(
-    screen: Screen,
-    state: SabrUiState,
-    viewModel: MainViewModel,
-    companion: CompanionViewModel = viewModel(),
-) {
+private fun GuardScreens(screen: Screen, state: SabrUiState, viewModel: MainViewModel) {
     val guard = state.settings.guard
     val isCodeWrong by viewModel.allyGate.isCodeWrong.collectAsStateWithLifecycle()
     val onBack = { viewModel.navigate(Destination.GUARD) }
     when (screen) {
-        Screen.GUARD -> {
-            val journey by companion.journey.collectAsStateWithLifecycle()
-            val suggestion = Guidance.suggest(journey, state.settings, ZoneId.systemDefault())
-            GuardScreen(
-                state,
-                onChange = viewModel::changeGuard,
-                onNavigate = viewModel::navigate,
-                onBack = { viewModel.leave(Destination.GUARD) },
-            ) { suggestion?.let { SuggestionNotice(it) { viewModel.accept(it) } } }
-        }
         Screen.GUARD_SETUP -> GuardSetupScreen(
             state.isGuardAllowed,
             onBack = { viewModel.leave(Destination.GUARD_SETUP) },
@@ -395,7 +414,7 @@ private fun GuardScreens(
             isWrong = isCodeWrong,
             onCode = viewModel.allyGate::useCode,
             onLongWait = viewModel.allyGate::startLongWait,
-            onBack = { viewModel.navigate(Destination.HOME) },
+            onBack = onBack,
         )
     }
 }
@@ -481,7 +500,7 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
                 onRemove = { companion.changeJourney { remove(it) } },
                 onIntention = { companion.changeJourney { withIntention(it) } },
                 onLock = { companion.changeJourney { copy(isLocked = it) } },
-                onErase = companion::eraseJourney,
+                onErase = companion.eraseJourney,
                 onBack = onBack,
             ),
         )

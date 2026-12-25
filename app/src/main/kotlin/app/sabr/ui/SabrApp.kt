@@ -50,8 +50,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.sabr.R
+import app.sabr.core.practice.Story
 import app.sabr.core.protection.Beginning
-import app.sabr.core.protection.Milestones
 import app.sabr.core.quran.Quran
 import app.sabr.core.touch.Feelings
 import app.sabr.core.window.Scene
@@ -69,6 +69,8 @@ import app.sabr.ui.screens.PlacesHeader
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.countdownText
 import app.sabr.ui.screens.guardLayers
+import app.sabr.ui.screens.rememberIsGuarding
+import app.sabr.ui.screens.rememberNeedsUser
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
 import app.sabr.ui.window.sculpted
@@ -93,26 +95,24 @@ fun SabrApp(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val activation = rememberActivation(state, viewModel)
     val stage = remember { WindowStage() }
-    val touch = LocalTouch.current
     var isLookOpen by rememberSaveable { mutableStateOf(false) }
     val screen = state.screen()
     stage.beads.show(practice.beads)
-    val shownDay = rememberShownDay(state, appearance, onMilestone = {
-        stage.spins++
-        touch.play(Feelings.milestone)
-    })
+    val days = remember(practice) { Story(practice, today()).daysCame.coerceAtLeast(1) }
+    val shownDay = rememberShownDay(days, state.isOnboarded, appearance, onStation = { stage.spins++ })
     val pager = rememberPagerState(initialPage = (screen.tab ?: Tab.HOME).ordinal) { Tab.entries.size }
     KeepPageAndTabTogether(pager, screen.tab, viewModel::navigate)
 
     if (screen != Screen.CALM) stage.breathSince = 0L else if (stage.breathSince == 0L) stage.breathSince = System.nanoTime()
-    stage.isWelcome = !state.isOnboarded
+    stage.isWelcome = !state.isOnboarded || screen == Screen.PROTECT
     stage.scene = Scene(
         light = look.light,
         material = look.look.material,
         subject = screen.subject(state, stage),
-        isOn = state.settings.isOn || !state.isOnboarded,
+        // The light goes out only where protection is spoken of.
+        isOn = rememberIsGuarding(state) || screen != Screen.GUARD,
         day = sculpted(shownDay),
-        stars = state.stars,
+        stars = days,
         layers = state.guardLayers(),
         sun = day.sun(LocalContext.current),
         read = practice.pages.size.toFloat() / Quran.PAGES,
@@ -125,11 +125,12 @@ fun SabrApp(
                 viewModel.navigate(Destination.HOME)
                 isLookOpen = true
             }, viewModel, activation) {
-                val header = PlacesHeader(state.title(pager), isLookOpen) { isLookOpen = true }
+                val onSettings = { viewModel.navigate(Destination.SETTINGS) }
+                val header = PlacesHeader(title(pager), isLookOpen, rememberNeedsUser(state), onSettings)
                 LaunchedEffect(isLookOpen) { if (isLookOpen) viewModel.navigate(Destination.HOME) }
-                Places(pager, header) { tab, scroll -> Place(tab, state, viewModel, activation, day, scroll) }
+                Places(pager, header) { tab, scroll -> Place(tab, state, viewModel, day, scroll) }
             }
-            MovingHorizon(pager, state, isAtHorizon, viewModel::navigate)
+            MovingHorizon(pager, isAtHorizon, viewModel::navigate)
             LookSheet(
                 isOpen = isLookOpen && isAtHorizon,
                 choice = look,
@@ -144,14 +145,14 @@ fun SabrApp(
     }
 }
 
-/** Asks for Android's VPN consent when it is missing, then turns focus on. */
+/** Asks for Android's VPN consent when it is missing, then turns protection on. */
 @Composable
 private fun rememberActivation(state: SabrUiState, viewModel: MainViewModel): Activation {
     val context = LocalContext.current
     var consentDeclined by rememberSaveable { mutableStateOf(false) }
     var beginning by remember { mutableStateOf<Beginning?>(null) }
     val turnOn = {
-        if (!state.isOnboarded) viewModel.navigate(Destination.SETUP)
+        if (!state.settings.hasBegun) viewModel.navigate(Destination.SETUP)
         viewModel.onVpnConsentGranted(beginning)
     }
     val vpnConsent = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -164,30 +165,37 @@ private fun rememberActivation(state: SabrUiState, viewModel: MainViewModel): Ac
         if (consentIntent != null) vpnConsent.launch(consentIntent) else turnOn()
     }
     LaunchedEffect(state.activationRequested, state.isOnboarded) {
-        if (state.activationRequested && state.isOnboarded) beginActivation(null)
+        if (state.activationRequested && state.isOnboarded) {
+            viewModel.navigate(Destination.GUARD)
+            if (state.settings.hasBegun) beginActivation(null)
+        }
         if (state.activationRequested) viewModel.setActivationRequested(false)
     }
     return Activation(consentDeclined, beginActivation)
 }
 
 /**
- * The number the window shows. When a new day has come since Sabr was last open, the user first sees
- * the day they knew, and then watches it roll over. While focus is off, the stars that remain are shown.
+ * The number the window shows: the [days] one came by. When a new one has come since Sabr was last open, the
+ * user first sees the day they knew, and then watches it roll over.
  */
 @Composable
-private fun rememberShownDay(state: SabrUiState, appearance: AppearanceStore, onMilestone: () -> Unit): Int {
-    val today = if (state.settings.isOn) state.dayNumber else state.stars
-    var shown by remember {
-        mutableIntStateOf(appearance.lastSeenDay.takeIf { state.settings.isOn && it in 1 until today } ?: today)
-    }
-    LaunchedEffect(today, state.isOnboarded) {
-        if (!state.isOnboarded) return@LaunchedEffect
-        if (shown != today) {
-            delay(ROLL_AFTER_MILLIS)
-            shown = today
-            if (state.settings.isOn && Milestones.nextFrom(today) == today) onMilestone()
+private fun rememberShownDay(days: Int, isOnboarded: Boolean, appearance: AppearanceStore, onStation: () -> Unit): Int {
+    val touch = LocalTouch.current
+    var shown by remember { mutableIntStateOf(appearance.lastSeenDay.takeIf { it in 1 until days } ?: days) }
+    LaunchedEffect(days, isOnboarded) {
+        if (!isOnboarded) {
+            shown = days
+            return@LaunchedEffect
         }
-        if (state.settings.isOn) appearance.lastSeenDay = today
+        if (shown != days) {
+            delay(ROLL_AFTER_MILLIS)
+            shown = days
+            if (days in Story.STATIONS) {
+                onStation()
+                touch.play(Feelings.milestone)
+            }
+        }
+        appearance.lastSeenDay = days
     }
     return shown
 }
@@ -197,7 +205,7 @@ private fun Screen.subject(state: SabrUiState, stage: WindowStage): Subject = wh
     Screen.HOME, Screen.PRAYER, Screen.QURAN, Screen.HADITH, Screen.HEART -> Subject.Places
     Screen.GUARD -> Subject.Arches
     Screen.WAY, Screen.YEARS -> stage.count?.let { Subject.Number(sculpted(it)) } ?: Subject.Nothing
-    Screen.ONBOARDING, Screen.SETUP -> stage.greeting
+    Screen.ONBOARDING, Screen.PROTECT, Screen.SETUP -> stage.greeting
     Screen.COOLDOWN -> Subject.Number(countdownText(state.cooldown))
     Screen.CALM -> Subject.Breath(stage.breathSince)
     Screen.QIBLA -> stage.needle ?: Subject.Nothing
@@ -247,7 +255,6 @@ private class LastTab(var value: Tab?)
 @Composable
 private fun BoxScope.MovingHorizon(
     pager: PagerState,
-    state: SabrUiState,
     isShown: Boolean,
     onNavigate: (Destination) -> Unit,
 ) {
@@ -257,7 +264,6 @@ private fun BoxScope.MovingHorizon(
     HorizonBar(
         selected = Tab.entries[pager.targetPage],
         position = { pager.currentPage + pager.currentPageOffsetFraction },
-        isOn = state.settings.isOn,
         actions = HorizonActions(
             onOpen = { onNavigate(it.destination) },
             onDrag = { place ->
@@ -273,15 +279,9 @@ private fun BoxScope.MovingHorizon(
 }
 
 @Composable
-private fun SabrUiState.title(pager: PagerState): String = when (val tab = Tab.entries[pager.targetPage]) {
-    Tab.HOME -> stringResource(
-        when {
-            !isFilterReady -> R.string.home_status_error
-            settings.isOn -> R.string.home_status_on
-            else -> R.string.home_status_off
-        },
-    )
-    else -> stringResource(tab.label)
+private fun title(pager: PagerState): String {
+    val tab = Tab.entries[pager.targetPage]
+    return stringResource(if (tab == Tab.HOME) R.string.home_greeting else tab.label)
 }
 
 /** The five places count as one screen here, because the finger moves between them. */

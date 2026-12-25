@@ -48,6 +48,7 @@ enum class Destination {
     CREDITS,
     ALLOWLIST,
     SETTINGS,
+    STRENGTH,
     SETUP,
     GUARD_SETUP,
     PAUSED_APPS,
@@ -233,7 +234,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         local.value = local.value.copy(
             resumedAt = System.currentTimeMillis(),
             isDeviceOwner = container.hardenedMode.isDeviceOwner,
-            destination = if (container.protection.hasShortWait()) Destination.COOLDOWN else local.value.destination,
+            destination = when {
+                container.protection.hasShortWait() -> Destination.COOLDOWN
+                // Whoever picks the phone up next finds Home, not the countdown that ended by leaving it.
+                local.value.destination == Destination.COOLDOWN -> Destination.HOME
+                else -> local.value.destination
+            },
         )
     }
 
@@ -241,7 +247,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         local.value = local.value.copy(activationRequested = isRequested)
     }
 
-    /** The welcome's answers only ever make protection stronger, so they hold at once. */
+    /** What was chosen while turning protection on only ever makes it stronger, so it holds at once. */
     fun onVpnConsentGranted(beginning: Beginning? = null) {
         container.protection.turnOn()
         beginning?.let { apply(it.strengthen(container.protection.currentProtection().settings), allyAgreed = false) }
@@ -295,7 +301,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         when (val outcome = container.protection.request(target, allyAgreed)) {
             is ChangeOutcome.CooldownStarted ->
                 navigate(
-                    if (outcome.state.pendingChange?.session?.isLongWait == true) Destination.HOME else Destination.COOLDOWN,
+                    if (outcome.state.pendingChange?.session?.isLongWait == true) Destination.GUARD else Destination.COOLDOWN,
                 )
             is ChangeOutcome.Applied -> applyHardening(before, container.protection.currentProtection().settings)
         }
@@ -308,7 +314,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val turnedOff = before.isOn && !after.isOn
         val status = container.vpnStatus.status.value
         local.value = local.value.copy(
-            destination = Destination.HOME,
+            destination = Destination.GUARD,
             showAlwaysOnReminder = turnedOff && status.isAlwaysOn != false,
             reminderMentionsLockdown = status.isLockdown == true,
         )
@@ -316,7 +322,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun cancelCooldown() {
         container.protection.cancelPending()
-        navigate(Destination.HOME)
+        navigate(Destination.GUARD)
     }
 
     fun dismissAlwaysOnReminder() {
@@ -380,9 +386,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private companion object {
         /** The pages that can be opened from more than one other page, with the usual way in first. */
         val waysIn = mapOf(
-            Destination.SETTINGS to listOf(Destination.HEART, Destination.HOME, Destination.GUARD),
-            Destination.GUARD to listOf(Destination.HEART, Destination.HOME),
-            Destination.GUARD_SETUP to listOf(Destination.GUARD, Destination.HOME, Destination.HEART),
+            Destination.SETTINGS to
+                listOf(Destination.HOME, Destination.PRAYER, Destination.QURAN, Destination.HADITH, Destination.HEART),
+            Destination.GUARD to listOf(Destination.SETTINGS, Destination.HOME),
+            Destination.GUARD_SETUP to listOf(Destination.GUARD),
             Destination.MOSQUE to listOf(Destination.PRAYER, Destination.PRAYER_SETTINGS),
             Destination.REMINDERS to listOf(Destination.PRAYER, Destination.SETTINGS),
             Destination.ADHKAR to listOf(Destination.HEART, Destination.HOME),

@@ -3,18 +3,17 @@ package app.sabr.ui.screens
 import android.app.Application
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import app.sabr.R
+import app.sabr.core.practice.Hope
 import app.sabr.core.protection.Beginning
-import app.sabr.core.protection.Hope
-import app.sabr.core.reminder.DailyReminder
+import app.sabr.core.protection.Care
+import app.sabr.core.protection.ProtectionSettings
 import app.sabr.prayer.PrayerStore
-import app.sabr.reminder.ReminderStore
 import app.sabr.system.DeviceHealth
 import app.sabr.system.SetupStep
 import org.junit.Assert.assertEquals
@@ -34,12 +33,10 @@ class WelcomeTest {
     val compose = createComposeRule()
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val reminders = ReminderStore(context)
-    private var beginning: Beginning? = null
+    private val prayers = PrayerStore(context)
+    private var hopes: Set<Hope>? = null
 
-    private fun show() = compose.setContent {
-        OnboardingScreen(wasDeclined = false, WelcomeActions(PrayerStore(context), reminders) { beginning = it })
-    }
+    private fun show() = compose.setContent { OnboardingScreen(WelcomeActions(prayers) { hopes = it }) }
 
     private fun tap(text: Int) = compose.onNodeWithText(context.getString(text)).performScrollTo().performClick()
 
@@ -48,33 +45,42 @@ class WelcomeTest {
     ).performClick()
 
     @Test
-    fun `every answer reaches Sabr, and nothing is on before it was chosen`() {
+    fun `every hope reaches Sabr, and the city is asked for only by whoever hopes to pray on time`() {
         show()
         next(R.string.welcome_begin)
-        tap(R.string.wish_pictures)
-        tap(R.string.wish_quran)
+        tap(R.string.wish_prayer)
+        tap(R.string.wish_dhikr)
         next()
-        tap(R.string.welcome_wait)
-        compose.onNodeWithText(context.getString(R.string.strength_cooldown_minutes, 15)).performClick()
+        compose.onNodeWithText(context.getString(R.string.welcome_city)).assertIsDisplayed()
         next()
-        assertTrue(reminders.settings.value.daily.isEmpty())
-        tap(R.string.moment_title)
-        compose.onNodeWithText(context.getString(R.string.moment_title)).assertIsOn()
-        next()
-        assertNull(beginning)
-        next(R.string.welcome_turn_on)
-        assertEquals(Beginning(setOf(Hope.PICTURES, Hope.QURAN), 15), beginning)
-        assertEquals(setOf(DailyReminder.MOMENT), reminders.settings.value.daily.keys)
+        assertNull(hopes)
+        next(R.string.welcome_start)
+        assertEquals(setOf(Hope.PRAYER, Hope.DHIKR), hopes)
+        assertNull("the city was left for later", prayers.settings.value)
     }
 
     @Test
-    fun `whoever hopes for nothing in particular is not asked about reminders`() {
+    fun `whoever hopes for nothing in particular is in after three taps`() {
         show()
         next(R.string.welcome_begin)
         next()
+        next(R.string.welcome_start)
+        assertEquals(emptySet<Hope>(), hopes)
+    }
+
+    @Test
+    fun `protection sets up what was chosen, and nothing before the last step`() {
+        var beginning: Beginning? = null
+        compose.setContent {
+            ProtectScreen(ProtectionSettings.notBegun(), wasDeclined = false, { beginning = it }, onBack = {})
+        }
+        tap(R.string.wish_scrolling)
         next()
+        compose.onNodeWithText(context.getString(R.string.strength_cooldown_minutes, 15)).performClick()
+        next()
+        assertNull(beginning)
         next(R.string.welcome_turn_on)
-        assertEquals(Beginning(), beginning)
+        assertEquals(Beginning(setOf(Care.SCROLLING), 15), beginning)
     }
 
     @Test
@@ -87,7 +93,7 @@ class WelcomeTest {
         compose.onNodeWithText(context.getString(R.string.setup_always_on_title)).assertIsDisplayed()
         next(R.string.setup_not_now)
         compose.onNodeWithText(context.getString(R.string.setup_partly_title)).assertIsDisplayed()
-        next(R.string.setup_go_home)
+        next(R.string.after_off_done)
         assertTrue(isDone)
     }
 }

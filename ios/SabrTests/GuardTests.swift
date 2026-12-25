@@ -6,7 +6,7 @@ import XCTest
 /// What the user meets when they turn focus on and off, from the button down to what iPhone is told.
 @MainActor
 final class ProtectionModelTests: XCTestCase {
-    func testFocusTurnsOnOnlyWithScreenTimeAccess() async {
+    func testProtectionTurnsOnOnlyWithScreenTimeAccess() async {
         let memory = Memory()
         memory.shields.willAllow = false
         let model = memory.open()
@@ -66,7 +66,7 @@ final class ProtectionModelTests: XCTestCase {
         XCTAssertEqual(memory.shields.applied.last?.isOn, true)
     }
 
-    func testTheWelcomeSetsTheWaitAndNothingElseCanShortenIt() async {
+    func testTheFirstTimeSetsTheWaitAndNothingElseCanShortenIt() async {
         let memory = Memory()
         let model = memory.open()
         await model.turnOn(waiting: 23)
@@ -76,6 +76,36 @@ final class ProtectionModelTests: XCTestCase {
         await model.change { $0.cooldownMinutes = 7 }
         XCTAssertTrue(model.isCoolingDown)
         XCTAssertEqual(model.settings.cooldownMinutes, 23)
+    }
+
+    func testTheWelcomeAsksForNothingAndProtectionWaitsInTheSettings() async {
+        let memory = Memory()
+        let model = memory.open()
+        await model.welcome()
+        XCTAssertTrue(model.isOnboarded)
+        XCTAssertFalse(model.isOn || model.settings.hasBegun || model.needsUser)
+        XCTAssertEqual(memory.shields.applied.last?.isOn, false)
+
+        memory.shields.willAllow = false
+        await model.turnOn(waiting: 23)
+        XCTAssertTrue(model.wasDeclined && !model.settings.hasBegun)
+        memory.shields.willAllow = true
+        await model.turnOn(waiting: 23)
+        XCTAssertTrue(model.isOn && model.settings.hasBegun)
+        XCTAssertEqual(model.dayNumber, 1)
+        XCTAssertEqual(model.settings.cooldownMinutes, 23)
+        // Turned off is not the same as never begun.
+        await model.welcome()
+        XCTAssertTrue(model.isOn)
+    }
+
+    /// The settings were lost, but iPhone still lets Sabr filter: it must not stop guarding in silence.
+    func testAPhoneThatWasGuardedStaysGuarded() async {
+        let memory = Memory(isAuthorized: true)
+        let model = memory.open()
+        await model.welcome()
+        XCTAssertTrue(model.isOn && !model.isAccessMissing)
+        XCTAssertEqual(memory.shields.applied.last?.isOn, true)
     }
 
     func testAskingForAccessAgainKeepsTheDays() async throws {

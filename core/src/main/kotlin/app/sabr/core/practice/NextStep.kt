@@ -64,6 +64,9 @@ data class Habits(
     fun take(step: Step, part: DayPart, today: Long): Habits =
         copy(offers = offers - step, taken = taken + (step to today)).add(step, part, TAKEN)
 
+    /** The user hopes for this, so it comes first until they show otherwise. */
+    fun hope(step: Step): Habits = DayPart.entries.fold(this) { habits, part -> habits.add(step, part, TAKEN) }
+
     /** This and [other] as one, such as after a change of phones. What was learned here counts more. */
     fun joined(other: Habits): Habits = Habits(
         weights = other.weights + weights,

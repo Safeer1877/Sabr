@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// Home holds only what matters in the moment: the days, floating in the window; the words of today; and,
-/// quietly, the way to turn focus off. The number gives way to the words, so that all of it is in view
-/// without scrolling.
+/// Home holds only what matters in the moment: the days with Sabr, floating in the window; the words of today;
+/// and the one good thing that fits now. The number gives way to the words, so that all of it is in view
+/// without scrolling. Protection is not spoken of here, because a phone is often seen by others.
 struct HomePage: View {
     /// The number keeps at least this much of its room. Only what then still does not fit has to scroll.
     private static let least: CGFloat = 0.62
     private static let tapWeight: Float = 0.55
 
     @EnvironmentObject private var model: ProtectionModel
+    @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
@@ -17,6 +18,8 @@ struct HomePage: View {
 
     var body: some View {
         let height = numberHeight
+        let practice = practices.practice, story = Story(practice, today: Day.today), days = max(1, story.daysCame)
+        let title = Say.count("years_picture", days), detail = way(story, days, practice.visitsInARow(Day.today))
         PlacePage(tab: .home, fills: true) {
             // Where the number floats. A tap spins it, only because it is lovely to touch.
             Color.clear
@@ -36,23 +39,19 @@ struct HomePage: View {
                     .buttonStyle(RowPress())
                     .accessibilityElement(children: .ignore)
                     .accessibilityAddTraits(.isButton)
-                    .accessibilityLabel("\(spoken). \(detail)")
+                    .accessibilityLabel("\(days) \(title). \(detail)")
                     .accessibilityHint(Say.text("years_open"))
                     .accessibilityAction { router.open(.years) }
                     .underWater(stage)
                     .padding(.bottom, Spacing.sm)
-                if model.isAccessMissing { AccessNotice() }
-                if model.isTampered { Notice(Say.text("home_status_tampered")) }
+                if model.needsUser { Notice(Say.text("home_needs_you")) { router.open(.guarding) } }
             }
             .onHeight { words = $0 + bottomHeight }
             Spacer(minLength: 0)
-            VStack(spacing: Spacing.sm) {
-                // What needs the user comes first, and the words wait behind the button.
-                MomentOfToday(isMain: model.isOn, hasRoom: !model.isAccessMissing && !model.isTampered)
-                focus
-            }
-            .padding(.horizontal, Spacing.lg)
-            .padding(.bottom, Spacing.sm)
+            // What needs the user comes first, and the words wait behind the button.
+            MomentOfToday(hasRoom: !model.needsUser)
+                .padding(.horizontal, Spacing.lg)
+                .padding(.bottom, Spacing.md)
             .underWater(stage)
             .onHeight { [old = bottomHeight] in
                 bottomHeight = $0
@@ -69,32 +68,18 @@ struct HomePage: View {
         return min(most, max(most * Self.least, page - words))
     }
 
-    private var spoken: String {
-        model.isOn ? Say.count("home_streak", model.dayNumber) : Say.text("home_status_off")
-    }
-
-    private var title: String {
-        model.isOn ? Say.count("home_streak_label", model.dayNumber) : Say.text("home_status_off")
-    }
-
-    private var detail: String {
-        guard model.isOn else { return Say.text("home_off_detail") }
-        let day = model.dayNumber, milestone = Milestones.next(from: day)
-        if milestone == day { return Say.text("home_milestone_reached", [day]) }
-        let left = milestone - day
-        return Say.count("home_stars", model.starCount) + " " + Say.count("home_milestone_left", left, [left, milestone])
-    }
-
-    @ViewBuilder private var focus: some View {
-        if model.isOn {
-            HoldToTurnOff(text: Say.text("home_hold")) { [stage] in stage.held = $0 } onPulse: { [stage, room] place, held in
-                stage.drop(place, weight: 0.6 + held, in: room)
-            } onDone: {
-                Task { await model.change { $0.isOn = false } }
-            }
-        } else {
-            PrimaryButton(text: Say.text("home_turn_on")) { Task { await model.turnOn() } }
+    /// The days in a row, and the way to the next station.
+    private func way(_ story: Story, _ days: Int, _ inARow: Int) -> String {
+        var way = ""
+        if days > 1, Story.stations.contains(days) {
+            way = Say.text("home_milestone_reached", [days])
+        } else if let next = story.next {
+            way = Say.count("home_milestone_left", next - days, [next - days, next])
         }
+        // One day is not a row yet.
+        if inARow < 2 { return way }
+        let row = Say.count("visits_in_a_row", inARow)
+        return Say.text("home_days_detail", [row, way]).trimmingCharacters(in: .whitespaces)
     }
 }
 
@@ -105,7 +90,6 @@ private struct MomentOfToday: View {
     /// On a lower screen the words wait behind the button.
     private static let roomy: CGFloat = 780
 
-    let isMain: Bool
     let hasRoom: Bool
     @EnvironmentObject private var journeys: JourneyStore
     @EnvironmentObject private var practices: PracticeStore
@@ -146,7 +130,7 @@ private struct MomentOfToday: View {
             }
             .buttonStyle(RowPress())
             .accessibilityHint(Say.text("moment_open_today"))
-            StepButton(isMain: isMain, hadMoment: hadMoment)
+            StepButton(hadMoment: hadMoment)
         }
         .animation(.easeOut(duration: 0.5), value: reader.wordsOfToday)
         .task(id: reader.look.shown) { await prepare() }
@@ -169,7 +153,6 @@ private struct StepButton: View {
         let isSeen: Bool
     }
 
-    let isMain: Bool
     let hadMoment: Bool
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var prayers: PrayerStore
@@ -182,7 +165,7 @@ private struct StepButton: View {
         let offered = Offered(step: step, part: next.part, isSeen: phase == .active && router.tab == .home && router.page == nil)
         let open = { begin(step, next.part) }
         Group {
-            if isMain, step != .moment || !hadMoment {
+            if step != .moment || !hadMoment {
                 PrimaryButton(text: label(step, next.prayer), action: open)
             } else {
                 SoftButton(text: label(step, next.prayer), action: open)
@@ -265,16 +248,5 @@ extension GraphicsContext {
         fill(Path(centre: centre, radius: radius), with: .radialGradient(
             Gradient(colors: [light.opacity(strength), light.opacity(0)]), center: centre, startRadius: 0, endRadius: radius
         ))
-    }
-}
-
-/// iPhone does not let Sabr filter, so nothing is guarded. This must never go unseen.
-struct AccessNotice: View {
-    @EnvironmentObject private var model: ProtectionModel
-
-    var body: some View {
-        Notice(text: Say.text("access_missing")) {
-            PrimaryButton(text: Say.text("access_allow")) { Task { await model.turnOn() } }
-        }
     }
 }

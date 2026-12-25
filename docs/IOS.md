@@ -12,7 +12,7 @@ iOS does not let an ordinary app filter other apps' traffic the way Android's lo
 | Patience | Same countdown as Android | At least 7 minutes, monotonic clock, resets on reboot or when the app leaves the screen. |
 | Integrity | HMAC-SHA256 with a key in the Keychain (this device only) | Edited settings fail verification and are treated as fully protected. |
 
-Everything else in the app is the same as on Android: the floating number and its seven lights, the five places on the horizon with Guard and the settings inside Heart, the Qur'an whose words light up as they are read, with translations and recitation, the thirty lanterns, a Home button that follows the day, the years with Sabr, a file for a new phone that Android and iPhone read from each other, hadiths by need as a feed of cards to like, keep and share, prayer times and the times of the user's own mosque, qibla, reminders, the adhkar, the dhikr record, the diary, and Arabic and Urdu.
+Everything else in the app is the same as on Android: the floating number and its seven lights, the five places on the horizon, the welcome that asks for no permission, protection inside the settings, the Qur'an whose words light up as they are read, with translations and recitation, the thirty lanterns, a Home button that follows the day, the years with Sabr, a file for a new phone that Android and iPhone read from each other, hadiths by need as a feed of cards to like, keep and share, prayer times and the times of the user's own mosque, qibla, reminders, the adhkar, the dhikr record, the diary, and Arabic and Urdu.
 
 What the user writes, reads and counts, and what the feed has learned, is encrypted with a key that stays in the Keychain of that phone, and it is left out of backups. The diary can also be locked with Face ID, Touch ID or the phone's code.
 
@@ -20,7 +20,7 @@ The app goes online only for what the user taps: a translation from quranenc.com
 
 "Find me" asks iPhone once, roughly, where the phone is, and only to pick the nearest city from the list in the app. The place itself is neither kept nor sent.
 
-If iPhone takes Sabr's Screen Time access away, the light behind the number goes out and Home says so, with a button that asks for access again.
+If iPhone takes Sabr's Screen Time access away, Home says that something in the settings needs the user. The page of protection says what it is, its light goes out, and a button there asks for access again.
 
 ## How it is put together
 
@@ -61,7 +61,7 @@ In Xcode:
 2. Choose your team. If `app.sabr.ios` is taken, change the bundle identifier to one you own (for example `com.yourname.sabr`).
 3. Check that **Family Controls** and **Network Extensions → DNS Settings** appear under capabilities. They come from `Sabr/Sabr.entitlements`.
 4. Connect your iPhone, choose it as the run destination and press Run.
-5. On the iPhone, open Sabr, follow the welcome and tap **I understand, turn it on**. Allow Screen Time access when iOS asks.
+5. On the iPhone, open Sabr, follow the welcome, tap the gear, then **Protection**, and at the end **I understand, turn it on**. Allow Screen Time access when iOS asks.
 
 To test the filter, open Safari and try an adult website: Apple's filter page should appear.
 

@@ -43,6 +43,16 @@ class ProtectionRepository(
         persist(ProtectionState(settings, null))
     }
 
+    /**
+     * The end of the welcome. Nobody asked for protection yet, so it has not begun. If Sabr [wasFiltering]
+     * already, only its settings were lost, and the phone stays guarded.
+     */
+    @Synchronized
+    fun welcome(wasFiltering: Boolean) {
+        if (mutableState.value != StoredState.Missing) return
+        if (wasFiltering) turnOn() else persist(ProtectionState(ProtectionSettings.notBegun(), null))
+    }
+
     @Synchronized
     fun request(target: ProtectionSettings, allyAgreed: Boolean = false): ChangeOutcome {
         val current = currentProtection()

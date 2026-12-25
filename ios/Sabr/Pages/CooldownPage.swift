@@ -36,7 +36,12 @@ struct CooldownPage: View {
         .animation(.easeOut(duration: 0.3), value: isClockShown)
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-        .onChange(of: phase) { if $0 == .background { model.cancelCooldown() } }
+        .onChange(of: phase) { phase in
+            guard phase == .background else { return }
+            // Whoever picks the phone up next finds Home, not the countdown.
+            model.cancelCooldown()
+            router.goHome()
+        }
         .accessibilityAction(.escape, stay)
     }
 

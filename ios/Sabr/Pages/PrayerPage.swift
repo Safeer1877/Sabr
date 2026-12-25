@@ -241,7 +241,7 @@ private struct HereRow: View {
 }
 
 /// The city list is large, so it is read once and searched away from the screen's own work.
-private actor Atlas {
+actor Atlas {
     static let shared = Atlas()
     private var cities: CityDirectory?
 

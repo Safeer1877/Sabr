@@ -9,14 +9,15 @@ import android.content.Intent
 import android.widget.RemoteViews
 import app.sabr.R
 import app.sabr.appContainer
-import app.sabr.core.protection.Streak
+import app.sabr.core.practice.Story
 import app.sabr.prayer.clock
 import app.sabr.prayer.label
 import app.sabr.ui.MainActivity
+import app.sabr.ui.today
 import java.time.Instant
 import java.time.ZoneId
 
-/** The home screen widget: the day of steadfastness and the next prayer. */
+/** The home screen widget: the days with Sabr and the next prayer. Anyone can see it, so it says nothing else. */
 class SabrWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -24,16 +25,11 @@ class SabrWidget : AppWidgetProvider() {
     }
 
     private fun views(context: Context) = RemoteViews(context.packageName, R.layout.widget).apply {
-        val settings = context.appContainer.protection.currentProtection().settings
-        val day = Streak.dayNumber(settings.protectedSinceEpochMillis, System.currentTimeMillis())
+        val days = Story(context.appContainer.practice.value.value, today()).daysCame.coerceAtLeast(1)
         val next = context.appContainer.prayers.calculator.value?.next(Instant.now(), ZoneId.systemDefault())
         setTextViewText(
             R.id.widget_day,
-            if (settings.isOn) {
-                context.resources.getQuantityString(R.plurals.notification_day, day, day)
-            } else {
-                context.getString(R.string.home_status_off)
-            },
+            context.resources.getQuantityString(R.plurals.widget_days, days, days),
         )
         setTextViewText(
             R.id.widget_prayer,

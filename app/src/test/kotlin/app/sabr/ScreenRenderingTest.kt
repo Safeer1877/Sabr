@@ -74,7 +74,6 @@ import app.sabr.prayer.PrayerStore
 import app.sabr.recitation.Recitation
 import app.sabr.recitation.RecitationStore
 import app.sabr.recitation.Reciter
-import app.sabr.reminder.ReminderStore
 import app.sabr.sound.Bed
 import app.sabr.system.DeviceHealth
 import app.sabr.system.SetupStep
@@ -129,13 +128,11 @@ import app.sabr.ui.screens.CooldownScreen
 import app.sabr.ui.screens.DhikrScreen
 import app.sabr.ui.screens.DiaryActions
 import app.sabr.ui.screens.DiaryScreen
-import app.sabr.ui.screens.GuardScreen
 import app.sabr.ui.screens.GuardSetupScreen
 import app.sabr.ui.screens.GuardStep
 import app.sabr.ui.screens.GuardWay
 import app.sabr.ui.screens.GuardWaySteps
 import app.sabr.ui.screens.HeartScreen
-import app.sabr.ui.screens.HeartState
 import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
 import app.sabr.ui.screens.HorizonActions
@@ -152,6 +149,9 @@ import app.sabr.ui.screens.Places
 import app.sabr.ui.screens.PlacesHeader
 import app.sabr.ui.screens.PrayerScreen
 import app.sabr.ui.screens.PrayerSettingsScreen
+import app.sabr.ui.screens.ProtectScreen
+import app.sabr.ui.screens.ProtectionActions
+import app.sabr.ui.screens.ProtectionScreen
 import app.sabr.ui.screens.RemindersActions
 import app.sabr.ui.screens.RemindersScreen
 import app.sabr.ui.screens.RemindersState
@@ -159,12 +159,14 @@ import app.sabr.ui.screens.ScreenColumn
 import app.sabr.ui.screens.SettingsScreen
 import app.sabr.ui.screens.SetupScreen
 import app.sabr.ui.screens.StepOfNow
+import app.sabr.ui.screens.StrengthScreen
 import app.sabr.ui.screens.Tab
 import app.sabr.ui.screens.TawbahScreen
 import app.sabr.ui.screens.WelcomeActions
 import app.sabr.ui.screens.WordsOfToday
 import app.sabr.ui.screens.YearsActions
 import app.sabr.ui.screens.YearsScreen
+import app.sabr.ui.screens.guardLayers
 import app.sabr.ui.today
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
@@ -230,17 +232,22 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun goHome() = TimeZone.setDefault(phoneZone)
 
     @Test
-    fun home() = drawHome("home", state())
+    fun home() = drawHome("home")
 
     @Test
-    fun homeWithSetupLeft() = drawHome(
-        "home-setup",
-        state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.BATTERY, SetupStep.NOTIFICATIONS))),
-    )
+    fun homeThatNeedsTheUser() = drawHome("home-needs-you", needsUser = true)
+
+    @Test
+    fun homeOnTheFirstDay() = drawHome("home-first-day", practice = Practice().visit(today()))
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun homeOnASmallPhone() = drawHome("home-small", state())
+    fun homeOnTheFirstDayOnASmallPhone() =
+        drawHome("home-needs-you-small", practice = Practice().visit(today()), needsUser = true)
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun homeOnASmallPhone() = drawHome("home-small")
 
     @Test
     fun countdown() = draw("countdown") { Countdown() }
@@ -258,23 +265,44 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         CooldownScreen(waiting, 12, guard, reflections, CooldownActions({}, {}, {}, { _, _ -> }, {}))
 
     @Test
-    fun guard() = draw("guard") { GuardScreen(state().copy(isGuardAllowed = true), {}, {}, {}) }
+    fun protection() = drawProtection("protection", state().copy(isGuardAllowed = true))
 
     @Test
-    @Config(qualifiers = "w411dp-h3800dp-xhdpi")
-    fun wholeGuard() = draw("guard-whole") { GuardScreen(state().copy(isGuardAllowed = true), {}, {}, {}) }
+    @Config(qualifiers = "w411dp-h4200dp-xhdpi")
+    fun wholeProtection() = drawProtection("protection-whole", state().copy(isGuardAllowed = true))
 
     @Test
-    fun guardWithoutPermission() = draw("guard-waiting") { GuardScreen(waitingForGuard(), {}, {}, {}) }
+    fun protectionWithoutPermission() = drawProtection(
+        "protection-waiting",
+        state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.GUARD))),
+    )
 
     @Test
-    fun homeWithoutPermission() = drawHome("home-guard-waiting", waitingForGuard())
+    fun protectionWithStepsLeft() = drawProtection(
+        "protection-steps",
+        state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.BATTERY, SetupStep.NOTIFICATIONS))),
+    )
 
-    private fun waitingForGuard() = state().copy(health = DeviceHealth(pendingSteps = listOf(SetupStep.GUARD)))
+    @Test
+    fun protectionWhenOff() =
+        drawProtection("protection-off", state().copy(settings = state().settings.copy(isOn = false)))
+
+    private fun drawProtection(name: String, state: SabrUiState) = draw(name) {
+        ProtectionScreen(state, ProtectionActions())
+    }
 
     @Test
     @Config(qualifiers = "w411dp-h1800dp-xhdpi")
-    fun settings() = draw("settings") { SettingsScreen(state(), {}, {}, {}, {}) }
+    fun settings() = draw("settings") { SettingsScreen(state(), {}, {}, {}) }
+
+    @Test
+    fun settingsOfSomeoneNew() = draw("settings-new") {
+        SettingsScreen(state().copy(settings = ProtectionSettings.notBegun()), {}, {}, {})
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1800dp-xhdpi")
+    fun strength() = draw("strength") { StrengthScreen(state(), {}, {}, {}) }
 
     @Test
     fun welcome() = drawWelcome("welcome", 0)
@@ -283,13 +311,10 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun welcomeHopes() = drawWelcome("welcome-hopes", 1)
 
     @Test
-    fun welcomeWait() = drawWelcome("welcome-wait", 2)
+    fun welcomeCity() = drawWelcome("welcome-city", 2, needsCities = true)
 
     @Test
-    fun welcomeReminders() = drawWelcome("welcome-reminders", 3)
-
-    @Test
-    fun welcomeTurnOn() = drawWelcome("welcome-turn-on", 4)
+    fun welcomeFirstDay() = drawWelcome("welcome-first-day", 3)
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
@@ -297,12 +322,35 @@ class ScreenRenderingTest(private val language: String, private val light: Light
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun welcomeTurnOnOnASmallPhone() = drawWelcome("welcome-turn-on-small", 4)
+    fun welcomeCityOnASmallPhone() = drawWelcome("welcome-city-small", 2, needsCities = true)
 
-    private fun drawWelcome(name: String, step: Int) = draw(name) {
-        val context = LocalContext.current
-        val actions = remember { WelcomeActions(PrayerStore(context), ReminderStore(context)) {} }
-        OnboardingScreen(wasDeclined = false, actions, startAt = step)
+    @Test
+    fun welcomeInLargeLetters() {
+        letters = LARGE_LETTERS
+        drawWelcome("welcome-hopes-large", 1)
+    }
+
+    private fun drawWelcome(name: String, step: Int, needsCities: Boolean = false) =
+        draw(name, needsBooks = needsCities) {
+            val context = LocalContext.current
+            OnboardingScreen(remember { WelcomeActions(PrayerStore(context)) {} }, startAt = step)
+        }
+
+    @Test
+    fun protectWhat() = drawProtect("protect-what", 0)
+
+    @Test
+    fun protectWait() = drawProtect("protect-wait", 1)
+
+    @Test
+    fun protectTurnOn() = drawProtect("protect-turn-on", 2)
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun protectTurnOnOnASmallPhone() = drawProtect("protect-turn-on-small", 2)
+
+    private fun drawProtect(name: String, step: Int) = draw(name) {
+        ProtectScreen(ProtectionSettings.notBegun(), wasDeclined = false, {}, {}, startAt = step)
     }
 
     @Test
@@ -382,7 +430,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun heart() = drawPlace(
         "heart",
         Tab.HEART,
-    ) { HeartScreen(HeartState(journey, practice, state()), reflections, {}, {}, it) }
+    ) { HeartScreen(journey, practice, reflections, {}, {}, it) }
 
     private val books by lazy {
         BookLibrary(ApplicationProvider.getApplicationContext(), CoroutineScope(Dispatchers.Default))
@@ -603,14 +651,14 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     @Test
     fun homeInLargeLetters() {
         letters = LARGE_LETTERS
-        drawHome("home-large", state())
+        drawHome("home-large")
     }
 
     @Test
     fun heartInLargeLetters() {
         letters = LARGE_LETTERS
         drawPlace("heart-large", Tab.HEART) {
-            HeartScreen(HeartState(journey, practice, state()), reflections, {}, {}, it)
+            HeartScreen(journey, practice, reflections, {}, {}, it)
         }
         val help = compose.activity.getString(R.string.home_struggling)
         val horizon = compose.onNodeWithTag(TestTags.tab(Tab.HEART.name)).getUnclippedBoundsInRoot().top
@@ -640,10 +688,10 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     }
 
     @Test
-    fun homeAtPrayer() = drawHome("home-step-prayer", state(), StepOfNow(Step.PRAYER, prayer = PrayerName.ASR))
+    fun homeAtPrayer() = drawHome("home-step-prayer", StepOfNow(Step.PRAYER, prayer = PrayerName.ASR))
 
     @Test
-    fun homeWithPages() = drawHome("home-step-pages", state(), StepOfNow(Step.PAGES, pagesLeft = 3))
+    fun homeWithPages() = drawHome("home-step-pages", StepOfNow(Step.PAGES, pagesLeft = 3))
 
     @Test
     fun tawbah() = draw("tawbah") { TawbahScreen(reflections, {}, {}) }
@@ -675,20 +723,22 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         "look",
         Tab.HOME,
         isLookOpen = true,
-    ) { HomeScreen(state(), HomeActions(), visited, words, scroll = it) }
+    ) { HomeScreen(visited, HomeActions(), words = words, scroll = it) }
 
     @Test
     fun calm() = draw("calm") { CalmScreen(reflections, "For my children.", {}, {}, {}) }
 
-    @Test
-    fun homeWhenOff() = drawHome("home-off", state().copy(settings = state().settings.copy(isOn = false)))
-
-    /** Home must fit the screen: what is below the fold, such as the way to turn focus off, would not be found. */
-    private fun drawHome(name: String, state: SabrUiState, step: StepOfNow = StepOfNow()) {
+    /** Home must fit the screen: what is below the fold would not be found. */
+    private fun drawHome(
+        name: String,
+        step: StepOfNow = StepOfNow(),
+        practice: Practice = visited,
+        needsUser: Boolean = false,
+    ) {
         var scroll: ScrollState? = null
-        drawPlace(name, Tab.HOME) {
+        drawPlace(name, Tab.HOME, needsUser = needsUser) {
             scroll = it
-            HomeScreen(state, HomeActions(), visited, words, step, it)
+            HomeScreen(practice, HomeActions(), needsUser, words, step, it)
         }
         assertEquals("Home scrolls", 0, scroll?.maxValue)
     }
@@ -708,7 +758,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
 
     private val visited by lazy {
         val today = LocalDate.now().toEpochDay()
-        listOf(6, 5, 3, 2, 1, 0).fold(Practice()) { all, ago -> all.visit(today - ago) }
+        (0L..23L).filter { it != 4L }.fold(Practice()) { all, ago -> all.visit(today - ago) }
     }
 
     private val day by lazy { dayOf(prayer, LocalDate.of(2026, 3, 1), hour = 14) }
@@ -730,18 +780,22 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         name: String,
         tab: Tab,
         isLookOpen: Boolean = false,
+        needsUser: Boolean = false,
         page: @Composable (ScrollState) -> Unit,
     ) =
         draw(name, tab) {
             Box {
-                val header = PlacesHeader(stringResource(tab.label), isLookOpen) {}
+                val header = PlacesHeader(
+                    stringResource(if (tab == Tab.HOME) R.string.home_greeting else tab.label),
+                    isLookOpen,
+                    needsUser,
+                ) {}
                 Places(rememberPagerState(tab.ordinal) { Tab.entries.size }, header) { shown, scroll ->
                     if (shown == tab) page(scroll)
                 }
                 HorizonBar(
                     selected = tab,
                     position = { tab.ordinal.toFloat() },
-                    isOn = true,
                     actions = HorizonActions({}),
                     modifier = Modifier.align(Alignment.BottomCenter),
                 )
@@ -760,8 +814,18 @@ class ScreenRenderingTest(private val language: String, private val light: Light
             activity.setContent {
                 SabrTheme(light) {
                     val stage = remember { WindowStage() }
-                    val subject = if (tab == null) stage.count?.let { Subject.Number("$it") } ?: Subject.Nothing else Subject.Places
-                    stage.scene = Scene(light, subject = subject, day = "23", stars = 23, sun = day.sun(LocalContext.current))
+                    stage.isWelcome = name.startsWith("welcome") || name.startsWith("protect-")
+                    val subject = when {
+                        tab != null -> Subject.Places
+                        stage.isWelcome || name.startsWith("setup") -> stage.greeting
+                        name.startsWith("protection") -> Subject.Arches
+                        else -> stage.count?.let { Subject.Number("$it") } ?: Subject.Nothing
+                    }
+                    val layers = state().copy(isGuardAllowed = true).guardLayers()
+                    val isOn = name != "protection-off"
+                    val sun = day.sun(LocalContext.current)
+                    stage.scene =
+                        Scene(light, subject = subject, layers = layers, isOn = isOn, day = "23", stars = 23, sun = sun)
                     CompositionLocalProvider(LocalContentColor provides LocalWindowColors.current.ink) {
                         SabrWindow(
                             stage,

@@ -10,12 +10,15 @@ import app.sabr.core.journey.Moment
 import app.sabr.core.journey.MomentKind
 import app.sabr.core.journey.Trigger
 import app.sabr.core.practice.BeadPlace
+import app.sabr.core.practice.Hope
 import app.sabr.core.practice.Practice
 import app.sabr.core.practice.PracticeDay
 import app.sabr.core.practice.SavedKind
+import app.sabr.core.practice.hopingFor
 import app.sabr.core.prayer.City
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.ui.screens.StepOfNow
+import app.sabr.widget.SabrWidget
 import java.time.Instant
 import java.time.LocalDate
 
@@ -44,11 +47,20 @@ class CompanionViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun write(entry: Entry) = journeys.update { it.write(entry) }
 
-    fun eraseJourney() = journeys.erase()
+    val eraseJourney: () -> Unit = journeys::erase
+
+    /** The welcome sets up the [hopes], and asks for no protection. A phone that was guarded before stays guarded. */
+    fun finishWelcome(hopes: Set<Hope>) {
+        practices.update { it.hopingFor(hopes) }
+        val container = getApplication<Application>().appContainer
+        container.protection.welcome(wasFiltering = container.starter.hasVpnConsent())
+        if (container.protection.shouldProtect()) container.starter.start()
+    }
 
     fun visit() {
         practices.update { it.visit(today()) }
         reminders.opened()
+        SabrWidget.refresh(getApplication())
     }
 
     /** Something was offered on Home. Only a change is written. */

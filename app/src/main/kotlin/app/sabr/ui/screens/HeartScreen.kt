@@ -33,10 +33,8 @@ import app.sabr.core.journey.Journey
 import app.sabr.core.practice.BeadPlace
 import app.sabr.core.practice.Practice
 import app.sabr.core.touch.Feelings
-import app.sabr.system.SetupStep
 import app.sabr.ui.Destination
 import app.sabr.ui.LocalWindowColors
-import app.sabr.ui.SabrUiState
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.LocalTouch
@@ -46,21 +44,19 @@ import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
 import app.sabr.ui.window.stageShare
 
-class HeartState(val journey: Journey, val practice: Practice, val app: SabrUiState)
-
 /**
- * Help for the heart, and everything that is the user's own: a hand in a hard moment, beads to count on,
- * the way back after a slip, the diary, and the guard and the settings.
+ * Help for the heart: a hand in a hard moment, beads to count on, the way back after a slip, the adhkar,
+ * and what is only the user's own, the diary and the years.
  */
 @Composable
 fun HeartScreen(
-    state: HeartState,
+    journey: Journey,
+    practice: Practice,
     reflections: ReflectionLibrary,
     onBead: () -> Unit,
     onNavigate: (Destination) -> Unit,
     scroll: ScrollState = rememberScrollState(),
 ) {
-    val practice = state.practice
     val today = practice.on(today())
     PlacePage(scroll, foot = { HelpButton { onNavigate(Destination.CALM) } }) {
         BeadSpace(practice.beads, onBead)
@@ -87,7 +83,7 @@ fun HeartScreen(
             )
             SettingRow(
                 title = stringResource(R.string.diary_title),
-                detail = state.journey.summary(),
+                detail = journey.summary(),
                 onClick = { onNavigate(Destination.JOURNEY) },
                 trailing = { Chevron() },
             )
@@ -98,8 +94,6 @@ fun HeartScreen(
                 trailing = { Chevron() },
             )
         }
-        SectionTitle(stringResource(R.string.heart_own))
-        OwnRows(state.app, onNavigate)
         Paragraph(stringResource(R.string.heart_intro), Modifier.padding(top = Spacing.md))
     }
 }
@@ -111,36 +105,6 @@ private fun HelpButton(onClick: () -> Unit) = PrimaryButton(
     onClick = onClick,
     modifier = Modifier.fillMaxWidth().padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.sm),
 )
-
-/** The guard inside other apps and the settings, which belong to nobody but the user. */
-@Composable
-private fun OwnRows(app: SabrUiState, onNavigate: (Destination) -> Unit) {
-    val layers = app.guardLayers()
-    RowGroup {
-        SettingRow(
-            title = stringResource(R.string.heart_guard),
-            detail = stringResource(
-                if (SetupStep.GUARD in app.health.pendingSteps) {
-                    R.string.guard_needs_permission
-                } else {
-                    R.string.guard_layers
-                },
-                layers.count { it },
-                layers.size,
-            ),
-            onClick = { onNavigate(Destination.GUARD) },
-            trailing = { Chevron() },
-            modifier = Modifier.testTag(TestTags.GUARD_OPEN),
-        )
-        SettingRow(
-            title = stringResource(R.string.heart_settings),
-            detail = stringResource(R.string.heart_settings_detail),
-            onClick = { onNavigate(Destination.SETTINGS) },
-            trailing = { Chevron() },
-            modifier = Modifier.testTag(TestTags.SETTINGS_OPEN),
-        )
-    }
-}
 
 /** What is being said, how much of it today, and the way to the record and the other remembrances. */
 @Composable

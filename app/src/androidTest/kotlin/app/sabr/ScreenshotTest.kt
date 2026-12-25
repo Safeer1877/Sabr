@@ -41,31 +41,36 @@ class ScreenshotTest {
         openCalm()
         capture("03-calm")
         compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
-        openFromHeart(TestTags.SETTINGS_OPEN)
+        openSettings()
         capture("04-settings")
+        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
+        capture("16-protection")
+        compose.onNodeWithTag(TestTags.STRENGTH_OPEN).performScrollTo().performClick()
         compose.onNodeWithText(string(R.string.strength_hardened)).performScrollTo().performClick()
         capture("05-hardened")
-        goBack()
-        goBack()
+        repeat(PAGES_DEEP) { goBack() }
         openCountdown()
         capture("06-countdown")
         compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
+        repeat(2) { goBack() }
         compose.activityRule.scenario.onActivity { it.changeLook(Look(Light.DUHA)) }
         capture("07-home-light")
         openCalm()
         capture("08-calm-light")
         compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
-        openFromHeart(TestTags.SETTINGS_OPEN)
+        openSettings()
         capture("09-settings-light")
         goBack()
         openCountdown()
         capture("10-countdown-light")
         compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
+        repeat(2) { goBack() }
         Tab.entries.drop(1).forEachIndexed { index, tab ->
             open(tab)
             capture("${index + 11}-${tab.name.lowercase()}-light")
         }
-        openFromHeart(TestTags.GUARD_OPEN)
+        openSettings()
+        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
         capture("15-guard-light")
     }
 
@@ -73,10 +78,7 @@ class ScreenshotTest {
 
     private fun open(tab: Tab) = compose.onNodeWithTag(TestTags.tab(tab.name)).performClick()
 
-    private fun openFromHeart(tag: String) {
-        open(Tab.HEART)
-        compose.onNodeWithTag(tag).performScrollTo().performClick()
-    }
+    private fun openSettings() = compose.onNodeWithTag(TestTags.SETTINGS_OPEN).performClick()
 
     private fun openCalm() {
         open(Tab.HEART)
@@ -84,8 +86,11 @@ class ScreenshotTest {
     }
 
     private fun openCountdown() {
-        open(Tab.HOME)
-        compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        openSettings()
+        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
+        compose.onNodeWithTag(
+            TestTags.PROTECTION_TURN_OFF,
+        ).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
     }
 
     // Wait for each screen change to finish, so the next back press reaches the new screen.
@@ -115,6 +120,7 @@ class ScreenshotTest {
         const val HOME_ARRIVES_MILLIS = 10_000L
         const val STATE_ARRIVES_MILLIS = 300L
         const val WINDOW_SETTLES_MILLIS = 700L
+        const val PAGES_DEEP = 4
         const val PNG_QUALITY = 100
     }
 }

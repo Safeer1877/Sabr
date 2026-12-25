@@ -18,6 +18,8 @@ enum Tab: Int, CaseIterable, Identifiable {
 
 enum Page: Hashable {
     case settings, credits, calm, guarding
+    /// The one question iPhone asks before it lets Sabr filter.
+    case allowing(minutes: Int)
     case reminders, prayerSettings, mosque, qibla
     /// Whoever switched prayer reminders on without a city chooses it first, and then they are on.
     case city(forReminders: Bool)

@@ -12,7 +12,7 @@ final class ProtectionModel: ObservableObject {
     @Published private(set) var isAuthorized: Bool
     @Published private(set) var isFamilyDNSEnabled = false
     @Published private(set) var wasDeclined = false
-    /// Focus is on, but iPhone does not let Sabr filter. The user must see this.
+    /// Protection is on, but iPhone does not let Sabr filter. The user must see this.
     @Published private(set) var isAccessMissing = false
 
     private let store: SignedStateStore
@@ -48,6 +48,8 @@ final class ProtectionModel: ObservableObject {
     var isOn: Bool { settings.isOn }
     var isCoolingDown: Bool { current.pending != nil }
     var pendingTurnsOff: Bool { current.pending.map { !$0.target.isOn } ?? false }
+    /// Whether something in the settings has to be seen by the user. Home says only that, never what it is.
+    var needsUser: Bool { isAccessMissing || isTampered }
     var dayNumber: Int { settings.dayNumber(now: Date()) }
     var starCount: Int { stars.total(settings) }
 
@@ -76,15 +78,23 @@ final class ProtectionModel: ObservableObject {
         isAccessMissing = isMissing()
     }
 
-    /// Asks iPhone for Screen Time access where that is missing, then turns focus on. The welcome also says
-    /// how long the wait shall be; later that only changes through `change`.
+    /// The welcome asks for no protection. If iPhone already lets Sabr filter, then only the settings were
+    /// lost, and it goes on guarding.
+    func welcome() async {
+        guard !isOnboarded else { return }
+        let settings = shields.isAuthorized ? ProtectionSettings.protectedDefaults(now: Date()) : .notBegun()
+        await commit(ProtectionState(settings: settings, pending: nil))
+    }
+
+    /// Asks iPhone for Screen Time access where that is missing, then turns protection on. The first time it
+    /// also says how long the wait shall be; later that only changes through `change`.
     func turnOn(waiting minutes: Int? = nil) async {
         let isAllowed = await shields.requestAuthorization()
         wasDeclined = !isAllowed
         isAuthorized = shields.isAuthorized
         guard isAllowed else { return }
         var settings = settings
-        if let minutes, !isOnboarded { settings.cooldownMinutes = minutes }
+        if let minutes, !isOnboarded || !settings.hasBegun { settings.cooldownMinutes = max(settings.cooldownMinutes, minutes) }
         if !settings.isOn || !isOnboarded {
             settings.isOn = true
             settings.protectedSince = Date()

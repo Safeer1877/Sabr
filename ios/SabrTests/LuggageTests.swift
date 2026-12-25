@@ -233,6 +233,29 @@ final class NextStepTests: XCTestCase {
         XCTAssertFalse(isMorning(13, 5, noon: nil))
     }
 
+    func testWhatTheUserHopesForInTheWelcomeIsSetUpAndComesFirst() {
+        func hoping(_ hopes: Hope..., from start: Practice = Practice()) -> Practice {
+            var practice = start
+            practice.hope(for: Set(hopes))
+            return practice
+        }
+        XCTAssertEqual(hoping(.prayer), Practice())
+        let quran = hoping(.quran), all = hoping(.prayer, .quran, .dhikr)
+        XCTAssertEqual(quran.pageGoal, 1)
+        XCTAssertEqual(step(22, 0, quran), .pages, "A page instead of the moment")
+        XCTAssertEqual(step(8, 0, all), .morning, "The adhkar have their time")
+        XCTAssertEqual(step(16, 30, all), .evening)
+        XCTAssertEqual(hoping(.quran, from: Practice(pageGoal: 4)).pageGoal, 4, "A larger goal stays")
+    }
+
+    func testWhoeverNeverTurnedProtectionOnHasNotBegun() {
+        let new = ProtectionSettings.notBegun()
+        XCTAssertFalse(new.isOn || new.hasBegun)
+        var off = ProtectionSettings.protectedDefaults(now: Date())
+        off.isOn = false
+        XCTAssertTrue(off.hasBegun)
+    }
+
     func testWhatIsDoneIsNotOfferedAgain() {
         var practice = Practice(pageGoal: 2)
         practice.change(friday) {

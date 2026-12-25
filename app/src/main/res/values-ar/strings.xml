@@ -24,22 +24,11 @@
     <string name="tile_on_subtitle">اليوم %d</string>
     <string name="tile_off_subtitle">متوقف</string>
 
-    <string name="onboarding_title">اثبت</string>
     <string name="onboarding_vpn_declined">يحتاج صبر إلى إذن VPN ليعمل على هذا الهاتف. لا شيء يغادر جهازك.</string>
 
-    <string name="home_status_on">التركيز مفعّل</string>
-    <string name="home_status_off">التركيز متوقف</string>
     <string name="home_status_error">خطأ في الحماية</string>
     <string name="home_status_error_detail">تعذّر تحميل قائمة الحجب، لذلك يحجب صبر كل المواقع حفاظًا عليك. إعادة تثبيت التطبيق تصلح ذلك.</string>
     <string name="home_status_tampered">تعذّر على صبر التحقق من إعداداته المحفوظة، فانتقل إلى أقواها: الحماية مفعّلة مع انتظار 60 دقيقة قبل أي تخفيف. يمكنك تغييرها، وكل تخفيف ينتظر العدّ التنازلي.</string>
-    <plurals name="home_streak">
-        <item quantity="zero">%d يوم من الثبات</item>
-        <item quantity="one">يوم واحد من الثبات</item>
-        <item quantity="two">يومان من الثبات</item>
-        <item quantity="few">%d أيام من الثبات</item>
-        <item quantity="many">%d يومًا من الثبات</item>
-        <item quantity="other">%d يوم من الثبات</item>
-    </plurals>
     <plurals name="home_blocked_today">
         <item quantity="zero">لم يُحجب أي موقع اليوم</item>
         <item quantity="one">حُجب موقع واحد اليوم</item>
@@ -48,27 +37,9 @@
         <item quantity="many">حُجب %d موقعًا اليوم</item>
         <item quantity="other">حُجب %d موقع اليوم</item>
     </plurals>
-    <string name="home_turn_on">تشغيل التركيز</string>
-    <string name="home_hold">اضغط مطوّلًا لإيقاف التركيز</string>
     <string name="home_off_detail">نجومك ما زالت هنا. ويعود النور حين تعود.</string>
     <string name="home_milestone_reached">بلغت اليوم %d، الحمد لله.</string>
     <string name="switch_on">مفعّل</string>
-    <plurals name="home_streak_label">
-        <item quantity="zero">يوم من الثبات</item>
-        <item quantity="one">يوم من الثبات</item>
-        <item quantity="two">يومان من الثبات</item>
-        <item quantity="few">أيام من الثبات</item>
-        <item quantity="many">يومًا من الثبات</item>
-        <item quantity="other">يوم من الثبات</item>
-    </plurals>
-    <plurals name="home_stars">
-        <item quantity="zero">%d نجمة في سمائك.</item>
-        <item quantity="one">نجمة واحدة في سمائك.</item>
-        <item quantity="two">نجمتان في سمائك.</item>
-        <item quantity="few">%d نجوم في سمائك.</item>
-        <item quantity="many">%d نجمة في سمائك.</item>
-        <item quantity="other">%d نجمة في سمائك.</item>
-    </plurals>
     <plurals name="home_milestone_left">
         <item quantity="zero">بقي %1$d يوم إلى اليوم %2$d.</item>
         <item quantity="one">بقي يوم واحد إلى اليوم %2$d.</item>
@@ -78,7 +49,6 @@
         <item quantity="other">بقي %1$d يوم إلى اليوم %2$d.</item>
     </plurals>
     <string name="settings_title">الإعدادات</string>
-    <string name="section_today">اليوم</string>
     <string name="setup_continue">متابعة</string>
     <string name="cooldown_slide">اسحب لتطبيق التغيير</string>
     <string name="home_struggling">أمرّ بلحظة صعبة الآن</string>
@@ -185,15 +155,12 @@
     <string name="credits_title">الشكر والتراخيص</string>
     <string name="credits_detail">من بُني صبر على أعمالهم.</string>
 
-    <string name="turn_off">إيقاف التركيز</string>
-
     <string name="cooldown_title">خذ نفسًا</string>
     <string name="cooldown_subtitle">ابقَ في هذه الشاشة. مغادرتها تعيد العدّ من البداية.</string>
     <string name="cooldown_remaining_description">الوقت المتبقي: %1$d:%2$02d</string>
     <string name="cooldown_ready">اكتمل العدّ التنازلي.</string>
     <string name="cooldown_confirm">تطبيق التغيير</string>
     <string name="cooldown_stay">البقاء محميًا</string>
-    <string name="cooldown_change_off">إيقاف التركيز</string>
     <string name="cooldown_change_weaken">تخفيف الحماية</string>
     <plurals name="cooldown_streak">
         <item quantity="zero">ثباتك يستحق أن تحافظ عليه.</item>
@@ -204,7 +171,6 @@
         <item quantity="other">ثبتَّ %d يوم. هذا يستحق أن تحافظ عليه.</item>
     </plurals>
 
-    <string name="after_off_title">التركيز متوقف</string>
     <string name="after_off_always_on">ما زالت «شبكة VPN دائمة التشغيل» مضبوطة على صبر. أوقفها من إعدادات VPN كي لا يشغّل أندرويد صبر من جديد.</string>
     <string name="after_off_always_on_lockdown">ما زالت «شبكة VPN دائمة التشغيل» و«حظر الاتصالات بدون شبكة VPN» مفعّلتين لصبر. أوقفهما من إعدادات VPN وإلا فلن تُحمَّل المواقع.</string>
     <string name="after_off_open_settings">فتح إعدادات VPN</string>
@@ -265,13 +231,10 @@
     <string name="guard_layers">الطبقات المفعّلة: %1$d من %2$d</string>
     <string name="guard_layers_detail">كل طبقة تفعّلها تضيف قوسًا حولك.</string>
     <string name="guard_websites">المواقع الإباحية</string>
-    <string name="guard_websites_detail">محجوبة في كل التطبيقات ما دام التركيز مفعّلًا.</string>
 
     <string name="guard_service_label">حارس صبر</string>
     <string name="guard_service_summary">يغطي الصور الإباحية ويغلق المقاطع القصيرة اللانهائية</string>
     <string name="guard_service_description">ينظر حارس صبر إلى التطبيق المفتوح على شاشتك ليغطي الصور الإباحية، ويغلق Reels وShorts، ويفحص العنوان في متصفحك، ويُريح التطبيقات التي تختارها وقت الصلاة وفي الليل. يفعل كل ذلك على هاتفك، ولا يحفظ ما يراه ولا يسجّله ولا يرسله أبدًا.</string>
-    <string name="guard_needs_focus">الحارس متوقف ما دام التركيز متوقفًا. اضغط لتشغيل التركيز.</string>
-    <string name="guard_needs_permission">يحتاج الحارس إلى إذن واحد قبل أن يعمل.</string>
     <string name="guard_shield">تغطية الصور الإباحية</string>
     <string name="guard_shield_standard">عادي</string>
     <string name="guard_shield_strict">صارم</string>
@@ -516,7 +479,6 @@
     <string name="suggest_short_videos">تُظهر ملاحظاتك أن الأمر يبدأ غالبًا بالتصفّح. هل تريد إخفاء Reels وShorts؟</string>
     <string name="suggest_ally">تُظهر ملاحظاتك أن الأمر يحدث غالبًا وأنت وحدك. يمكن لمن تثق به أن يحمل المفتاح معك.</string>
     <string name="suggest_ally_do">اختر شخصًا</string>
-    <string name="suggest_longer">أُوقف التركيز عدة مرات مؤخرًا. انتظار 15 دقيقة يعطيك فسحة أكبر.</string>
     <string name="suggest_longer_do">انتظر 15 دقيقة من الآن فصاعدًا</string>
     <string name="dhikr_title">أذكارك</string>
     <string name="dhikr_open">سجلّك وأذكار أخرى</string>
@@ -760,23 +722,15 @@
     <string name="notification_daily_channel">تذكيرات اليوم</string>
 
     <string name="welcome_begin">ابدأ</string>
-    <string name="welcome_intro">يحفظ صبر بصرك، ويذكّرك بصلاتك، ويبقى معك في اللحظات الصعبة. الإعداد يستغرق نحو دقيقة.</string>
     <string name="welcome_touch">المس الضوء في الأعلى</string>
     <string name="welcome_step">الخطوة %1$d من %2$d</string>
     <string name="welcome_wishes">ماذا ترجو؟</string>
     <string name="welcome_wishes_detail">اختر ما شئت. سيُعِدّ صبر نفسه لذلك، ويمكنك تغيير كل شيء لاحقًا.</string>
-    <string name="wish_pictures">حفظ بصري</string>
-    <string name="wish_pictures_detail">يحجب المواقع الإباحية ويغطي الصور الفاضحة داخل التطبيقات</string>
-    <string name="wish_scrolling">التوقف عن التصفح بلا نهاية</string>
     <string name="wish_scrolling_detail">يغلق Reels وShorts وما شابهها ويترك بقية التطبيق كما هي</string>
     <string name="wish_prayer">الصلاة في وقتها</string>
-    <string name="wish_prayer_detail">أوقات الصلاة والقبلة وتذكير، بلا إنترنت</string>
     <string name="wish_quran">القرب من القرآن</string>
-    <string name="wish_quran_detail">اقرأ واستمع وخذ معك كلمات كل يوم</string>
     <string name="welcome_wait">كم تستغرق عملية الإيقاف؟</string>
     <string name="welcome_wait_detail">تشغيل صبر فوري. أما إيقافه فينتظر هذه المدة، لأن أكثر الرغبات تزول خلال دقائق. ولن تُحبس أبدًا.</string>
-    <string name="welcome_reminders">تذكيرات صغيرة</string>
-    <string name="welcome_reminders_detail">لن يصلك إلا ما تفعّله هنا.</string>
     <string name="welcome_ready">سؤال واحد من أندرويد</string>
     <string name="welcome_ready_detail">سيسألك هاتفك هل تسمح لصبر بإعداد شبكة VPN. المس موافق. يستخدمها صبر على هذا الهاتف فقط لإيقاف المواقع الإباحية، ولا يُرسَل شيء مما تتصفحه إلى أحد.</string>
     <string name="welcome_key">ثم يظهر مفتاح صغير في أعلى هاتفك، ومعناه أن صبر يحرسك.</string>
@@ -784,7 +738,6 @@
     <string name="welcome_control">يبقى الأمر بيدك: انتظر وأوقفه، أو احذفه متى شئت. بلا حساب وبلا إعلانات.</string>
     <string name="welcome_turn_on">فهمت، شغّله</string>
     <string name="setup_not_now">ليس الآن</string>
-    <string name="setup_go_home">إلى صبر</string>
     <string name="setup_partly_title">صبر يحرسك</string>
     <string name="setup_partly_detail">ما تركته ينتظرك في الإعدادات، وبه يصبح صبر أقوى.</string>
     <string name="sketch_installed_apps">التطبيقات المثبتة</string>
@@ -803,13 +756,9 @@
     <string name="sketch_restricted">السماح بالإعدادات المقيّدة</string>
     <string name="guard_waiting">لا يعمل بعد. ما زال على أندرويد السماح به. اضغط للإكمال.</string>
     <string name="guard_waiting_state">بانتظار الإذن</string>
-    <string name="home_guard_waiting">ما طلبته من الحارس داخل تطبيقاتك لا يعمل بعد. ما زال على أندرويد السماح به. اضغط للإكمال.</string>
     <string name="moment_open_today">افتح لحظة اليوم</string>
     <string name="moment_open_again">شاهد لحظة اليوم مرة أخرى</string>
     <string name="tab_hadith">الحديث</string>
-    <string name="heart_guard">الحارس</string>
-    <string name="heart_settings">الإعدادات</string>
-    <string name="heart_settings_detail">القوة ومدة الانتظار والمظهر واللغة والتذكيرات</string>
 
     <string name="ask_title">ابحث عن حديث</string>
     <string name="hadith_kept_title">أحاديث حفظتها</string>
@@ -820,8 +769,6 @@
     <string name="touch_off">إيقاف</string>
     <string name="touch_gentle">خفيف</string>
     <string name="touch_full">كامل</string>
-
-    <string name="heart_own">حمايتك</string>
 
     <string name="prayer_jumuah">الجمعة</string>
     <string name="prayer_jumuah_ask">متى تُقام الجمعة في مسجدك؟</string>
@@ -1051,14 +998,6 @@
         <item quantity="other">لحظة صعبة تجاوزتها</item>
         <item quantity="zero">لحظة صعبة تجاوزتها</item>
     </plurals>
-    <plurals name="years_stars">
-        <item quantity="one">يوم مع تفعيل التركيز</item>
-        <item quantity="two">يومان مع تفعيل التركيز</item>
-        <item quantity="few">أيام مع تفعيل التركيز</item>
-        <item quantity="many">يومًا مع تفعيل التركيز</item>
-        <item quantity="other">يوم مع تفعيل التركيز</item>
-        <item quantity="zero">يوم مع تفعيل التركيز</item>
-    </plurals>
     <string name="years_share">شارك صورة للأيام</string>
     <string name="years_share_detail">لا تُظهر إلا عدد الأيام. أما عملك فيبقى بينك وبين الله.</string>
     <plurals name="years_picture">
@@ -1091,4 +1030,67 @@
     <string name="talk_title">تحدّثوا عنه</string>
     <string name="talk_detail">أرسله إلى أهلك أو أصدقائك مع ثلاثة أسئلة للبداية</string>
     <string name="talk_questions">هل نتحدث عنه؟\n1. أي الكلمات بقيت معك؟\n2. أين يلامس أيامنا؟\n3. ما الشيء الصغير الذي يمكننا فعله هذا الأسبوع؟\n\nوأما الأحكام فلنسأل عنها أهل العلم.</string>
+
+    <string name="home_greeting">السلام عليكم</string>
+    <string name="home_days_detail">%1$s. %2$s</string>
+    <string name="home_needs_you">في إعداداتك ما يحتاج إليك.</string>
+    <string name="settings_needs_you">الإعدادات. فيها ما يحتاج إليك.</string>
+    <string name="protection_title">الحماية</string>
+    <string name="protection_row_begin">أبعد عنك الصور والمقاطع والمواقع الإباحية. وهي متوقفة حتى تريدها.</string>
+    <string name="protection_row_needs_you">تحتاج إليك لتعمل كما ينبغي.</string>
+    <plurals name="protection_days">
+        <item quantity="zero">مفعّلة منذ %d يوم</item>
+        <item quantity="one">مفعّلة منذ يوم واحد</item>
+        <item quantity="two">مفعّلة منذ يومين</item>
+        <item quantity="few">مفعّلة منذ %d أيام</item>
+        <item quantity="many">مفعّلة منذ %d يومًا</item>
+        <item quantity="other">مفعّلة منذ %d يوم</item>
+    </plurals>
+    <string name="protection_strength_detail">مدة انتظار الإيقاف، ومرشّحات إضافية، والمواقع التي فتحتها</string>
+    <string name="protection_turn_off_title">إيقافها</string>
+    <string name="protection_turn_off_detail">اضغط مطوّلًا على الزر أدناه فيبدأ الانتظار. ويمكنك أن ترجع عن رأيك في أي لحظة.</string>
+    <string name="protect_title">ما الذي تريد أن يبتعد عنك؟</string>
+    <string name="protect_detail">تُحجب المواقع الإباحية دائمًا في كل التطبيقات. اختر ما تريد إبعاده أيضًا.</string>
+    <string name="wish_pictures">الصور الإباحية</string>
+    <string name="wish_pictures_detail">يغطيها حين تظهر داخل التطبيقات الأخرى</string>
+    <string name="wish_scrolling">المقاطع القصيرة التي لا تنتهي</string>
+    <string name="wish_prayer_detail">أوقات الصلاة والقبلة لمدينتك، بلا إنترنت</string>
+    <string name="wish_quran_detail">صفحة كل يوم، تنتظرك حيث توقفت</string>
+    <string name="wish_dhikr">ذكر الله</string>
+    <string name="wish_dhikr_detail">أذكار الصباح والمساء، تُعرض عليك أولًا في وقتها</string>
+    <string name="welcome_intro">رفيق هادئ لصلاتك وللقرآن ولذكر الله. بلا حساب وبلا إعلانات، وما يخصك يبقى على هذا الهاتف.</string>
+    <string name="welcome_city">أين تصلي؟</string>
+    <string name="welcome_city_detail">لحساب أوقات صلاتك فقط، ويبقى على هذا الهاتف. ويمكنك فعل ذلك لاحقًا.</string>
+    <string name="welcome_city_other">مدينة أخرى</string>
+    <string name="welcome_first_day">يومك الأول</string>
+    <string name="welcome_first_day_detail">جعل الله فيه البركة، وفي كل يوم بعده.</string>
+    <string name="welcome_gear">في الترس أعلى الشاشة تذكيراتك، ومظهر صبر، والحماية مما لا تحب أن تراه. ولا يعمل شيء منها حتى تريده.</string>
+    <string name="welcome_start">بسم الله</string>
+    <string name="home_status_off">الحماية متوقفة</string>
+    <string name="home_turn_on">تشغيل الحماية</string>
+    <string name="home_hold">اضغط مطوّلًا لإيقاف الحماية</string>
+    <string name="turn_off">إيقاف الحماية</string>
+    <string name="cooldown_change_off">إيقاف الحماية</string>
+    <string name="after_off_title">الحماية متوقفة</string>
+    <string name="guard_websites_detail">محجوبة في كل التطبيقات ما دامت الحماية مفعّلة.</string>
+    <string name="suggest_longer">أُوقفت الحماية عدة مرات مؤخرًا. انتظار 15 دقيقة يعطيك فسحة أكبر.</string>
+    <plurals name="years_stars">
+        <item quantity="zero">يوم مع تفعيل الحماية</item>
+        <item quantity="one">يوم مع تفعيل الحماية</item>
+        <item quantity="two">يومان مع تفعيل الحماية</item>
+        <item quantity="few">أيام مع تفعيل الحماية</item>
+        <item quantity="many">يومًا مع تفعيل الحماية</item>
+        <item quantity="other">يوم مع تفعيل الحماية</item>
+    </plurals>
+
+    <plurals name="widget_days">
+        <item quantity="zero">%d يوم مع صبر</item>
+        <item quantity="one">يوم واحد مع صبر</item>
+        <item quantity="two">يومان مع صبر</item>
+        <item quantity="few">%d أيام مع صبر</item>
+        <item quantity="many">%d يومًا مع صبر</item>
+        <item quantity="other">%d يوم مع صبر</item>
+    </plurals>
+
+    <string name="guard_needs_permission">لا يستطيع صبر العمل داخل تطبيقاتك بعد. ينقصه إذن واحد.</string>
 </resources>

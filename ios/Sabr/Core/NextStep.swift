@@ -16,6 +16,23 @@ enum HomeStep: String, CaseIterable, Codable {
     }
 }
 
+/// What someone hopes for from Sabr. Each answer sets something up, so that nobody has to look for it.
+enum Hope: CaseIterable { case prayer, quran, dhikr }
+
+extension Practice {
+    /// Sets up what was hoped for. The prayer times need only a city.
+    mutating func hope(for hopes: Set<Hope>) {
+        if hopes.contains(.quran) {
+            pageGoal = max(pageGoal, 1)
+            habits.hope(for: .pages)
+        }
+        if hopes.contains(.dhikr) {
+            habits.hope(for: .morning)
+            habits.hope(for: .evening)
+        }
+    }
+}
+
 /// Something Home offered on `day`, which was not taken up yet.
 struct Offer: Codable, Equatable {
     let part: DayPart
@@ -50,6 +67,9 @@ struct Habits: Codable, Equatable {
     }
 
     func worth(of step: HomeStep, _ part: DayPart) -> Float { step.worth + (weights[Place(step: step, part: part)] ?? 0) }
+
+    /// What the user said they hope for comes first, until what they take up says more.
+    mutating func hope(for step: HomeStep) { for part in DayPart.allCases { add(step, part, Self.takenUp) } }
 
     /// A new day: yesterday's offers that were left count now, and everything fades a little.
     mutating func wake(_ today: Int) {

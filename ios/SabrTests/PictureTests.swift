@@ -25,9 +25,20 @@ final class PictureTests: XCTestCase {
 
     private func walk(_ language: String, _ light: Light) async throws {
         let memory = Memory(isAuthorized: true)
-        for step in [WelcomePage.Step.hello, .wishes, .wait, .reminders, .turnOn] {
+        for step in [WelcomePage.Step.hello, .hopes, .city, .firstDay] {
             try await picture("\(language)-1-\(step.rawValue)-\(step)", everything(memory, light), welcome: step)
         }
+
+        // Whoever turns protection on for the first time.
+        let new = everything(Memory(), light)
+        await new.model.welcome()
+        try await picture("\(language)-1-4-home", new)
+        new.router.open(.settings)
+        try await picture("\(language)-1-5-settings", new)
+        new.router.open(.guarding)
+        try await picture("\(language)-1-6-protect", new)
+        new.router.open(.allowing(minutes: 7))
+        try await picture("\(language)-1-7-allow", new)
 
         let all = try phone(light)
         try await places(language, all)
@@ -57,7 +68,7 @@ final class PictureTests: XCTestCase {
         try await picture("\(language)-4-look", all)
         all.router.isLookOpen = false
         await all.model.change { $0.isOn = false }
-        XCTAssertTrue(all.model.isOn, "Turning focus off must wait")
+        XCTAssertTrue(all.model.isOn, "Turning protection off must wait")
         try await picture("\(language)-5-countdown", all)
         if !isPad { try await largeLetters(language, light) }
     }
@@ -127,7 +138,7 @@ final class PictureTests: XCTestCase {
             }
         }
         all.practices.change { practice in
-            for day in [0, 1, 2, 4, 5] { practice.visit(Day.today - day) }
+            for day in (0...23).filter({ $0 != 3 }) { practice.visit(Day.today - day) }
             for page in 1...48 { practice.readPage(page, of: Quran.pages) }
             practice.lastAyah = 262
             practice.toggleSaved(.ayah, 262, at: Date())

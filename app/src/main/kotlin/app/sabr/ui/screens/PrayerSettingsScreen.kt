@@ -202,7 +202,7 @@ private fun Double.roughly(): Double = round(this * ROUGHLY) / ROUGHLY
 
 private const val ROUGHLY = 100.0
 
-private fun City.country(): String = Locale.Builder().setRegion(countryCode).build().displayCountry
+internal fun City.country(): String = Locale.Builder().setRegion(countryCode).build().displayCountry
 
 private fun City.describe(): String = "$name, ${country()}"
 

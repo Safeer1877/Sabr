@@ -41,7 +41,6 @@ final class WindowStage: ObservableObject {
     var greetingHeight: Float? { didSet { if greetingHeight != oldValue { wake() } } }
     var greetingTop: Float = 0 { didSet { if greetingTop != oldValue { wake() } } }
     var greetingPage: Float = 0 { didSet { if greetingPage != oldValue { wake() } } }
-    var greetingLayers: [Bool] = [] { didSet { if greetingLayers != oldValue { wake() } } }
 
     let beads = Beads()
     let water = Rings()
@@ -105,7 +104,6 @@ final class WindowStage: ObservableObject {
         whole.tiltY = tilt.y + lean.y
         if outlook.isWelcome {
             whole.subject = greeting
-            whole.layers = greetingLayers
         }
         whole.place = ScenePlace(
             page: outlook.isWelcome ? greetingPage : page, isRightToLeft: outlook.isRightToLeft,

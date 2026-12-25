@@ -26,7 +26,13 @@ data class ProtectionSettings(
             if (blockSocialApps) add(BlockCategory.SOCIAL)
         }
 
+    /** Whether protection was ever turned on. Whoever never did is not asked about it. */
+    val hasBegun: Boolean get() = isOn || protectedSinceEpochMillis > 0
+
     companion object {
+        /** After the welcome: nothing is guarded, because nobody asked for it yet. */
+        fun notBegun(): ProtectionSettings = protectedDefaults(0).copy(isOn = false)
+
         fun protectedDefaults(nowEpochMillis: Long): ProtectionSettings = ProtectionSettings(
             isOn = true,
             protectedSinceEpochMillis = nowEpochMillis,

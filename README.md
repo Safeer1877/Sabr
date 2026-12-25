@@ -8,16 +8,18 @@ You choose to turn it on. Once you do, it stays on. Turning it off isn't instant
 
 ## What it does
 
+- **It invites first.** The welcome asks what you hope for and needs no permission. Prayer, Qur'an, hadith and remembrance work right away. Protection waits in the settings until you want it, and asks for each permission there, with its reason.
 - **Filters the whole phone.** A local, on-device VPN checks every website name against about 980,000 known adult and filter-bypass domains.
 - **Enforces SafeSearch** on Google (every country domain), Bing, DuckDuckGo, Yandex and YouTube Restricted Mode.
 - **Blocks the usual workarounds:** encrypted DNS (DoH and DoT) providers, translation and archive proxies, Tor and public proxy sites. Apps that hard-code a public DNS server get filtered answers instead of getting around Sabr.
-- **Patience by design.** Strengthening is instant; weakening waits through a countdown of 7 to 60 minutes. While you wait, Sabr shows a Qur'anic verse, a dhikr counter and your streak.
+- **Patience by design.** Strengthening is instant; weakening waits through a countdown of 7 to 60 minutes. While you wait, Sabr shows a Qur'anic verse, a dhikr counter and the days you have been protected.
 - **Fails closed.** If the blocklist is damaged or the settings are tampered with, Sabr blocks rather than allows.
 - **Sabr Guard, if you choose it.** Closes Reels and Shorts while the rest of the app keeps working, covers explicit pictures, checks the address in your browser, and lets the apps you pick rest at prayer time, at night, or after the time you give them for a day. If you ask it to, it also holds the pages of Android on which Sabr could be removed within seconds, until your countdown has passed. It uses Android's accessibility permission, decides everything on the phone and keeps nothing it sees.
 - **Qur'an.** The whole Qur'an on the pages of the Madinah mushaf, with translations in more than seventy languages, thirteen reciters, words that light up as you read them, a record of every page you have read, and search by name, words or need.
 - **Hadith.** About 2,300 hadiths graded authentic or good, with source, grade and explanation. Choose what you need today and read them as cards over living drawings, or ask in everyday words. Keep them, or share them as a picture. What the feed learns about you stays on your phone, and you can erase it.
 - **Prayer.** Prayer times for about 31,800 cities, qibla, the Hijri date and reminders, without internet; your location only if you ask it to find your city.
 - **Heart.** A calm screen for hard moments, a way back after a slip, morning and evening adhkar with their sources, and a private encrypted journal.
+- **It is discreet.** Home shows the days you have come by and one good thing for now, and nothing about protection, because a phone is often seen by others.
 - **It follows your day.** Home offers one thing at a time: the prayer that has begun, the morning adhkar, Al-Kahf on Friday, the pages you still wanted to read. It learns from what you take up, on your phone only.
 - **Yours for life.** Your years with Sabr are counted and never taken back. An encrypted file, opened only by your password, takes everything to a new phone, also between Android and iPhone.
 - **Someone you trust.** A friend can hold a code that is needed before Sabr can be weakened. Without it, the change waits 24 hours, so nobody is ever locked in.

@@ -84,13 +84,15 @@ Rules for this part:
 - **The door holds only pages about Sabr**, and only while its switch is on. The switch goes off through the countdown, the words are in `assets/guard/door.txt`, and safe mode always gets around it (N1). Google Play does not allow this use of the accessibility permission: leave the switch out of a build for Play, or ask Google first.
 - **Time for a day follows the phone's date.** Changing the date gives the time of a new day. Known, and not claimed otherwise.
 - **Android 9 and Sabr's network.** Lookups through Android are filtered there, but `activeNetwork` still names Wi-Fi, because Sabr does not carry all traffic. An app that reads that network's DNS servers and asks them itself, as a browser with its own resolver may, is not filtered. "Check my browser" covers this. Do not fix it by sending all traffic through Sabr (L1).
-- **Look at the small phone too.** On a short screen (`isShortScreen`) the switch on Home and the countdown's clock must be seen without scrolling.
+- **Look at the small phone too.** On a short screen (`isShortScreen`) the button on Home and the countdown's clock must be seen without scrolling.
 - **Tests only strengthen settings.** There is no way around the countdown in the code, not even for tests.
 - **Never use an explicit picture in a test.** `GuardTest` uses a stand-in scorer that calls red stripes explicit.
 - **The window is one picture behind the app, not a view per screen.** Screens say what it should show through `Scene`; they never draw 3D themselves. When nothing moves it draws nothing, and on battery saver the light stops drifting. If the phone's graphics fail, a painted sky takes its place and every screen still works.
 - **A new light needs its contrast tested.** Every text colour on every light must reach 4.5 to 1 (`LightTest`).
 - **Stars decorate, days protect.** `StarStore` is not signed and must never decide anything about protection.
-- **The lit number is honest.** Its light goes out when Sabr is not filtering, also when the phone is the reason.
+- **Home does not speak of protection.** No status, no switch, no name of what is kept away, because others see the screen too. If something needs the user, Home says that the settings need them and the gear has a light (`isBroken`, `ProtectionModel.needsUser`). It must say at least that much (S3).
+- **The welcome asks for no permission.** Every permission is asked for in the settings, where it is needed, with its reason. "Never turned on" is a state of its own (`hasBegun`), and the welcome writes it only when Android or iPhone does not already let Sabr filter (S1).
+- **The light on the page of protection is honest.** It goes out when Sabr is not filtering, also when the phone is the reason.
 - **The city list is searched, not read.** `scripts/build-cities.py` folds the spellings; `CityDirectory` folds only what the user types, the same way. Change both together (`CityDirectoryTest`).
 - **Android and iPhone share** shapes, cities, verses, texts and the typeface. Change the Android file, then run `scripts/ios-strings.py`.
 - **Compose animations finish at once when the phone's animations are off.** Never use one as a timer.

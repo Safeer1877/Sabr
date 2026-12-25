@@ -20,6 +20,7 @@ struct PageView: View {
     private static let far: CGFloat = 90
 
     let page: Page
+    @EnvironmentObject private var model: ProtectionModel
     @EnvironmentObject private var router: Router
     @Environment(\.layoutDirection) private var direction
     @GestureState private var pulled: CGFloat = 0
@@ -47,7 +48,10 @@ struct PageView: View {
         case .settings: SettingsPage()
         case .credits: CreditsPage()
         case .calm: CalmPage()
-        case .guarding: GuardPage()
+        case .guarding:
+            // Whoever never turned protection on is led through it first.
+            if model.settings.hasBegun { GuardPage().transition(.opacity) } else { ProtectPage().transition(.opacity) }
+        case .allowing(let minutes): AllowPage(minutes: minutes)
         case .reminders: RemindersPage()
         case .prayerSettings: PrayerSettingsPage()
         case .mosque: MosquePage()
@@ -80,7 +84,7 @@ struct PageView: View {
     private func inward(_ width: CGFloat) -> CGFloat { direction == .rightToLeft ? -width : width }
 }
 
-/// The name of the place, and what can be changed from everywhere: the look.
+/// The name of the place, and from everywhere the way to the settings.
 struct TopBar: View {
     @ObservedObject var position: PlacePosition
     @EnvironmentObject private var model: ProtectionModel
@@ -98,55 +102,40 @@ struct TopBar: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button {
                 Touch.tap()
-                router.openLook()
+                router.open(.settings)
             } label: {
-                HStack(spacing: 9) {
-                    Sunrise(ink: colors.ink).frame(width: 22, height: 22)
-                    Text(Say.text("look")).type(.label).lineLimit(1).fixedSize()
-                }
-                .padding(.horizontal, 12)
-                .frame(minHeight: 48)
-                .contentShape(Rectangle())
+                Image(systemName: "gearshape.fill")
+                    .font(.system(size: 21, weight: .semibold))
+                    .frame(width: 48, height: 48)
+                    .overlay(alignment: .topTrailing) { if model.needsUser { NeedsYou().padding(6) } }
+                    .contentShape(Rectangle())
             }
-            .accessibilityLabel(Say.text("look"))
+            .accessibilityLabel(Say.text(model.needsUser ? "settings_needs_you" : "settings_title"))
         }
         .buttonStyle(PressDepth())
         .foregroundColor(colors.ink)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .animation(.easeOut(duration: 0.25), value: title)
         .padding(.leading, Spacing.lg)
-        .padding(.trailing, 14)
+        .padding(.trailing, Spacing.sm)
         .padding(.top, Spacing.sm)
     }
 
     private var title: String {
-        switch position.nearest {
-        case .home:
-            if model.isAccessMissing { return Say.text("home_status_error") }
-            return Say.text(model.isOn ? "home_status_on" : "home_status_off")
-        case let tab: return Say.text(tab.textKey)
-        }
+        let tab = position.nearest
+        return Say.text(tab == .home ? "home_greeting" : tab.textKey)
     }
 }
 
-/// A light half above a line.
-private struct Sunrise: View {
-    let ink: Color
+/// A small light at the gear, only while something in the settings needs the user.
+private struct NeedsYou: View {
+    @Environment(\.windowColors) private var colors
 
     var body: some View {
         Canvas { context, size in
-            let line = size.height * 0.72
-            var ground = Path()
-            ground.move(to: CGPoint(x: 0, y: line))
-            ground.addLine(to: CGPoint(x: size.width, y: line))
-            context.stroke(ground, with: .color(ink), lineWidth: 2.2)
-            var sun = Path()
-            sun.addArc(
-                center: CGPoint(x: size.width / 2, y: line), radius: size.width * 0.26,
-                startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false
-            )
-            context.fill(sun, with: .color(ink))
+            Ball.draw(in: context, at: CGPoint(x: size.width / 2, y: size.height / 2), radius: 5, lit: 1, colors: colors)
         }
+        .frame(width: 16, height: 16)
         .accessibilityHidden(true)
     }
 }

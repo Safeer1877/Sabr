@@ -1,5 +1,17 @@
 # Progress log
 
+## 1.0.0, preview 10 (v31)
+
+What was asked, decided and why: [V31.md](V31.md).
+
+**Changed**
+- Home shows the days one came by, the days in a row, the week, the words of today and one button. The status and the switch are gone from it.
+- The welcome asks for no permission: what one hopes for (prayer, Qur'an, remembrance), a city for whoever wants to pray on time, and the first day.
+- A gear in all five places leads to the settings, where protection comes first. Whoever opens it for the first time is led through it, and every permission is asked for there.
+- Turning protection off stands at the end of that page. The hold and the wait are the same as before.
+- The home screen widget shows the days and the next prayer, and nothing about protection.
+- Android and iPhone alike.
+
 ## 1.0.0, preview 9 (v30)
 
 What was reviewed, decided and left out, and why: [V30.md](V30.md).

@@ -389,7 +389,7 @@ struct HoldToTurnOff: View {
             )
             .onDisappear(perform: letGo)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Say.text("home_status_on"))
+            .accessibilityLabel(Say.text("protection_title"))
             .accessibilityHint(Say.text("turn_off"))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { onDone() }

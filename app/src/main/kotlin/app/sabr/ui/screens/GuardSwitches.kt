@@ -1,15 +1,10 @@
 package app.sabr.ui.screens
 
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
@@ -19,83 +14,48 @@ import app.sabr.system.Problem
 import app.sabr.system.SetupStep
 import app.sabr.ui.Destination
 import app.sabr.ui.SabrUiState
-import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
 import app.sabr.ui.design.ChoicePills
-import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.window.StageSpace
-import app.sabr.ui.window.safeTop
-import app.sabr.ui.window.stageShare
 
 /** What Sabr does inside other apps. Everything is off until the user turns it on. */
 @Composable
-fun GuardScreen(
-    state: SabrUiState,
-    onChange: (GuardSettings) -> Unit,
-    onNavigate: (Destination) -> Unit,
-    onBack: () -> Unit,
-    suggestion: @Composable () -> Unit = {},
-) {
+internal fun GuardSwitches(state: SabrUiState, onChange: (GuardSettings) -> Unit, onNavigate: (Destination) -> Unit) {
     val guard = state.settings.guard
-    val layers = state.guardLayers()
-    val wide = Modifier.fillMaxWidth()
     // Without the permission none of the switches does anything, and they must not look as if they did.
     val isWaiting = SetupStep.GUARD in state.health.pendingSteps
     val onWaiting = { onNavigate(Destination.GUARD_SETUP) }.takeIf { isWaiting }
-    BackHandler(onBack = onBack)
-    ScreenColumn {
-        ScreenHeader(stringResource(R.string.heart_guard), onBack)
-        StageSpace(above = safeTop() + GUARD_HEADER.dp, share = stageShare() - GUARD_LOWER)
-        UnderStage(
-            stringResource(R.string.guard_layers, layers.count { it }, layers.size),
-            stringResource(R.string.guard_layers_detail),
-            Modifier.padding(bottom = Spacing.md),
-        )
-        when {
-            !state.settings.isOn -> Notice(stringResource(R.string.guard_needs_focus), onClick = {
-                onNavigate(Destination.HOME)
-            })
-            isWaiting -> Notice(stringResource(R.string.guard_needs_permission)) {
-                PrimaryButton(stringResource(R.string.guard_setup_title), { onNavigate(Destination.GUARD_SETUP) }, wide)
-            }
-            Problem.SHIELD_FAILED in state.health.problems -> Notice(stringResource(R.string.problem_shield_detail))
-        }
-        if (state.settings.isOn) suggestion()
-        SettingRow(stringResource(R.string.guard_websites), stringResource(R.string.guard_websites_detail))
-        PictureGroup(guard, onChange, onNavigate)
-        SwitchRow(
-            title = stringResource(R.string.guard_short_videos),
-            detail = stringResource(R.string.guard_short_videos_detail),
-            checked = guard.hideShortVideos,
-            onCheckedChange = { onChange(guard.copy(hideShortVideos = it)) },
-            onWaiting = onWaiting,
-            modifier = Modifier.testTag(TestTags.GUARD_SHORT_VIDEOS),
-        )
-        SwitchRow(
-            title = stringResource(R.string.guard_browsers),
-            detail = stringResource(R.string.guard_browsers_detail),
-            checked = guard.checkBrowsers,
-            onCheckedChange = { onChange(guard.copy(checkBrowsers = it)) },
-            onWaiting = onWaiting,
-        )
-        SectionTitle(stringResource(R.string.guard_section_rest))
-        RestGroup(state, onWaiting, onChange, onNavigate)
-        SectionTitle(stringResource(R.string.guard_section_door))
-        SwitchRow(
-            title = stringResource(R.string.guard_door),
-            detail = stringResource(R.string.guard_door_detail),
-            checked = guard.holdsDoor,
-            onCheckedChange = { onChange(guard.copy(holdsDoor = it)) },
-            onWaiting = onWaiting,
-            modifier = Modifier.testTag(TestTags.GUARD_DOOR),
-        )
-        AllyRow(state.settings.allyLock != null, onNavigate)
-        Paragraph(stringResource(R.string.guard_limits), Modifier.padding(top = Spacing.md))
-    }
+    PictureGroup(guard, onChange, onNavigate)
+    SwitchRow(
+        title = stringResource(R.string.guard_short_videos),
+        detail = stringResource(R.string.guard_short_videos_detail),
+        checked = guard.hideShortVideos,
+        onCheckedChange = { onChange(guard.copy(hideShortVideos = it)) },
+        onWaiting = onWaiting,
+        modifier = Modifier.testTag(TestTags.GUARD_SHORT_VIDEOS),
+    )
+    SwitchRow(
+        title = stringResource(R.string.guard_browsers),
+        detail = stringResource(R.string.guard_browsers_detail),
+        checked = guard.checkBrowsers,
+        onCheckedChange = { onChange(guard.copy(checkBrowsers = it)) },
+        onWaiting = onWaiting,
+    )
+    SectionTitle(stringResource(R.string.guard_section_rest))
+    RestGroup(state, onWaiting, onChange, onNavigate)
+    SectionTitle(stringResource(R.string.guard_section_door))
+    SwitchRow(
+        title = stringResource(R.string.guard_door),
+        detail = stringResource(R.string.guard_door_detail),
+        checked = guard.holdsDoor,
+        onCheckedChange = { onChange(guard.copy(holdsDoor = it)) },
+        onWaiting = onWaiting,
+        modifier = Modifier.testTag(TestTags.GUARD_DOOR),
+    )
+    AllyRow(state.settings.allyLock != null, onNavigate)
 }
 
 /**
- * One arch for each layer of protection, lit only while that layer truly works: focus must be on, and
+ * One arch for each layer of protection, lit only while that layer truly works: protection must be on, and
  * what happens inside other apps also needs Android's permission. The websites come first.
  */
 fun SabrUiState.guardLayers(): List<Boolean> {
@@ -249,8 +209,3 @@ private fun AllyRow(hasAlly: Boolean, onNavigate: (Destination) -> Unit) {
         trailing = { Chevron() },
     )
 }
-
-private const val GUARD_HEADER = 72
-
-/** The page has a title of its own above the arches, so they stand on a little less room. */
-private const val GUARD_LOWER = 0.06f

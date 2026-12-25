@@ -104,4 +104,16 @@ class NextStepTest {
         val practice = Practice(habits = habits)
         assertEquals(practice, Practice.decode(practice.encode()))
     }
+
+    @Test
+    fun `what the user hopes for in the welcome is set up, and comes first`() {
+        assertEquals(Practice(), Practice().hopingFor(setOf(Hope.PRAYER)))
+        val quran = Practice().hopingFor(setOf(Hope.QURAN))
+        assertEquals(1, quran.pageGoal)
+        assertEquals("a page instead of the moment", Step.PAGES, step("22:00", quran))
+        val both = Practice().hopingFor(Hope.entries.toSet())
+        assertEquals("the adhkar have their time", Step.MORNING, step("08:00", both))
+        assertEquals(Step.EVENING, step("16:30", both))
+        assertEquals("a larger goal stays", 4, Practice(pageGoal = 4).hopingFor(setOf(Hope.QURAN)).pageGoal)
+    }
 }

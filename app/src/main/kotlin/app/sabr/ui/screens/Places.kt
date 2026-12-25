@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -16,20 +15,21 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,11 +37,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -54,7 +49,9 @@ import app.sabr.R
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import app.sabr.ui.design.drawBall
 import app.sabr.ui.design.edgeFade
+import app.sabr.ui.design.rememberTapFeedback
 import app.sabr.ui.window.FollowScroll
 import app.sabr.ui.window.LocalPlaceIndex
 
@@ -80,7 +77,13 @@ fun Places(
     }
 }
 
-class PlacesHeader(val title: String, val isHidden: Boolean, val onLook: () -> Unit)
+/** [needsUser] puts a small light on the gear, for something in the settings that has to be seen. */
+class PlacesHeader(
+    val title: String,
+    val isHidden: Boolean,
+    val needsUser: Boolean = false,
+    val onSettings: () -> Unit,
+)
 
 @Composable
 private fun TopBar(header: PlacesHeader) {
@@ -94,43 +97,34 @@ private fun TopBar(header: PlacesHeader) {
         Crossfade(header.title, Modifier.weight(1f), label = "title") { title ->
             Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         }
-        LookButton(header.onLook)
+        Gear(header.needsUser, header.onSettings)
     }
 }
 
+/** The way to the settings, from everywhere. */
 @Composable
-private fun LookButton(onClick: () -> Unit) {
-    val ink = LocalWindowColors.current.ink
-    Row(
+private fun Gear(needsUser: Boolean, onClick: () -> Unit) {
+    val colors = LocalWindowColors.current
+    val feedback = rememberTapFeedback()
+    val label = stringResource(if (needsUser) R.string.settings_needs_you else R.string.settings_title)
+    Box(
+        contentAlignment = Alignment.Center,
         modifier = Modifier
-            .clip(MaterialTheme.shapes.small)
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 48.dp)
-            .padding(horizontal = 12.dp)
-            .testTag(TestTags.LOOK_OPEN),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+            .size(48.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button) {
+                feedback()
+                onClick()
+            }
+            .testTag(TestTags.SETTINGS_OPEN),
     ) {
-        Canvas(Modifier.size(22.dp)) { drawSunrise(ink) }
-        Text(stringResource(R.string.look), style = MaterialTheme.typography.labelLarge)
+        Icon(Icons.Filled.Settings, contentDescription = label, tint = colors.ink, modifier = Modifier.size(25.dp))
+        if (needsUser) {
+            Canvas(Modifier.align(Alignment.TopEnd).padding(top = 9.dp, end = 9.dp).size(12.dp)) {
+                drawBall(center, size.minDimension / 2, 1f, colors)
+            }
+        }
     }
-}
-
-/** A light half above a line. */
-@Suppress("MagicNumber")
-private fun DrawScope.drawSunrise(ink: Color) {
-    val stroke = Stroke(2.2.dp.toPx())
-    val line = size.height * 0.72f
-    drawLine(ink, Offset(0f, line), Offset(size.width, line), stroke.width)
-    val side = size.width * 0.52f
-    drawArc(
-        ink,
-        startAngle = 180f,
-        sweepAngle = 180f,
-        useCenter = true,
-        topLeft = Offset((size.width - side) / 2, line - side / 2),
-        size = Size(side, side),
-    )
 }
 
 /**

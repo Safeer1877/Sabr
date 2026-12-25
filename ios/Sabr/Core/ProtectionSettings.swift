@@ -17,6 +17,16 @@ struct ProtectionSettings: Codable, Equatable {
         )
     }
 
+    /// Someone new, who has not asked to be guarded yet. Protection waits in the settings until they do.
+    static func notBegun() -> ProtectionSettings {
+        var settings = protectedDefaults(now: Date(timeIntervalSince1970: 0))
+        settings.isOn = false
+        return settings
+    }
+
+    /// Whether protection was ever turned on. Until then the user is led through it.
+    var hasBegun: Bool { isOn || protectedSince.timeIntervalSince1970 > 0 }
+
     /// What Sabr falls back to when its saved settings cannot be trusted.
     static func strongest(now: Date) -> ProtectionSettings {
         var settings = protectedDefaults(now: now)

@@ -8,7 +8,6 @@ struct HorizonBar: View {
     private static let labelTop: CGFloat = 69
 
     @ObservedObject var position: PlacePosition
-    let isOn: Bool
     @EnvironmentObject private var router: Router
     @Environment(\.windowColors) private var colors
     @Environment(\.layoutDirection) private var direction
@@ -20,10 +19,9 @@ struct HorizonBar: View {
     var body: some View {
         ZStack(alignment: .top) {
             Ground(
-                at: position.at, power: isOn ? 1 : 0, since: since, hopping: router.tab,
+                at: position.at, since: since, hopping: router.tab,
                 isRightToLeft: direction == .rightToLeft, colors: colors
             )
-                .animation(.easeOut(duration: 0.8), value: isOn)
                 .accessibilityHidden(true)
             GeometryReader { area in
                 HStack(spacing: 0) {
@@ -116,20 +114,15 @@ private struct Ground: View, Animatable {
     static let hopSeconds = 0.9
 
     let at: CGFloat
-    /// How strongly the dawn shines.
-    var power: CGFloat
     var since: Double
     /// The place that was entered last.
     let hopping: Tab
     let isRightToLeft: Bool
     let colors: WindowColors
 
-    var animatableData: AnimatablePair<CGFloat, Double> {
-        get { AnimatablePair(power, since) }
-        set {
-            power = newValue.first
-            since = newValue.second
-        }
+    var animatableData: Double {
+        get { since }
+        set { since = newValue }
     }
 
     var body: some View {
@@ -152,7 +145,7 @@ private struct Ground: View, Animatable {
     /// The light behind the hill.
     private func drawDawn(_ context: GraphicsContext, _ size: CGSize, _ places: Places) {
         let reach = size.width * 0.2
-        let strength = (colors.isDark ? 0.5 : 0.75) * (0.35 + 0.65 * Double(power))
+        let strength = (colors.isDark ? 0.5 : 0.75)
         context.drawLayer { layer in
             layer.translateBy(x: places.dawn, y: places.line(places.dawn))
             layer.scaleBy(x: 1, y: 54 / reach)
@@ -183,7 +176,7 @@ private struct Ground: View, Animatable {
             layer.clip(to: ground)
             layer.translateBy(x: places.dawn, y: places.line(places.dawn))
             layer.scaleBy(x: 1, y: 34 / reach)
-            let glow = colors.light.opacity(colors.isDark ? 0.275 * power : 0.5)
+            let glow = colors.light.opacity(colors.isDark ? 0.275 : 0.5)
             layer.fill(
                 Path(ellipseIn: CGRect(x: -reach, y: -reach, width: reach * 2, height: reach * 2)),
                 with: .radialGradient(
@@ -209,7 +202,7 @@ private struct Ground: View, Animatable {
         let stretch = 1 + hop * 0.07
         let away = min(1.3, max(-1.3, (x - places.dawn) / size.width * 2.4))
         let shade = colors.isDark ? Color.black : colors.groundInk
-        let strength = (0.16 + 0.34 * near) * (0.55 + 0.45 * power)
+        let strength = (0.16 + 0.34 * near)
         let shape = tab.silhouette
         var shadow = context
         shadow.translateBy(x: x + away * up, y: y + up * 0.35)
@@ -229,7 +222,7 @@ private struct Ground: View, Animatable {
         // The feet of the place the user is in take on the light they stand in.
         guard colors.isDark, near > 0 else { return }
         place.fill(shape, with: .linearGradient(
-            Gradient(colors: [colors.light.opacity(0), colors.light.opacity(0.45 * near * power)]),
+            Gradient(colors: [colors.light.opacity(0), colors.light.opacity(0.45 * near)]),
             startPoint: CGPoint(x: 0, y: 8.4), endPoint: CGPoint(x: 0, y: 24)
         ))
     }

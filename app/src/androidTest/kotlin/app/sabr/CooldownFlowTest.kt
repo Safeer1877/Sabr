@@ -27,13 +27,17 @@ class CooldownFlowTest {
 
     private val protection get() = TestEnvironment.container.protection
 
-    // Home's switch needs a long hold to turn off; TalkBack's double tap (the semantics click used
+    // The button at the end of the protection page needs a long hold; TalkBack's double tap (the semantics click used
     // here) starts the same countdown, which is the safeguard these tests check.
     @Before
     fun turnOnAndOpenCountdown() {
         protection.turnOn()
         compose.waitForIdle()
-        compose.onNodeWithTag(TestTags.HOME_TURN_OFF).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag(TestTags.SETTINGS_OPEN).performClick()
+        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
+        compose.onNodeWithTag(
+            TestTags.PROTECTION_TURN_OFF,
+        ).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag(TestTags.COOLDOWN_TIMER).performScrollTo().assertIsDisplayed()
         assertNotNull(protection.currentProtection().pendingChange)
     }
@@ -44,14 +48,14 @@ class CooldownFlowTest {
         assertNull(protection.currentProtection().pendingChange)
         assertTrue(protection.currentProtection().settings.isOn)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-        compose.onNodeWithTag(TestTags.HOME_STATUS).assertIsDisplayed()
+        compose.onNodeWithTag(TestTags.HOME_DAYS).assertIsDisplayed()
     }
 
     @Test
     fun stayingProtectedCancelsTheCountdown() {
         compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
         assertNull(protection.currentProtection().pendingChange)
-        compose.onNodeWithTag(TestTags.HOME_STATUS).assertIsDisplayed()
+        compose.onNodeWithTag(TestTags.PROTECTION_STATUS).performScrollTo().assertIsDisplayed()
     }
 
     @Test

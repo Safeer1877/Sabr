@@ -122,7 +122,7 @@ private fun SetupStep.sketch(): Sketch = when (this) {
 
 @Composable
 private fun SetupEnd(isComplete: Boolean, count: Int, onDone: () -> Unit) =
-    StepPage(count - 1, count, onBack = null, R.string.setup_go_home, onDone) {
+    StepPage(count - 1, count, onBack = null, R.string.after_off_done, onDone) {
         StageSpace(above = stepTop(), share = END_SHARE)
         UnderStage(
             stringResource(if (isComplete) R.string.setup_done_title else R.string.setup_partly_title),

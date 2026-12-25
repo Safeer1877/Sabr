@@ -22,41 +22,23 @@
     <string name="tile_on_subtitle">Day %d</string>
     <string name="tile_off_subtitle">Off</string>
 
-    <string name="onboarding_title">Stay steadfast</string>
     <string name="onboarding_vpn_declined">Sabr needs the VPN permission to filter on this phone. Nothing leaves your device.</string>
 
-    <string name="home_status_on">Focus is on</string>
-    <string name="home_status_off">Focus is off</string>
     <string name="home_status_error">Protection error</string>
     <string name="home_status_error_detail">The blocklist could not be loaded, so Sabr is blocking all websites to keep you safe. Reinstalling the app will fix it.</string>
     <string name="home_status_tampered">Sabr could not check its saved settings, so it switched to its strongest ones: protection on and a 60-minute wait before anything is weakened. You can change them, and anything weaker waits through the countdown.</string>
-    <plurals name="home_streak">
-        <item quantity="one">%d day of steadfastness</item>
-        <item quantity="other">%d days of steadfastness</item>
-    </plurals>
     <plurals name="home_blocked_today">
         <item quantity="one">%d site blocked today</item>
         <item quantity="other">%d sites blocked today</item>
     </plurals>
-    <string name="home_turn_on">Turn focus on</string>
-    <string name="home_hold">Hold to turn focus off</string>
     <string name="home_off_detail">Your stars are still there. The light comes back when you do.</string>
     <string name="home_milestone_reached">You reached day %d, alhamdulillah.</string>
     <string name="switch_on">On</string>
-    <plurals name="home_streak_label">
-        <item quantity="one">day of steadfastness</item>
-        <item quantity="other">days of steadfastness</item>
-    </plurals>
-    <plurals name="home_stars">
-        <item quantity="one">%d star in your sky.</item>
-        <item quantity="other">%d stars in your sky.</item>
-    </plurals>
     <plurals name="home_milestone_left">
         <item quantity="one">%1$d more to day %2$d.</item>
         <item quantity="other">%1$d more to day %2$d.</item>
     </plurals>
     <string name="settings_title">Settings</string>
-    <string name="section_today">Today</string>
     <string name="setup_continue">Continue</string>
     <string name="cooldown_slide">Slide to apply the change</string>
     <string name="home_struggling">I\'m struggling right now</string>
@@ -156,7 +138,6 @@
     <string name="credits_detail">The people whose work Sabr stands on.</string>
     <string name="about_source_url" translatable="false">https://github.com/Safeer1877/sabr</string>
 
-    <string name="turn_off">Turn off focus</string>
 
     <string name="cooldown_title">Take a breath</string>
     <string name="cooldown_subtitle">Stay on this screen. Leaving it starts the countdown again.</string>
@@ -164,14 +145,12 @@
     <string name="cooldown_ready">The countdown is complete.</string>
     <string name="cooldown_confirm">Apply change</string>
     <string name="cooldown_stay">Stay protected</string>
-    <string name="cooldown_change_off">Turning focus off</string>
     <string name="cooldown_change_weaken">Weakening protection</string>
     <plurals name="cooldown_streak">
         <item quantity="one">You have kept going for %d day. That is worth protecting.</item>
         <item quantity="other">You have kept going for %d days. That is worth protecting.</item>
     </plurals>
 
-    <string name="after_off_title">Focus is off</string>
     <string name="after_off_always_on">Always-on VPN is still set for Sabr. Turn it off in VPN settings so Android stops starting Sabr again.</string>
     <string name="after_off_always_on_lockdown">Always-on VPN and Block connections without VPN are still on for Sabr. Turn them off in VPN settings, or websites will not load.</string>
     <string name="after_off_open_settings">Open VPN settings</string>
@@ -234,13 +213,10 @@
     <string name="guard_layers">Layers on: %1$d of %2$d</string>
     <string name="guard_layers_detail">Each layer you turn on adds an arch around you.</string>
     <string name="guard_websites">Explicit websites</string>
-    <string name="guard_websites_detail">Blocked in every app whenever focus is on.</string>
 
     <string name="guard_service_label">Sabr Guard</string>
     <string name="guard_service_summary">Covers explicit pictures and closes endless short videos</string>
     <string name="guard_service_description">Sabr Guard looks at the app on your screen so it can cover explicit pictures, close Reels and Shorts, check the address in your browser and let your chosen apps rest at prayer time and at night. It does all of this on your phone. It never saves, records or sends anything it sees.</string>
-    <string name="guard_needs_focus">Guard rests while focus is off. Tap to turn focus on.</string>
-    <string name="guard_needs_permission">Guard needs one permission before it can work.</string>
     <string name="guard_shield">Cover explicit pictures</string>
     <string name="guard_shield_standard">Standard</string>
     <string name="guard_shield_strict">Strict</string>
@@ -474,7 +450,6 @@
     <string name="suggest_short_videos">Your notes show that it often begins with scrolling. Do you want to hide Reels and Shorts?</string>
     <string name="suggest_ally">Your notes show that it often happens when you are alone. Someone you trust can hold the key with you.</string>
     <string name="suggest_ally_do">Choose someone</string>
-    <string name="suggest_longer">Focus was turned off a few times lately. A wait of 15 minutes gives you more room.</string>
     <string name="suggest_longer_do">Wait 15 minutes from now on</string>
     <string name="dhikr_title">Your dhikr</string>
     <string name="dhikr_open">Your record and other remembrances</string>
@@ -691,23 +666,15 @@
     <string name="notification_daily_channel">Daily reminders</string>
 
     <string name="welcome_begin">Begin</string>
-    <string name="welcome_intro">Sabr guards your eyes, reminds you of your prayers and stays with you in hard moments. It takes about a minute to set up.</string>
     <string name="welcome_touch">Touch the light above</string>
     <string name="welcome_step">Step %1$d of %2$d</string>
     <string name="welcome_wishes">What do you hope for?</string>
     <string name="welcome_wishes_detail">Choose as many as you like. Sabr sets itself up for them, and you can change everything later.</string>
-    <string name="wish_pictures">Guard my eyes</string>
-    <string name="wish_pictures_detail">Blocks explicit websites and covers explicit pictures inside apps</string>
-    <string name="wish_scrolling">Stop endless scrolling</string>
     <string name="wish_scrolling_detail">Closes Reels, Shorts and similar pages, and leaves the rest of the app alone</string>
     <string name="wish_prayer">Pray on time</string>
-    <string name="wish_prayer_detail">Prayer times, qibla and a reminder, without internet</string>
     <string name="wish_quran">Be close to the Qur\'an</string>
-    <string name="wish_quran_detail">Read, listen and take a few words with you every day</string>
     <string name="welcome_wait">How long should turning off take?</string>
     <string name="welcome_wait_detail">Turning Sabr on is instant. Turning it off waits this long, because most urges pass within minutes. You are never locked in.</string>
-    <string name="welcome_reminders">Small reminders</string>
-    <string name="welcome_reminders_detail">Only what you switch on here will ever reach you.</string>
     <string name="welcome_ready">One question from Android</string>
     <string name="welcome_ready_detail">Your phone will ask whether Sabr may set up a VPN. Tap OK. Sabr uses it only on this phone, to stop explicit websites. Nothing you browse is sent to anyone.</string>
     <string name="welcome_key">A small key then appears at the top of your phone. It means Sabr is guarding you.</string>
@@ -715,7 +682,6 @@
     <string name="welcome_control">You stay in control: wait and switch it off, or uninstall it, whenever you want. No account, no ads.</string>
     <string name="welcome_turn_on">I understand, turn it on</string>
     <string name="setup_not_now">Not now</string>
-    <string name="setup_go_home">Go to Sabr</string>
     <string name="setup_partly_title">Sabr is guarding you</string>
     <string name="setup_partly_detail">What you left out waits for you in the settings. Sabr is stronger with it.</string>
     <string name="sketch_installed_apps">Installed apps</string>
@@ -736,13 +702,9 @@
     <string name="sketch_restricted">Allow restricted settings</string>
     <string name="guard_waiting">Not working yet. Android still has to allow it. Tap to finish.</string>
     <string name="guard_waiting_state">Waiting for permission</string>
-    <string name="home_guard_waiting">What you asked Guard to do in your apps is not working yet. Android still has to allow it. Tap to finish.</string>
     <string name="moment_open_today">Open today\'s moment</string>
     <string name="moment_open_again">See today\'s moment again</string>
     <string name="tab_hadith">Hadith</string>
-    <string name="heart_guard">Guard</string>
-    <string name="heart_settings">Settings</string>
-    <string name="heart_settings_detail">Strength, waiting time, look, language and reminders</string>
 
     <string name="ask_title">Find a hadith</string>
     <string name="hadith_kept_title">Hadiths you kept</string>
@@ -754,7 +716,6 @@
     <string name="touch_gentle">Gentle</string>
     <string name="touch_full">Full</string>
 
-    <string name="heart_own">Your protection</string>
 
     <string name="prayer_jumuah">Jumu\'ah</string>
     <string name="prayer_jumuah_ask">When does your mosque pray Jumu\'ah?</string>
@@ -956,10 +917,6 @@
         <item quantity="one">hard moment you got through</item>
         <item quantity="other">hard moments you got through</item>
     </plurals>
-    <plurals name="years_stars">
-        <item quantity="one">day with focus on</item>
-        <item quantity="other">days with focus on</item>
-    </plurals>
     <string name="years_share">Share a picture of the days</string>
     <string name="years_share_detail">It shows only the number of days. What you did stays between you and Allah.</string>
     <plurals name="years_picture">
@@ -988,4 +945,55 @@
     <string name="talk_title">Talk about it</string>
     <string name="talk_detail">Send it to family or friends, with three questions to begin with</string>
     <string name="talk_questions">Shall we talk about it?\n1. Which words stay with you?\n2. Where does it meet our own days?\n3. What is one small thing we can do this week?\n\nFor rulings, let us ask someone of knowledge.</string>
+
+    <string name="home_greeting">Assalamu alaikum</string>
+    <string name="home_days_detail">%1$s. %2$s</string>
+    <string name="home_needs_you">Something in your settings needs you.</string>
+    <string name="settings_needs_you">Settings. Something there needs you.</string>
+    <string name="protection_title">Protection</string>
+    <string name="protection_row_begin">Keep explicit pictures, videos and websites away. It is off until you want it.</string>
+    <string name="protection_row_needs_you">It needs you before it can work fully.</string>
+    <plurals name="protection_days">
+        <item quantity="one">On for %d day</item>
+        <item quantity="other">On for %d days</item>
+    </plurals>
+    <string name="protection_strength_detail">How long turning off takes, more filters, and sites you unlocked</string>
+    <string name="protection_turn_off_title">Turning it off</string>
+    <string name="protection_turn_off_detail">Hold the button below, and the wait begins. You can change your mind at any moment.</string>
+    <string name="protect_title">What should stay away?</string>
+    <string name="protect_detail">Explicit websites are always kept out of every app. Choose what else should be.</string>
+    <string name="wish_pictures">Explicit pictures</string>
+    <string name="wish_pictures_detail">Covers them when they appear inside other apps</string>
+    <string name="wish_scrolling">Endless short videos</string>
+    <string name="wish_prayer_detail">Prayer times and the qibla for your city, without internet</string>
+    <string name="wish_quran_detail">One page a day, and it waits where you stopped</string>
+    <string name="wish_dhikr">Remember Allah</string>
+    <string name="wish_dhikr_detail">The adhkar of morning and evening, offered first when it is their time</string>
+    <string name="welcome_intro">A quiet companion for your prayers, the Qur\'an and the remembrance of Allah. No account, no ads, and what is yours stays on this phone.</string>
+    <string name="welcome_city">Where do you pray?</string>
+    <string name="welcome_city_detail">Only to work out your prayer times, and it stays on this phone. You can also do this later.</string>
+    <string name="welcome_city_other">Another city</string>
+    <string name="welcome_first_day">Your first day</string>
+    <string name="welcome_first_day_detail">May Allah put barakah in it, and in every day after it.</string>
+    <string name="welcome_gear">The gear at the top has your reminders, the look of Sabr, and protection from what you would rather not see. Nothing there is on until you want it.</string>
+    <string name="welcome_start">Bismillah</string>
+    <string name="home_status_off">Protection is off</string>
+    <string name="home_turn_on">Turn protection on</string>
+    <string name="home_hold">Hold to turn protection off</string>
+    <string name="turn_off">Turn off protection</string>
+    <string name="cooldown_change_off">Turning protection off</string>
+    <string name="after_off_title">Protection is off</string>
+    <string name="guard_websites_detail">Blocked in every app while protection is on.</string>
+    <string name="suggest_longer">Protection was turned off a few times lately. A wait of 15 minutes gives you more room.</string>
+    <plurals name="years_stars">
+        <item quantity="one">day with protection on</item>
+        <item quantity="other">days with protection on</item>
+    </plurals>
+
+    <plurals name="widget_days">
+        <item quantity="one">%d day with Sabr</item>
+        <item quantity="other">%d days with Sabr</item>
+    </plurals>
+
+    <string name="guard_needs_permission">Sabr cannot work inside your apps yet. One permission is missing.</string>
 </resources>
