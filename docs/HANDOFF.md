@@ -43,20 +43,22 @@ Everything in "v0.1.3" below still holds. Added on top, see [PROGRESS.md](PROGRE
 
 ```
 core/
-  guard/             GuardSettings, ShortVideoRules, WebAddress, SearchTerms, ShieldPolicy, PictureFinder, RegionPlanner, Alertness, Lingering, CheckPace, PauseSchedule
+  guard/             GuardSettings, ShortVideoRules, WebAddress, SearchTerms, ShieldPolicy, PictureFinder, RegionPlanner, Alertness, Lingering, CheckPace, PauseSchedule, Door (Android's pages about Sabr), DayUse (time for a day)
   reminder/          ReminderPlan and Courtesy: which reminder is due, and when to stay quiet
   prayer/            PrayerSettings, PrayerCalculator (adhan-java), CityDirectory, HijriDate
   journey/           The private journal's model
-  practice/          Dhikr, pages read, the word where the reader stopped, what was kept
+  practice/          Dhikr, pages read, the word where the reader stopped, what was kept; NextStep and Habits (the one button of Home), Story (the years)
+  move/              Luggage (what goes to a new phone, as text) and MoveFile (the lock around it)
   quran/, hadith/    The texts, search, allowed pauses (Beginning), the light along the words (ReadingTrail), the thirty parts (QuranWay)
   feed/              HadithFeed (what comes next), HadithTaste (what was learned), DailyCards (the moment of the day)
   touch/             Feelings: what everything feels like, for both apps
   protection/        AllyLock (PBKDF2 code of a trusted person), 24-hour wait without it
 app/
-  guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, ImageShield (PhoneStrain), PauseController
+  guard/             SabrGuardService (accessibility) -> GuardEngine -> ShortVideoGuard, PageGuard, DoorGuard, RestGuard, ImageShield (PhoneStrain), PauseController
   prayer/            PrayerStore
   reminder/          ReminderScheduler (exact alarms, no location), ReminderNotifier (channels, chime, adhan)
   journey/           JourneyStore (AES-GCM, key in AndroidKeyStore)
+  move/              Mover: writes and opens the file for a new phone where the user puts it
   content/           The books: verses, translations, hadiths, adhkar and their sources, from assets
   recitation/, sound/ The reciter (files the user tapped for), and the quiet sounds under the feed
   widget/            Home screen widget
@@ -77,7 +79,10 @@ Rules for this part:
 - **The picture check follows the phone.** `CheckPace` makes it rest after each check in proportion to the check's cost, and longer when `PhoneStrain` says the phone is saving, low or hot. Never start a check around it.
 - **Leaving an app out of the picture check is a weakening**, and it waits. The "This is a mistake" button only fills in the unlock page. It never unlocks.
 - **A reminder is always chosen, never pushed.** Everything is off until the user turns it on, a silent phone stays silent, and `Courtesy` keeps the daily ones away when they are not needed or not answered. Do not add one that comes unasked.
-- **A new settings field needs a new state format** in `SignedStateCodec`, a decoder for the old one and a test with the old text. The current one is `sabr-state-4`.
+- **A new settings field needs a new state format** in `SignedStateCodec`, a decoder for the old one and a test with the old text. The current one is `sabr-state-5`.
+- **Opening a file from another phone only adds.** Protection becomes the stronger of the two and nothing on this phone is lost (`strengthen`, `joined`). Opening it twice is the same as once. A field that is added to `Luggage` is added on both phones, and `core/src/test/resources/move/preview-9.sabr` must always open.
+- **The door holds only pages about Sabr**, and only while its switch is on. The switch goes off through the countdown, the words are in `assets/guard/door.txt`, and safe mode always gets around it (N1). Google Play does not allow this use of the accessibility permission: leave the switch out of a build for Play, or ask Google first.
+- **Time for a day follows the phone's date.** Changing the date gives the time of a new day. Known, and not claimed otherwise.
 - **Android 9 and Sabr's network.** Lookups through Android are filtered there, but `activeNetwork` still names Wi-Fi, because Sabr does not carry all traffic. An app that reads that network's DNS servers and asks them itself, as a browser with its own resolver may, is not filtered. "Check my browser" covers this. Do not fix it by sending all traffic through Sabr (L1).
 - **Look at the small phone too.** On a short screen (`isShortScreen`) the switch on Home and the countdown's clock must be seen without scrolling.
 - **Tests only strengthen settings.** There is no way around the countdown in the code, not even for tests.

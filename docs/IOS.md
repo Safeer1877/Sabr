@@ -12,7 +12,7 @@ iOS does not let an ordinary app filter other apps' traffic the way Android's lo
 | Patience | Same countdown as Android | At least 7 minutes, monotonic clock, resets on reboot or when the app leaves the screen. |
 | Integrity | HMAC-SHA256 with a key in the Keychain (this device only) | Edited settings fail verification and are treated as fully protected. |
 
-Everything else in the app is the same as on Android: the floating number and its seven lights, the five places on the horizon with Guard and the settings inside Heart, the Qur'an whose words light up as they are read, with translations and recitation, the thirty lanterns, hadiths by need as a feed of cards to like, keep and share, prayer times and the times of the user's own mosque, qibla, reminders, the adhkar, the dhikr record, the diary, and Arabic and Urdu.
+Everything else in the app is the same as on Android: the floating number and its seven lights, the five places on the horizon with Guard and the settings inside Heart, the Qur'an whose words light up as they are read, with translations and recitation, the thirty lanterns, a Home button that follows the day, the years with Sabr, a file for a new phone that Android and iPhone read from each other, hadiths by need as a feed of cards to like, keep and share, prayer times and the times of the user's own mosque, qibla, reminders, the adhkar, the dhikr record, the diary, and Arabic and Urdu.
 
 What the user writes, reads and counts, and what the feed has learned, is encrypted with a key that stays in the Keychain of that phone, and it is left out of backups. The diary can also be locked with Face ID, Touch ID or the phone's code.
 
@@ -77,6 +77,7 @@ To test the filter, open Safari and try an adult website: Apple's filter page sh
 - Apple's filter is a classifier, not Sabr's 960,000-domain list, so results differ from Android.
 - Apps that show images without web pages (for example chat apps) cannot be filtered.
 - iPhone does not let Sabr look inside other apps. It cannot hide Reels and Shorts, let chosen apps rest, or blur pictures in social apps, as Sabr does on Android.
+- Apple lets no app watch the settings, so there is no "Hold the door" on iPhone. A time for each day would need an extension of its own (`DeviceActivityMonitor`) with its own approval from Apple, and can only be tried on a real iPhone. It is not built.
 - Single websites cannot be unlocked.
 - A notification may only sound for half a minute, so only the beginning of the adhan is heard.
 - iPhone keeps at most 64 planned notifications, which is several days of reminders. They are planned anew every time Sabr is opened.
