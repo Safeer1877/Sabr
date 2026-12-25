@@ -64,6 +64,7 @@ enum class Destination {
     DHIKR,
     JOURNEY,
     READER,
+    WAY,
     TRANSLATIONS,
     RECITERS,
     FIND,

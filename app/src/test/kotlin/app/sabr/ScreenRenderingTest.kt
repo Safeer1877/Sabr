@@ -4,6 +4,7 @@ import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.ScrollState
@@ -21,6 +22,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
 import app.sabr.content.BookLibrary
+import app.sabr.content.Guide
 import app.sabr.content.ReaderLook
 import app.sabr.content.ReflectionLibrary
 import app.sabr.core.feed.DailyCards
@@ -45,6 +47,8 @@ import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.protection.ProtectionSettings
 import app.sabr.core.quran.Quran
+import app.sabr.core.quran.ReadingNews
+import app.sabr.core.quran.WordPlace
 import app.sabr.core.reminder.DailyReminder
 import app.sabr.core.reminder.ReminderSettings
 import app.sabr.core.window.Light
@@ -79,9 +83,14 @@ import app.sabr.ui.reading.OpenBook
 import app.sabr.ui.reading.QuranActions
 import app.sabr.ui.reading.QuranScreen
 import app.sabr.ui.reading.ReaderActions
+import app.sabr.ui.reading.ReaderLookSheet
 import app.sabr.ui.reading.ReaderScreen
+import app.sabr.ui.reading.ReaderState
+import app.sabr.ui.reading.ReadingLight
 import app.sabr.ui.reading.RecitersScreen
 import app.sabr.ui.reading.TranslationsScreen
+import app.sabr.ui.reading.WayActions
+import app.sabr.ui.reading.WayScreen
 import app.sabr.ui.reading.placeOf
 import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
@@ -358,19 +367,61 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     @Test
     fun reader() = draw(
         "reader",
-    ) { Reader(OpenBook(quran, meaning, credit = credit), Recitation(262, isPlaying = true)) }
+    ) { Reader(OpenBook(quran, meaning, credit = credit), Recitation(262, isPlaying = true), WordPlace(262, 20)) }
 
     @Test
-    fun readerFlowing() = draw("reader-flowing") { Reader(OpenBook(quran), Recitation(), startAt = 6225) }
+    fun readerFlowing() = draw("reader-flowing") { Reader(OpenBook(quran), Recitation(), WordPlace(6225, 3)) }
+
+    @Test
+    fun readerScrolling() = draw("reader-scrolling") {
+        Reader(OpenBook(quran), Recitation(), WordPlace(60, 6), ReaderLook(knowsLight = true, guide = Guide.ITSELF))
+    }
+
+    @Test
+    fun readerTurned() = draw("reader-turned") {
+        Reader(OpenBook(quran), Recitation(), WordPlace(262, 30), ReaderLook(turnsPages = true))
+    }
+
+    @Test
+    fun readerPlain() = draw("reader-plain") {
+        Reader(OpenBook(quran), Recitation(), WordPlace(262), ReaderLook(guide = Guide.NONE), ReadingNews.PartDone(2))
+    }
+
+    @Test
+    fun readerLook() = draw("reader-look") {
+        Box { ReaderLookSheet(true, ReaderLook(guide = Guide.ITSELF), OpenBook(quran), ReaderActions()) {} }
+    }
+
+    @Test
+    fun way() = draw("way") { WayScreen(quran, walked, WayActions()) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h4200dp-xhdpi")
+    fun wholeWay() = draw("way-whole") { WayScreen(quran, walked, WayActions()) }
+
+    private val walked by lazy {
+        val today = LocalDate.now().toEpochDay()
+        listOf(2, 0, 4, 3, 2, 5, 3).foldIndexed(
+            reader.copy(pages = ((1..52) + (582..604)).toSet(), pageGoal = 4),
+        ) { index, practice, pages -> practice.change(today - 6 + index) { copy(pages = pages) } }
+    }
 
     @Test
     fun readerFull() = draw(
         "reader-full",
-    ) { Reader(OpenBook(quran), Recitation(ayah = 57, hasFailed = true), startAt = 50) }
+    ) { Reader(OpenBook(quran), Recitation(ayah = 57, hasFailed = true), WordPlace(50, 3)) }
 
     @Composable
-    private fun Reader(book: OpenBook, recitation: Recitation, startAt: Int = 262) =
-        ReaderScreen(book, startAt, reader, ReaderLook(), recitation, ReaderActions())
+    private fun Reader(
+        book: OpenBook,
+        recitation: Recitation,
+        start: WordPlace,
+        look: ReaderLook = ReaderLook(),
+        news: ReadingNews? = null,
+    ) {
+        val light = remember { ReadingLight(quran, start, isResumed = true) {} }
+        ReaderScreen(book, ReaderState(light, reader, look, recitation, news), ReaderActions())
+    }
 
     @Test
     fun ayah() = draw("ayah") {
@@ -528,6 +579,8 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         compose.activityRule.scenario.recreate()
         compose.mainClock.autoAdvance = false
         compose.activityRule.scenario.onActivity { activity ->
+            // A picture shows things as they are once they have come to rest.
+            Settings.Global.putFloat(activity.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
             activity.setContent {
                 SabrTheme(light) {
                     val stage = remember { WindowStage() }
@@ -548,7 +601,11 @@ class ScreenRenderingTest(private val language: String, private val light: Light
             compose.runOnUiThread { shadowOf(Looper.getMainLooper()).idle() }
             compose.mainClock.advanceTimeBy(BOOK_MILLIS)
         }
-        compose.mainClock.advanceTimeBy(SETTLE_MILLIS)
+        // What a page only does once it has been laid out needs a second look.
+        repeat(2) {
+            compose.mainClock.advanceTimeBy(SETTLE_MILLIS)
+            compose.runOnUiThread { shadowOf(Looper.getMainLooper()).idle() }
+        }
         val folder = File("build/screens/$language-${light.name.lowercase()}").apply { mkdirs() }
         compose.activityRule.scenario.onActivity { activity ->
             val view = activity.window.decorView

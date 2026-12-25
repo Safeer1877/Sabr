@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -28,13 +27,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -44,7 +44,7 @@ import app.sabr.R
 import app.sabr.recitation.Recitation
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
-import app.sabr.ui.TestTags
+import app.sabr.ui.WindowColors
 import app.sabr.ui.design.rememberTapFeedback
 
 class RecitationActions(
@@ -150,45 +150,44 @@ private fun Repeat(times: Int, onRepeat: (Int) -> Unit) {
     ) { Text(stringResource(R.string.listen_times_short, times), style = MaterialTheme.typography.titleMedium) }
 }
 
-/** A light at the foot of every page. It glows once the page was read, and a tap changes it. */
+/** The leaf of a page. It fills with light from below as the page is read, and glows once it was read to its end. */
 @Composable
-fun PageLight(isRead: Boolean, onToggle: () -> Unit) {
+fun PageLight(share: Float, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalWindowColors.current
     val feedback = rememberTapFeedback()
-    val lit by animateFloatAsState(
-        if (isRead) 1f else 0f,
-        spring(dampingRatio = 0.6f, stiffness = 160f),
-        label = "read",
-    )
+    val lit by animateFloatAsState(share, spring(dampingRatio = 0.8f, stiffness = 160f), label = "read")
     Row(
-        modifier = Modifier
+        modifier = modifier
             .clip(MaterialTheme.shapes.small)
-            .toggleable(isRead, role = Role.Checkbox) {
+            .clickable(role = Role.Button) {
                 feedback()
-                onToggle()
+                onClick()
             }
-            .testTag(TestTags.PAGE_READ)
             .heightIn(min = 48.dp)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(
-            stringResource(if (isRead) R.string.page_read else R.string.page_mark),
-            style = MaterialTheme.typography.labelLarge,
-        )
-        Canvas(Modifier.size(26.dp)) {
-            val glow = colors.light.copy(alpha = lit.coerceIn(0f, 1f))
-            drawCircle(Brush.radialGradient(listOf(glow, glow.copy(alpha = 0f)), center, size.width), size.width)
-            val leaf = Size(size.width * LEAF_WIDE, size.height * LEAF_HIGH)
-            val fill =
-                lerp(
-                    colors.ink.copy(alpha = FAINT),
-                    if (colors.isDark) colors.light else colors.ink,
-                    lit.coerceIn(0f, 1f),
-                )
-            drawRect(fill, Offset(center.x - leaf.width / 2, center.y - leaf.height / 2), leaf)
-        }
+        Text(label, style = MaterialTheme.typography.labelLarge)
+        Canvas(
+            Modifier.size(26.dp),
+        ) { drawLeaf(center, Size(size.width * LEAF_WIDE, size.height * LEAF_HIGH), lit, colors) }
+    }
+}
+
+/** One page as a small leaf, filled as high as [share]. */
+fun DrawScope.drawLeaf(centre: Offset, leaf: Size, share: Float, colors: WindowColors, glows: Boolean = true) {
+    val filled = share.coerceIn(0f, 1f)
+    val glow = colors.light.copy(alpha = GLOW * filled * filled)
+    val reach = leaf.height * REACH
+    if (glows) drawCircle(Brush.radialGradient(listOf(glow, glow.copy(alpha = 0f)), centre, reach), reach, centre)
+    val corner = centre - Offset(leaf.width / 2, leaf.height / 2)
+    val round = CornerRadius(leaf.width * ROUND)
+    drawRoundRect(colors.ink.copy(alpha = FAINT), corner, leaf, round)
+    val high = leaf.height * filled
+    if (high < 1f) return
+    clipRect(top = corner.y + leaf.height - high) {
+        drawRoundRect(if (colors.isDark) colors.light else colors.ink, corner, leaf, round)
     }
 }
 
@@ -217,3 +216,6 @@ private const val FAINT = 0.3f
 private const val PAUSE_LEFT = 0.28f
 private const val LEAF_WIDE = 0.42f
 private const val LEAF_HIGH = 0.58f
+private const val GLOW = 0.8f
+private const val ROUND = 0.16f
+private const val REACH = 1.5f

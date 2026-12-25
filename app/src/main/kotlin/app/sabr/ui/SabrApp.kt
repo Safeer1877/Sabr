@@ -196,6 +196,7 @@ private fun rememberShownDay(state: SabrUiState, appearance: AppearanceStore, on
 private fun Screen.subject(state: SabrUiState, stage: WindowStage): Subject = when (this) {
     Screen.HOME, Screen.PRAYER, Screen.QURAN, Screen.HADITH, Screen.HEART -> Subject.Places
     Screen.GUARD -> Subject.Arches
+    Screen.WAY -> stage.count?.let { Subject.Number(sculpted(it)) } ?: Subject.Nothing
     Screen.ONBOARDING, Screen.SETUP -> stage.greeting
     Screen.COOLDOWN -> Subject.Number(countdownText(state.cooldown))
     Screen.CALM -> Subject.Breath(stage.breathSince)

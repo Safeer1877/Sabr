@@ -29,24 +29,30 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.sabr.R
+import app.sabr.content.Guide
 import app.sabr.content.ReaderLook
 import app.sabr.core.quran.Quran
+import app.sabr.core.quran.ReadingPace
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
+import app.sabr.ui.design.ChoicePills
 import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.Sheet
 import app.sabr.ui.design.TALL_SHEET
 import app.sabr.ui.design.rememberTapFeedback
 import app.sabr.ui.screens.Chevron
+import app.sabr.ui.screens.Paragraph
 import app.sabr.ui.screens.SettingRow
 import app.sabr.ui.screens.keepingMarks
 import app.sabr.ui.screens.shareText
 
-/** How the Qur'an is shown and heard: three things to choose, and the page behind changes at once. */
+/** How the Qur'an is shown, followed and heard. The page behind changes at once. */
 @Composable
 fun BoxScope.ReaderLookSheet(
     isOpen: Boolean,
@@ -54,13 +60,17 @@ fun BoxScope.ReaderLookSheet(
     book: OpenBook,
     actions: ReaderActions,
     onClose: () -> Unit,
-) = Sheet(isOpen, stringResource(R.string.reader_look), onClose) {
-    Text(
-        stringResource(R.string.reader_size),
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(horizontal = Spacing.lg),
-    )
+) = Sheet(isOpen, stringResource(R.string.reader_look), onClose, highest = TALL_SHEET) {
+    SheetTitle(R.string.reader_size)
     Sizes(look.size) { size -> actions.onLook { copy(size = size) } }
+    GuideChoice(look, actions.onLook)
+    SheetTitle(R.string.reader_pages)
+    ChoicePills(
+        options = listOf(false, true),
+        selected = look.turnsPages,
+        label = { stringResource(if (it) R.string.pages_turn else R.string.pages_scroll) },
+        onSelect = { turns -> actions.onLook { copy(turnsPages = turns) } },
+    )
     SettingRow(
         title = stringResource(R.string.reader_meaning),
         detail = book.credit ?: stringResource(R.string.translation_none),
@@ -80,6 +90,55 @@ fun BoxScope.ReaderLookSheet(
             .fillMaxWidth()
             .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.md),
     )
+}
+
+@Composable
+private fun SheetTitle(text: Int) = Text(
+    stringResource(text),
+    style = MaterialTheme.typography.titleMedium,
+    modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.sm),
+)
+
+/** What goes with the reader from word to word, and how fast when it goes by itself. */
+@Composable
+private fun GuideChoice(look: ReaderLook, onLook: (ReaderLook.() -> ReaderLook) -> Unit) {
+    SheetTitle(R.string.reader_guide)
+    ChoicePills(
+        options = Guide.entries,
+        selected = look.guide,
+        label = {
+            stringResource(
+                when (it) {
+                    Guide.FINGER -> R.string.guide_finger
+                    Guide.ITSELF -> R.string.guide_itself
+                    Guide.NONE -> R.string.guide_none
+                },
+            )
+        },
+        onSelect = { guide -> onLook { copy(guide = guide) } },
+    )
+    Paragraph(
+        stringResource(
+            when (look.guide) {
+                Guide.FINGER -> R.string.guide_finger_detail
+                Guide.ITSELF -> R.string.guide_itself_detail
+                Guide.NONE -> R.string.guide_none_detail
+            },
+        ),
+    )
+    if (look.guide != Guide.ITSELF) return
+    val paces = ReadingPace.entries
+    val step = { by: Int -> onLook { copy(pace = paces[(pace.ordinal + by).coerceIn(paces.indices)]) } }
+    Row(Modifier.padding(horizontal = Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+        QuietButton(stringResource(R.string.pace_slower), { step(-1) })
+        Text(
+            stringResource(R.string.pace_words, look.pace.wordsPerMinute),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f),
+        )
+        QuietButton(stringResource(R.string.pace_faster), { step(1) })
+    }
 }
 
 @Composable

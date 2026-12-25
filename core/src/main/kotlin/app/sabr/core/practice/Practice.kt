@@ -13,6 +13,8 @@ data class PracticeDay(
     val hadEvening: Boolean = false,
     /** The short daily moment was seen to its end. */
     val hadMoment: Boolean = false,
+    /** Pages of the Qur'an that were read to their end. */
+    val pages: Int = 0,
 ) {
     val dhikrCount: Int get() = dhikr.values.sum()
 }
@@ -58,6 +60,10 @@ data class Practice(
     val rounds: Int = 0,
     /** The ayah where the user stopped, from 1, or 0 before the first. */
     val lastAyah: Int = 0,
+    /** How many words of [lastAyah] were read. */
+    val lastWord: Int = 0,
+    /** Pages of the Qur'an the user wants to read each day, or 0 for no goal. */
+    val pageGoal: Int = 0,
     val beads: BeadPlace = BeadPlace(),
 ) {
     fun on(day: Long): PracticeDay = days[day] ?: PracticeDay(day)
@@ -122,12 +128,13 @@ data class Practice(
 
     fun encode(): String = buildString {
         append(VERSION).append('\n')
-        append("R $lastAyah $rounds ").append(pages.hex()).append('\n')
+        append("R $lastAyah $rounds ").append(pages.hex()).append(" $lastWord $pageGoal\n")
         append("B ${beads.remembrance} ${beads.count} ${if (beads.isOwn) 1 else 0}\n")
         days.values.forEach { day ->
             val flags = listOf(day.hadMorning, day.hadEvening, day.hadMoment).joinToString("") { if (it) "1" else "0" }
             append("D ${day.day} $flags ${day.dhikrSeconds} ${day.ayahs} ")
-            append(day.dhikr.entries.joinToString(",") { "${it.key}=${it.value}" }.ifEmpty { NONE }).append('\n')
+            append(day.dhikr.entries.joinToString(",") { "${it.key}=${it.value}" }.ifEmpty { NONE })
+            append(" ${day.pages}\n")
         }
         saved.forEach { append("S ${it.kind.name} ${it.id} ${it.atMillis}\n") }
     }
@@ -161,7 +168,14 @@ data class Practice(
 
         @Suppress("MagicNumber") // The places of the fields in a line.
         private fun Practice.with(fields: List<String>): Practice = when (fields[0]) {
-            "R" -> copy(lastAyah = fields[1].toInt(), rounds = fields[2].toInt(), pages = pages(fields[3]))
+            // What stands at the end of a line came later, and is missing in what an older Sabr wrote.
+            "R" -> copy(
+                lastAyah = fields[1].toInt(),
+                rounds = fields[2].toInt(),
+                pages = pages(fields[3]),
+                lastWord = fields.getOrNull(4)?.toInt() ?: 0,
+                pageGoal = fields.getOrNull(5)?.toInt() ?: 0,
+            )
             "B" -> copy(beads = BeadPlace(fields[1].toInt(), fields[2].toInt(), fields[3] == "1"))
             "S" -> copy(saved = saved + Saved(SavedKind.valueOf(fields[1]), fields[2].toInt(), fields[3].toLong()))
             "D" -> {
@@ -173,6 +187,7 @@ data class Practice(
                     hadMorning = fields[2][0] == '1',
                     hadEvening = fields[2][1] == '1',
                     hadMoment = fields[2][2] == '1',
+                    pages = fields.getOrNull(6)?.toInt() ?: 0,
                 )
                 copy(days = days + (day.day to day))
             }

@@ -34,11 +34,14 @@ import app.sabr.ui.reading.QuranActions
 import app.sabr.ui.reading.QuranScreen
 import app.sabr.ui.reading.ReaderActions
 import app.sabr.ui.reading.ReaderScreen
+import app.sabr.ui.reading.ReaderState
 import app.sabr.ui.reading.ReadingViewModel
 import app.sabr.ui.reading.RecitationActions
 import app.sabr.ui.reading.RecitersScreen
 import app.sabr.ui.reading.TranslationsScreen
 import app.sabr.ui.reading.Waiting
+import app.sabr.ui.reading.WayActions
+import app.sabr.ui.reading.WayScreen
 import app.sabr.ui.reading.placeOf
 import app.sabr.ui.reading.sourceOf
 import app.sabr.ui.screens.WordsOfToday
@@ -60,6 +63,7 @@ internal fun QuranPlace(viewModel: MainViewModel, scroll: ScrollState, reading: 
                 reading.question = ""
                 viewModel.navigate(Destination.FIND)
             },
+            onWay = { viewModel.navigate(Destination.WAY) },
             onKept = {
                 reading.shownKept = SavedKind.AYAH
                 viewModel.navigate(Destination.KEPT)
@@ -101,6 +105,7 @@ internal fun ReadingScreens(
     val go = viewModel::navigate
     when (screen) {
         Screen.READER -> Reader(quran, look, viewModel, reading)
+        Screen.WAY -> Way(quran, viewModel, reading)
         Screen.TRANSLATIONS -> TranslationsScreen(
             books = reading.books,
             selected = look.meaningKey(stringResource(R.string.content_language)),
@@ -116,6 +121,23 @@ internal fun ReadingScreens(
         Screen.MOMENT -> Moment(rememberFindPlace(quran, look, reading), viewModel, companion, reading)
         else -> Lists(screen, rememberFindPlace(quran, look, reading), viewModel, reading)
     }
+}
+
+@Composable
+private fun Way(quran: Quran, viewModel: MainViewModel, reading: ReadingViewModel) {
+    val practice by reading.practice.collectAsStateWithLifecycle()
+    WayScreen(
+        quran,
+        practice,
+        WayActions(
+            onPage = { page ->
+                reading.open(page?.let { quran.ayahsOfPage(it).first }, Destination.WAY)
+                viewModel.navigate(Destination.READER)
+            },
+            onGoal = reading::changeGoal,
+            onBack = { viewModel.navigate(Destination.QURAN) },
+        ),
+    )
 }
 
 @Composable
@@ -135,13 +157,9 @@ private fun Reader(quran: Quran, look: ReaderLook, viewModel: MainViewModel, rea
             explanation = if (language == "ar") books.translation(BookLibrary.EXPLANATION) else null,
         )
     }
-    val start = remember { reading.ayah }
     ReaderScreen(
         book = book ?: return Waiting(),
-        startAt = start,
-        practice = practice,
-        look = look,
-        recitation = recitation,
+        state = ReaderState(reading.light(quran), practice, look, recitation, reading.news),
         actions = ReaderActions(
             onStopAt = reading::stopAt,
             onRead = reading::read,
@@ -149,6 +167,7 @@ private fun Reader(quran: Quran, look: ReaderLook, viewModel: MainViewModel, rea
             onKeep = { reading.toggleSaved(SavedKind.AYAH, it) },
             onLook = reading::changeLook,
             onTranslations = { viewModel.navigate(Destination.TRANSLATIONS) },
+            onNewsSeen = { reading.news = null },
             onReciters = { viewModel.navigate(Destination.RECITERS) },
             recitation = with(reading.player) { RecitationActions(::play, ::toggle, ::skip, ::repeat, ::close) },
             onBack = { viewModel.navigate(reading.returnsTo) },

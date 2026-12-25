@@ -47,6 +47,7 @@ class Touch(context: Context?) {
     }
 
     fun play(feeling: List<Pulse>) {
+        if (feeling.isEmpty()) return
         val motor = vibrator ?: return
         val now = SystemClock.uptimeMillis()
         if (strength == TouchStrength.OFF || now - lastAt < LEAST_GAP || !isAllowed()) return

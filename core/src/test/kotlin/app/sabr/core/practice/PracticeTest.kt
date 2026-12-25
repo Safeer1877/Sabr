@@ -32,6 +32,17 @@ class PracticeTest {
     }
 
     @Test
+    fun `what an older Sabr wrote is still read, and the new fields are kept`() {
+        val old = "sabr-practice-1\nR 262 1 0\nB 0 0 0\nD 5 100 30 12 subhanallah=33\n"
+        val practice = checkNotNull(Practice.decode(old))
+        assertEquals(262, practice.lastAyah)
+        assertEquals(12, practice.on(5).ayahs)
+        val now = practice.copy(lastWord = 7, pageGoal = 4).change(5) { copy(pages = 3) }
+        assertEquals(now, Practice.decode(now.encode()))
+        assertEquals(3, Practice.decode(now.encode())?.on(5)?.pages)
+    }
+
+    @Test
     fun `dhikr adds up over the days, and a long rest is not counted as time`() {
         val practice = Practice().count(1, "subhanallah", 1, 2).count(1, "subhanallah", 1, 900).count(2, "subhanallah")
         assertEquals(3, practice.totalOf("subhanallah"))

@@ -11,6 +11,8 @@ import app.sabr.appContainer
 import app.sabr.content.ReaderLook
 import app.sabr.core.practice.SavedKind
 import app.sabr.core.quran.Quran
+import app.sabr.core.quran.ReadingNews
+import app.sabr.core.quran.WordPlace
 import app.sabr.ui.Destination
 import app.sabr.ui.today
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,9 +35,12 @@ class ReadingViewModel(application: Application) : AndroidViewModel(application)
     /** Null for the short moment until the text has been read from the app. */
     val quran: StateFlow<Quran?> = mutableQuran.asStateFlow()
 
-    /** Where the reader opens. */
-    var ayah by mutableIntStateOf(1)
-        private set
+    private var start = WordPlace(1)
+    private var isResumed = false
+    private var openLight: ReadingLight? = null
+
+    /** What the last page that was read has brought. */
+    var news by mutableStateOf<ReadingNews?>(null)
 
     /** Where the reader, and the lists that belong to it, go back to. */
     var returnsTo by mutableStateOf(Destination.QURAN)
@@ -56,7 +61,10 @@ class ReadingViewModel(application: Application) : AndroidViewModel(application)
 
     /** Opens the reader at [at], or where the user stopped when it is null. */
     fun open(at: Int?, from: Destination) {
-        ayah = at ?: practice.value.lastAyah.coerceAtLeast(1)
+        start = at?.let(::WordPlace) ?: practice.value.run { WordPlace(lastAyah.coerceAtLeast(1), lastWord) }
+        isResumed = at == null
+        openLight = null
+        news = null
         returnsTo = from
     }
 
@@ -67,23 +75,26 @@ class ReadingViewModel(application: Application) : AndroidViewModel(application)
 
     fun changeLook(change: ReaderLook.() -> ReaderLook) = container.reader.save(look.value.change())
 
-    /** The place to come back to. */
-    fun stopAt(at: Int) {
-        ayah = at
-        practices.update { it.copy(lastAyah = at) }
+    /** The light of this visit to the reader. It stays while the user chooses a voice or a translation. */
+    fun light(quran: Quran): ReadingLight = openLight ?: ReadingLight(quran, start, isResumed, ::read).also {
+        openLight = it
     }
+
+    /** The place to come back to. */
+    fun stopAt(at: WordPlace) = practices.update { it.copy(lastAyah = at.ayah, lastWord = at.read) }
+
+    fun changeGoal(pages: Int) = practices.update { it.copy(pageGoal = pages) }
 
     /** A page was read to its end. It counts once in each round through the Qur'an. */
     fun read(page: Int) {
         val quran = quran.value ?: return
         val ayahs = quran.ayahsOfPage(page).count()
+        val before = practice.value
+        if (page in before.pages) return
         practices.update { practice ->
-            if (page in practice.pages) {
-                practice
-            } else {
-                practice.readPage(page, Quran.PAGES).change(today()) { copy(ayahs = this.ayahs + ayahs) }
-            }
+            practice.readPage(page, Quran.PAGES).change(today()) { copy(ayahs = this.ayahs + ayahs, pages = pages + 1) }
         }
+        ReadingNews.between(quran, before, practice.value, today())?.let { news = it }
     }
 
     fun forget(page: Int) = practices.update { it.copy(pages = it.pages - page) }

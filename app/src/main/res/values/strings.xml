@@ -563,7 +563,7 @@
         <item quantity="one">%d ayah or hadith</item>
         <item quantity="other">%d ayahs and hadiths</item>
     </plurals>
-    <string name="quran_journey">Your way through the Qur\'an</string>
+    <string name="quran_journey">Your Qur\'an journey</string>
     <string name="quran_journey_empty">Each light is one page, each row one of the thirty parts. Tap one to open it. It lights up when you have read it.</string>
     <plurals name="quran_pages_read">
         <item quantity="one">You have read %1$d page of %2$d.</item>
@@ -582,7 +582,7 @@
     <string name="ayah_notes">Notes of the translator</string>
     <string name="ayah_explanation">Explanation</string>
     <string name="page_read">Read</string>
-    <string name="page_mark">Mark as read</string>
+    <string name="page_mark">I read it elsewhere</string>
     <string name="reader_look">How you read and listen</string>
     <string name="reader_size">Size of the Arabic</string>
     <string name="reader_size_step">Size %1$d of %2$d</string>
@@ -800,6 +800,56 @@
     <string name="method_portugal">Portugal (Lisbon)</string>
 
     <string name="mosque_others">The other prayers</string>
+
+
+
+    <string name="quran_page">Page %d</string>
+    <string name="page_share">%d%% read</string>
+    <string name="page_mark_ask">Sabr lights a page once you have read it to its end. If you read this one in another mushaf, you can light it yourself.</string>
+    <string name="page_forget_ask">This page is lit. You can put its light out and read it again.</string>
+    <string name="page_forget">Read it again</string>
+    <string name="page_leave">Leave it as it is</string>
+    <string name="light_hint">Draw your finger along the words from right to left. Your place is kept. Tap the number of an ayah for its meaning.</string>
+    <string name="light_hint_hold">Hold a word, then draw your finger to the left. Your place is kept. Tap the number of an ayah for its meaning.</string>
+    <string name="light_go">Start the light</string>
+    <string name="light_rest">Stop the light</string>
+    <string name="light_back">Back to where I was</string>
+    <string name="news_goal">You have read your pages for today. May Allah accept it.</string>
+    <string name="news_part">Part %d is lit. May Allah accept it.</string>
+    <string name="news_round">You have read the whole Qur\'an. May Allah accept it and make it a light for you.</string>
+    <string name="reader_guide">The light that goes with you</string>
+    <string name="guide_finger">My finger</string>
+    <string name="guide_itself">By itself</string>
+    <string name="guide_none">None</string>
+    <string name="guide_finger_detail">Words light up as you draw your finger along them. The last one is your bookmark.</string>
+    <string name="guide_itself_detail">The light goes on by itself at your pace, and the page moves with it.</string>
+    <string name="guide_none_detail">Only the text. A page counts once you have reached its end and had time to read it.</string>
+    <string name="reader_pace">Pace</string>
+    <string name="pace_slower">Slower</string>
+    <string name="pace_faster">Faster</string>
+    <string name="pace_words">Words a minute: %d</string>
+    <string name="reader_pages">How the book moves</string>
+    <string name="pages_scroll">Scroll</string>
+    <string name="pages_turn">Turn pages</string>
+    <string name="way_part">Part %d</string>
+    <string name="way_pages">%1$d of %2$d pages</string>
+    <string name="way_today">Today: %1$d of %2$d pages</string>
+    <string name="way_today_free">Pages read today: %d</string>
+    <string name="way_goal">How much each day</string>
+    <string name="way_goal_none">No goal</string>
+    <string name="way_goal_detail">In the sight of Allah, “the best deed is that which is done regularly” (Bukhari and Muslim).</string>
+    <string name="way_until">At this pace you reach the end on %s, in sha Allah.</string>
+    <string name="way_open">See the whole way</string>
+    <string name="way_from">From %s</string>
+    <string name="way_lit">Lanterns lit: %1$d of %2$d</string>
+    <string name="way_empty">Thirty lanterns, one for each part. A lantern fills with light as you read its pages.</string>
+
+
+    <plurals name="way_goal_pages">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+
 
 
 </resources>

@@ -95,6 +95,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     KEPT(PAGE),
     MOMENT(PAGE, isCalm = true),
     READER(SUBPAGE),
+    WAY(PAGE),
     TRANSLATIONS(DEEPEST),
     RECITERS(DEEPEST),
 }
@@ -218,7 +219,7 @@ internal fun CurrentScreen(
             screen,
             viewModel,
         )
-        Screen.READER, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.ASK, Screen.KEPT, Screen.MOMENT ->
+        Screen.READER, Screen.WAY, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.ASK, Screen.KEPT, Screen.MOMENT ->
             ReadingScreens(screen, viewModel, companion)
         else -> HeartScreens(screen, viewModel)
     }

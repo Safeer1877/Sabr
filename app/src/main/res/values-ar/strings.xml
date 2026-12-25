@@ -653,7 +653,7 @@
     <string name="ayah_notes">حواشي المترجم</string>
     <string name="ayah_explanation">التفسير الميسر</string>
     <string name="page_read">قُرئت</string>
-    <string name="page_mark">علّمها مقروءة</string>
+    <string name="page_mark">قرأتها في مصحف آخر</string>
     <string name="reader_look">طريقة القراءة والاستماع</string>
     <string name="reader_size">حجم الخط</string>
     <string name="reader_size_step">الحجم %1$d من %2$d</string>
@@ -871,4 +871,54 @@
     <string name="method_portugal">البرتغال (لشبونة)</string>
 
     <string name="mosque_others">بقية الصلوات</string>
+
+    <string name="quran_page">صفحة %d</string>
+    <string name="page_share">قُرئ %d%%</string>
+    <string name="page_mark_ask">يضيء صبر الصفحة حين تقرؤها إلى آخرها. إن كنت قرأت هذه الصفحة في مصحف آخر، يمكنك إضاءتها بنفسك.</string>
+    <string name="page_forget_ask">هذه الصفحة مضاءة. يمكنك إطفاء نورها وقراءتها من جديد.</string>
+    <string name="page_forget">اقرأها من جديد</string>
+    <string name="page_leave">اتركها كما هي</string>
+    <string name="light_hint">مرّر إصبعك على الكلمات من اليمين إلى اليسار، ويُحفظ موضعك. اضغط رقم الآية لمعناها.</string>
+    <string name="light_hint_hold">اضغط مطولًا على كلمة ثم مرّر إصبعك إلى اليسار، ويُحفظ موضعك. اضغط رقم الآية لمعناها.</string>
+    <string name="light_go">ابدأ الضوء</string>
+    <string name="light_rest">أوقف الضوء</string>
+    <string name="light_back">العودة إلى موضعي</string>
+    <string name="news_goal">قرأت صفحات يومك. تقبّل الله منك.</string>
+    <string name="news_part">أُضيء الجزء %d. تقبّل الله منك.</string>
+    <string name="news_round">ختمت القرآن كله. تقبّل الله منك وجعله نورًا لك.</string>
+    <string name="reader_guide">الضوء الذي يرافقك</string>
+    <string name="guide_finger">إصبعي</string>
+    <string name="guide_itself">من نفسه</string>
+    <string name="guide_none">بدون</string>
+    <string name="guide_finger_detail">تضيء الكلمات حين تمرّر إصبعك عليها، وآخرها هو علامتك.</string>
+    <string name="guide_itself_detail">يمضي الضوء من نفسه بسرعتك، وتتحرك الصفحة معه.</string>
+    <string name="guide_none_detail">النص فقط. تُحسب الصفحة حين تصل إلى آخرها ويمضي وقت يكفي لقراءتها.</string>
+    <string name="reader_pace">السرعة</string>
+    <string name="pace_slower">أبطأ</string>
+    <string name="pace_faster">أسرع</string>
+    <string name="pace_words">كلمات في الدقيقة: %d</string>
+    <string name="reader_pages">كيف يتحرك المصحف</string>
+    <string name="pages_scroll">تمرير</string>
+    <string name="pages_turn">تقليب الصفحات</string>
+    <string name="way_part">الجزء %d</string>
+    <string name="way_pages">%1$d من %2$d صفحة</string>
+    <string name="way_today">اليوم: %1$d من %2$d صفحة</string>
+    <string name="way_today_free">صفحات اليوم: %d</string>
+    <string name="way_goal">كم كل يوم</string>
+    <string name="way_goal_none">بلا هدف</string>
+    <string name="way_goal_detail">«أَدْوَمُهَا وَإِنْ قَلَّ» (متفق عليه)</string>
+    <string name="way_until">بهذه السرعة تصل إلى الختمة في %s إن شاء الله.</string>
+    <string name="way_open">شاهد الطريق كله</string>
+    <string name="way_from">من %s</string>
+    <string name="way_lit">المصابيح المضاءة: %1$d من %2$d</string>
+    <string name="way_empty">ثلاثون مصباحًا، لكل جزء مصباح، يمتلئ نورًا كلما قرأت صفحاته.</string>
+
+    <plurals name="way_goal_pages">
+        <item quantity="zero">لا صفحات</item>
+        <item quantity="one">صفحة</item>
+        <item quantity="two">صفحتان</item>
+        <item quantity="few">%d صفحات</item>
+        <item quantity="many">%d صفحة</item>
+        <item quantity="other">%d صفحة</item>
+    </plurals>
 </resources>

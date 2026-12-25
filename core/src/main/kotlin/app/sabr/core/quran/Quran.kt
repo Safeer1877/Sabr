@@ -19,6 +19,8 @@ data class Sura(
  */
 class Quran(text: String, divisions: String) {
 
+    private val wordCounts = IntArray(AYAHS + 1)
+
     private val verses: List<String> = text.lineSequence()
         .filter { it.isNotEmpty() && it[0].isDigit() }
         .map { it.substringAfter('|').substringAfter('|') }
@@ -90,6 +92,12 @@ class Quran(text: String, divisions: String) {
     fun words(ayah: Int): String {
         val whole = verses[ayah - 1]
         return opening(ayah)?.let { whole.drop(it.length + 1) } ?: whole
+    }
+
+    /** How many words an ayah has. Signs are not words. */
+    fun wordsIn(ayah: Int): Int {
+        if (wordCounts[ayah] == 0) wordCounts[ayah] = wordEnds(words(ayah)).size
+        return wordCounts[ayah]
     }
 
     /**

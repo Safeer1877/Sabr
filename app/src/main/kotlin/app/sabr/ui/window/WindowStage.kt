@@ -78,6 +78,9 @@ class WindowStage {
     /** Lights the arches the user asks for in the welcome, before anything protects yet. */
     var greetingLayers by mutableStateOf(emptyList<Boolean>())
 
+    /** The pages that were read, while the way through the Qur'an is open. */
+    var count by mutableStateOf<Int?>(null)
+
     /** Set by the qibla page while the compass speaks. */
     var needle by mutableStateOf<Subject.Needle?>(null)
 

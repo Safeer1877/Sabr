@@ -550,7 +550,7 @@
         <item quantity="one">%d آیت یا حدیث</item>
         <item quantity="other">%d آیات اور احادیث</item>
     </plurals>
-    <string name="quran_journey">قرآن کے ساتھ آپ کا سفر</string>
+    <string name="quran_journey">قرآن کا سفر</string>
     <string name="quran_journey_empty">ہر روشنی ایک صفحہ ہے اور ہر سطر ایک پارہ۔ کسی پر چھوئیں تو وہ صفحہ کھلے گا۔ پڑھنے پر وہ روشن ہو جاتی ہے۔</string>
     <plurals name="quran_pages_read">
         <item quantity="one">آپ نے %2$d میں سے %1$d صفحہ پڑھا ہے۔</item>
@@ -569,7 +569,7 @@
     <string name="ayah_notes">مترجم کے حواشی</string>
     <string name="ayah_explanation">تفسیر</string>
     <string name="page_read">پڑھ لیا</string>
-    <string name="page_mark">پڑھا ہوا نشان زد کریں</string>
+    <string name="page_mark">میں نے اسے کہیں اور پڑھا</string>
     <string name="reader_look">پڑھنے اور سننے کا انداز</string>
     <string name="reader_size">عربی کا سائز</string>
     <string name="reader_size_step">سائز %1$d از %2$d</string>
@@ -783,4 +783,50 @@
     <string name="method_portugal">پرتگال (لزبن)</string>
 
     <string name="mosque_others">باقی نمازیں</string>
+
+    <string name="quran_page">صفحہ %d</string>
+    <string name="page_share">%d%% پڑھا</string>
+    <string name="page_mark_ask">صبر کسی صفحے کو تب روشن کرتا ہے جب آپ اسے آخر تک پڑھ لیں۔ اگر آپ نے یہ صفحہ کسی اور مصحف میں پڑھا ہے تو خود روشن کر سکتے ہیں۔</string>
+    <string name="page_forget_ask">یہ صفحہ روشن ہے۔ آپ اس کی روشنی بجھا کر اسے دوبارہ پڑھ سکتے ہیں۔</string>
+    <string name="page_forget">دوبارہ پڑھیں</string>
+    <string name="page_leave">ایسے ہی رہنے دیں</string>
+    <string name="light_hint">الفاظ پر دائیں سے بائیں انگلی پھیریں۔ آپ کی جگہ محفوظ رہے گی۔ معنی کے لیے آیت کے نمبر پر دبائیں۔</string>
+    <string name="light_hint_hold">کسی لفظ کو دبائے رکھیں، پھر انگلی بائیں طرف پھیریں۔ آپ کی جگہ محفوظ رہے گی۔ معنی کے لیے آیت کے نمبر پر دبائیں۔</string>
+    <string name="light_go">روشنی چلائیں</string>
+    <string name="light_rest">روشنی روکیں</string>
+    <string name="light_back">اپنی جگہ پر واپس</string>
+    <string name="news_goal">آپ نے آج کے صفحات پڑھ لیے۔ اللہ قبول فرمائے۔</string>
+    <string name="news_part">پارہ %d روشن ہو گیا۔ اللہ قبول فرمائے۔</string>
+    <string name="news_round">آپ نے پورا قرآن پڑھ لیا۔ اللہ قبول فرمائے اور اسے آپ کے لیے نور بنائے۔</string>
+    <string name="reader_guide">آپ کے ساتھ چلنے والی روشنی</string>
+    <string name="guide_finger">میری انگلی</string>
+    <string name="guide_itself">خود بخود</string>
+    <string name="guide_none">کوئی نہیں</string>
+    <string name="guide_finger_detail">انگلی پھیرنے پر الفاظ روشن ہوتے ہیں۔ آخری لفظ آپ کا نشان ہے۔</string>
+    <string name="guide_itself_detail">روشنی آپ کی رفتار سے خود چلتی ہے، اور صفحہ اس کے ساتھ۔</string>
+    <string name="guide_none_detail">صرف متن۔ صفحہ تب شمار ہوتا ہے جب آپ آخر تک پہنچیں اور پڑھنے کا وقت گزرے۔</string>
+    <string name="reader_pace">رفتار</string>
+    <string name="pace_slower">آہستہ</string>
+    <string name="pace_faster">تیز</string>
+    <string name="pace_words">فی منٹ الفاظ: %d</string>
+    <string name="reader_pages">کتاب کیسے چلتی ہے</string>
+    <string name="pages_scroll">اسکرول</string>
+    <string name="pages_turn">صفحے پلٹیں</string>
+    <string name="way_part">پارہ %d</string>
+    <string name="way_pages">%2$d میں سے %1$d صفحے</string>
+    <string name="way_today">آج: %2$d میں سے %1$d صفحے</string>
+    <string name="way_today_free">آج پڑھے صفحات: %d</string>
+    <string name="way_goal">ہر روز کتنا</string>
+    <string name="way_goal_none">کوئی ہدف نہیں</string>
+    <string name="way_goal_detail">اللہ کو دین (کا) وہی عمل زیادہ پسند ہے، جس کا کرنے والے اسے ہمیشہ کرے۔ (متفق علیہ)</string>
+    <string name="way_until">اس رفتار سے آپ %s کو ختم قرآن تک پہنچیں گے، ان شاء اللہ۔</string>
+    <string name="way_open">پورا راستہ دیکھیں</string>
+    <string name="way_from">%s سے</string>
+    <string name="way_lit">روشن چراغ: %2$d میں سے %1$d</string>
+    <string name="way_empty">تیس چراغ، ہر پارے کا ایک۔ جیسے جیسے آپ صفحے پڑھتے ہیں چراغ روشنی سے بھرتا ہے۔</string>
+
+    <plurals name="way_goal_pages">
+        <item quantity="one">%d صفحہ</item>
+        <item quantity="other">%d صفحے</item>
+    </plurals>
 </resources>
