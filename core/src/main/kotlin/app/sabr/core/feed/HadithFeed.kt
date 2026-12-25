@@ -85,7 +85,7 @@ class HadithFeed(private val hadiths: Hadiths, private val topics: Topics, val s
         val topic = topics.all.find { it.key == need }
         val byHand = topic?.hadiths.orEmpty().mapNotNull(hadiths::get)
         val bySubject = open.filter { need in it.subjects }.map { it.hadith }.sortedBy { it.text.length }
-        val byWord = topic?.let { hadiths.find(it.words.first()) }.orEmpty()
+        val byWord = topic?.let { hadiths.find(it.words.first()) }.orEmpty().filter { it.text.length <= LONGEST }
         return (byHand + bySubject + byWord).distinctBy { it.id }.filter { it.id in entries }
     }
 

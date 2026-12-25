@@ -159,7 +159,15 @@ fun BookText(book: OpenBook, view: BookView, recited: Int, sizeSp: Int, guide: P
                 is BookRow.End -> PageEnd(row.page, pages)
                 is BookRow.Text -> when {
                     book.translation != null -> WithMeaning(book, row.ayahs, recited, sizeSp, guide, view.layouts)
-                    guide.isLit -> LitAyahs(quran, row.ayahs, guide, view.layouts, sizeSp, Modifier.textMargin())
+                    guide.isLit -> LitAyahs(
+                        quran,
+                        row.ayahs,
+                        guide,
+                        view.layouts,
+                        sizeSp,
+                        Modifier.textMargin(),
+                        recited,
+                    )
                     else -> Flowing(quran, row.ayahs, recited, sizeSp, view.layouts, guide.onAyah)
                 }
             }
@@ -328,7 +336,7 @@ private fun Credit(text: String) = Text(
         .padding(horizontal = Spacing.lg, vertical = Spacing.md),
 )
 
-private const val RECITED = 0.3f
+const val RECITED = 0.3f
 private const val HEAD_LARGER = 4
 private const val PAGE_SIDE = 22
 private const val MEANING_TOP = 10

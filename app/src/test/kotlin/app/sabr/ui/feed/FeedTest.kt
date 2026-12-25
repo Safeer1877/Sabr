@@ -157,5 +157,13 @@ class FeedTest {
         assertEquals(1, paint(3298, SceneKind.NIGHT, PictureShape.STORY, hasArabic = true))
         assertEquals(1, paint(5845, SceneKind.LANTERNS, PictureShape.POST, hasArabic = false))
         assertTrue(paint(longest.id, SceneKind.DUNES, PictureShape.POST, hasArabic = true) in 2..4)
+        // The longest single sentences there are. They are never cut, and never run over the edge.
+        val hardest = listOf(66234, 3503, 3293, 4817).map { id ->
+            PictureWords(CardWords(hadiths[id] ?: arabic[id]!!, "patience", "", ""), arabic[id]!!.text)
+        }
+        PictureShape.entries.forEach { shape ->
+            val pages = hardest.flatMap { painter.pagesOf(it, shape) }
+            assertTrue(pages.all { with(painter) { it.height() <= roomIn(shape) } })
+        }
     }
 }

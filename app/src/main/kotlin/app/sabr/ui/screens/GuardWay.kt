@@ -163,7 +163,7 @@ fun GuardWaySteps(way: GuardWay) {
 
 @Composable
 private fun Elsewhere(text: Int, onClick: () -> Unit) =
-    QuietButton(stringResource(text), onClick, Modifier.padding(horizontal = Spacing.sm))
+    QuietButton(stringResource(text), onClick, Modifier.padding(horizontal = Spacing.md))
 
 /** The three steps by their numbers. What is done stays lit, and each can be opened again. */
 @Composable

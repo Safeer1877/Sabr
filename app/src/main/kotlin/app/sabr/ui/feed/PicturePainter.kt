@@ -48,7 +48,7 @@ class PicturePainter(
     private val isLatin: Boolean,
     private val credit: (Int) -> String,
 ) {
-    private class Page(val arabic: TextLayoutResult?, val text: TextLayoutResult?)
+    internal class Page(val arabic: TextLayoutResult?, val text: TextLayoutResult?)
 
     fun paint(words: PictureWords, scene: LivingScene, shape: PictureShape): List<Bitmap> {
         val pages = pagesOf(words, shape)
@@ -59,34 +59,38 @@ class PicturePainter(
     }
 
     /** The largest letters with which everything fits on one picture, or else the smallest on several. */
-    private fun pagesOf(words: PictureWords, shape: PictureShape): List<Page> {
+    internal fun pagesOf(words: PictureWords, shape: PictureShape): List<Page> {
         val room = roomIn(shape)
         SIZES.forEach { size ->
             val page = Page(words.arabic?.let { arabic(it, size) }, text(words.words.hadith.text, size))
             if (page.height() <= room) return listOf(page)
         }
-        val size = SIZES.last()
-        val arabic = words.arabic?.let { fit(it, room) { part -> arabic(part, size) } }.orEmpty()
-        val texts = fit(words.words.hadith.text, room) { part -> text(part, size) }
+        val arabic = words.arabic?.let { fit(it, room, ::arabic) }.orEmpty()
+        val texts = fit(words.words.hadith.text, room, ::text)
         return arabic.map { Page(it, null) } + texts.map { Page(null, it) }
     }
 
-    /** Cuts only at the end of a sentence, into as few parts as fit. */
-    private fun fit(text: String, room: Float, measure: (String) -> TextLayoutResult): List<TextLayoutResult> {
-        var most = text.length
-        while (most > SHORTEST_PART) {
-            val parts = inParts(text, most).map(measure)
-            if (parts.all { it.size.height <= room }) return parts
-            most = most * 4 / 5
+    /**
+     * Cuts only at the end of a sentence, into as few parts as fit. One long sentence is never cut, so for
+     * it the letters become smaller than anywhere else.
+     */
+    private fun fit(text: String, room: Float, measure: (String, Int) -> TextLayoutResult): List<TextLayoutResult> {
+        SMALLER.forEach { size ->
+            var most = text.length
+            while (most > SHORTEST_PART) {
+                val parts = inParts(text, most).map { measure(it, size) }
+                if (parts.all { it.size.height <= room }) return parts
+                most = most * 4 / 5
+            }
         }
-        return inParts(text, most).map(measure)
+        return inParts(text, SHORTEST_PART).map { measure(it, SMALLER.last()) }
     }
 
-    private fun Page.height(): Float =
+    internal fun Page.height(): Float =
         (arabic?.size?.height ?: 0) + (text?.size?.height ?: 0) + if (arabic != null && text != null) BETWEEN * UNIT else 0f
 
     /** Apps lay their own buttons over the top and the foot of a story, so nothing may stand there. */
-    private fun roomIn(shape: PictureShape): Float = shape.high - (topOf(shape) + footOf(shape)) * UNIT
+    internal fun roomIn(shape: PictureShape): Float = shape.high - (topOf(shape) + footOf(shape)) * UNIT
 
     private fun topOf(shape: PictureShape) = if (shape == PictureShape.STORY) 164f else 92f
     private fun footOf(shape: PictureShape) = if (shape == PictureShape.STORY) 172f else 106f
@@ -169,6 +173,7 @@ class PicturePainter(
         val DENSITY = Density(UNIT, 1f)
         val WIDTH = Constraints.fixedWidth((328 * UNIT).toInt())
         val SIZES = listOf(30, 27, 24, 22, 20, 18, 16, 15, 14)
+        val SMALLER = listOf(14, 13, 12, 11, 10, 9)
         val SHADE = Shadow(Color.Black.copy(alpha = 0.45f), Offset(0f, UNIT), 9f * UNIT)
         const val BETWEEN = 22f
         const val SHORTEST_PART = 80

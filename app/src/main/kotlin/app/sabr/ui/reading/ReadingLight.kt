@@ -150,6 +150,13 @@ class LitText(quran: Quran, val ayahs: IntRange) {
         else -> starts[place.ayah - ayahs.first] + ends[place.ayah - ayahs.first][place.read - 1]
     }
 
+    /** Where [ayah] begins, and where its sign ends. Null when it is not in this text. */
+    fun whole(ayah: Int): IntRange? {
+        if (ayah !in ayahs) return null
+        val index = ayah - ayahs.first
+        return starts[index]..(if (ayah == ayahs.last) text.length else starts[index + 1] - 1)
+    }
+
     /** The word just before [place], or null when that is not in this text. */
     fun word(place: WordPlace): IntRange? {
         if (place.ayah !in ayahs || place.read == 0) return null

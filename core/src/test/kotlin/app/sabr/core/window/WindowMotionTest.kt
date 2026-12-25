@@ -26,6 +26,7 @@ class WindowMotionTest {
             Subject.Nothing,
             Subject.Number("6:59"),
             Subject.Word,
+            Subject.Arches,
             Subject.Needle(0.2f, isFacing = false),
             Subject.Doorway,
             Subject.Moon,

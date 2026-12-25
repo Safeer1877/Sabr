@@ -77,7 +77,16 @@ class LitLayouts {
  * of an ayah opens its meaning.
  */
 @Composable
-fun LitAyahs(quran: Quran, ayahs: IntRange, guide: PageGuide, layouts: LitLayouts, sizeSp: Int, modifier: Modifier) {
+fun LitAyahs(
+    quran: Quran,
+    ayahs: IntRange,
+    guide: PageGuide,
+    layouts: LitLayouts,
+    sizeSp: Int,
+    modifier: Modifier,
+    /** The ayah that is heard now, which stands on light. */
+    recited: Int = 0,
+) {
     val colors = LocalWindowColors.current
     val lit = remember(quran, ayahs) { LitText(quran, ayahs) }
     var layout by remember(lit) { mutableStateOf<TextLayoutResult?>(null) }
@@ -99,6 +108,10 @@ fun LitAyahs(quran: Quran, ayahs: IntRange, guide: PageGuide, layouts: LitLayout
         },
         modifier = modifier
             .drawWithContent {
+                lit.whole(recited)?.let { heard ->
+                    val path = layout?.getPathForRange(heard.first, heard.last)
+                    if (path != null) drawPath(path, colors.light, alpha = RECITED)
+                }
                 drawContent()
                 val shown = layout ?: return@drawWithContent
                 val now = word
