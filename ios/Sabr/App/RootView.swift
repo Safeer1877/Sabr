@@ -117,7 +117,7 @@ struct RootView: View {
 
     private var places: some View {
         ZStack(alignment: .top) {
-            Pager(tab: $router.tab, position: all.position, stage: all.stage, moves: !isStill, isRightToLeft: isRightToLeft) {
+            Pager(tab: $router.tab, position: all.position, stage: all.stage, moves: !isStill && router.page == nil, isRightToLeft: isRightToLeft) {
                 HStack(spacing: 0) {
                     ForEach(Tab.allCases) { tab in
                         PlaceView(tab: tab)

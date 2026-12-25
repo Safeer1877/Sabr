@@ -227,6 +227,7 @@ private struct LightHint: View {
 
     var body: some View {
         Paragraph(Say.text(reader.look.turnsPages ? "light_hint_hold" : "light_hint"))
+            .frame(maxWidth: Spacing.widest, alignment: .leading)
             .onChange(of: lamp.place) { _ in
                 words += 1
                 if words == Self.wordsToKnow { reader.look.knowsLight = true }

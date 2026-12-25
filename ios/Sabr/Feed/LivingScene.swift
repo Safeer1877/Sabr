@@ -152,7 +152,7 @@ final class LivingScene {
         stars(page, time, 26, 0.3)
         let sun = CGPoint(x: page.w * (0.44 + 0.34 * turn), y: page.h * 0.705)
         page.glow(rgb(0xFFD08A), sun, page.w * 0.75, 0.6)
-        page.dot(sun, page.w * 0.075, rgb(0xFFE2B0))
+        page.dot(sun, page.w * 0.075, rgb(0xFFC27A).opacity(0.75))
         dune(page, 0.76, 0.03, 1.1, turn * 6, 0xB45A45, 0x8C3E40)
         dune(page, 0.815, 0.045, 0.8, 2 + turn * 5, 0x93433F, 0x6A2B3C)
         dune(page, 0.89, 0.05, 0.9, 4.4 + turn * 4, 0x6C2C3B, 0x3D1831)
@@ -294,7 +294,7 @@ final class LivingScene {
         stars(page, time, 30, 0.3)
         let sun = CGPoint(x: page.w * (0.32 + 0.36 * turn), y: page.h * (0.72 - 0.012 * sin(time * 0.15)))
         page.glow(rgb(0xFFD9A0), sun, page.w * 0.8, 0.62)
-        page.dot(sun, page.w * 0.06, rgb(0xFFEBC4))
+        page.dot(sun, page.w * 0.06, rgb(0xFFCFA0).opacity(0.75))
         ridge(page, 0.7, 0.11, 0, 0x8D5A86)
         mist(page, time, 0.755, 0)
         ridge(page, 0.78, 0.1, 40, 0x5E4079)
@@ -391,6 +391,9 @@ final class LivingScene {
         if measured != CGSize(width: w, height: h) { vines = [false, true].map { vine(page, isTop: $0) } }
         let gold = rgb(0xF6C58E), grown = min(1, 0.35 + time / 5)
         for (index, vine) in vines.enumerated() {
+            var page = page
+            // The lower one stands behind the names of those who passed the words on.
+            if index == 1 { page.context.opacity = 0.45 }
             let end = vine.at(grown).place
             let stem = Path { $0.addLines(zip(vine.points, vine.lengths).filter { $0.1 < vine.length * grown }.map(\.0) + [end]) }
             page.context.stroke(stem, with: .color(gold.opacity(0.75)), style: page.round(1.8 * unit))

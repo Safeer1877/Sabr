@@ -222,8 +222,8 @@
 "keep_undo" = "Do not keep any more";
 "kept_count#one" = "%lld kept";
 "kept_count#other" = "%lld kept";
-"kept_empty" = "Nothing here yet. Tap the heart on an ayah or a hadith, and it waits for you here.";
-"kept_none" = "Tap the heart on an ayah or a hadith to keep it";
+"kept_empty" = "Nothing here yet. Tap the bookmark on an ayah or a hadith, and it waits for you here.";
+"kept_none" = "Tap the bookmark on an ayah or a hadith to keep it";
 "language_title" = "Language";
 "language_where" = "Choose Sabr's language in iPhone's settings.";
 "light_back" = "Back to where I was";

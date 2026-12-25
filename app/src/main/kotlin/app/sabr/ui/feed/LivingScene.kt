@@ -258,7 +258,7 @@ class LivingScene(val kind: SceneKind, seed: Int) {
         stars(time, 26, 0.3f)
         val sun = Offset(size.width * (0.44f + 0.34f * turn), size.height * 0.705f)
         glow(Color(0xFFFFD08A), sun, size.width * 0.75f, 0.6f)
-        drawCircle(Color(0xFFFFE2B0), size.width * 0.075f, sun)
+        drawCircle(Color(0xFFFFC27A).copy(alpha = 0.75f), size.width * 0.075f, sun)
         dune(0.76f, 0.03f, 1.1f, turn * 6f, Color(0xFFB45A45) to Color(0xFF8C3E40))
         dune(0.815f, 0.045f, 0.8f, 2f + turn * 5f, Color(0xFF93433F) to Color(0xFF6A2B3C))
         dune(0.89f, 0.05f, 0.9f, 4.4f + turn * 4f, Color(0xFF6C2C3B) to Color(0xFF3D1831))
@@ -440,7 +440,7 @@ class LivingScene(val kind: SceneKind, seed: Int) {
         stars(time, 30, 0.3f)
         val sun = Offset(size.width * (0.32f + 0.36f * turn), size.height * (0.72f - 0.012f * sin(time * 0.15f)))
         glow(Color(0xFFFFD9A0), sun, size.width * 0.8f, 0.62f)
-        drawCircle(Color(0xFFFFEBC4), size.width * 0.06f, sun)
+        drawCircle(Color(0xFFFFCFA0).copy(alpha = 0.75f), size.width * 0.06f, sun)
         ridge(0.7f, 0.11f, 0, Color(0xFF8D5A86))
         mist(time, 0.755f, 0)
         ridge(0.78f, 0.1f, 40, Color(0xFF5E4079))
@@ -540,10 +540,12 @@ class LivingScene(val kind: SceneKind, seed: Int) {
         val gold = Color(0xFFF6C58E)
         val grown = (0.35f + time / 5f).coerceAtMost(1f)
         vines.forEachIndexed { index, vine ->
+            // The lower one stands behind the names of those who passed the words on.
+            val strength = if (index == 0) 1f else 0.45f
             val measure = PathMeasure().apply { setPath(vine, false) }
             path.reset()
             measure.getSegment(0f, measure.length * grown, path)
-            drawPath(path, gold.copy(alpha = 0.75f), style = Stroke(1.8f * unit, cap = StrokeCap.Round))
+            drawPath(path, gold.copy(alpha = 0.75f * strength), style = Stroke(1.8f * unit, cap = StrokeCap.Round))
             repeat(LEAVES) { leaf ->
                 val along = (leaf + 0.6f) / LEAVES
                 val opened = ((grown - along) * 6f).coerceIn(0f, 1f)
@@ -556,7 +558,7 @@ class LivingScene(val kind: SceneKind, seed: Int) {
                         at,
                         atan2(way.y, way.x) + side * 0.9f + sway,
                         size.width * (0.07f - 0.035f * along) * opened,
-                        if (leaf % 3 == 0) Color(0xFFE79A84) else gold,
+                        (if (leaf % 3 == 0) Color(0xFFE79A84) else gold).copy(alpha = strength),
                     )
                 }
             }
@@ -565,6 +567,7 @@ class LivingScene(val kind: SceneKind, seed: Int) {
                     measure.getPosition(measure.length),
                     size.width * if (index == 0) 0.075f else 0.055f,
                     time + index,
+                    strength,
                 )
             }
         }
@@ -607,12 +610,12 @@ class LivingScene(val kind: SceneKind, seed: Int) {
         drawPath(second, color)
     }
 
-    private fun DrawScope.blossom(at: Offset, radius: Float, time: Float) {
-        repeat(8) { leaf(at, PI_F / 4 * (it + 0.5f), radius * 1.55f, Color(0xFFD9657B).copy(alpha = 0.9f)) }
-        repeat(
-            8,
-        ) { leaf(at, PI_F / 4 * it + 0.08f * sin(time * 0.6f), radius * 1.25f, Color(0xFFFFB3A8).copy(alpha = 0.92f)) }
-        drawCircle(Color(0xFFFFE7B5), radius * 0.26f, at)
+    private fun DrawScope.blossom(at: Offset, radius: Float, time: Float, strength: Float) {
+        val outer = Color(0xFFD9657B).copy(alpha = 0.9f * strength)
+        val inner = Color(0xFFFFB3A8).copy(alpha = 0.92f * strength)
+        repeat(8) { leaf(at, PI_F / 4 * (it + 0.5f), radius * 1.55f, outer) }
+        repeat(8) { leaf(at, PI_F / 4 * it + 0.08f * sin(time * 0.6f), radius * 1.25f, inner) }
+        drawCircle(Color(0xFFFFE7B5).copy(alpha = strength), radius * 0.26f, at)
     }
 
     private companion object {

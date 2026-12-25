@@ -538,8 +538,8 @@
     <string name="quran_page_part">صفحہ %1$d، پارہ %2$d</string>
     <string name="quran_find">سورت یا آیت تلاش کریں</string>
     <string name="quran_find_detail">نام، نمبر یا موضوع سے</string>
-    <string name="kept_none">کسی آیت یا حدیث پر دل کو چھوئیں تو وہ یہاں محفوظ ہو جائے گی</string>
-    <string name="kept_empty">ابھی یہاں کچھ نہیں۔ کسی آیت یا حدیث پر دل کو چھوئیں، وہ یہاں آپ کا انتظار کرے گی۔</string>
+    <string name="kept_none">کسی آیت یا حدیث پر بُک مارک کو چھوئیں تو وہ یہاں محفوظ ہو جائے گی</string>
+    <string name="kept_empty">ابھی یہاں کچھ نہیں۔ کسی آیت یا حدیث پر بُک مارک کو چھوئیں، وہ یہاں آپ کا انتظار کرے گی۔</string>
     <plurals name="kept_count">
         <item quantity="one">%d محفوظ</item>
         <item quantity="other">%d محفوظ</item>

@@ -29,7 +29,7 @@ report() {
 # Takes picture $2 of device $1. On a busy runner simctl can hang for minutes, longer than the walk waits.
 take() {
   local try
-  for try in 1 2 3; do
+  for try in 1 2 3 4 5; do
     perl -e 'alarm shift; exec @ARGV' 25 xcrun simctl io "$1" screenshot "$2" > /dev/null 2>&1 && return
     echo "The camera was stuck or failed (try $try): $2"
   done

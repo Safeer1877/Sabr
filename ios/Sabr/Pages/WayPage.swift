@@ -64,14 +64,17 @@ struct WayPage: View {
                 // The pages that were read float here as a number.
                 StageSpace(above: room.top + 72, share: Self.share(room))
                 Today(way: way, rounds: practice.rounds) { router.open(.reader(nil)) }
-                ForEach(way.parts) { part in
-                    Stop(quran: quran, way: way, index: part.juz - 1) {
-                        withAnimation(.easeOut(duration: 0.3)) { opened = open == part.juz ? 0 : part.juz }
-                    }
-                    if open == part.juz {
-                        PartPages(part: part, read: practice.pages) { router.open(.reader(quran.ayahs(ofPage: $0).lowerBound)) }
-                            .transition(.opacity)
-                    }
+                // Thirty lanterns that burn are much to draw. Only those on the screen are there.
+                LazyVStack(spacing: 0) {
+                    ForEach(way.parts) { part in
+                        Stop(quran: quran, way: way, index: part.juz - 1) {
+                            withAnimation(.easeOut(duration: 0.3)) { opened = open == part.juz ? 0 : part.juz }
+                        }
+                        if open == part.juz {
+                            PartPages(part: part, read: practice.pages) { router.open(.reader(quran.ayahs(ofPage: $0).lowerBound)) }
+                                .transition(.opacity)
+                        }
+                }
                 }
             }
         }

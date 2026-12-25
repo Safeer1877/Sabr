@@ -606,8 +606,8 @@
     <string name="quran_page_part">الصفحة %1$d، الجزء %2$d</string>
     <string name="quran_find">ابحث عن سورة أو آية</string>
     <string name="quran_find_detail">بالاسم أو الرقم أو الموضوع</string>
-    <string name="kept_none">المس القلب عند آية أو حديث لحفظه</string>
-    <string name="kept_empty">لا شيء هنا بعد. المس القلب عند آية أو حديث فتجده هنا.</string>
+    <string name="kept_none">المس علامة الحفظ عند آية أو حديث لحفظه</string>
+    <string name="kept_empty">لا شيء هنا بعد. المس علامة الحفظ عند آية أو حديث فتجده هنا.</string>
     <plurals name="kept_count">
         <item quantity="zero">لا شيء</item>
         <item quantity="one">محفوظ واحد</item>

@@ -14,6 +14,12 @@ final class NothingIsLeftOutTests: XCTestCase {
         try keepsItsHeight(HadithWords(String(repeating: "How astonishing the believer's affair is! ", count: 6), style: .bodyLarge))
     }
 
+    /// It stands in thousands of hadiths, and another typeface would let it run into the lines around it.
+    func testTheTypefaceHasTheSignOfTheBlessing() {
+        var sign: UniChar = 0xFDFA, glyph: CGGlyph = 0
+        XCTAssertTrue(CTFontGetGlyphsForCharacters(Typeface.font(16, weight: 500), &sign, &glyph, 1))
+    }
+
     /// However long a hadith is, its picture holds every word of it, on as many pictures as that takes.
     func testAPictureHoldsTheWholeHadith() throws {
         let subjects = Subjects(bundledText("subjects.tsv"), topics: Books.topics)

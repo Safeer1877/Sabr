@@ -551,8 +551,8 @@
     <string name="quran_page_part">Page %1$d, part %2$d</string>
     <string name="quran_find">Find a sura or an ayah</string>
     <string name="quran_find_detail">By name, number, or what it is about</string>
-    <string name="kept_none">Tap the heart on an ayah or a hadith to keep it</string>
-    <string name="kept_empty">Nothing here yet. Tap the heart on an ayah or a hadith, and it waits for you here.</string>
+    <string name="kept_none">Tap the bookmark on an ayah or a hadith to keep it</string>
+    <string name="kept_empty">Nothing here yet. Tap the bookmark on an ayah or a hadith, and it waits for you here.</string>
     <plurals name="kept_count">
         <item quantity="one">%d kept</item>
         <item quantity="other">%d kept</item>

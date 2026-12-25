@@ -43,6 +43,8 @@ final class PagerController<Pages: View>: UIViewController, UIScrollViewDelegate
     private let stage: WindowStage
     private let scroller = UIScrollView()
     private var shown = Tab.home
+    /// Where the pages are going by themselves. Nil while a finger moves them.
+    private var goal: Tab?
 
     init(pages: Pages, position: PlacePosition, stage: WindowStage) {
         host = UIHostingController(rootView: pages)
@@ -94,13 +96,17 @@ final class PagerController<Pages: View>: UIViewController, UIScrollViewDelegate
     }
 
     private func go(to tab: Tab) {
+        goal = tab
         let target = CGPoint(x: offset(CGFloat(tab.rawValue)), y: 0)
         if scroller.contentOffset == target { return settle() }
         scroller.setContentOffset(target, animated: moves)
         if !moves { settle() }
     }
 
-    private func follow(_ place: CGFloat) { scroller.contentOffset.x = offset(place) }
+    private func follow(_ place: CGFloat) {
+        goal = nil
+        scroller.contentOffset.x = offset(place)
+    }
 
     private func letGo() { go(to: position.nearest) }
 
@@ -117,12 +123,16 @@ final class PagerController<Pages: View>: UIViewController, UIScrollViewDelegate
         stage.page = Float(place)
     }
 
+    func scrollViewWillBeginDragging(_ scrollView: UIScrollView) { goal = nil }
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) { settle() }
     func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) { settle() }
     func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate: Bool) { if !willDecelerate { settle() } }
 
     private func settle() {
-        shown = position.nearest
+        // A movement that was cut short, by a page that opened over it or by the next one, still arrives.
+        if let goal { scroller.contentOffset.x = offset(CGFloat(goal.rawValue)) }
+        shown = goal ?? position.nearest
+        goal = nil
         onSettle(shown)
     }
 }
