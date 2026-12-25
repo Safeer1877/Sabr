@@ -6,20 +6,30 @@ import Foundation
 enum Words {
     /// The words of `text` in the order they stand in.
     static func of(_ text: String) -> [String] {
+        var stems: [String: String] = [:]
+        return of(text, &stems)
+    }
+
+    /// `stems` remembers the words of one text for the next, because most of them come again and again.
+    static func of(_ text: String, _ stems: inout [String: String]) -> [String] {
         var words: [String] = []
         var word = String.UnicodeScalarView()
-        func end() {
-            if !word.isEmpty { words.append(stem(String(word))) }
+        func end(_ stems: inout [String: String]) {
+            guard !word.isEmpty else { return }
+            let whole = String(word)
+            let short = stems[whole] ?? stem(whole)
+            stems[whole] = short
+            words.append(short)
             word = String.UnicodeScalarView()
         }
         for sign in text.decomposedStringWithCanonicalMapping.unicodeScalars {
             switch fold(sign) {
             case .letter(let letter): word.append(letter)
             case .silent: break
-            case .gap: end()
+            case .gap: end(&stems)
             }
         }
-        end()
+        end(&stems)
         return words
     }
 
@@ -121,9 +131,9 @@ struct SearchIndex {
 
     init(_ texts: [String]) {
         var places: [String: [(text: Int, times: Int)]] = [:]
-        var lengths: [Int] = []
+        var lengths: [Int] = [], stems: [String: String] = [:]
         for (index, text) in texts.enumerated() {
-            let words = Words.of(text)
+            let words = Words.of(text, &stems)
             lengths.append(words.count)
             var times: [String: Int] = [:]
             for word in words { times[word, default: 0] += 1 }

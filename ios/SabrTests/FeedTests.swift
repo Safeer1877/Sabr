@@ -42,6 +42,24 @@ final class HadithFeedTests: XCTestCase {
         XCTAssertTrue(Set(next.map(\.id)).isDisjoint(with: cards.map(\.id)))
     }
 
+    func testWhatOnlyHasTheWordsOfANeedComesOnceTheOthersHaveRunOut() throws {
+        let topic = try XCTUnwrap(Books.topics.all.first { $0.key == "patience" })
+        var came: [Int] = []
+        while true {
+            let next = feed.cards(for: [topic.key], HadithTaste(), before: Set(came)).map(\.id)
+            if next.isEmpty { break }
+            came += next
+        }
+        XCTAssertEqual(Set(came).count, came.count)
+        let isSure = came.map { topic.hadiths.contains($0) || feed.subjects(of: $0).contains(topic.key) }
+        XCTAssertEqual(isSure, isSure.filter { $0 } + isSure.filter { !$0 })
+        let byWord = Books.english.find(topic.words[0]).filter {
+            $0.text.utf16.count <= HadithFeed.longest && Self.subjects.isForAll($0)
+        }
+        XCTAssertTrue(Set(byWord.map(\.id)).isSubset(of: came))
+        XCTAssertTrue(isSure.contains(false))
+    }
+
     func testNobodyIsShownPunishmentsOrWarfareWithoutHavingAsked() {
         let shown = Set((1...60).flatMap { forYou(HadithTaste(), $0) }.map(\.id)).compactMap { Books.english[$0] }
         XCTAssertGreaterThan(shown.count, 200)

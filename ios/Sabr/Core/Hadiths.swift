@@ -24,8 +24,18 @@ final class Hadiths {
     let all: [Hadith]
     private let byID: [Int: Hadith]
     private let topics: Topics
-    /// The title says what a hadith is about, so its words count twice.
-    private lazy var index = SearchIndex(all.map { "\($0.title)\n\($0.title)\n\($0.text)" })
+    private let building = NSLock()
+    private var builtIndex: SearchIndex?
+    /// The title says what a hadith is about, so its words count twice. The feed and the search may both be
+    /// the first to ask for it, each on its own thread.
+    private var index: SearchIndex {
+        building.lock()
+        defer { building.unlock() }
+        if let builtIndex { return builtIndex }
+        let index = SearchIndex(all.map { "\($0.title)\n\($0.title)\n\($0.text)" })
+        builtIndex = index
+        return index
+    }
 
     init(_ text: String, topics: Topics) {
         self.topics = topics

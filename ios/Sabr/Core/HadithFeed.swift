@@ -74,31 +74,57 @@ final class HadithFeed {
 
     /// The next cards for those who chose `needs`, each need in its turn. `before` are the cards they have had.
     func cards(for needs: [String], _ taste: HadithTaste, before: Set<Int>, count: Int = part) -> [FeedCard] {
-        var rows = needs.map { need -> (need: String, ids: ArraySlice<Int>) in
-            let ids = fitting(need)
-            return (need, (ids.filter { taste.seen[$0] == nil } + ids.filter { taste.seen[$0] != nil })[...])
-        }
+        let rows = needs.map { need in (need: need, row: Row(sure(need), taste) { self.byWord(need) }) }
         var taken = before, cards: [FeedCard] = [], isFound = true
         while cards.count < count, isFound {
             isFound = false
-            for index in rows.indices {
-                rows[index].ids = rows[index].ids.drop(while: taken.contains)
-                guard let id = rows[index].ids.popFirst() else { continue }
+            for (need, row) in rows {
+                guard let id = row.next(notIn: taken) else { continue }
                 isFound = true
                 taken.insert(id)
-                cards.append(FeedCard(id: id, subject: rows[index].need))
+                cards.append(FeedCard(id: id, subject: need))
             }
         }
         return Array(cards.prefix(count))
     }
 
-    /// What was chosen by hand comes first, then what the publisher put under it, then what has its words.
-    private func fitting(_ need: String) -> [Int] {
-        let topic = topics.all.first { $0.key == need }
+    /// The hadiths for one need: first the new ones, then those the reader has had on other days. To look
+    /// for `words` every hadith has to be read once, so that waits until the others have run out.
+    private final class Row {
+        private var next: ArraySlice<Int>
+        private var known: [Int]
+        private let taste: HadithTaste
+        private var words: (() -> [Int])?
+
+        init(_ sure: [Int], _ taste: HadithTaste, words: @escaping () -> [Int]) {
+            next = sure.filter { taste.seen[$0] == nil }[...]
+            known = sure.filter { taste.seen[$0] != nil }
+            self.taste = taste
+            self.words = words
+        }
+
+        func next(notIn taken: Set<Int>) -> Int? {
+            next = next.drop(while: taken.contains)
+            if next.isEmpty, let found = words?() {
+                words = nil
+                next = (found.filter { taste.seen[$0] == nil } + known + found.filter { taste.seen[$0] != nil })
+                    .drop(while: taken.contains)
+            }
+            return next.popFirst()
+        }
+    }
+
+    /// What was chosen by hand comes first, then what the publisher put under it.
+    private func sure(_ need: String) -> [Int] {
         let bySubject = open.filter { $0.subjects.contains(need) }.map(\.hadith).enumerated()
             .sorted { ($0.element.text.utf16.count, $0.offset) < ($1.element.text.utf16.count, $1.offset) }.map(\.element.id)
-        let byWord = (topic?.words.first.map(hadiths.find) ?? []).filter { $0.text.utf16.count <= Self.longest }.map(\.id)
-        return ((topic?.hadiths ?? []) + bySubject + byWord).unique.filter { entries[$0] != nil }
+        return ((topics.all.first { $0.key == need }?.hadiths ?? []) + bySubject).unique.filter { entries[$0] != nil }
+    }
+
+    /// What has the words of it.
+    private func byWord(_ need: String) -> [Int] {
+        guard let word = topics.all.first(where: { $0.key == need })?.words.first else { return [] }
+        return hadiths.find(word).filter { $0.text.utf16.count <= Self.longest && entries[$0.id] != nil }.map(\.id)
     }
 
     /// The next cards for this reader. `helpful` are subjects that fit what their own notes say is hard.

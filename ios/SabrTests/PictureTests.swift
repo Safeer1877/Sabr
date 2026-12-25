@@ -66,7 +66,10 @@ final class PictureTests: XCTestCase {
         all.feed.open(language)
         all.router.open(.feed)
         try await picture("\(language)-3-feed-chosen", all)
-        for (index, card) in (all.feed.feed?.cards ?? []).prefix(2).enumerated() {
+        // The picture above was taken two seconds after the feed was opened. By then it has to be there.
+        let cards = try XCTUnwrap(all.feed.feed, "The feed is still loading").cards
+        XCTAssertGreaterThan(cards.count, 2)
+        for (index, card) in cards.prefix(2).enumerated() {
             let feed = try XCTUnwrap(all.feed.feed), hadith = try XCTUnwrap(feed.hadiths[card.id])
             for shape in PictureShape.allCases {
                 let picture = Picture(

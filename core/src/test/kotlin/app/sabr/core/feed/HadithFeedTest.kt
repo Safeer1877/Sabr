@@ -44,6 +44,25 @@ class HadithFeedTest {
     }
 
     @Test
+    fun `what only has the words of a need comes once the others have run out`() {
+        val hadiths = Hadiths(asset("en.tsv"), topics)
+        val topic = topics.all.first { it.key == "patience" }
+        val came = mutableListOf<Int>()
+        do {
+            val next = feed.forNeeds(setOf(topic.key), HadithTaste(), came.toSet(), HadithFeed.PART)
+            came += next.map { it.id }
+        } while (next.isNotEmpty())
+        assertEquals(came.distinct(), came)
+        val isSure = came.map { it in topic.hadiths || topic.key in feed.subjectsOf(it) }
+        assertEquals(isSure.sortedDescending(), isSure)
+        assertTrue(false in isSure)
+        val byWord = hadiths.find(
+            topic.words.first(),
+        ).filter { it.text.length <= HadithFeed.LONGEST && subjects.isForAll(it) }
+        assertTrue(came.containsAll(byWord.map { it.id }))
+    }
+
+    @Test
     fun `nobody is shown punishments or warfare without having asked`() {
         val hadiths = Hadiths(asset("en.tsv"), topics)
         val shown = (1..60).flatMap { forYou(HadithTaste(), it) }.map { checkNotNull(hadiths[it.id]) }.distinct()

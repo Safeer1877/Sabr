@@ -63,15 +63,14 @@ class HadithFeed(private val hadiths: Hadiths, private val topics: Topics, val s
 
     /** The next cards for those who chose [needs], each need in its turn. [before] are the cards they have had. */
     fun forNeeds(needs: Set<String>, taste: HadithTaste, before: Set<Int>, count: Int): List<FeedCard> {
-        val rows = needs.map { need -> need to fitting(need).sortedBy { it.id in taste.seen } }
+        val rows = needs.map { need -> need to fitting(need, taste).iterator() }
         val taken = before.toMutableSet()
-        val places = rows.map { it.second.iterator() }
         val cards = mutableListOf<FeedCard>()
         var isFound = true
         while (cards.size < count && isFound) {
             isFound = false
-            rows.forEachIndexed { index, (need, _) ->
-                val next = places[index].nextNotIn(taken) ?: return@forEachIndexed
+            rows.forEach { (need, row) ->
+                val next = row.nextNotIn(taken) ?: return@forEach
                 isFound = true
                 taken += next.id
                 cards += FeedCard(next.id, need)
@@ -80,13 +79,21 @@ class HadithFeed(private val hadiths: Hadiths, private val topics: Topics, val s
         return cards.take(count)
     }
 
-    /** What was chosen by hand comes first, then what the publisher put under it, then what has its words. */
-    private fun fitting(need: String): List<Hadith> {
+    /**
+     * The hadiths for one need: first the new ones, then those the reader has had on other days. What was
+     * chosen by hand comes first, then what the publisher put under it, then what has its words. To look for
+     * the words every hadith has to be read once, so that waits until the others have run out.
+     */
+    private fun fitting(need: String, taste: HadithTaste): Sequence<Hadith> = sequence {
         val topic = topics.all.find { it.key == need }
         val byHand = topic?.hadiths.orEmpty().mapNotNull(hadiths::get)
         val bySubject = open.filter { need in it.subjects }.map { it.hadith }.sortedBy { it.text.length }
-        val byWord = topic?.let { hadiths.find(it.words.first()) }.orEmpty().filter { it.text.length <= LONGEST }
-        return (byHand + bySubject + byWord).distinctBy { it.id }.filter { it.id in entries }
+        val (known, new) = (byHand + bySubject).filter { it.id in entries }.partition { it.id in taste.seen }
+        yieldAll(new)
+        val byWord = topic?.let { hadiths.find(it.words.first()) }.orEmpty()
+        val (knownByWord, newByWord) = byWord.filter { it.text.length <= LONGEST && it.id in entries }
+            .partition { it.id in taste.seen }
+        yieldAll(newByWord + known + knownByWord)
     }
 
     private fun Iterator<Hadith>.nextNotIn(taken: Set<Int>): Hadith? {
