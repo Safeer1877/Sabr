@@ -32,6 +32,8 @@ class ScreenshotTest {
 
     @Test
     fun captureKeyScreens() {
+        // The first light takes its time to rise, and an emulator draws slowly.
+        SystemClock.sleep(FIRST_LIGHT_MILLIS)
         capture("01-onboarding")
         TestEnvironment.container.protection.turnOn()
         compose.waitUntil(HOME_ARRIVES_MILLIS) {
@@ -126,6 +128,7 @@ class ScreenshotTest {
     }
 
     private companion object {
+        const val FIRST_LIGHT_MILLIS = 6_000L
         const val HOME_ARRIVES_MILLIS = 10_000L
         const val STATE_ARRIVES_MILLIS = 300L
         const val WINDOW_SETTLES_MILLIS = 700L
