@@ -27,6 +27,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
 import androidx.test.core.app.ApplicationProvider
@@ -617,6 +618,19 @@ class ScreenRenderingTest(private val language: String, private val light: Light
             "Help is behind the horizon",
             compose.onNodeWithText(help).getUnclippedBoundsInRoot().bottom < horizon,
         )
+    }
+
+    @Test
+    fun choicesInLargeLetters() {
+        letters = LARGE_LETTERS
+        draw("move-large") { MovePage(MoveState(), "", MoveActions()) }
+        val old = compose.activity.getString(R.string.move_from)
+        val new = compose.activity.getString(R.string.move_to)
+        val screen = compose.onRoot().getUnclippedBoundsInRoot()
+        listOf(old, new).forEach { choice ->
+            val place = compose.onNodeWithText(choice).getUnclippedBoundsInRoot()
+            assertTrue("$choice is beyond the edge", place.left >= screen.left && place.right <= screen.right)
+        }
     }
 
     @Test

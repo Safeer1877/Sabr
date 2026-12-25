@@ -224,7 +224,8 @@ struct Arrangement {
 
     /// A string of 33 beads round the count. The bead at the top has just been counted.
     private func string(_ now: Moment, _ base: Matrix, alpha: Float) -> [Placed] {
-        let radius = now.width * 0.262
+        // As wide as the screen allows, but never higher than the room that the page leaves for it.
+        let radius = min(now.width * 0.262, now.size * 0.86)
         let leaning = base * .turnX(-0.5)
         let count = Float(Self.beadCount)
         // The more of the round is said, the warmer every counted bead becomes.
@@ -237,7 +238,7 @@ struct Arrangement {
             let model = Matrix.chain(
                 leaning,
                 .move(cos(angle) * radius, sin(angle) * radius + near * 4, near * 16),
-                .scale(now.width * 0.0232 * (1 + near * 0.28))
+                .scale(radius * 0.0885 * (1 + near * 0.28))
             )
             // The bead at the top was counted last, and those before it lie behind it along the string.
             let steps = now.string * count / fullTurn - Float(index)

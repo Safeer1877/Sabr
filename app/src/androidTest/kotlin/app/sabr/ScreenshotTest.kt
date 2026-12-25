@@ -80,7 +80,7 @@ class ScreenshotTest {
 
     private fun openCalm() {
         open(Tab.HEART)
-        compose.onNodeWithText(string(R.string.home_struggling)).performScrollTo().performClick()
+        compose.onNodeWithText(string(R.string.home_struggling)).performClick()
     }
 
     private fun openCountdown() {

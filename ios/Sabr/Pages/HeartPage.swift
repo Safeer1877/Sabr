@@ -15,9 +15,6 @@ struct HeartPage: View {
             BeadSpace()
             VStack(alignment: .leading, spacing: 0) {
                 BeadWords()
-                PrimaryButton(text: Say.text("home_struggling")) { router.open(.calm) }
-                    .padding(.horizontal, Spacing.lg)
-                    .padding(.vertical, Spacing.md)
                 SettingRow(title: Say.text("tawbah_row"), detail: Say.text("tawbah_row_detail")) { router.open(.tawbah) }
                 SettingRow(title: Say.text("adhkar_title"), detail: Say.text(adhkar(today))) { router.open(.adhkar) }
                 SettingRow(title: Say.text("diary_title"), detail: diary) { router.open(.journey) }
@@ -30,6 +27,11 @@ struct HeartPage: View {
                 Paragraph(Say.text("heart_intro")).padding(.top, Spacing.md)
             }
             .underWater(stage)
+        } foot: {
+            // Always in reach: whoever needs it must not have to look for it.
+            PrimaryButton(text: Say.text("home_struggling")) { router.open(.calm) }
+                .padding(.horizontal, Spacing.lg)
+                .padding(.bottom, Spacing.sm)
         }
     }
 
@@ -51,14 +53,14 @@ struct HeartPage: View {
 
 /// The string of beads floats here. Each tap anywhere on it moves one bead along and lets it light up.
 private struct BeadSpace: View {
-    private static let lower: CGFloat = 0.06, lowest: CGFloat = 0.2
+    private static let lower: CGFloat = 0.06, lowest: CGFloat = 0.14
 
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
     @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
 
-    /// The beads give room, most with large letters, so that help for a hard moment is always in full view.
+    /// The beads give room, most with large letters, so that the words below them are in view.
     private var share: CGFloat { room.stageShare - (letters >= Room.largeLetters ? Self.lowest : Self.lower) }
 
     var body: some View {

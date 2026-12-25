@@ -490,7 +490,8 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
 
     /** A string of 33 beads round the count. The bead at the top has just been counted. */
     private fun string(now: Moment, base: FloatArray, alpha: Float): List<Placed> {
-        val radius = now.width * 0.262f
+        // As wide as the screen allows, but never higher than the room that the page leaves for it.
+        val radius = minOf(now.width * 0.262f, now.size * 0.86f)
         val leaning = Matrix.chain(base, Matrix.turnX(-0.5f))
         // The more of the round is said, the warmer every counted bead becomes.
         val warmth = mix(0.12f, 0.75f, (now.beadsLit / BEADS).coerceIn(0f, 1f))
@@ -502,7 +503,7 @@ internal class Arrangement(private val shapes: Map<String, Shape>) {
             val model = Matrix.chain(
                 leaning,
                 Matrix.move(cos(angle) * radius, sin(angle) * radius + near * 4f, near * 16f),
-                Matrix.scale(now.width * 0.0232f * (1f + near * 0.28f)),
+                Matrix.scale(radius * 0.0885f * (1f + near * 0.28f)),
             )
             // The bead at the top was counted last, and those before it lie behind it along the string.
             val behind = (now.string * BEADS / TURN - index).mod(BEADS.toFloat())

@@ -62,14 +62,9 @@ fun HeartScreen(
 ) {
     val practice = state.practice
     val today = practice.on(today())
-    PlacePage(scroll) {
+    PlacePage(scroll, foot = { HelpButton { onNavigate(Destination.CALM) } }) {
         BeadSpace(practice.beads, onBead)
         BeadWords(practice, reflections) { onNavigate(Destination.DHIKR) }
-        PrimaryButton(
-            stringResource(R.string.home_struggling),
-            { onNavigate(Destination.CALM) },
-            Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.md),
-        )
         RowGroup {
             SettingRow(
                 title = stringResource(R.string.tawbah_row),
@@ -108,6 +103,14 @@ fun HeartScreen(
         Paragraph(stringResource(R.string.heart_intro), Modifier.padding(top = Spacing.md))
     }
 }
+
+/** Always in reach: whoever needs it must not have to look for it. */
+@Composable
+private fun HelpButton(onClick: () -> Unit) = PrimaryButton(
+    text = stringResource(R.string.home_struggling),
+    onClick = onClick,
+    modifier = Modifier.fillMaxWidth().padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.sm),
+)
 
 /** The guard inside other apps and the settings, which belong to nobody but the user. */
 @Composable
@@ -207,7 +210,7 @@ private fun BeadSpace(place: BeadPlace, onBead: () -> Unit) {
     val isLarge = LocalDensity.current.fontScale >= LARGE_LETTERS
     StageSpace(
         above = top,
-        // With large letters the beads give room, so that help for a hard moment stays in view.
+        // With large letters the beads give room, so that the words below them are in view.
         share = stageShare() - if (isLarge) LOWER else 0f,
         modifier = Modifier
             .pointerInput(stage, top) {

@@ -150,6 +150,22 @@ final class WindowMotionTests: XCTestCase {
         }
     }
 
+    func testTheStringOfBeadsStaysInTheRoomThatAPageLeavesForIt() throws {
+        for room in [Float(180), 220, 300] {
+            let motion = try motion()
+            var scene = Scene(subject: .places, beads: "12", beadsLit: 12, beadSteps: 12)
+            scene.place = ScenePlace(page: 4, stage: room, top: 34, horizon: 700)
+            run(motion, scene)
+            let solids = motion.step(scene, width: width, height: height, seconds: frame, now: 10).solids
+            let tops = solids.filter { $0.shape == "bead" }.map { bead -> Float in
+                let middle = bead.model.applied(to: SIMD4(0, 0, 0, 1)), edge = bead.model.applied(to: SIMD4(1, 0, 0, 1))
+                return middle.y - abs(edge.x - middle.x)
+            }
+            XCTAssertEqual(tops.count, 33)
+            XCTAssertGreaterThanOrEqual(tops.min() ?? 0, scene.place.top, "The beads reach out of a room of \(room)")
+        }
+    }
+
     func testBreathingKeepsMovingButNotWhereTheUserAskedForLessMotion() throws {
         let breath = Scene(light: .isha, subject: .breath(since: 0))
         let moving = try motion()

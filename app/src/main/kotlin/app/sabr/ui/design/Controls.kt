@@ -15,20 +15,17 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -156,7 +153,7 @@ fun QuietButton(
     }
 }
 
-/** A few choices of which exactly one is made. */
+/** A few choices of which exactly one is made. All of them are in view: a choice beyond the edge is never found. */
 @Composable
 fun <T> ChoicePills(
     options: List<T>,
@@ -165,17 +162,7 @@ fun <T> ChoicePills(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier
-            .selectableGroup()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-    ) {
-        options.forEach { option ->
-            ChoicePill(text = label(option), isSelected = option == selected, onClick = { onSelect(option) })
-        }
-    }
+    ChoiceLines(options, selected, label, onSelect, modifier.padding(horizontal = Spacing.lg), Alignment.Start)
 }
 
 /** Several choices, of which any number can be made. */

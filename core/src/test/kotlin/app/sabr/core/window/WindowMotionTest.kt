@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import kotlin.math.sqrt
 
 class WindowMotionTest {
 
@@ -56,6 +57,29 @@ class WindowMotionTest {
             assertTrue("$change does not move", motion.isMoving)
             motion.run(change)
             assertFalse("$change never rests", motion.isMoving)
+        }
+    }
+
+    @Test
+    fun `the string of beads stays in the room that a page leaves for it`() {
+        for (room in listOf(180f, 220f, 300f)) {
+            val place = ScenePlace(page = 4f, stage = room, top = 34f)
+            val scene = Scene(
+                Light.FAJR,
+                subject = Subject.Places,
+                beads = "12",
+                beadSteps = 12,
+                beadsLit = 12,
+                place = place,
+            )
+            val pose = WindowMotion(shapes).apply { run(scene) }.step(scene, WIDTH, HEIGHT, FRAME, 0)
+            // The fourteenth number of a matrix is how far down it moves, and the first three are its size.
+            val tops = pose.solids.filter { it.shape == "bead" }.map { bead ->
+                val at = bead.model
+                at[13] - sqrt(at[0] * at[0] + at[1] * at[1] + at[2] * at[2])
+            }
+            assertEquals(33, tops.size)
+            assertTrue("The beads reach ${tops.min()} in $room", tops.min() >= place.top)
         }
     }
 

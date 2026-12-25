@@ -99,7 +99,7 @@ private struct OnOneLine: Layout {
     }
 }
 
-/// A few choices of which exactly one is made.
+/// A few choices of which exactly one is made. All of them are in view: a choice beyond the edge is never found.
 struct ChoicePills<Option: Hashable>: View {
     let options: [Option]
     let selected: Option?
@@ -107,15 +107,9 @@ struct ChoicePills<Option: Hashable>: View {
     let onSelect: (Option) -> Void
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Spacing.sm) {
-                ForEach(options, id: \.self) { option in
-                    Pill(text: label(option), isSelected: option == selected) { onSelect(option) }
-                }
-            }
+        ChoiceLines(options: options, selected: selected, alignment: .leading, label: label, onSelect: onSelect)
             .padding(.horizontal, Spacing.lg)
             .padding(.vertical, Spacing.sm)
-        }
     }
 }
 
