@@ -59,7 +59,9 @@ tap "Continue"
 tap "I understand, turn it on"
 # Leaves what Android still has to allow for later.
 tap "Back"
-tap "Guard"
+# Guard lives inside Heart, next to everything else that is the user's own.
+tap "Heart"
+tap "Guard" $TAB_BAR
 
 # Every choice comes before Guard is allowed. Reading the screen pauses Guard for a moment, Sabr then
 # shows a card about it, and the rows would move between finding and tapping them.

@@ -75,7 +75,7 @@ class CompanionFlowTest {
             compose.onAllNodesWithTag(TestTags.FEED_LIKE).fetchSemanticsNodes().isNotEmpty()
         }
         val before = taste.value.value.liked
-        compose.onAllNodesWithTag(TestTags.FEED_LIKE).onFirst().performClick()
+        compose.onAllNodesWithTag(TestTags.FEED_LIKE).onFirst().performScrollTo().performClick()
         TestEnvironment.waitUntil("the like to be kept") { taste.value.value.liked != before }
         TestEnvironment.waitUntil("what was learned to be saved") { stored("taste").isNotEmpty() }
         assertFalse("What the feed learned must not be readable on disk", stored("taste").contains("patience"))
