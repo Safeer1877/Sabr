@@ -158,7 +158,7 @@ final class PictureTests: XCTestCase {
             let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             for other in scene.windows { other.isHidden = true }
             let window = UIWindow(windowScene: scene)
-            let sabr = UIHostingController(rootView: RootView(all, welcome: step)), phone = UIViewController()
+            let sabr = UIHostingController(rootView: RootView(all, welcome: step).environment(\.scenePhase, .active)), phone = UIViewController()
             phone.addChild(sabr)
             phone.setOverrideTraitCollection(letters.map { UITraitCollection(preferredContentSizeCategory: $0) }, forChild: sabr)
             sabr.view.frame = phone.view.bounds

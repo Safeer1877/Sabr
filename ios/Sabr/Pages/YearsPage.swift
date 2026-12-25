@@ -14,7 +14,7 @@ struct YearsPage: View {
     var body: some View {
         let story = Story(practices.practice, today: Day.today)
         ScreenColumn(spacing: 0) {
-            ScreenHeader(title: Say.text("years_title")) { router.back() }
+            ScreenHeader(title: Say.text("years_title"), isLow: true) { router.back() }
             // The days one came by float here as a number.
             StageSpace(above: room.top + Self.header, share: WayPage.share(room)).accessibilityHidden(true)
             UnderStage(title: Say.count("years_days", story.daysCame), detail: Say.text("years_since", [since(story.since)]))

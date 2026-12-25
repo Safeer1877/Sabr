@@ -19,6 +19,7 @@ struct RootView: View {
     @State private var isSavingPower = ProcessInfo.processInfo.isLowPowerModeEnabled
     @State private var room = Room()
     @State private var shownDay: Int?
+    @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
 
     private let minute = Timer.publish(every: 10, on: .main, in: .common).autoconnect()
     private let power = NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)
@@ -129,6 +130,8 @@ struct RootView: View {
                 .animation(isStill ? nil : .easeInOut(duration: 0.7), value: light)
                 .modifier(Surroundings(colors: colors, light: light, room: room))
                 .with(all)
+                // The pager holds its pages in a world of their own, which does not hear by itself whether Sabr is open.
+                .environment(\.scenePhase, phase)
                 .ignoresSafeArea()
             }
             .ignoresSafeArea()
@@ -171,7 +174,7 @@ struct RootView: View {
         Outlook(
             scene: scene,
             stageHeight: Float(room.size.height * stageShare),
-            stageTop: Float(room.stageTop),
+            stageTop: Float(letters >= Room.largeLetters ? Room.lowTop : room.stageTop),
             horizon: Float(room.size.height - room.bottom - HorizonBar.height),
             isRightToLeft: isRightToLeft,
             isAtPlaces: isAtPlaces,

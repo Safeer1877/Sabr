@@ -73,7 +73,9 @@ struct Room: Equatable {
     var stageShare: CGFloat { size.height < 700 ? 0.47 : 0.56 }
 
     /// On a small phone the objects keep a little below the edge, so that they do not reach into the title.
-    var stageTop: CGFloat { size.height < 700 ? 34 : 0 }
+    var stageTop: CGFloat { size.height < 700 ? Self.lowTop : 0 }
+    /// Large letters make the title higher too.
+    static let largeLetters: CGFloat = 1.3, lowTop: CGFloat = 34
 
     /// How round the phone's own corners are. iPhone does not say, but the room it keeps at the top tells its shape.
     var corner: Float {

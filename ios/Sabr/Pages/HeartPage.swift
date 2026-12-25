@@ -51,15 +51,15 @@ struct HeartPage: View {
 
 /// The string of beads floats here. Each tap anywhere on it moves one bead along and lets it light up.
 private struct BeadSpace: View {
-    private static let largeLetters: CGFloat = 1.3, lower: CGFloat = 0.14
+    private static let lower: CGFloat = 0.06, lowest: CGFloat = 0.2
 
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
     @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
 
-    /// With large letters the beads give room, so that help for a hard moment stays in view.
-    private var share: CGFloat { room.stageShare - (letters >= Self.largeLetters ? Self.lower : 0) }
+    /// The beads give room, most with large letters, so that help for a hard moment is always in full view.
+    private var share: CGFloat { room.stageShare - (letters >= Room.largeLetters ? Self.lowest : Self.lower) }
 
     var body: some View {
         StageSpace(above: room.placeTop, share: share)

@@ -58,7 +58,7 @@ struct WayPage: View {
 
     var body: some View {
         ScreenColumn(spacing: 0) {
-            ScreenHeader(title: Say.text("quran_journey")) { router.back() }
+            ScreenHeader(title: Say.text("quran_journey"), isLow: true) { router.back() }
             if let quran = reader.book?.quran {
                 let practice = practices.practice, way = QuranWay(quran, practice, today: Day.today), open = opened ?? way.current.juz
                 // The pages that were read float here as a number.

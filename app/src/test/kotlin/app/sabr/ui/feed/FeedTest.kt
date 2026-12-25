@@ -166,4 +166,22 @@ class FeedTest {
             assertTrue(pages.all { with(painter) { it.height() <= roomIn(shape) } })
         }
     }
+
+    /** Someone who stays for thirty years gets a picture as good as everyone else's. */
+    @Test
+    fun `the number of days stays in one line`() {
+        lateinit var painter: PicturePainter
+        compose.setContent {
+            SabrTheme(Light.FAJR) { painter = rememberPicturePainter() }
+        }
+        compose.waitForIdle()
+        listOf(7, 412, 1_204, 11_000).forEach { assertEquals(1, painter.numberOf(it).lineCount) }
+        val file = File("build/screens/shared").apply { mkdirs() }.resolve("days.png")
+        file.outputStream().use {
+            painter.paintDays(
+                1_204,
+                "days with Sabr",
+            ).compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+    }
 }

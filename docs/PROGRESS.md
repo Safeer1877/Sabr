@@ -8,7 +8,7 @@ What was reviewed, decided and left out, and why: [V30.md](V30.md).
 - There was no way to take anything to a new phone, and days older than three years were dropped together with their totals.
 - Guard could be switched off, or Sabr removed, on Android's own pages without a wait, and nobody was told.
 - Choosing a need taught the feed nothing. "What is hard for me" counted notes from years ago.
-- At large letter sizes words broke apart, and the button on Home could be pushed out of view.
+- At large letter sizes words broke apart, and help for a hard moment on Heart could be pushed out of view.
 - The morning adhkar ended at noon by the clock, although midday can be after one o'clock.
 
 **New**

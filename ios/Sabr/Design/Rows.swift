@@ -207,6 +207,8 @@ struct FactRow: View {
 
 struct ScreenHeader: View {
     let title: String
+    /// Where something floats right below it, the title becomes smaller instead of taking a second line.
+    var isLow = false
     let onBack: () -> Void
 
     var body: some View {
@@ -219,7 +221,11 @@ struct ScreenHeader: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(Say.text("back"))
-            Text(title).type(.headlineSmall).accessibilityAddTraits(.isHeader)
+            Text(title)
+                .type(.headlineSmall)
+                .lineLimit(isLow ? 1 : nil)
+                .minimumScaleFactor(isLow ? 0.5 : 1)
+                .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
         }
         .padding(.leading, Spacing.sm)

@@ -155,6 +155,12 @@ class PicturePainter(
         return picture
     }
 
+    /** As large as it can be in one line, also after ten thousand days. */
+    internal fun numberOf(days: Int): TextLayoutResult {
+        val sizes = NUMBERS.asSequence().map { small("%,d".format(days), CARD_INK, it) }
+        return sizes.firstOrNull { it.lineCount == 1 } ?: sizes.last()
+    }
+
     /** The days with Sabr as a picture: only the number, and nothing of what was done in them. */
     fun paintDays(days: Int, words: String): Bitmap {
         val shape = PictureShape.STORY
@@ -163,7 +169,7 @@ class PicturePainter(
         CanvasDrawScope().draw(DENSITY, LayoutDirection.Ltr, Canvas(picture.asImageBitmap()), size) {
             with(LivingScene(SceneKind.NIGHT, days)) { draw(MOMENT) }
             veil(SceneKind.NIGHT)
-            val lines = listOf(small("%,d".format(days), CARD_INK, NUMBER), small(words, CARD_INK, WORDS))
+            val lines = listOf(numberOf(days), small(words, CARD_INK, WORDS))
             var top = (size.height - lines.sumOf { it.size.height }) / 2
             lines.forEach {
                 drawText(it, topLeft = Offset((size.width - it.size.width) / 2, top))
@@ -196,7 +202,7 @@ class PicturePainter(
         val SMALLER = listOf(14, 13, 12, 11, 10, 9)
         val SHADE = Shadow(Color.Black.copy(alpha = 0.45f), Offset(0f, UNIT), 9f * UNIT)
         const val BETWEEN = 22f
-        const val NUMBER = 110
+        val NUMBERS = listOf(110, 96, 84, 72, 60)
         const val WORDS = 24
         const val NAME = 18
         const val SHORTEST_PART = 80

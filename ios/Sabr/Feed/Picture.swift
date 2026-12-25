@@ -85,7 +85,9 @@ struct Picture {
     static func days(_ days: Int, _ words: String) -> UIImage {
         let shape = PictureShape.story, whole = CGRect(origin: .zero, size: shape.size)
         let ground = Self.ground(LivingScene(.night, seed: days), shape)
-        let lines = [line(days.formatted(), 110, CardText.ink), line(words, 24, CardText.ink)]
+        // As large as it can be in one line, also after ten thousand days.
+        let numbers = [110, 96, 84, 72, 60].map { line(days.formatted(), $0, CardText.ink) }
+        let lines = [numbers.first { $0.size().width <= width } ?? numbers[numbers.count - 1], line(words, 24, CardText.ink)]
         return canvas(shape).image { _ in
             ground?.draw(in: whole)
             var top = (whole.height - lines.map(height).reduce(0, +)) / 2
