@@ -183,7 +183,7 @@ struct RootView: View {
         switch router.page {
         case .qibla: return Self.needleShare
         case .guarding: return GuardPage.share(room)
-        case .way: return WayPage.share(room)
+        case .way, .years: return WayPage.share(room)
         default: return room.stageShare
         }
     }
@@ -213,6 +213,7 @@ struct RootView: View {
         case .calm: return .breath(since: router.breathSince)
         case .guarding: return .arches
         case .way: return .number(Numerals.sculpted(practices.practice.pages.count))
+        case .years: return .number(Numerals.sculpted(Story(practices.practice, today: Day.today).daysCame))
         default: return .nothing
         }
     }

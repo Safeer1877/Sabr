@@ -10,6 +10,8 @@ final class PictureTests: XCTestCase {
     private static let folder = URL(fileURLWithPath: "/tmp/sabr-pictures")
     private var window: UIWindow?
     private var shown: Everything?
+    /// How large the phone's letters are set, if not as usual.
+    private var letters: UIContentSizeCategory?
 
     func testEveryScreen() async throws {
         try XCTSkipUnless(FileManager.default.fileExists(atPath: Self.folder.path), "Nobody is waiting for pictures")
@@ -34,7 +36,7 @@ final class PictureTests: XCTestCase {
             ("reminders", .reminders), ("tawbah", .tawbah), ("adhkar", .adhkar), ("dhikr", .dhikr), ("diary", .journey),
             ("moment", .moment), ("reader", .reader(nil)), ("find", .find), ("way", .way), ("guard", .guarding),
             ("feed", .feed), ("ask", .ask), ("kept", .kept(.ayah)), ("mosque", .mosque), ("translations", .translations),
-            ("reciters", .reciters), ("calm", .calm),
+            ("reciters", .reciters), ("calm", .calm), ("years", .years), ("move", .move),
         ]
         // A simulated iPad paints so slowly that a few pages have to stand for all.
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
@@ -44,6 +46,8 @@ final class PictureTests: XCTestCase {
             try await picture("\(language)-3-\(String(format: "%02d", index))-\(page.0)", all)
         }
         try await feed(language, all)
+        let days = try XCTUnwrap(Picture.days(1_204, Say.count("years_picture", 1_204)).pngData())
+        try days.write(to: Self.folder.appending(path: "\(language)-6-share-days.png"))
         all.reader.look.translation = ReaderLook.none
         all.router.goHome()
         all.router.open(.reader(1))
@@ -55,6 +59,23 @@ final class PictureTests: XCTestCase {
         await all.model.change { $0.isOn = false }
         XCTAssertTrue(all.model.isOn, "Turning focus off must wait")
         try await picture("\(language)-5-countdown", all)
+        if !isPad { try await largeLetters(language, light) }
+    }
+
+    /// For whoever has set the phone to large letters, nothing may be cut off or covered.
+    private func largeLetters(_ language: String, _ light: Light) async throws {
+        let all = try phone(light)
+        letters = .accessibilityMedium
+        for tab in Tab.allCases {
+            all.router.tab = tab
+            try await picture("\(language)-7-large-\(tab)", all)
+        }
+        for (name, page) in [("years", Page.years), ("move", .move), ("moment", .moment)] {
+            all.router.goHome()
+            all.router.open(page)
+            try await picture("\(language)-7-large-\(name)", all)
+        }
+        letters = nil
     }
 
     /// The feed for two chosen needs, further down each time, so that different scenes are seen.
@@ -137,7 +158,14 @@ final class PictureTests: XCTestCase {
             let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             for other in scene.windows { other.isHidden = true }
             let window = UIWindow(windowScene: scene)
-            window.rootViewController = UIHostingController(rootView: RootView(all, welcome: step))
+            let sabr = UIHostingController(rootView: RootView(all, welcome: step)), phone = UIViewController()
+            phone.addChild(sabr)
+            phone.setOverrideTraitCollection(letters.map { UITraitCollection(preferredContentSizeCategory: $0) }, forChild: sabr)
+            sabr.view.frame = phone.view.bounds
+            sabr.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            phone.view.addSubview(sabr.view)
+            sabr.didMove(toParent: phone)
+            window.rootViewController = phone
             window.makeKeyAndVisible()
             self.window = window
         }

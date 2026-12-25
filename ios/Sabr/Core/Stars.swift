@@ -56,8 +56,11 @@ final class StarStore {
 
     func total(_ settings: ProtectionSettings, now: Date = Date()) -> Int { kept.total(settings, now: now) }
 
+    /// Takes over the stars that were earned on another phone.
+    func adopt(_ stars: Stars) { defaults.set(try? JSONEncoder().encode(stars), forKey: Self.key) }
+
     func onReplaced(_ before: ProtectionSettings, by after: ProtectionSettings, now: Date = Date()) {
         let changed = kept.afterChange(from: before, to: after, now: now)
-        if changed != kept { defaults.set(try? JSONEncoder().encode(changed), forKey: Self.key) }
+        if changed != kept { adopt(changed) }
     }
 }

@@ -80,6 +80,8 @@ final class FeedStore: ObservableObject {
         job = nil
         shown = []
         feed = nil
+        let chosen = Self.allNeeds.filter(needs.contains), today = Day.today
+        if !chosen.isEmpty { tastes.change { $0.learn(chosen, .chosen, today: today) } }
         add(language)
     }
 
@@ -91,7 +93,7 @@ final class FeedStore: ObservableObject {
     private func add(_ language: String) {
         guard job == nil else { return }
         let needs = Self.allNeeds.filter(needs.contains), taste = tastes.taste, before = shown
-        let helpful = DailyCards.helpful(journeys.journey.usualTrigger)
+        let helpful = DailyCards.helpful(journeys.journey.usualTrigger())
         job = Task {
             let engine = await books.feed(language)
             // Away from the screen, because hundreds of hadiths are weighed for it.

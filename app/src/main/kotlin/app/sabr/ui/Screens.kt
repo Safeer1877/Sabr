@@ -463,6 +463,7 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
         }, onBack = onBack)
         Screen.ADHKAR -> AdhkarScreen(
             companion.reflections,
+            isMorningNow = isBeforeMidday(companion.prayers.calculator.value),
             onDhikr = companion::countDhikr,
             onFinished = { isMorning ->
                 companion.changeToday { if (isMorning) copy(hadMorning = true) else copy(hadEvening = true) }

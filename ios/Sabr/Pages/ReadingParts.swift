@@ -116,6 +116,17 @@ struct RoundButton: View {
     }
 }
 
+/// Begins a talk in the group people already have, about the very words, with their source beside them.
+struct TalkRow: View {
+    let words: String
+
+    var body: some View {
+        SettingRow(title: Say.text("talk_title"), detail: Say.text("talk_detail")) {
+            Pass.on(["\(words)\n\n\(Say.text("talk_questions"))"])
+        }
+    }
+}
+
 /// Keeps an ayah or a hadith for later, or lets it go again.
 struct KeepButton: View {
     let kind: Saved.Kind

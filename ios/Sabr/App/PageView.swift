@@ -58,6 +58,8 @@ struct PageView: View {
         case .dhikr: DhikrPage()
         case .journey: DiaryPage()
         case .moment: MomentPage()
+        case .years: YearsPage()
+        case .move: MovePage()
         case .reader(let ayah): ReaderPage(startAt: ayah)
         case .find: FindPage()
         case .way: WayPage()

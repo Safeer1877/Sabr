@@ -23,8 +23,20 @@ struct PracticeDay: Codable, Equatable {
     var hadMoment = false
     /// Pages of the Qur'an that were read to their end.
     var pages = 0
+    /// Al-Kahf was opened, which is read on Fridays.
+    var openedKahf = false
 
     var dhikrCount: Int { dhikr.values.reduce(0, +) }
+
+    /// The same day as two phones know it.
+    fileprivate func joined(_ other: PracticeDay) -> PracticeDay {
+        PracticeDay(
+            dhikr: dhikr.merging(other.dhikr, uniquingKeysWith: max), dhikrSeconds: max(dhikrSeconds, other.dhikrSeconds),
+            ayahs: max(ayahs, other.ayahs), hadMorning: hadMorning || other.hadMorning,
+            hadEvening: hadEvening || other.hadEvening, hadMoment: hadMoment || other.hadMoment,
+            pages: max(pages, other.pages), openedKahf: openedKahf || other.openedKahf
+        )
+    }
 }
 
 /// Where the user is on the string of beads. `isOwn` says that they chose this remembrance and stay
@@ -60,8 +72,8 @@ struct Saved: Codable, Hashable {
 /// Qur'an. It is there to encourage. It is never compared with anyone and never taken away, and it has
 /// no part in protection.
 struct Practice: Codable, Equatable {
-    private static let maxDays = 1_100
-    private static let maxSaved = 1_000
+    static let maxDays = 1_100
+    static let maxSaved = 1_000
     /// A longer time between two beads was a rest.
     private static let longestBreath = 60
     private static let week = 7
@@ -79,25 +91,55 @@ struct Practice: Codable, Equatable {
     /// Pages of the Qur'an the user wants to read each day, or 0 for no goal.
     var pageGoal = 0
     var beads = BeadPlace()
+    /// What the days that are no longer in `days` added up to.
+    private(set) var past = Past()
+    var habits = Habits()
+
+    init(
+        days: [Int: PracticeDay] = [:], saved: [Saved] = [], pages: Set<Int> = [], rounds: Int = 0, lastAyah: Int = 0,
+        lastWord: Int = 0, pageGoal: Int = 0, beads: BeadPlace = BeadPlace(), past: Past = Past(), habits: Habits = Habits()
+    ) {
+        self.days = days
+        self.saved = saved
+        self.pages = pages
+        self.rounds = rounds
+        self.lastAyah = lastAyah
+        self.lastWord = lastWord
+        self.pageGoal = pageGoal
+        self.beads = beads
+        self.past = past
+        self.habits = habits
+    }
 
     func on(_ day: Int) -> PracticeDay { days[day] ?? PracticeDay() }
 
-    mutating func visit(_ day: Int) { change(day) { _ in } }
+    mutating func visit(_ day: Int) {
+        habits.wake(day)
+        if days[day] == nil { change(day) { _ in } }
+    }
 
     mutating func change(_ day: Int, _ edit: (inout PracticeDay) -> Void) {
         edit(&days[day, default: PracticeDay()])
-        if days.count > Self.maxDays, let oldest = days.keys.min() { days[oldest] = nil }
+        keepLatest()
     }
 
-    /// Adds one remembrance, and the seconds since the bead before it unless that was a rest.
-    mutating func count(_ day: Int, _ key: String, seconds: Int = 0) {
+    /// Only the last three years are kept day by day. What the days before them added up to stays.
+    private mutating func keepLatest() {
+        guard days.count > Self.maxDays else { return }
+        for day in days.keys.sorted().prefix(days.count - Self.maxDays) {
+            if let good = days.removeValue(forKey: day) { past = past.with(day, good) }
+        }
+    }
+
+    /// Adds `times` of one remembrance, and the seconds since the bead before it unless that was a rest.
+    mutating func count(_ day: Int, _ key: String, _ times: Int = 1, seconds: Int = 0) {
         change(day) {
-            $0.dhikr[key, default: 0] += 1
+            $0.dhikr[key, default: 0] += times
             if (0...Self.longestBreath).contains(seconds) { $0.dhikrSeconds += seconds }
         }
     }
 
-    func total(of key: String) -> Int { days.values.reduce(0) { $0 + ($1.dhikr[key] ?? 0) } }
+    func total(of key: String) -> Int { days.values.reduce(past.dhikr[key] ?? 0) { $0 + ($1.dhikr[key] ?? 0) } }
 
     /// Days in a row that the user came by, up to `today`. One missed day in seven does not end it:
     /// coming back is worth more than never having been away.
@@ -141,6 +183,31 @@ struct Practice: Codable, Equatable {
 
     mutating func unreadPage(_ page: Int) { pages.remove(page) }
 
+    /// This record and `other` as one, such as after a change of phones. A day that both know counts once.
+    func joined(_ other: Practice) -> Practice {
+        let longer = other.past.days > past.days ? other : self
+        // What the longer past covers is not counted a second time.
+        let from = longer.past.days == 0 ? Int.min : longer.days.keys.min() ?? Int.min
+        let reading = (rounds, pages.count) >= (other.rounds, other.pages.count) ? self : other
+        var all = Practice(
+            days: Dictionary(uniqueKeysWithValues: Set(days.keys).union(other.days.keys).filter { $0 >= from }.map { ($0, on($0).joined(other.on($0))) }),
+            saved: Self.joined(other.saved, saved),
+            pages: rounds == other.rounds ? pages.union(other.pages) : reading.pages, rounds: reading.rounds,
+            lastAyah: lastAyah > 0 ? lastAyah : other.lastAyah, lastWord: lastAyah > 0 ? lastWord : other.lastWord,
+            pageGoal: pageGoal > 0 ? pageGoal : other.pageGoal, beads: beads == BeadPlace() ? other.beads : beads,
+            past: longer.past, habits: habits.joined(other.habits)
+        )
+        all.keepLatest()
+        return all
+    }
+
+    private static func joined(_ theirs: [Saved], _ mine: [Saved]) -> [Saved] {
+        struct Same: Hashable { let kind: Saved.Kind, id: Int }
+        var known: Set<Same> = []
+        let all = (theirs + mine).filter { known.insert(Same(kind: $0.kind, id: $0.id)).inserted }
+        return Array(all.sorted { $0.at < $1.at }.suffix(maxSaved))
+    }
+
     /// The name under which a remembrance is counted, from how it is written in Latin letters.
     static func key(_ transliteration: String) -> String {
         transliteration.lowercased().filter { ("a"..."z").contains($0) && $0.isASCII }
@@ -159,6 +226,7 @@ extension PracticeDay {
         hadEvening = try kept.decodeIfPresent(Bool.self, forKey: .hadEvening) ?? false
         hadMoment = try kept.decodeIfPresent(Bool.self, forKey: .hadMoment) ?? false
         pages = try kept.decodeIfPresent(Int.self, forKey: .pages) ?? 0
+        openedKahf = try kept.decodeIfPresent(Bool.self, forKey: .openedKahf) ?? false
     }
 }
 
@@ -174,5 +242,7 @@ extension Practice {
         lastWord = try kept.decodeIfPresent(Int.self, forKey: .lastWord) ?? 0
         pageGoal = try kept.decodeIfPresent(Int.self, forKey: .pageGoal) ?? 0
         beads = try kept.decodeIfPresent(BeadPlace.self, forKey: .beads) ?? BeadPlace()
+        past = try kept.decodeIfPresent(Past.self, forKey: .past) ?? Past()
+        habits = try kept.decodeIfPresent(Habits.self, forKey: .habits) ?? Habits()
     }
 }

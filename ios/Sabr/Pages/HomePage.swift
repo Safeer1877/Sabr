@@ -9,6 +9,7 @@ struct HomePage: View {
     private static let tapWeight: Float = 0.55
 
     @EnvironmentObject private var model: ProtectionModel
+    @EnvironmentObject private var router: Router
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
     @State private var words: CGFloat = 0
@@ -28,9 +29,16 @@ struct HomePage: View {
                 }
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
-                UnderStage(title: title, detail: detail)
+                Button {
+                    Touch.tap()
+                    router.open(.years)
+                } label: { UnderStage(title: title, detail: detail).contentShape(Rectangle()) }
+                    .buttonStyle(RowPress())
                     .accessibilityElement(children: .ignore)
+                    .accessibilityAddTraits(.isButton)
                     .accessibilityLabel("\(spoken). \(detail)")
+                    .accessibilityHint(Say.text("years_open"))
+                    .accessibilityAction { router.open(.years) }
                     .underWater(stage)
                     .padding(.bottom, Spacing.sm)
                 if model.isAccessMissing { AccessNotice() }
@@ -91,7 +99,8 @@ struct HomePage: View {
 }
 
 /// What Home is for: the words of the day, and a light for each of the last seven days the user was here. A
-/// day without light is only dark. Nothing is lost by it, and nothing is said about it.
+/// day without light is only dark. Nothing is lost by it, and nothing is said about it. A tap opens them
+/// whole. Below them stands the one good thing that fits now.
 private struct MomentOfToday: View {
     /// On a lower screen the words wait behind the button.
     private static let roomy: CGFloat = 780
@@ -104,32 +113,40 @@ private struct MomentOfToday: View {
     @EnvironmentObject private var router: Router
     @Environment(\.room) private var room
     @Environment(\.windowColors) private var colors
+    /// Large letters need more of the screen, so they count like a lower one.
+    @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
 
     var body: some View {
         let practice = practices.practice, today = Day.today, hadMoment = practice.on(today).hadMoment
         VStack(spacing: Spacing.sm) {
-            if let words = reader.wordsOfToday, hasRoom, room.size.height >= Self.roomy {
+            Button {
+                Touch.tap()
+                router.open(.moment)
+            } label: {
                 VStack(spacing: Spacing.sm) {
-                    if words.isQuran {
-                        Text(words.text.keepingMarks).scripture(24)
-                    } else {
-                        Written(words.text, alignment: .center, hasNotes: true).type(.titleMedium)
+                    if let words = reader.wordsOfToday, hasRoom, room.size.height / letters >= Self.roomy {
+                        VStack(spacing: Spacing.sm) {
+                            if words.isQuran {
+                                Text(words.text.keepingMarks).scripture(24)
+                            } else {
+                                Written(words.text, alignment: .center).type(.titleMedium)
+                            }
+                            Text(words.source).type(.labelSmall).foregroundColor(colors.inkSoft)
+                        }
+                        .multilineTextAlignment(.center)
+                        .transition(.opacity)
                     }
-                    Text(words.source).type(.labelSmall).foregroundColor(colors.inkSoft)
+                    Week(days: practice.week(today), isOpen: !hadMoment)
+                        .frame(width: 168, height: 28)
+                        .accessibilityElement()
+                        .accessibilityLabel(Say.count("visits_in_a_row", practice.visitsInARow(today)))
                 }
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-                .transition(.opacity)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .contentShape(Rectangle())
             }
-            Week(days: practice.week(today), isOpen: !hadMoment)
-                .frame(width: 168, height: 28)
-                .accessibilityElement()
-                .accessibilityLabel(Say.count("visits_in_a_row", practice.visitsInARow(today)))
-            if isMain && !hadMoment {
-                PrimaryButton(text: Say.text("moment_open_today")) { router.open(.moment) }
-            } else {
-                SoftButton(text: Say.text(hadMoment ? "moment_open_again" : "moment_open_today")) { router.open(.moment) }
-            }
+            .buttonStyle(RowPress())
+            .accessibilityHint(Say.text("moment_open_today"))
+            StepButton(isMain: isMain, hadMoment: hadMoment)
         }
         .animation(.easeOut(duration: 0.5), value: reader.wordsOfToday)
         .task(id: reader.look.shown) { await prepare() }
@@ -138,7 +155,79 @@ private struct MomentOfToday: View {
 
     private func prepare() async {
         await reader.open()
-        await reader.chooseWordsOfToday(hardest: journeys.journey.usualTrigger)
+        await reader.chooseWordsOfToday(hardest: journeys.journey.usualTrigger())
+    }
+}
+
+/// The single button of Home. What it says changes with the hour, and it always opens what it says.
+private struct StepButton: View {
+    private static let kahf = 18
+
+    private struct Offered: Hashable {
+        let step: HomeStep
+        let part: DayPart
+        let isSeen: Bool
+    }
+
+    let isMain: Bool
+    let hadMoment: Bool
+    @EnvironmentObject private var practices: PracticeStore
+    @EnvironmentObject private var prayers: PrayerStore
+    @EnvironmentObject private var reader: ReaderStore
+    @EnvironmentObject private var router: Router
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        let next = NextStep(prayers.day.times, now: prayers.day.now), step = next.of(practices.practice)
+        let offered = Offered(step: step, part: next.part, isSeen: phase == .active && router.tab == .home && router.page == nil)
+        let open = { begin(step, next.part) }
+        Group {
+            if isMain, step != .moment || !hadMoment {
+                PrimaryButton(text: label(step, next.prayer), action: open)
+            } else {
+                SoftButton(text: label(step, next.prayer), action: open)
+            }
+        }
+        .task(id: offered) { offer(offered) }
+    }
+
+    private func label(_ step: HomeStep, _ prayer: PrayerTime?) -> String {
+        switch step {
+        case .prayer: return Say.text("step_prayer", [Say.text(prayer?.textKey ?? "tab_prayer")])
+        case .morning: return Say.text("step_morning")
+        case .evening: return Say.text("step_evening")
+        case .kahf: return Say.text("step_kahf")
+        case .pages: return Say.count("step_pages", practices.practice.pageGoal - practices.today.pages)
+        case .moment: return Say.text(hadMoment ? "moment_open_again" : "moment_open_today")
+        }
+    }
+
+    /// Only a change is written.
+    private func offer(_ now: Offered) {
+        guard now.isSeen else { return }
+        let today = Day.today, old = practices.practice.habits
+        var new = old
+        new.offer(now.step, now.part, today: today)
+        if new != old { practices.change { $0.habits.offer(now.step, now.part, today: today) } }
+    }
+
+    private func begin(_ step: HomeStep, _ part: DayPart) {
+        let today = Day.today
+        practices.change { $0.habits.take(step, part, today: today) }
+        switch step {
+        case .prayer: router.go(to: .prayer)
+        case .morning, .evening: router.open(.adhkar)
+        case .kahf: Task { await openKahf() }
+        case .pages: router.open(.reader(nil))
+        case .moment: router.open(.moment)
+        }
+    }
+
+    private func openKahf() async {
+        await reader.open()
+        guard let quran = reader.book?.quran else { return }
+        practices.changeToday { $0.openedKahf = true }
+        router.open(.reader(quran.suras[Self.kahf - 1].first))
     }
 }
 

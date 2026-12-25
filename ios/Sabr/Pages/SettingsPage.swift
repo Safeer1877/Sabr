@@ -24,6 +24,8 @@ struct SettingsPage: View {
             SettingRow(title: Say.text("look_title"), detail: Say.text("look_detail")) { router.openLook() }
             SettingRow(title: Say.text("language_title"), detail: Say.text("language_where")) { openSabrInSettings() }
             if Touch.isThere { feeling }
+            SectionTitle(Say.text("move_title"))
+            SettingRow(title: Say.text("move_title"), detail: Say.text("move_row_detail")) { router.open(.move) }
             SectionTitle(Say.text("section_about"))
             SettingRow(title: Say.text("about_privacy"), detail: Say.text("privacy_detail"))
             SettingRow(title: Say.text("about_source"), detail: Say.text("about_source_detail")) {

@@ -130,7 +130,9 @@ final class ReaderStore: ObservableObject {
             case .hadith(let id): next = hadiths[id].map { WordsOfToday(text: $0.text, source: $0.origin, isQuran: false) }
             }
             guard let next else { continue }
-            let text = next.text.beginning(WordsOfToday.letters)
+            // The numbers of notes that cannot be opened here would only disturb.
+            let text = next.text.replacingOccurrences(of: #"\[\d+\]"#, with: "", options: .regularExpression)
+                .beginning(WordsOfToday.letters)
             guard !text.isEmpty, text.unicodeScalars.count <= WordsOfToday.most else { continue }
             wordsOfToday = WordsOfToday(text: text, source: next.source, isQuran: next.isQuran)
             return

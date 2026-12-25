@@ -115,8 +115,11 @@ data class Journey(
     /** This record and [other] as one, such as after a change of phones. A lock on either of them stays. */
     fun joined(other: Journey): Journey = Journey(
         intention = intention.ifEmpty { other.intention },
-        moments = (moments + other.moments).distinct().sortedBy { it.at }.takeLast(MAX_MOMENTS),
-        entries = (entries + other.entries).distinctBy { it.at }.sortedBy { it.at }.takeLast(MAX_ENTRIES),
+        moments = (moments + other.moments).distinctBy { Triple(it.at.toEpochMilli(), it.kind, it.trigger) }
+            .sortedBy { it.at }.takeLast(MAX_MOMENTS),
+        entries = (entries + other.entries).distinctBy { it.at.toEpochMilli() }.sortedBy { it.at }.takeLast(
+            MAX_ENTRIES,
+        ),
         isLocked = isLocked || other.isLocked,
     )
 

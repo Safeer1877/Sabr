@@ -67,20 +67,12 @@ struct Picture {
     }
 
     func paint() -> [UIImage] {
-        let whole = CGRect(origin: .zero, size: shape.size)
-        let drawing = ImageRenderer(content: Canvas { [scene, subject, shape] context, size in
-            scene.draw(context, size, time: Self.moment)
-            scene.veil(context, size)
+        let whole = CGRect(origin: .zero, size: shape.size), pages = pages
+        let ground = Self.ground(scene, shape) { [subject, shape] context, size in
             context.sign(subject, 34, CGPoint(x: size.width / 2, y: shape.top - 36), Color(CardText.light))
-        }.frame(width: whole.width, height: whole.height))
-        drawing.scale = Self.scale
-        let ground = drawing.uiImage
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = Self.scale
-        format.opaque = true
-        let pages = pages
+        }
         return pages.enumerated().map { index, page in
-            UIGraphicsImageRenderer(size: whole.size, format: format).image { _ in
+            Self.canvas(shape).image { _ in
                 ground?.draw(in: whole)
                 var top = shape.top + (shape.room - page.height) / 2
                 for words in [page.arabic, page.text].compactMap({ $0 }) { top += draw(words, at: top) + Self.between }
@@ -89,24 +81,61 @@ struct Picture {
         }
     }
 
+    /// The days with Sabr as a picture: only the number, and nothing of what was done in them.
+    static func days(_ days: Int, _ words: String) -> UIImage {
+        let shape = PictureShape.story, whole = CGRect(origin: .zero, size: shape.size)
+        let ground = Self.ground(LivingScene(.night, seed: days), shape)
+        let lines = [line(days.formatted(), 110, CardText.ink), line(words, 24, CardText.ink)]
+        return canvas(shape).image { _ in
+            ground?.draw(in: whole)
+            var top = (whole.height - lines.map(height).reduce(0, +)) / 2
+            for words in lines { top += draw(words, at: top, in: shape) }
+            _ = draw(line("Sabr", 18, CardText.light), at: whole.height - shape.foot, in: shape)
+        }
+    }
+
+    private static func ground(
+        _ scene: LivingScene, _ shape: PictureShape, sign: @escaping (GraphicsContext, CGSize) -> Void = { _, _ in }
+    ) -> UIImage? {
+        let drawing = ImageRenderer(content: Canvas { context, size in
+            scene.draw(context, size, time: moment)
+            scene.veil(context, size)
+            sign(context, size)
+        }.frame(width: shape.size.width, height: shape.size.height))
+        drawing.scale = scale
+        return drawing.uiImage
+    }
+
+    private static func canvas(_ shape: PictureShape) -> UIGraphicsImageRenderer {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = scale
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: shape.size, format: format)
+    }
+
     private func foot(_ part: String?) {
         var top = shape.size.height - shape.foot + 14
         let source = [hadith.origin, part].compactMap { $0 }.joined(separator: "  ")
         for (text, size, color) in [
             (source, 12, CardText.ink), (hadith.credit, 9, CardText.ink.withAlphaComponent(CardText.quiet)), ("Sabr", 15, CardText.light),
         ] as [(String, CGFloat, UIColor)] {
-            let form = NSMutableParagraphStyle()
-            form.alignment = .center
-            let line = NSAttributedString(string: text, attributes: [
-                .font: Typeface.font(size, weight: 600), .foregroundColor: color, .paragraphStyle: form,
-            ])
-            top += draw(line, at: top) + 5
+            top += draw(Self.line(text, size, color), at: top) + 5
         }
     }
 
-    private func draw(_ words: NSAttributedString, at top: CGFloat) -> CGFloat {
-        let high = Self.height(words)
-        let place = CGRect(x: (shape.size.width - Self.width) / 2, y: top, width: Self.width, height: high)
+    private static func line(_ text: String, _ size: CGFloat, _ color: UIColor) -> NSAttributedString {
+        let form = NSMutableParagraphStyle()
+        form.alignment = .center
+        return NSAttributedString(string: text, attributes: [
+            .font: Typeface.font(size, weight: 600), .foregroundColor: color, .paragraphStyle: form,
+        ])
+    }
+
+    private func draw(_ words: NSAttributedString, at top: CGFloat) -> CGFloat { Self.draw(words, at: top, in: shape) }
+
+    private static func draw(_ words: NSAttributedString, at top: CGFloat, in shape: PictureShape) -> CGFloat {
+        let high = height(words)
+        let place = CGRect(x: (shape.size.width - width) / 2, y: top, width: width, height: high)
         words.draw(with: place, options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
         return high
     }
@@ -185,19 +214,9 @@ struct ShareSheet: View {
         ).paint()
     }
 
-    /// As files, because some apps take nothing else. The last ones are thrown away, so nothing piles up.
     private func share() {
         guard let card else { return }
-        let folder = FileManager.default.temporaryDirectory.appending(path: "shared-pictures")
-        try? FileManager.default.removeItem(at: folder)
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let files = pictures.enumerated().compactMap { index, picture -> URL? in
-            let file = folder.appending(path: "sabr-\(card.id)-\(index + 1).jpg")
-            guard let data = picture.jpegData(compressionQuality: 0.95), (try? data.write(to: file)) != nil else { return nil }
-            return file
-        }
-        guard !files.isEmpty else { return }
-        Pass.on(files) {
+        Pass.on(pictures, named: "sabr-\(card.id)") {
             feed.learn(card, .shared)
             isOpen = false
         }

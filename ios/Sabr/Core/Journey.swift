@@ -36,7 +36,7 @@ struct Moment: Codable, Equatable {
     var trigger: Trigger?
 }
 
-enum DayPart: String {
+enum DayPart: String, CaseIterable, Codable {
     case lateNight = "late_night", morning, afternoon, evening
 
     var textKey: String { "part_\(rawValue)" }
@@ -60,6 +60,8 @@ struct Journey: Codable, Equatable {
     static let maxEntry = 4_000
     private static let maxEntries = 2_000
     private static let minForPattern = 4
+    /// Only what was noted lately counts. People change, and nobody should be held to how they were.
+    private static let lately = 90 * 86_400.0
     /// Of the last few notes, how many times focus was turned off before a longer wait is offered.
     private static let recent = 10, loosenedOften = 2
     static let roomyWait = 15
@@ -114,18 +116,34 @@ struct Journey: Codable, Equatable {
     }
 
     /// What the user's own notes show about when it gets hard. Nil until there is enough to say so honestly.
-    func hardestTime(in calendar: Calendar) -> DayPart? {
-        Self.mostCommon(moments.map { DayPart.of(hour: calendar.component(.hour, from: $0.at)) })
+    func hardestTime(in calendar: Calendar, now: Date = Date()) -> DayPart? {
+        Self.mostCommon(late(now).map { DayPart.of(hour: calendar.component(.hour, from: $0.at)) })
     }
 
-    var usualTrigger: Trigger? { Self.mostCommon(moments.compactMap(\.trigger)) }
+    func usualTrigger(now: Date = Date()) -> Trigger? { Self.mostCommon(late(now).compactMap(\.trigger)) }
+
+    private func late(_ now: Date) -> [Moment] { moments.filter { $0.at > now.addingTimeInterval(-Self.lately) } }
+
+    /// This record and `other` as one, such as after a change of phones. A lock on either of them stays.
+    func joined(_ other: Journey) -> Journey {
+        // The file keeps whole milliseconds, this phone may know more.
+        struct Same: Hashable { let at: Int, kind: Moment.Kind, trigger: Trigger? }
+        var known: Set<Same> = [], days: Set<Int> = []
+        let all = (moments + other.moments).filter { known.insert(Same(at: $0.at.millis, kind: $0.kind, trigger: $0.trigger)).inserted }
+        let pages = (entries + other.entries).filter { days.insert($0.at.millis).inserted }
+        return Journey(
+            intention: intention.isEmpty ? other.intention : intention,
+            moments: Array(all.sorted { $0.at < $1.at }.suffix(Self.maxMoments)),
+            entries: Array(pages.sorted { $0.at < $1.at }.suffix(Self.maxEntries)), isLocked: isLocked || other.isLocked
+        )
+    }
 
     /// Focus was turned off more than once lately, after a short wait. A longer one would give more room.
     func needsLongerWait(than minutes: Int) -> Bool {
         minutes < Self.roomyWait && moments.suffix(Self.recent).filter { $0.kind == .loosened }.count >= Self.loosenedOften
     }
 
-    private static func clean(_ text: String, most: Int) -> String {
+    static func clean(_ text: String, most: Int) -> String {
         String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(most))
     }
 
@@ -134,4 +152,10 @@ struct Journey: Codable, Equatable {
         let counts = Dictionary(grouping: values) { $0 }.mapValues(\.count)
         return counts.first { $0.value * 2 > values.count }?.key
     }
+}
+
+extension Date {
+    var millis: Int { Int((timeIntervalSince1970 * 1_000).rounded()) }
+
+    init(millis: Int) { self.init(timeIntervalSince1970: Double(millis) / 1_000) }
 }

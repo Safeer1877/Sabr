@@ -47,7 +47,7 @@ struct MomentPage: View {
     private func prepare() async {
         guard today == nil else { return }
         let language = Say.text("content_language")
-        let cards = await reader.books.cards(Day.today, hardest: journeys.journey.usualTrigger, language)
+        let cards = await reader.books.cards(Day.today, hardest: journeys.journey.usualTrigger(), language)
         today = Today(cards: cards, hadiths: await reader.books.hadiths(language))
     }
 

@@ -21,7 +21,7 @@ enum Page: Hashable {
     case reminders, prayerSettings, mosque, qibla
     /// Whoever switched prayer reminders on without a city chooses it first, and then they are on.
     case city(forReminders: Bool)
-    case tawbah, adhkar, dhikr, journey, moment
+    case tawbah, adhkar, dhikr, journey, moment, years, move
     /// At an ayah, or where the user stopped.
     case reader(Int?)
     case find, way, translations, reciters

@@ -64,6 +64,14 @@ data class Habits(
     fun take(step: Step, part: DayPart, today: Long): Habits =
         copy(offers = offers - step, taken = taken + (step to today)).add(step, part, TAKEN)
 
+    /** This and [other] as one, such as after a change of phones. What was learned here counts more. */
+    fun joined(other: Habits): Habits = Habits(
+        weights = other.weights + weights,
+        offers = offers,
+        taken = (other.taken.keys + taken.keys).associateWith { maxOf(other.taken[it] ?: 0, taken[it] ?: 0) },
+        day = maxOf(day, other.day),
+    )
+
     private fun add(step: Step, part: DayPart, weight: Float): Habits {
         val key = step to part
         return copy(weights = weights + (key to ((weights[key] ?: 0f) + weight).coerceIn(-STRONGEST, STRONGEST)))
@@ -103,6 +111,9 @@ class NextStep(private val prayers: List<PrayerTime>, private val now: Instant, 
         return fitting.maxBy { practice.habits.worthOf(it, part) }
     }
 
+    /** Whether the morning adhkar are what comes first. */
+    val isBeforeMidday: Boolean get() = timeOf(PrayerName.DHUHR)?.let(now::isBefore) ?: (local.hour <= NOON)
+
     private fun isBetween(from: PrayerName, until: PrayerName, hours: IntRange): Boolean {
         val start = timeOf(from)
         val end = timeOf(until)
@@ -119,5 +130,6 @@ class NextStep(private val prayers: List<PrayerTime>, private val now: Instant, 
         val MORNING_HOURS = 5..11
         val EVENING_HOURS = 16..20
         const val LATE = 18
+        const val NOON = 12
     }
 }

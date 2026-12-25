@@ -5,14 +5,17 @@ import app.sabr.core.feed.Signal
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.NightWindow
 import app.sabr.core.guard.ShieldLevel
+import app.sabr.core.journey.DayPart
 import app.sabr.core.journey.Entry
 import app.sabr.core.journey.Journey
 import app.sabr.core.journey.Moment
 import app.sabr.core.journey.MomentKind
 import app.sabr.core.journey.Mood
 import app.sabr.core.journey.Trigger
+import app.sabr.core.practice.Habits
 import app.sabr.core.practice.Practice
 import app.sabr.core.practice.SavedKind
+import app.sabr.core.practice.Step
 import app.sabr.core.practice.Story
 import app.sabr.core.prayer.AsrRule
 import app.sabr.core.prayer.City
@@ -136,6 +139,30 @@ class MoveTest {
         val taste = HadithTaste().toggleLike(1).joined(luggage.taste)
         assertEquals(setOf(65, 1), taste.liked)
         assertEquals(taste, taste.joined(luggage.taste))
+    }
+
+    /** Whoever opens the file has already opened Sabr, so the new phone knows this day but no habits yet. */
+    @Test
+    fun `a new phone knows the habits of the old one`() {
+        val old = Practice(habits = Habits().take(Step.PAGES, DayPart.EVENING, 20_000))
+        val new = Practice().visit(20_001).run { copy(habits = habits.offer(Step.MOMENT, DayPart.MORNING, 20_001)) }
+        val joined = new.joined(old).habits
+        assertEquals(old.habits.weights, joined.weights)
+        assertEquals(new.habits.offers, joined.offers)
+        assertEquals(20_001L, joined.day)
+    }
+
+    /** The clock of a newer phone is finer than what the file keeps. */
+    @Test
+    fun `the file of this very phone brings nothing twice`() {
+        val now = Instant.parse("2026-03-06T10:00:00.123456Z")
+        val journey = Journey(
+            moments = listOf(Moment(now, MomentKind.OVERCAME, Trigger.ALONE)),
+            entries = listOf(Entry(now, Mood.GOOD, "One page")),
+        )
+        val joined = journey.joined(checkNotNull(Journey.decode(journey.encode())))
+        assertEquals(1, joined.entries.size)
+        assertEquals(1, joined.moments.size)
     }
 
     @Test

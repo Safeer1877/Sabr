@@ -230,6 +230,10 @@ struct HadithSheet: View {
                         KeepButton(kind: .hadith, id: hadith.id, onKept: onKept)
                         ShareButton(text: hadith.shareable)
                     }
+                }
+                .padding(.horizontal, Spacing.lg)
+                TalkRow(words: "\(hadith.text)\n\n\(hadith.origin)")
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     if let lesson { explained(lesson) }
                     Text(hadith.credit).type(.labelSmall).foregroundColor(colors.inkSoft)
                 }

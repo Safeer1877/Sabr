@@ -635,7 +635,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun tawbah() = draw("tawbah") { TawbahScreen(reflections, {}, {}) }
 
     @Test
-    fun adhkar() = draw("adhkar") { AdhkarScreen(reflections, {}, {}) {} }
+    fun adhkar() = draw("adhkar") { AdhkarScreen(reflections, isMorningNow = true, {}, {}) {} }
 
     @Test
     @Config(qualifiers = "w411dp-h1800dp-xhdpi")

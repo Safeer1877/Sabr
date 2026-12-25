@@ -21,6 +21,7 @@ struct HeartPage: View {
                 SettingRow(title: Say.text("tawbah_row"), detail: Say.text("tawbah_row_detail")) { router.open(.tawbah) }
                 SettingRow(title: Say.text("adhkar_title"), detail: Say.text(adhkar(today))) { router.open(.adhkar) }
                 SettingRow(title: Say.text("diary_title"), detail: diary) { router.open(.journey) }
+                SettingRow(title: Say.text("years_title"), detail: Say.text("years_row_detail")) { router.open(.years) }
                 SectionTitle(Say.text("heart_own"))
                 SettingRow(
                     title: Say.text("heart_guard"), detail: Say.text("guard_layers", [layers.lit, layers.all.count])
@@ -50,12 +51,20 @@ struct HeartPage: View {
 
 /// The string of beads floats here. Each tap anywhere on it moves one bead along and lets it light up.
 private struct BeadSpace: View {
+    private static let largeLetters: CGFloat = 1.3, lower: CGFloat = 0.14
+
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
+    @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
+
+    /// With large letters the beads give room, so that help for a hard moment stays in view.
+    private var share: CGFloat { room.stageShare - (letters >= Self.largeLetters ? Self.lower : 0) }
 
     var body: some View {
-        StageSpace(above: room.placeTop)
+        StageSpace(above: room.placeTop, share: share)
+            .onAppear { stage.heights[Tab.heart.rawValue] = Float(room.size.height * share) }
+            .onChange(of: Float(room.size.height * share)) { stage.heights[Tab.heart.rawValue] = $0 }
             .onTapGesture(coordinateSpace: .global) { finger in
                 stage.drop(finger, weight: count() ? 1.4 : 0.35, in: room)
             }
@@ -231,7 +240,10 @@ struct AdhkarPage: View {
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
     @Environment(\.windowColors) private var colors
-    @State private var isMorning = Calendar.current.component(.hour, from: Date()) <= 12
+    @EnvironmentObject private var prayers: PrayerStore
+    /// Nil until the user has chosen: then what fits the hour.
+    @State private var chosen: Bool?
+    @State private var began = Date()
     @State private var index = 0
     @State private var count = 0
 
@@ -243,7 +255,7 @@ struct AdhkarPage: View {
                 options: [true, false], selected: isMorning,
                 label: { Say.text($0 ? "adhkar_morning" : "adhkar_evening") }
             ) {
-                isMorning = $0
+                chosen = $0
                 index = 0
                 count = 0
             }
@@ -261,6 +273,12 @@ struct AdhkarPage: View {
             }
         }
     }
+
+    private var isMorning: Bool { chosen ?? opened }
+
+    /// Morning lasts until midday, which in summer may be long after noon. It is asked once, so that the page
+    /// does not change under someone who is still reading.
+    private var opened: Bool { NextStep(prayers.day.times, now: began).isBeforeMidday }
 
     private func progress(_ part: Double) -> some View {
         GeometryReader { area in

@@ -3,6 +3,8 @@ import Foundation
 /// What the user did with a card, and how much it says about what they are looking for.
 enum Signal {
     case liked, kept, shared
+    /// The reader chose this need themselves. Nothing else says so plainly what they are looking for.
+    case chosen
     /// The explanation was opened.
     case opened
     /// It was on the screen for as long as it takes to read.
@@ -13,6 +15,7 @@ enum Signal {
         switch self {
         case .liked: return 1
         case .kept, .shared: return 1.2
+        case .chosen: return 0.8
         case .opened: return 0.5
         case .read: return 0.25
         case .passed: return -0.12
@@ -40,9 +43,11 @@ struct HadithTaste: Codable, Equatable {
     /// Whether the feed may learn at all.
     var isLearning = true
     /// The day up to which what was learned has faded.
-    private var day = 0
+    private(set) var day = 0
 
-    init(liked: Set<Int> = [], isLearning: Bool = true, seen: [Int: Int] = [:]) {
+    init(liked: Set<Int> = [], isLearning: Bool = true, seen: [Int: Int] = [:], weights: [String: Float] = [:], day: Int = 0) {
+        self.weights = weights
+        self.day = day
         self.liked = liked
         self.isLearning = isLearning
         self.seen = seen
@@ -74,6 +79,16 @@ struct HadithTaste: Codable, Equatable {
 
     /// Forgets what was learned and what was seen. The hearts stay, because the user gave them.
     mutating func forget() { self = HadithTaste(liked: liked, isLearning: isLearning) }
+
+    /// This and `other` as one, such as after a change of phones. What was learned here counts more.
+    func joined(_ other: HadithTaste) -> HadithTaste {
+        let all = other.seen.merging(seen, uniquingKeysWith: max).sorted { $0.value < $1.value }.suffix(Self.mostSeen)
+        return HadithTaste(
+            liked: liked.union(other.liked), isLearning: isLearning && other.isLearning,
+            seen: Dictionary(uniqueKeysWithValues: all.map { ($0.key, $0.value) }),
+            weights: other.weights.merging(weights) { $1 }, day: max(day, other.day)
+        )
+    }
 
     private mutating func fade(to today: Int) {
         if day > 0, today > day {

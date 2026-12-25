@@ -165,7 +165,7 @@ data class Practice(
             lastWord = if (lastAyah > 0) lastWord else other.lastWord,
             pageGoal = if (pageGoal > 0) pageGoal else other.pageGoal,
             beads = if (beads == BeadPlace()) other.beads else beads,
-            habits = if (habits == Habits()) other.habits else habits,
+            habits = habits.joined(other.habits),
         )
     }
 

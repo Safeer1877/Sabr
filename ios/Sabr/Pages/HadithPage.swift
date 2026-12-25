@@ -41,17 +41,22 @@ struct HadithPage: View {
 
 private struct Needs: View {
     private static let first = 12
-    private static let columns = Array(repeating: GridItem(.flexible(), spacing: 0, alignment: .top), count: 4)
 
     @Binding var chosen: Set<String>
     @State private var isAll = false
+    @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
+
+    /// Large letters get fewer drops in a row, so that no word is broken.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 0, alignment: .top), count: letters < 1.2 ? 4 : letters < 1.5 ? 3 : 2)
+    }
 
     var body: some View {
         let all = FeedStore.allNeeds
         // Whatever is chosen stays in view.
         let shown = isAll ? all : all.enumerated().filter { $0.offset < Self.first || chosen.contains($0.element) }.map(\.element)
         VStack(spacing: Spacing.sm) {
-            LazyVGrid(columns: Self.columns, spacing: Spacing.md) {
+            LazyVGrid(columns: columns, spacing: Spacing.md) {
                 ForEach(shown, id: \.self) { need in
                     Need(key: need, isChosen: chosen.contains(need)) {
                         if chosen.remove(need) == nil { chosen.insert(need) }

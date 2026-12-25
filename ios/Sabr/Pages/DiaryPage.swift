@@ -110,7 +110,7 @@ private struct OpenDiary: View {
     }
 
     @ViewBuilder private func pattern(_ journey: Journey) -> some View {
-        let time = journey.hardestTime(in: .current), trigger = journey.usualTrigger
+        let time = journey.hardestTime(in: .current), trigger = journey.usualTrigger()
         if time != nil || trigger != nil { SectionTitle(Say.text("journey_pattern_title")) }
         if let time { Paragraph(Say.text("journey_pattern_time", [Say.text(time.textKey)])) }
         if let trigger { Paragraph(Say.text("journey_pattern_trigger", [Say.text(trigger.textKey)])) }

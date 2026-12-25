@@ -48,6 +48,19 @@ class NextStepTest {
         assertEquals(Step.MOMENT, step("23:00", hasCity = false))
     }
 
+    /** With summer time midday can be after one o'clock. */
+    @Test
+    fun `the morning adhkar last until midday`() {
+        fun isMorning(time: String, noon: String?): Boolean {
+            val prayers = listOfNotNull(noon?.let { PrayerTime(PrayerName.DHUHR, at(friday, it)) })
+            return NextStep(prayers, at(friday, time), ZoneOffset.UTC).isBeforeMidday
+        }
+        assertEquals(true, isMorning("13:05", noon = "13:20"))
+        assertEquals(false, isMorning("13:20", noon = "13:20"))
+        assertEquals(true, isMorning("12:30", noon = null))
+        assertEquals(false, isMorning("13:05", noon = null))
+    }
+
     @Test
     fun `what is done is not offered again`() {
         val practice = Practice(pageGoal = 2).done { copy(hadMorning = true, openedKahf = true) }

@@ -55,11 +55,15 @@ final class JourneyTests: XCTestCase {
     func testAPatternIsShownOnlyWhenThereIsEnoughToSaySoHonestly() throws {
         let night = Moment(at: Date(timeIntervalSince1970: 23 * 3_600), kind: .slipped, trigger: .alone)
         let three = Journey(moments: Array(repeating: night, count: 3))
-        XCTAssertNil(three.hardestTime(in: try calendar()))
+        let now = Date(timeIntervalSince1970: 9 * 86_400)
+        XCTAssertNil(three.hardestTime(in: try calendar(), now: now))
         var four = three
         four.note(night)
-        XCTAssertEqual(four.hardestTime(in: try calendar()), .lateNight)
-        XCTAssertEqual(four.usualTrigger, .alone)
+        XCTAssertEqual(four.hardestTime(in: try calendar(), now: now), .lateNight)
+        XCTAssertEqual(four.usualTrigger(now: now), .alone)
+        let later = now.addingTimeInterval(90 * 86_400)
+        XCTAssertNil(four.usualTrigger(now: later), "nobody is held to how they were")
+        XCTAssertNil(four.hardestTime(in: try calendar(), now: later))
         XCTAssertEqual(four.overcame, 0)
     }
 

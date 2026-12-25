@@ -102,6 +102,16 @@ final class ProtectionModel: ObservableObject {
         }
     }
 
+    /// Whatever was stronger on the other phone counts here too, and its stars go on counting.
+    func adopt(_ luggage: Luggage, now: Date = Date()) async {
+        let theirs = luggage.stars(mine: starCount, now: now)
+        await change { $0 = luggage.strengthen($0, now: now) }
+        // After the change of settings, which counts the days of this phone up to now.
+        guard let theirs else { return }
+        objectWillChange.send()
+        stars.adopt(theirs)
+    }
+
     func confirmCooldown() async { await commit(machine.completePending(current)) }
 
     func cancelCooldown() {

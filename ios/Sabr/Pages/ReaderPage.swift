@@ -406,6 +406,7 @@ private struct AyahSheet: View {
                 if let explanation = book.explanation?[ayah] { titled("ayah_explanation", explanation.text) }
             }
             .padding(.horizontal, Spacing.lg)
+            TalkRow(words: shareable(title)).padding(.top, Spacing.sm)
         }
     }
 

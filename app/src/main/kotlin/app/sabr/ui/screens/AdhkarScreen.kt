@@ -30,17 +30,17 @@ import app.sabr.ui.design.ChoicePills
 import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.SoftButton
 import app.sabr.ui.design.rememberTapFeedback
-import java.time.LocalTime
 
 /** Morning and evening remembrances, one at a time. Tap the card to count; the next one follows by itself. */
 @Composable
 fun AdhkarScreen(
     library: ReflectionLibrary,
+    isMorningNow: Boolean,
     onDhikr: (String) -> Unit,
     onFinished: (Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
-    var isMorning by rememberSaveable { mutableStateOf(LocalTime.now().hour in MORNING_HOURS) }
+    var isMorning by rememberSaveable { mutableStateOf(isMorningNow) }
     var index by rememberSaveable(isMorning) { mutableIntStateOf(0) }
     var count by rememberSaveable(isMorning, index) { mutableIntStateOf(0) }
     val adhkar = library.adhkar.filter { if (isMorning) it.isForMorning else it.isForEvening }
@@ -118,5 +118,4 @@ private fun DhikrCard(dhikr: Dhikr, count: Int, onCount: () -> Unit) {
     }
 }
 
-private val MORNING_HOURS = 0..12
 private const val ARABIC_LINE_HEIGHT = 1.5f
