@@ -48,11 +48,11 @@ class ScreenshotTest {
         compose.onNodeWithTag(TestTags.STRENGTH_OPEN).performScrollTo().performClick()
         compose.onNodeWithText(string(R.string.strength_hardened)).performScrollTo().performClick()
         capture("05-hardened")
-        repeat(PAGES_DEEP) { goBack() }
+        goHome()
         openCountdown()
         capture("06-countdown")
         compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
-        repeat(2) { goBack() }
+        goHome()
         compose.activityRule.scenario.onActivity { it.changeLook(Look(Light.DUHA)) }
         capture("07-home-light")
         openCalm()
@@ -60,11 +60,11 @@ class ScreenshotTest {
         compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
         openSettings()
         capture("09-settings-light")
-        goBack()
+        goHome()
         openCountdown()
         capture("10-countdown-light")
         compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
-        repeat(2) { goBack() }
+        goHome()
         Tab.entries.drop(1).forEachIndexed { index, tab ->
             open(tab)
             capture("${index + 11}-${tab.name.lowercase()}-light")
@@ -93,17 +93,26 @@ class ScreenshotTest {
         ).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
     }
 
-    // Wait for each screen change to finish, so the next back press reaches the new screen.
-    private fun goBack() {
-        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+    /** Steps back until Home is there. */
+    private fun goHome() {
+        settle()
+        var steps = 0
+        while (compose.onAllNodesWithTag(TestTags.SETTINGS_OPEN).fetchSemanticsNodes().isEmpty()) {
+            check(steps++ < PAGES_DEEP) { "Back does not lead home" }
+            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            settle()
+        }
+    }
+
+    /** What the app itself changes reaches the screen a moment later, and only then is there anything to wait for. */
+    private fun settle() {
+        compose.waitForIdle()
+        SystemClock.sleep(STATE_ARRIVES_MILLIS)
         compose.waitForIdle()
     }
 
     private fun capture(name: String) {
-        // What the app itself changes reaches the screen a moment later, and only then is there anything to wait for.
-        compose.waitForIdle()
-        SystemClock.sleep(STATE_ARRIVES_MILLIS)
-        compose.waitForIdle()
+        settle()
         val bitmap = screenshot()
         storage.openOutputFile("screenshots/$name.png").use { output ->
             bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, output)

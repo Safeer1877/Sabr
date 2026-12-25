@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -31,6 +32,8 @@ import java.time.Instant
 /** Shown over a resting app. It explains why, and never holds the user: closing it leads home. */
 class PauseActivity : ComponentActivity() {
 
+    private var seenAt = SystemClock.uptimeMillis()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val pause = intent.pause()
@@ -48,7 +51,7 @@ class PauseActivity : ComponentActivity() {
             val stage = remember { WindowStage() }
             CompositionLocalProvider(LocalTouch provides remember { Touch(this) }) {
                 SabrTheme(light) {
-                    BackHandler(onBack = ::goHome)
+                    BackHandler { if (pause != null || !isDoorsOwnStepBack()) goHome() }
                     stage.scene = Scene(light, subject = if (prayer != null) Subject.Doorway else Subject.Moon)
                     SabrWindow(
                         stage,
@@ -81,6 +84,17 @@ class PauseActivity : ComponentActivity() {
         recreate()
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) seenAt = SystemClock.uptimeMillis()
+    }
+
+    /**
+     * The door steps back out of Android's page just before it opens this one. On a busy phone that step
+     * arrives late, here, and would take the reason away before anybody has read it.
+     */
+    private fun isDoorsOwnStepBack(): Boolean = SystemClock.uptimeMillis() - seenAt < LATE_STEP_MILLIS
+
     private fun goHome() {
         startActivity(
             Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -96,6 +110,7 @@ class PauseActivity : ComponentActivity() {
         private const val EXTRA_KIND = "kind"
         private const val DAY_DONE = "day"
         private const val DOOR = "door"
+        private const val LATE_STEP_MILLIS = 700L
 
         fun intent(context: Context, pause: Pause): Intent {
             val intent = Intent(context, PauseActivity::class.java)

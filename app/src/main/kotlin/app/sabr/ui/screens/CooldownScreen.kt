@@ -76,9 +76,12 @@ import app.sabr.ui.window.sculpted
 class CooldownActions(
     /** The wait is over and the user goes through with it. The reason they gave comes with it, if they gave one. */
     val onConfirm: (Trigger?) -> Unit,
-    /** The user decided to stay. Null when the wait only ended because they left the screen. */
+    /** The user decided to stay, and gave a reason or not. */
     val onStay: (Trigger?) -> Unit,
+    /** The user goes back while a long wait runs on. */
     val onLeave: () -> Unit,
+    /** The user put Sabr away, which ends a short wait. */
+    val onPutAway: () -> Unit,
     val onHelp: (Trigger, HelpAction) -> Unit,
     val onDhikr: (String) -> Unit,
 )
@@ -102,7 +105,7 @@ fun CooldownScreen(
     if (!cooldown.isLongWait) KeepScreenOn()
     BackHandler(onBack = if (cooldown.isLongWait) actions.onLeave else ({ actions.onStay(reason) }))
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-        if (!cooldown.isLongWait && activity?.isChangingConfigurations != true) actions.onStay(null)
+        if (!cooldown.isLongWait && activity?.isChangingConfigurations != true) actions.onPutAway()
     }
     Box(Modifier.fillMaxSize()) {
         ScreenColumn(

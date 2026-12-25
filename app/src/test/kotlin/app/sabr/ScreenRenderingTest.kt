@@ -262,7 +262,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
 
     @Composable
     private fun Countdown() =
-        CooldownScreen(waiting, 12, guard, reflections, CooldownActions({}, {}, {}, { _, _ -> }, {}))
+        CooldownScreen(waiting, 12, guard, reflections, CooldownActions({}, {}, {}, {}, { _, _ -> }, {}))
 
     @Test
     fun protection() = drawProtection("protection", state().copy(isGuardAllowed = true))

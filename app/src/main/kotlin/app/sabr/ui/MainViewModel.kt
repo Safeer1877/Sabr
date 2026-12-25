@@ -236,7 +236,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             isDeviceOwner = container.hardenedMode.isDeviceOwner,
             destination = when {
                 container.protection.hasShortWait() -> Destination.COOLDOWN
-                // Whoever picks the phone up next finds Home, not the countdown that ended by leaving it.
                 local.value.destination == Destination.COOLDOWN -> Destination.HOME
                 else -> local.value.destination
             },
@@ -320,9 +319,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
-    fun cancelCooldown() {
+    fun cancelCooldown(next: Destination = Destination.GUARD) {
         container.protection.cancelPending()
-        navigate(Destination.GUARD)
+        navigate(next)
     }
 
     fun dismissAlwaysOnReminder() {

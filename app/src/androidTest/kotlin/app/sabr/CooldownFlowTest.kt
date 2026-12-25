@@ -3,6 +3,7 @@ package app.sabr
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -48,6 +49,11 @@ class CooldownFlowTest {
         assertNull(protection.currentProtection().pendingChange)
         assertTrue(protection.currentProtection().settings.isOn)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        // Whoever opens the phone next finds Home, not the page about protection.
+        compose.waitUntil(HOME_ARRIVES_MILLIS) {
+            compose.onAllNodesWithTag(TestTags.HOME_DAYS).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(TestTags.PROTECTION_STATUS).assertDoesNotExist()
         compose.onNodeWithTag(TestTags.HOME_DAYS).assertIsDisplayed()
     }
 
@@ -70,5 +76,9 @@ class CooldownFlowTest {
         compose.activityRule.scenario.recreate()
         compose.onNodeWithTag(TestTags.COOLDOWN_TIMER).performScrollTo().assertIsDisplayed()
         assertNotNull(protection.currentProtection().pendingChange)
+    }
+
+    private companion object {
+        const val HOME_ARRIVES_MILLIS = 10_000L
     }
 }

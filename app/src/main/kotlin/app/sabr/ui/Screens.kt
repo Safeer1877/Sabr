@@ -286,7 +286,7 @@ private fun Protection(
         onRestart = {
             if (VpnService.prepare(context) == null) viewModel.restartProtection() else activation.begin(null)
         },
-        onCancelChange = viewModel::cancelCooldown,
+        onCancelChange = { viewModel.cancelCooldown() },
         onNavigate = viewModel::navigate,
         onBack = { viewModel.leave(Destination.GUARD) },
     )
@@ -362,6 +362,8 @@ private fun cooldownActions(viewModel: MainViewModel, companion: CompanionViewMo
         },
         onStay = onStay,
         onLeave = { viewModel.navigate(Destination.GUARD) },
+        // Whoever picks the phone up next finds Home, and nothing about protection.
+        onPutAway = { viewModel.cancelCooldown(next = Destination.HOME) },
         onHelp = { reason, help ->
             onStay(reason)
             when (help) {
