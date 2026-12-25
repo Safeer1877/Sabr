@@ -1,5 +1,25 @@
 # Progress log
 
+## 1.0.0, preview 9 (v30)
+
+What was reviewed, decided and left out, and why: [V30.md](V30.md).
+
+**Fixed**
+- There was no way to take anything to a new phone, and days older than three years were dropped together with their totals.
+- Guard could be switched off, or Sabr removed, on Android's own pages without a wait, and nobody was told.
+- Choosing a need taught the feed nothing. "What is hard for me" counted notes from years ago.
+- At large letter sizes words broke apart, and the button on Home could be pushed out of view.
+- The morning adhkar ended at noon by the clock, although midday can be after one o'clock.
+
+**New**
+- Home has one button, and what it offers follows the hour, the day, and what the user takes up.
+- Your years with Sabr: the days one came by, stations from the first day to ten years, a picture to share with only the number on it.
+- A file for a new phone, locked with the user's own password. Android and iPhone open each other's.
+- Android: "Hold the door", a time for each day for chosen apps, a notice when Guard was switched off.
+- "Talk about it" under every ayah and hadith: an invitation for a group people already have.
+
+**Proven in CI** ([run 51824261031](https://github.com/Safeer1877/Sabr/actions/runs/51824261031), commit 56d6f71): Android 8, 9, 11, 13, 15 and 16, and the restart and always-on tests. Not proven, because only a real phone can show it: "Hold the door" on Samsung's own settings pages, the daily limit inside the real social apps, and moving between two real phones.
+
 ## 1.0.0, preview 8 (v20)
 
 What was decided and why: [V20.md](V20.md).
