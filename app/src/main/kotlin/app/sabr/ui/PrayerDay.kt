@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.core.graphics.get
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.sabr.core.practice.NextStep
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerTime
@@ -14,6 +15,7 @@ import app.sabr.core.window.SunPath
 import app.sabr.prayer.clock
 import app.sabr.ui.window.sculptedTime
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.StateFlow
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -70,8 +72,12 @@ fun rememberPrayerDay(calculator: PrayerCalculator?): PrayerDay {
 private const val REFRESH_MILLIS = 10_000L
 
 /** Morning lasts until midday, which in summer may be long after noon. */
-fun isBeforeMidday(calculator: PrayerCalculator?): Boolean {
-    val now = Instant.now()
-    val zone = ZoneId.systemDefault()
-    return NextStep(calculator?.timesAround(now, zone).orEmpty(), now, zone).isBeforeMidday
+@Composable
+fun rememberIsBeforeMidday(calculators: StateFlow<PrayerCalculator?>): Boolean {
+    val calculator by calculators.collectAsStateWithLifecycle()
+    return remember(calculator) {
+        val now = Instant.now()
+        val zone = ZoneId.systemDefault()
+        NextStep(calculator?.timesAround(now, zone).orEmpty(), now, zone).isBeforeMidday
+    }
 }
