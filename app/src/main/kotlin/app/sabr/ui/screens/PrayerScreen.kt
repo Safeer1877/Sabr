@@ -1,6 +1,7 @@
 package app.sabr.ui.screens
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -14,10 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.sabr.R
 import app.sabr.core.prayer.HijriDate
+import app.sabr.core.prayer.MosqueTimes
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.core.prayer.PrayerTime
 import app.sabr.prayer.clock
@@ -37,6 +40,7 @@ fun PrayerScreen(
     settings: PrayerSettings?,
     day: PrayerDay,
     onNavigate: (Destination) -> Unit,
+    onSave: (PrayerSettings) -> Unit,
     scroll: ScrollState = rememberScrollState(),
 ) {
     PlacePage(scroll) {
@@ -58,7 +62,24 @@ fun PrayerScreen(
                     onClick = { onNavigate(Destination.CITY) },
                 )
             }
-            day.times.forEach { TimeLine(it, isPast = !it.at.isAfter(day.now), isNext = it.at == day.next?.at) }
+            day.next?.takeIf { it.isJumuah && settings.mosque.jumuah == null }?.let {
+                JumuahQuestion(
+                    it,
+                    settings,
+                    onSave,
+                )
+            }
+            if (day.isEstimated) Notice(stringResource(R.string.prayer_estimated))
+            val onMosque = { onNavigate(Destination.MOSQUE) }
+            day.times.forEach {
+                TimeLine(it, isPast = !it.moment.isAfter(day.now), isNext = it.at == day.next?.at)
+                if (it.isOvertaken(
+                        settings.mosque,
+                    )
+                ) {
+                    Notice(stringResource(R.string.prayer_mosque_stale), onClick = onMosque)
+                }
+            }
             PrayerOptions(settings, onNavigate)
             Paragraph(stringResource(R.string.prayer_note), Modifier.padding(top = Spacing.md))
         }
@@ -68,7 +89,7 @@ fun PrayerScreen(
 @Composable
 private fun nextPrayerText(day: PrayerDay): String {
     val next = day.next ?: return stringResource(R.string.prayer_no_times)
-    val name = stringResource(next.name.label())
+    val name = stringResource(next.label())
     val hours = (day.minutesLeft / MINUTES_PER_HOUR).toInt()
     val minutes = (day.minutesLeft % MINUTES_PER_HOUR).toInt()
     return if (hours == 0) {
@@ -94,18 +115,48 @@ private fun TimeLine(time: PrayerTime, isPast: Boolean, isNext: Boolean) {
         isPast -> type.titleMedium.copy(fontWeight = FontWeight.Medium)
         else -> type.titleMedium
     }
-    val color = LocalWindowColors.current.run { if (isPast) inkSoft else ink }
-    Row(
+    val colors = LocalWindowColors.current
+    val color = if (isPast) colors.inkSoft else colors.ink
+    val context = LocalContext.current
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 50.dp)
-            .padding(horizontal = Spacing.lg, vertical = 11.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(horizontal = Spacing.lg, vertical = 11.dp)
+            .semantics(mergeDescendants = true) {},
     ) {
-        Text(stringResource(time.name.label()), style = style, color = color, modifier = Modifier.weight(1f))
-        Text(LocalContext.current.clock(time.at), style = style, color = color)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(time.label()), style = style, color = color, modifier = Modifier.weight(1f))
+            Text(context.clock(time.moment), style = style, color = color)
+        }
+        time.mosqueAt?.let {
+            val text = if (time.isJumuah) R.string.prayer_jumuah_begins else R.string.prayer_at_mosque
+            Text(
+                stringResource(text, context.clock(if (time.isJumuah) time.at else it)),
+                style = type.bodyLarge,
+                color = colors.inkSoft,
+            )
+        }
     }
 }
+
+/** Shown on Fridays until it is answered, because the start of Dhuhr is not when anyone prays Jumu'ah. */
+@Composable
+private fun JumuahQuestion(time: PrayerTime, settings: PrayerSettings, onSave: (PrayerSettings) -> Unit) {
+    Column(Modifier.padding(bottom = Spacing.md)) {
+        Paragraph(stringResource(R.string.prayer_jumuah_why, LocalContext.current.clock(time.at)))
+        Text(
+            stringResource(R.string.prayer_jumuah_ask),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.sm),
+        )
+        JumuahPills(chosen = null) { onSave(settings.copy(mosque = settings.mosque.copy(jumuah = it))) }
+    }
+}
+
+/** The mosque's time is known, but lies outside the prayer: the board must have changed since. */
+private fun PrayerTime.isOvertaken(mosque: MosqueTimes): Boolean =
+    mosqueAt == null && (if (isJumuah) mosque.jumuah else mosque.prayers[name]) != null
 
 @Composable
 private fun PrayerOptions(settings: PrayerSettings, onNavigate: (Destination) -> Unit) {
@@ -114,6 +165,12 @@ private fun PrayerOptions(settings: PrayerSettings, onNavigate: (Destination) ->
             title = stringResource(R.string.qibla_title),
             detail = stringResource(R.string.qibla_row),
             onClick = { onNavigate(Destination.QIBLA) },
+            trailing = { Chevron() },
+        )
+        SettingRow(
+            title = stringResource(R.string.mosque_title),
+            detail = stringResource(R.string.mosque_row),
+            onClick = { onNavigate(Destination.MOSQUE) },
             trailing = { Chevron() },
         )
         SettingRow(

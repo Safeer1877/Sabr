@@ -11,7 +11,22 @@ enum class PrayerName(val isPrayer: Boolean = true) {
     ISHA,
 }
 
-data class PrayerTime(val name: PrayerName, val at: Instant)
+/**
+ * When a prayer begins, and when the user's own mosque prays it, if they have said so. On a Friday the
+ * midday prayer is Jumu'ah. Its time begins with Dhuhr, but the sermon is when the mosque says it is.
+ */
+data class PrayerTime(
+    val name: PrayerName,
+    val at: Instant,
+    val mosqueAt: Instant? = null,
+    val isJumuah: Boolean = false,
+) {
+    /** What the day is arranged around: the start of the prayer, and on Fridays the sermon. */
+    val moment: Instant get() = mosqueAt?.takeIf { isJumuah } ?: at
+
+    /** When the user stands up to pray, as far as Sabr knows. */
+    val prayedAt: Instant get() = mosqueAt ?: at
+}
 
 /** The calculation conventions Sabr offers, named after the body that publishes each one. */
 enum class PrayerMethod {
@@ -26,22 +41,53 @@ enum class PrayerMethod {
     NORTH_AMERICA,
     MOONSIGHTING_COMMITTEE,
     TURKEY,
+    MALAYSIA,
+    INDONESIA,
+    MOROCCO,
+    TUNISIA,
+    JORDAN,
+    TEHRAN,
+    RUSSIA,
+    FRANCE,
+    PORTUGAL,
     ;
 
     companion object {
         /** The convention mosques in a country usually follow. The user can always change it. */
+        @Suppress("CyclomaticComplexMethod") // A plain list of countries.
         fun forCountry(countryCode: String): PrayerMethod = when (countryCode.uppercase()) {
             "PK", "IN", "BD", "AF", "LK", "NP" -> KARACHI
             "SA", "YE" -> UMM_AL_QURA
-            "EG", "SD", "LY", "SY", "LB", "IQ", "JO", "PS" -> EGYPTIAN
+            "EG", "SD", "LY", "SY", "LB", "IQ", "PS" -> EGYPTIAN
             "AE", "OM", "BH" -> DUBAI
             "KW" -> KUWAIT
             "QA" -> QATAR
-            "SG", "MY", "ID", "BN", "TH", "PH" -> SINGAPORE
+            "SG", "BN", "TH", "PH" -> SINGAPORE
             "US", "CA" -> NORTH_AMERICA
             "TR" -> TURKEY
+            "MY" -> MALAYSIA
+            "ID" -> INDONESIA
+            "MA" -> MOROCCO
+            "TN" -> TUNISIA
+            "JO" -> JORDAN
+            "IR" -> TEHRAN
+            "RU" -> RUSSIA
+            "PT" -> PORTUGAL
             else -> MUSLIM_WORLD_LEAGUE
         }
+    }
+}
+
+/**
+ * When the user's own mosque prays, as minutes since midnight on its clock. Maghrib moves with the sun
+ * everywhere, so for it this is how many minutes after it begins.
+ */
+data class MosqueTimes(val prayers: Map<PrayerName, Int> = emptyMap(), val jumuah: Int? = null) {
+    val isEmpty: Boolean get() = prayers.isEmpty() && jumuah == null
+
+    companion object {
+        const val JUMUAH_USUAL = 13 * 60 + 30
+        val JUMUAH_CHOICES = listOf(13 * 60, 13 * 60 + 15, JUMUAH_USUAL, 13 * 60 + 45, 14 * 60)
     }
 }
 
@@ -72,4 +118,5 @@ data class PrayerSettings(
     /** Minutes to add or subtract so that a prayer matches the user's own mosque. */
     val adjustments: Map<PrayerName, Int> = emptyMap(),
     val remind: Boolean = false,
+    val mosque: MosqueTimes = MosqueTimes(),
 )

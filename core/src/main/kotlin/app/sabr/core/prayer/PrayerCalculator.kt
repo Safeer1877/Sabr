@@ -1,18 +1,20 @@
 package app.sabr.core.prayer
 
-import com.batoulapps.adhan.CalculationMethod
-import com.batoulapps.adhan.CalculationParameters
 import com.batoulapps.adhan.Coordinates
 import com.batoulapps.adhan.HighLatitudeRule
 import com.batoulapps.adhan.Madhab
 import com.batoulapps.adhan.PrayerTimes
 import com.batoulapps.adhan.Qibla
 import com.batoulapps.adhan.data.DateComponents
+import java.time.DayOfWeek
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
+import kotlin.math.sign
 
 /**
  * Prayer times, worked out on the phone with no network and no location permission. The astronomy
@@ -20,30 +22,65 @@ import kotlin.math.abs
  */
 class PrayerCalculator(private val settings: PrayerSettings) {
 
-    private val coordinates = Coordinates(settings.city.latitude, settings.city.longitude)
+    private val city = settings.city
+    private val clock: ZoneId = runCatching { ZoneId.of(city.timeZone) }.getOrElse { ZoneId.systemDefault() }
 
     /** Degrees clockwise from true north to the Ka'bah. */
-    val qiblaDegrees: Double get() = Qibla(coordinates).direction
+    val qiblaDegrees: Double get() = Qibla(Coordinates(city.latitude, city.longitude)).direction
 
-    /** The day's times in order. Empty where the sun does not rise or set that day (polar regions). */
+    /** The day's times in order. */
     fun timesOn(date: LocalDate): List<PrayerTime> {
-        val day = DateComponents(date.year, date.monthValue, date.dayOfMonth)
-        val times = PrayerTimes(coordinates, day, parameters(date))
-        return PrayerName.entries.mapNotNull { name ->
+        val latitude = latitudeWithSun(date) ?: return emptyList()
+        val begins = beginnings(date, latitude)
+        val isFriday = date.dayOfWeek == DayOfWeek.FRIDAY
+        return begins.entries.mapIndexed { index, (name, at) ->
+            val isJumuah = isFriday && name == PrayerName.DHUHR
+            // The last chance of a prayer is the start of the next. Isha has the night.
+            val end = begins.values.elementAtOrNull(index + 1) ?: at.plus(LONGEST_ISHA)
+            // A time that the season has overtaken would send someone to pray too early or too late.
+            val mosqueAt = mosqueTime(name, date, at, isJumuah)?.takeIf { !it.isBefore(at) && it.isBefore(end) }
+            PrayerTime(name, at, mosqueAt, isJumuah)
+        }
+    }
+
+    /**
+     * Near the poles the sun does not rise or set on some days. The prayers are then estimated by the
+     * nearest place on the same meridian where it does, which is what most scholars there follow.
+     */
+    fun isEstimated(date: LocalDate): Boolean = latitudeWithSun(date) != city.latitude
+
+    private fun latitudeWithSun(date: LocalDate): Double? = generateSequence(city.latitude) { latitude ->
+        (abs(latitude) - LATITUDE_STEP).takeIf { it > 0 }?.let { it * sign(latitude) }
+    }.firstOrNull { latitude ->
+        // Where the sun only just shows itself, the prayers of the day run into each other.
+        astronomy(date, latitude).run { listOfNotNull(fajr, sunrise, dhuhr, asr, maghrib, isha) }
+            .let { it.size == PrayerName.entries.size && it == it.sorted() }
+    }
+
+    private fun beginnings(date: LocalDate, latitude: Double): Map<PrayerName, Instant> {
+        val times = astronomy(date, latitude)
+        val maghrib = settings.method.maghribAngle?.let { astronomy(date, latitude, isha = it).isha } ?: times.maghrib
+        return PrayerName.entries.associateWith { name ->
             val moment = when (name) {
                 PrayerName.FAJR -> times.fajr
                 PrayerName.SUNRISE -> times.sunrise
                 PrayerName.DHUHR -> times.dhuhr
                 PrayerName.ASR -> times.asr
-                PrayerName.MAGHRIB -> times.maghrib
+                PrayerName.MAGHRIB -> maghrib
                 PrayerName.ISHA -> times.isha
-            } ?: return@mapNotNull null
+            }
             // The library fills in the milliseconds of the moment it runs, so the same prayer would
             // differ from one call to the next. It already rounds to the minute; keep only that.
-            val minute = moment.toInstant().truncatedTo(ChronoUnit.MINUTES)
-            val adjusted = minute.plus(settings.adjustments[name]?.toLong() ?: 0L, ChronoUnit.MINUTES)
-            PrayerTime(name, adjusted)
+            moment.toInstant().truncatedTo(ChronoUnit.MINUTES)
+                .plus(settings.adjustments[name]?.toLong() ?: 0L, ChronoUnit.MINUTES)
         }
+    }
+
+    private fun mosqueTime(name: PrayerName, date: LocalDate, at: Instant, isJumuah: Boolean): Instant? {
+        val minute = (if (isJumuah) settings.mosque.jumuah else settings.mosque.prayers[name]) ?: return null
+        if (name == PrayerName.MAGHRIB) return at.plus(minute.toLong(), ChronoUnit.MINUTES)
+        // The minutes of a clock, not of a day: on the days when the clocks change they are not the same.
+        return date.atTime(LocalTime.MIDNIGHT.plusMinutes(minute.toLong())).atZone(clock).toInstant()
     }
 
     /** Yesterday's to tomorrow's times, so that questions around midnight need no special case. */
@@ -53,33 +90,26 @@ class PrayerCalculator(private val settings: PrayerSettings) {
     }
 
     fun next(now: Instant, zone: ZoneId): PrayerTime? =
-        timesAround(now, zone).firstOrNull { it.name.isPrayer && it.at.isAfter(now) }
+        timesAround(now, zone).firstOrNull { it.name.isPrayer && it.moment.isAfter(now) }
 
-    private fun parameters(date: LocalDate): CalculationParameters = base().apply {
-        madhab = if (settings.asrRule == AsrRule.HANAFI) Madhab.HANAFI else Madhab.SHAFI
-        if (abs(settings.city.latitude) >= HIGH_LATITUDE) highLatitudeRule = HighLatitudeRule.SEVENTH_OF_THE_NIGHT
-        // Umm al-Qura sets Isha 90 minutes after Maghrib, and 120 minutes in Ramadan.
-        if (settings.method == PrayerMethod.UMM_AL_QURA && HijriDate.of(date).isRamadan) ishaInterval = RAMADAN_ISHA_INTERVAL
-    }
-
-    private fun base(): CalculationParameters = when (settings.method) {
-        PrayerMethod.MUSLIM_WORLD_LEAGUE -> CalculationMethod.MUSLIM_WORLD_LEAGUE.parameters
-        PrayerMethod.EGYPTIAN -> CalculationMethod.EGYPTIAN.parameters
-        PrayerMethod.KARACHI -> CalculationMethod.KARACHI.parameters
-        PrayerMethod.UMM_AL_QURA -> CalculationMethod.UMM_AL_QURA.parameters
-        PrayerMethod.DUBAI -> CalculationMethod.DUBAI.parameters
-        PrayerMethod.KUWAIT -> CalculationMethod.KUWAIT.parameters
-        PrayerMethod.QATAR -> CalculationMethod.QATAR.parameters
-        PrayerMethod.SINGAPORE -> CalculationMethod.SINGAPORE.parameters
-        PrayerMethod.NORTH_AMERICA -> CalculationMethod.NORTH_AMERICA.parameters
-        PrayerMethod.MOONSIGHTING_COMMITTEE -> CalculationMethod.MOON_SIGHTING_COMMITTEE.parameters
-        PrayerMethod.TURKEY -> CalculationParameters(TURKEY_FAJR_ANGLE, TURKEY_ISHA_ANGLE)
+    private fun astronomy(date: LocalDate, latitude: Double, isha: Double? = null): PrayerTimes {
+        val parameters = settings.method.parameters().apply {
+            madhab = if (settings.asrRule == AsrRule.HANAFI) Madhab.HANAFI else Madhab.SHAFI
+            if (abs(latitude) >= HIGH_LATITUDE) highLatitudeRule = HighLatitudeRule.SEVENTH_OF_THE_NIGHT
+            // Umm al-Qura sets Isha 90 minutes after Maghrib, and 120 minutes in Ramadan.
+            if (settings.method == PrayerMethod.UMM_AL_QURA && HijriDate.of(date).isRamadan) {
+                ishaInterval = RAMADAN_ISHA_INTERVAL
+            }
+            isha?.let { ishaAngle = it }
+        }
+        val day = DateComponents(date.year, date.monthValue, date.dayOfMonth)
+        return PrayerTimes(Coordinates(latitude, city.longitude), day, parameters)
     }
 
     private companion object {
         const val HIGH_LATITUDE = 48.0
-        const val TURKEY_FAJR_ANGLE = 18.0
-        const val TURKEY_ISHA_ANGLE = 17.0
+        const val LATITUDE_STEP = 0.5
         const val RAMADAN_ISHA_INTERVAL = 120
+        val LONGEST_ISHA: Duration = Duration.ofHours(6)
     }
 }

@@ -11,7 +11,12 @@ import java.time.ZonedDateTime
 sealed interface Pause {
     val until: Instant
 
-    data class Prayer(val name: PrayerName, val at: Instant, override val until: Instant) : Pause
+    data class Prayer(
+        val name: PrayerName,
+        val at: Instant,
+        override val until: Instant,
+        val isJumuah: Boolean = false,
+    ) : Pause
     data class Night(override val until: Instant) : Pause
 }
 
@@ -34,9 +39,10 @@ object PauseSchedule {
     private fun prayerPause(settings: GuardSettings, prayers: List<PrayerTime>, now: Instant, prayedAt: Instant?): Pause? {
         if (!settings.pauseAtPrayer) return null
         val current = prayers.filter { it.name.isPrayer }.firstOrNull { prayer ->
-            !now.isBefore(prayer.at) && now.isBefore(prayer.at + PRAYER_PAUSE)
+            !now.isBefore(prayer.prayedAt) && now.isBefore(prayer.prayedAt + PRAYER_PAUSE)
         }
-        return current?.takeIf { it.at != prayedAt }?.let { Pause.Prayer(it.name, it.at, it.at + PRAYER_PAUSE) }
+        return current?.takeIf { it.prayedAt != prayedAt }
+            ?.let { Pause.Prayer(it.name, it.prayedAt, it.prayedAt + PRAYER_PAUSE, it.isJumuah) }
     }
 
     private fun nightPause(window: NightWindow?, now: ZonedDateTime): Pause? {

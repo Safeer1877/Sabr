@@ -61,6 +61,7 @@ class PauseActivity : ComponentActivity() {
                                 finish()
                             },
                             onClose = ::goHome,
+                            isJumuah = (pause as? Pause.Prayer)?.isJumuah == true,
                         )
                     }
                 }

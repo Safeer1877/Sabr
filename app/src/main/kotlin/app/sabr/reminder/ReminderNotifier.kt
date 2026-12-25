@@ -35,11 +35,14 @@ class ReminderNotifier(private val context: Context) {
     private val manager = context.getSystemService<NotificationManager>()
 
     fun showPrayer(prayer: Reminder.Prayer, settings: ReminderSettings) {
-        val name = context.getString(prayer.name.label())
+        val name = context.getString(prayer.time.label())
         val sound = soundFor(prayer.name, settings)
         val notice = notice(prayerChannel(sound, settings), Destination.PRAYER)
             .setContentTitle(context.getString(R.string.notification_prayer_title, name))
-            .setContentText(context.getString(R.string.notification_prayer_text, context.clock(prayer.at)))
+            .setContentText(
+                prayer.time.mosqueAt?.let { context.getString(R.string.prayer_at_mosque, context.clock(it)) }
+                    ?: context.getString(R.string.notification_prayer_text, context.clock(prayer.at)),
+            )
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setTimeoutAfter(PRAYER_STAYS.toMillis())
         if (sound == ReminderSound.ADHAN) {
@@ -49,9 +52,12 @@ class ReminderNotifier(private val context: Context) {
     }
 
     fun showBeforePrayer(reminder: Reminder.BeforePrayer) {
-        val name = context.getString(reminder.name.label())
+        val name = context.getString(reminder.time.label())
         val notice = notice(channel(BEFORE_CHANNEL, R.string.notification_before_channel, null), Destination.PRAYER)
             .setContentTitle(context.getString(R.string.notification_before_title, name, reminder.minutes))
+            .setContentText(
+                reminder.time.mosqueAt?.let { context.getString(R.string.prayer_at_mosque, context.clock(it)) },
+            )
             .setSilent(true)
             .setTimeoutAfter(Duration.ofMinutes(reminder.minutes.toLong()).toMillis())
         show(PRAYER_ID, notice)

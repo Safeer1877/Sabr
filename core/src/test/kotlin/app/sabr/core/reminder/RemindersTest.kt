@@ -4,6 +4,7 @@ import app.sabr.core.prayer.City
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
+import app.sabr.core.prayer.PrayerTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -81,10 +82,10 @@ class RemindersTest {
 
     @Test
     fun `a prayer is not called long after its time`() {
-        val prayer = Reminder.Prayer(noon, PrayerName.DHUHR)
+        val prayer = Reminder.Prayer(PrayerTime(PrayerName.DHUHR, noon))
         assertTrue(Courtesy.isInTime(prayer, noon.plus(Duration.ofMinutes(15))))
         assertFalse(Courtesy.isInTime(prayer, noon.plus(Duration.ofMinutes(25))))
-        val before = Reminder.BeforePrayer(noon, PrayerName.DHUHR, 10)
+        val before = Reminder.BeforePrayer(PrayerTime(PrayerName.DHUHR, noon.plus(Duration.ofMinutes(10))), 10)
         assertFalse(Courtesy.isInTime(before, noon.plus(Duration.ofMinutes(10))))
     }
 

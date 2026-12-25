@@ -26,8 +26,9 @@ class PrayerDay(
     val times: List<PrayerTime>,
     val next: PrayerTime?,
     val sky: Light,
+    val isEstimated: Boolean = false,
 ) {
-    val minutesLeft: Long get() = next?.let { Duration.between(now, it.at).toMinutes() + 1 } ?: 0
+    val minutesLeft: Long get() = next?.let { Duration.between(now, it.moment).toMinutes() + 1 } ?: 0
 
     /** The next prayer's time and the day's course around it, for the window. */
     fun sun(context: Context): SunPath? {
@@ -35,7 +36,7 @@ class PrayerDay(
         val first = times.firstOrNull()?.at ?: return null
         val length = Duration.between(first, times.last().at).toMillis().coerceAtLeast(1)
         return SunPath(
-            time = sculptedTime(context.clock(upcoming.at)),
+            time = sculptedTime(context.clock(upcoming.moment)),
             places = times.map { Duration.between(first, it.at).toMillis().toFloat() / length },
             // After Isha the next prayer is tomorrow's Fajr, where the path begins again.
             next = times.indexOfFirst { it.at == upcoming.at }.coerceAtLeast(0),
@@ -59,6 +60,7 @@ fun rememberPrayerDay(calculator: PrayerCalculator?): PrayerDay {
             today = today,
             times = calculator?.timesOn(today).orEmpty(),
             next = calculator?.next(now, zone),
+            isEstimated = calculator?.isEstimated(today) == true,
             sky = calculator?.let { Light.of(it.timesAround(now, zone), now) } ?: Light.of(LocalTime.now(zone)),
         )
     }

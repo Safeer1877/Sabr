@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import app.sabr.core.prayer.AsrRule
 import app.sabr.core.prayer.City
 import app.sabr.core.prayer.CityDirectory
+import app.sabr.core.prayer.MosqueTimes
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerMethod
 import app.sabr.core.prayer.PrayerName
@@ -14,7 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** The user's city and prayer choices. They stay on the phone; Sabr never asks for its location. */
+/** The user's city and prayer choices. They stay on the phone. */
 class PrayerStore(private val context: Context) {
 
     private val preferences = context.getSharedPreferences("prayer", Context.MODE_PRIVATE)
@@ -44,6 +45,8 @@ class PrayerStore(private val context: Context) {
         putString("asr", settings.asrRule.name)
         putBoolean("remind", settings.remind)
         PrayerName.entries.forEach { putInt("adjust_$it", settings.adjustments[it] ?: 0) }
+        PrayerName.entries.forEach { putInt("mosque_$it", settings.mosque.prayers[it] ?: UNKNOWN) }
+        putInt("mosque_JUMUAH", settings.mosque.jumuah ?: UNKNOWN)
     }
 
     private fun SharedPreferences.read(): PrayerSettings? {
@@ -55,10 +58,16 @@ class PrayerStore(private val context: Context) {
             asrRule = AsrRule.valueOf(getString("asr", null) ?: AsrRule.forCountry(country).name),
             adjustments = PrayerName.entries.associateWith { getInt("adjust_$it", 0) }.filterValues { it != 0 },
             remind = getBoolean("remind", false),
+            mosque = MosqueTimes(
+                prayers = PrayerName.entries.associateWith { getInt("mosque_$it", UNKNOWN) }.filterValues { it in DAY },
+                jumuah = getInt("mosque_JUMUAH", UNKNOWN).takeIf { it in DAY },
+            ),
         )
     }
 
     private companion object {
         const val CITY_PARTS = 3
+        const val UNKNOWN = -1
+        val DAY = 0 until 1_440
     }
 }

@@ -385,7 +385,7 @@
     </plurals>
     <string name="long_wait_ready">انتهت الـ 24 ساعة. اضغط لتطبيق التغيير خلال ساعة، أو ابقَ محميًا.</string>
 
-    <string name="prayer_intro">أوقات الصلاة والقبلة بلا إنترنت وبلا معرفة موقعك.</string>
+    <string name="prayer_intro">أوقات الصلاة والقبلة تعمل بدون إنترنت.</string>
     <string name="prayer_choose_city">اختر مدينتك</string>
     <string name="prayer_fajr">الفجر</string>
     <string name="prayer_sunrise">الشروق</string>
@@ -417,9 +417,9 @@
     <string name="method_singapore">سنغافورة</string>
     <string name="method_north_america">أمريكا الشمالية (ISNA)</string>
     <string name="method_moonsighting">لجنة رؤية الهلال</string>
-    <string name="method_turkey">تركيا (تقريبي)</string>
+    <string name="method_turkey">تركيا (ديانت)</string>
     <string name="city_title">مدينتك</string>
-    <string name="city_intro">اكتب اسم مدينتك أو أقرب مدينة كبيرة. لا يستخدم صبر موقعك أبدًا.</string>
+    <string name="city_intro">اكتب مدينتك أو أقرب مدينة كبيرة.</string>
     <string name="city_field">المدينة</string>
     <string name="city_credit">قائمة المدن من GeoNames، بترخيص CC BY 4.0.</string>
     <string name="qibla_title">القبلة</string>
@@ -841,4 +841,34 @@
     <string name="touch_full">كامل</string>
 
     <string name="heart_own">حمايتك</string>
+
+    <string name="prayer_jumuah">الجمعة</string>
+    <string name="prayer_jumuah_ask">متى تُقام الجمعة في مسجدك؟</string>
+    <string name="prayer_jumuah_why">يدخل وقتها في %s كوقت كل ظهر، أما الخطبة فتكون لاحقًا في الموعد الذي يحدده مسجدك.</string>
+    <string name="prayer_jumuah_begins">يدخل الظهر %s</string>
+    <string name="prayer_at_mosque">في مسجدك %s</string>
+    <string name="prayer_mosque_stale">لم يعد وقت مسجدك مناسبًا للموسم. اضغط لتغييره.</string>
+    <string name="prayer_estimated">الشمس لا تشرق أو لا تغرب هنا اليوم، فقُدِّرت هذه الأوقات بأقرب مكان تشرق فيه وتغرب. ومسجدك المحلي أعلم.</string>
+    <string name="mosque_title">أوقات مسجدي</string>
+    <string name="mosque_row">موعد صلاة الجماعة والجمعة</string>
+    <string name="mosque_intro">انقل الأوقات من لوحة مسجدك. يعرضها صبر بجانب دخول وقت كل صلاة، ويذكّرك قبلها.</string>
+    <string name="mosque_not_set">غير محدد</string>
+    <string name="mosque_other_time">وقت آخر</string>
+    <string name="mosque_remove">إزالة وقت %s</string>
+    <string name="mosque_maghrib">المغرب يتبع غروب الشمس، لذلك يُحدد بالدقائق بعد دخول وقته.</string>
+    <string name="city_here">حدّد مكاني</string>
+    <string name="city_here_detail">يبحث هاتفك مرة واحدة وبشكل تقريبي فقط، ويبقى المكان على هذا الهاتف.</string>
+    <string name="city_here_failed">لم يتمكن هاتفك من تحديد مكانه. من فضلك اكتب مدينتك.</string>
+    <string name="city_here_looking">جارٍ البحث…</string>
+    <string name="method_malaysia">ماليزيا (جاكيم)</string>
+    <string name="method_indonesia">إندونيسيا (وزارة الشؤون الدينية)</string>
+    <string name="method_morocco">المغرب</string>
+    <string name="method_tunisia">تونس</string>
+    <string name="method_jordan">الأردن</string>
+    <string name="method_tehran">طهران</string>
+    <string name="method_russia">روسيا</string>
+    <string name="method_france">فرنسا (12°)</string>
+    <string name="method_portugal">البرتغال (لشبونة)</string>
+
+    <string name="mosque_others">بقية الصلوات</string>
 </resources>

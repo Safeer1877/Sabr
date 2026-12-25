@@ -39,6 +39,7 @@ import app.sabr.core.practice.Practice
 import app.sabr.core.practice.Saved
 import app.sabr.core.practice.SavedKind
 import app.sabr.core.prayer.City
+import app.sabr.core.prayer.MosqueTimes
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
@@ -105,6 +106,7 @@ import app.sabr.ui.screens.HorizonActions
 import app.sabr.ui.screens.HorizonBar
 import app.sabr.ui.screens.LookChoice
 import app.sabr.ui.screens.LookSheet
+import app.sabr.ui.screens.MosqueScreen
 import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PauseScreen
 import app.sabr.ui.screens.Places
@@ -126,7 +128,9 @@ import app.sabr.ui.window.WindowStage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -137,8 +141,8 @@ import org.robolectric.annotation.Config
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.ZoneId
+import java.util.TimeZone
 
 /**
  * Draws every new screen in each language without an emulator, and keeps the pictures in
@@ -168,6 +172,14 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     )
     private val waiting = CooldownUi(250_000, 0.4f, isComplete = false, turnsOff = true, isLongWait = false)
     private val journey = Journey("For my children, and to stand before Allah with a clean heart.").withWins()
+
+    private val phoneZone = TimeZone.getDefault()
+
+    @Before
+    fun liveInLahore() = TimeZone.setDefault(TimeZone.getTimeZone("Asia/Karachi"))
+
+    @After
+    fun goHome() = TimeZone.setDefault(phoneZone)
 
     @Test
     fun home() = drawHome("home", state())
@@ -296,7 +308,20 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun allyGate() = draw("ally-gate") { AllyGateScreen(isWrong = true, {}, {}, {}) }
 
     @Test
-    fun prayer() = drawPlace("prayer", Tab.PRAYER) { PrayerScreen(prayer, day, {}, it) }
+    fun prayer() = drawPlace("prayer", Tab.PRAYER) { PrayerScreen(prayer, day, {}, {}, it) }
+
+    @Test
+    fun prayerFriday() = drawPlace("prayer-friday", Tab.PRAYER) {
+        PrayerScreen(prayer, dayOf(prayer, LocalDate.of(2026, 1, 9), hour = 11), {}, {}, it)
+    }
+
+    @Test
+    fun prayerFridayMosque() = drawPlace("prayer-friday-mosque", Tab.PRAYER) {
+        PrayerScreen(mosque, dayOf(mosque, LocalDate.of(2026, 1, 9), hour = 11), {}, {}, it)
+    }
+
+    @Test
+    fun prayerMosque() = draw("prayer-mosque") { MosqueScreen(mosque, day, {}, {}) }
 
     @Test
     fun prayerSettings() = draw("prayer-settings") { PrayerSettingsScreen(prayer, {}, {}) }
@@ -460,12 +485,18 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         listOf(6, 5, 3, 2, 1, 0).fold(Practice()) { all, ago -> all.visit(today - ago) }
     }
 
-    private val day by lazy {
+    private val day by lazy { dayOf(prayer, LocalDate.of(2026, 3, 1), hour = 14) }
+
+    private val mosque by lazy {
+        val board = mapOf(PrayerName.FAJR to 6 * 60 + 15, PrayerName.ASR to 16 * 60 + 15, PrayerName.MAGHRIB to 5)
+        prayer.copy(mosque = MosqueTimes(board, jumuah = MosqueTimes.JUMUAH_USUAL))
+    }
+
+    private fun dayOf(settings: PrayerSettings, date: LocalDate, hour: Int): PrayerDay {
         val zone = ZoneId.of("Asia/Karachi")
-        val now = LocalDateTime.of(2026, 3, 1, 14, 20).atZone(zone).toInstant()
-        val calculator = PrayerCalculator(prayer)
-        val date = LocalDate.of(2026, 3, 1)
-        PrayerDay(now, date, calculator.timesOn(date), calculator.next(now, zone), light)
+        val now = date.atTime(hour, 20).atZone(zone).toInstant()
+        val calculator = PrayerCalculator(settings)
+        return PrayerDay(now, date, calculator.timesOn(date), calculator.next(now, zone), light)
     }
 
     /** One of the four places, with its title above it and the horizon below. */

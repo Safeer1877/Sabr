@@ -37,6 +37,7 @@ import app.sabr.ui.screens.HeartState
 import app.sabr.ui.screens.HelpAction
 import app.sabr.ui.screens.HomeActions
 import app.sabr.ui.screens.HomeScreen
+import app.sabr.ui.screens.MosqueScreen
 import app.sabr.ui.screens.OnboardingScreen
 import app.sabr.ui.screens.PausedAppsScreen
 import app.sabr.ui.screens.PictureAppsScreen
@@ -77,6 +78,7 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     ALLY(SUBPAGE),
     ALLY_GATE(SUBPAGE),
     PRAYER_SETTINGS(PAGE),
+    MOSQUE(SUBPAGE),
     REMINDERS(PAGE),
     QIBLA(PAGE),
     CITY(SUBPAGE),
@@ -106,9 +108,11 @@ private const val LONGER_WAIT_MINUTES = 15
 internal fun SabrUiState.screen(): Screen = when {
     !isOnboarded -> Screen.ONBOARDING
     destination == Destination.COOLDOWN && cooldown == null -> Screen.HOME
-    !hasCity && (destination == Destination.QIBLA || destination == Destination.PRAYER_SETTINGS) -> Screen.PRAYER
+    !hasCity && destination in NEEDS_CITY -> Screen.PRAYER
     else -> Screen.valueOf(destination.name)
 }
+
+private val NEEDS_CITY = setOf(Destination.QIBLA, Destination.PRAYER_SETTINGS, Destination.MOSQUE)
 
 /** One of the five places, with its own [scroll]. */
 @Composable
@@ -145,7 +149,7 @@ internal fun Place(
         )
         Tab.PRAYER -> {
             val settings by companion.prayers.settings.collectAsStateWithLifecycle()
-            PrayerScreen(settings, day, onNavigate = go, scroll = scroll)
+            PrayerScreen(settings, day, onNavigate = go, onSave = companion.prayers::save, scroll = scroll)
         }
         Tab.QURAN -> QuranPlace(viewModel, scroll)
         Tab.HADITH -> HadithPlace(viewModel, scroll)
@@ -210,7 +214,10 @@ internal fun CurrentScreen(
         )
         Screen.GUARD, Screen.GUARD_SETUP, Screen.PAUSED_APPS, Screen.PICTURE_APPS, Screen.ALLY, Screen.ALLY_GATE ->
             GuardScreens(screen, state, viewModel)
-        Screen.PRAYER_SETTINGS, Screen.QIBLA, Screen.CITY, Screen.REMINDERS -> PrayerScreens(screen, viewModel)
+        Screen.PRAYER_SETTINGS, Screen.MOSQUE, Screen.QIBLA, Screen.CITY, Screen.REMINDERS -> PrayerScreens(
+            screen,
+            viewModel,
+        )
         Screen.READER, Screen.TRANSLATIONS, Screen.RECITERS, Screen.FIND, Screen.ASK, Screen.KEPT, Screen.MOMENT ->
             ReadingScreens(screen, viewModel, companion)
         else -> HeartScreens(screen, viewModel)
@@ -350,6 +357,12 @@ private fun PrayerScreens(screen: Screen, viewModel: MainViewModel, companion: C
         )
         prayer != null && screen == Screen.PRAYER_SETTINGS ->
             PrayerSettingsScreen(prayer, onSave = companion.prayers::save, onNavigate = viewModel::navigate)
+        prayer != null && screen == Screen.MOSQUE ->
+            MosqueScreen(
+                prayer,
+                rememberPrayerDay(PrayerCalculator(prayer)),
+                companion.prayers::save,
+            ) { viewModel.leave(Destination.MOSQUE) }
         prayer != null && screen == Screen.QIBLA ->
             QiblaScreen(
                 prayer.city,

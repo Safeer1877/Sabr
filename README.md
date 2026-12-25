@@ -16,7 +16,7 @@ You choose to turn it on. Once you do, it stays on. Turning it off isn't instant
 - **Sabr Guard, if you choose it.** Closes Reels and Shorts while the rest of the app keeps working, covers explicit pictures, checks the address in your browser, and lets the apps you pick rest at prayer time and at night. It uses Android's accessibility permission, decides everything on the phone and keeps nothing it sees.
 - **Qur'an.** The whole Qur'an on the pages of the Madinah mushaf, with translations in more than seventy languages, thirteen reciters, a record of every page you have read, and search by name, words or need.
 - **Hadith.** About 2,300 hadiths graded authentic or good, with source, grade and explanation. Ask in everyday words.
-- **Prayer.** Prayer times for about 31,800 cities, qibla, the Hijri date and reminders, without internet and without your location.
+- **Prayer.** Prayer times for about 31,800 cities, qibla, the Hijri date and reminders, without internet; your location only if you ask it to find your city.
 - **Heart.** A calm screen for hard moments, a way back after a slip, morning and evening adhkar with their sources, and a private encrypted journal.
 - **Someone you trust.** A friend can hold a code that is needed before Sabr can be weakened. Without it, the change waits 24 hours, so nobody is ever locked in.
 - **A window you want to look at.** Your day floats in the middle of the screen as a lit 3D number that turns with the phone. Choose one of seven lights, or let it follow the sky from Fajr to Isha. Every day adds a star, and no star is ever taken away.

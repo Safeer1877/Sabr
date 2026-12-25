@@ -2,6 +2,7 @@ package app.sabr.core.reminder
 
 import app.sabr.core.prayer.PrayerCalculator
 import app.sabr.core.prayer.PrayerName
+import app.sabr.core.prayer.PrayerTime
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
@@ -48,9 +49,17 @@ data class ReminderSettings(
 sealed interface Reminder {
     val at: Instant
 
-    data class Prayer(override val at: Instant, val name: PrayerName) : Reminder
+    data class Prayer(val time: PrayerTime) : Reminder {
+        override val at: Instant get() = time.at
+        val name: PrayerName get() = time.name
+    }
 
-    data class BeforePrayer(override val at: Instant, val name: PrayerName, val minutes: Int) : Reminder
+    /** Comes [minutes] before the user's mosque prays, and where that is not known, before the prayer begins. */
+    data class BeforePrayer(val time: PrayerTime, val minutes: Int) : Reminder {
+        val name: PrayerName get() = time.name
+        val prayedAt: Instant get() = time.prayedAt
+        override val at: Instant get() = prayedAt.minus(Duration.ofMinutes(minutes.toLong()))
+    }
 
     data class Daily(override val at: Instant, val kind: DailyReminder) : Reminder
 }
@@ -74,8 +83,8 @@ class ReminderPlan(
         calculator?.timesAround(now, zone).orEmpty().filter { it.name.isPrayer }.flatMap { time ->
             val before = settings.minutesBefore
             listOfNotNull(
-                Reminder.Prayer(time.at, time.name),
-                Reminder.BeforePrayer(time.at.minus(Duration.ofMinutes(before.toLong())), time.name, before)
+                Reminder.Prayer(time),
+                Reminder.BeforePrayer(time, before)
                     .takeIf { before > 0 && time.name in settings.prayers },
             )
         }
@@ -122,6 +131,6 @@ data class Courtesy(
 
         /** Pointless once the prayer has begun. */
         fun isInTime(before: Reminder.BeforePrayer, now: Instant): Boolean =
-            now.isBefore(before.at.plus(Duration.ofMinutes(before.minutes.toLong())))
+            now.isBefore(before.prayedAt)
     }
 }

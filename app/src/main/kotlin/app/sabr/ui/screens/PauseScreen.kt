@@ -29,6 +29,7 @@ fun PauseScreen(
     reflections: ReflectionLibrary,
     onPrayed: () -> Unit,
     onClose: () -> Unit,
+    isJumuah: Boolean = false,
 ) {
     ScreenColumn(
         sideMargin = Spacing.lg,
@@ -37,7 +38,9 @@ fun PauseScreen(
     ) {
         StageSpace()
         Text(
-            text = prayer?.let { stringResource(R.string.pause_prayer_title, stringResource(it.label())) }
+            text = prayer?.let {
+                stringResource(R.string.pause_prayer_title, stringResource(if (isJumuah) R.string.prayer_jumuah else it.label()))
+            }
                 ?: stringResource(R.string.pause_night_title),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onSurface,

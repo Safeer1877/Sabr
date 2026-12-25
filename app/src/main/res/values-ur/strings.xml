@@ -337,7 +337,7 @@
     </plurals>
     <string name="long_wait_ready">24 گھنٹے پورے ہو گئے۔ ایک گھنٹے کے اندر تبدیلی لاگو کرنے کے لیے ٹیپ کریں، یا محفوظ رہیں۔</string>
 
-    <string name="prayer_intro">نماز کے اوقات اور قبلہ، انٹرنیٹ اور آپ کی لوکیشن کے بغیر۔</string>
+    <string name="prayer_intro">نماز کے اوقات اور قبلہ، انٹرنیٹ کے بغیر۔</string>
     <string name="prayer_choose_city">اپنا شہر چنیں</string>
     <string name="prayer_fajr">فجر</string>
     <string name="prayer_sunrise">طلوعِ آفتاب</string>
@@ -369,9 +369,9 @@
     <string name="method_singapore">سنگاپور</string>
     <string name="method_north_america">شمالی امریکہ (ISNA)</string>
     <string name="method_moonsighting">مون سائٹنگ کمیٹی</string>
-    <string name="method_turkey">ترکی (تقریباً)</string>
+    <string name="method_turkey">ترکی (دیانت)</string>
     <string name="city_title">آپ کا شہر</string>
-    <string name="city_intro">اپنے شہر یا قریب ترین بڑے شہر کا نام لکھیں۔ صبر آپ کی لوکیشن کبھی استعمال نہیں کرتا۔</string>
+    <string name="city_intro">اپنا شہر یا قریب ترین بڑا شہر لکھیں۔</string>
     <string name="city_field">شہر</string>
     <string name="city_credit">شہروں کی فہرست GeoNames سے، CC BY 4.0۔</string>
     <string name="qibla_title">قبلہ</string>
@@ -753,4 +753,34 @@
     <string name="touch_full">پورا</string>
 
     <string name="heart_own">آپ کی حفاظت</string>
+
+    <string name="prayer_jumuah">جمعہ</string>
+    <string name="prayer_jumuah_ask">آپ کی مسجد میں جمعہ کس وقت ہوتا ہے؟</string>
+    <string name="prayer_jumuah_why">اس کا وقت ہر ظہر کی طرح %s پر شروع ہوتا ہے۔ خطبہ بعد میں آپ کی مسجد کے مقرر وقت پر ہوتا ہے۔</string>
+    <string name="prayer_jumuah_begins">ظہر کا وقت %s</string>
+    <string name="prayer_at_mosque">آپ کی مسجد میں %s</string>
+    <string name="prayer_mosque_stale">آپ کی مسجد کا وقت اب موسم کے مطابق نہیں رہا۔ بدلنے کے لیے دبائیں۔</string>
+    <string name="prayer_estimated">آج یہاں سورج نہ نکلتا ہے نہ ڈوبتا ہے، اس لیے یہ اوقات قریب ترین جگہ سے اندازاً لیے گئے ہیں۔ آپ کی مقامی مسجد بہتر جانتی ہے۔</string>
+    <string name="mosque_title">میری مسجد کے اوقات</string>
+    <string name="mosque_row">جماعت اور جمعہ کا وقت</string>
+    <string name="mosque_intro">اپنی مسجد کے بورڈ سے اوقات لکھ لیں۔ صبر انہیں ہر نماز کے وقت کے ساتھ دکھائے گا اور ان سے پہلے یاد دلائے گا۔</string>
+    <string name="mosque_not_set">مقرر نہیں</string>
+    <string name="mosque_other_time">کوئی اور وقت</string>
+    <string name="mosque_remove">%s کا وقت ہٹائیں</string>
+    <string name="mosque_maghrib">مغرب سورج ڈوبنے کے ساتھ بدلتی ہے، اس لیے اسے شروع ہونے کے بعد کے منٹوں میں لکھیں۔</string>
+    <string name="city_here">میری جگہ تلاش کریں</string>
+    <string name="city_here_detail">آپ کا فون صرف ایک بار، اور صرف اندازاً دیکھتا ہے۔ یہ جگہ اسی فون پر رہتی ہے۔</string>
+    <string name="city_here_failed">آپ کا فون جگہ معلوم نہ کر سکا۔ براہ کرم اپنے شہر کا نام لکھیں۔</string>
+    <string name="city_here_looking">تلاش جاری ہے…</string>
+    <string name="method_malaysia">ملائیشیا (جاکم)</string>
+    <string name="method_indonesia">انڈونیشیا (وزارت مذہبی امور)</string>
+    <string name="method_morocco">مراکش</string>
+    <string name="method_tunisia">تیونس</string>
+    <string name="method_jordan">اردن</string>
+    <string name="method_tehran">تہران</string>
+    <string name="method_russia">روس</string>
+    <string name="method_france">فرانس (12°)</string>
+    <string name="method_portugal">پرتگال (لزبن)</string>
+
+    <string name="mosque_others">باقی نمازیں</string>
 </resources>

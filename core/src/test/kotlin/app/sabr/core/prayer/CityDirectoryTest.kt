@@ -1,6 +1,7 @@
 package app.sabr.core.prayer
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -32,6 +33,14 @@ class CityDirectoryTest {
             assertEquals(line, folded, folded.map(CityDirectory::fold))
             assertEquals(line, CityDirectory.fold(name), folded.first())
         }
+    }
+
+    @Test
+    fun `a point on the map becomes the city someone there would name`() {
+        assertEquals("Lahore", cities.nearest(31.47, 74.41)?.name)
+        assertEquals("London", cities.nearest(51.50, -0.09)?.name)
+        assertEquals("SA", cities.nearest(21.42, 39.83)?.countryCode)
+        assertNull("the middle of an ocean", cities.nearest(-40.0, -110.0))
     }
 
     @Test

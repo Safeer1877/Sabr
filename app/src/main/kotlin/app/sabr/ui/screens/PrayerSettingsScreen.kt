@@ -1,9 +1,13 @@
 package app.sabr.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -12,10 +16,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import app.sabr.R
@@ -25,6 +31,7 @@ import app.sabr.core.prayer.PrayerMethod
 import app.sabr.core.prayer.PrayerName
 import app.sabr.core.prayer.PrayerSettings
 import app.sabr.prayer.PrayerStore
+import app.sabr.prayer.WhereIAm
 import app.sabr.prayer.label
 import app.sabr.ui.Destination
 import app.sabr.ui.Spacing
@@ -33,9 +40,11 @@ import app.sabr.ui.design.ChoicePills
 import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.fieldColors
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.math.round
 
 @Composable
 fun PrayerSettingsScreen(
@@ -54,6 +63,12 @@ fun PrayerSettingsScreen(
                 title = stringResource(R.string.city_title),
                 detail = settings.city.describe(),
                 onClick = { onNavigate(Destination.CITY) },
+                trailing = { Chevron() },
+            )
+            SettingRow(
+                title = stringResource(R.string.mosque_title),
+                detail = stringResource(R.string.mosque_row),
+                onClick = { onNavigate(Destination.MOSQUE) },
                 trailing = { Chevron() },
             )
         }
@@ -118,6 +133,7 @@ fun CityScreen(store: PrayerStore, onPick: (City) -> Unit, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     ScreenColumn {
         ScreenHeader(stringResource(R.string.city_title), onBack)
+        HereRow(store, onPick)
         Paragraph(stringResource(R.string.city_intro))
         TextField(
             value = query,
@@ -146,6 +162,45 @@ fun CityScreen(store: PrayerStore, onPick: (City) -> Unit, onBack: () -> Unit) {
         Paragraph(stringResource(R.string.city_credit))
     }
 }
+
+/** Lets the phone find the city, for those who live in a place too small for the list. */
+@Composable
+private fun HereRow(store: PrayerStore, onPick: (City) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val whereIAm = remember { WhereIAm(context.applicationContext) }
+    var isLooking by remember { mutableStateOf(false) }
+    var hasFailed by rememberSaveable { mutableStateOf(false) }
+    val look = {
+        isLooking = true
+        scope.launch {
+            val found = whereIAm.find()?.let { here ->
+                withContext(Dispatchers.IO) { store.cities.nearest(here.latitude, here.longitude) }
+                    ?.copy(latitude = here.latitude.roughly(), longitude = here.longitude.roughly())
+            }
+            isLooking = false
+            hasFailed = found == null
+            found?.let(onPick)
+        }
+        Unit
+    }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        if (it) look() else hasFailed = true
+    }
+    SettingRow(
+        title = stringResource(if (isLooking) R.string.city_here_looking else R.string.city_here),
+        detail = stringResource(if (hasFailed) R.string.city_here_failed else R.string.city_here_detail),
+        onClick = {
+            if (whereIAm.isAllowed) look() else ask.launch(WhereIAm.PERMISSION)
+        },
+        leading = { RowIcon(Icons.Filled.LocationOn) },
+    )
+}
+
+/** To about a kilometre, which moves no prayer by more than a few seconds. */
+private fun Double.roughly(): Double = round(this * ROUGHLY) / ROUGHLY
+
+private const val ROUGHLY = 100.0
 
 private fun City.country(): String = Locale.Builder().setRegion(countryCode).build().displayCountry
 

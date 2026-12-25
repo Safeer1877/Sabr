@@ -56,6 +56,7 @@ enum class Destination {
     ALLY_GATE,
     CITY,
     PRAYER_SETTINGS,
+    MOSQUE,
     REMINDERS,
     QIBLA,
     TAWBAH,
@@ -375,6 +376,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Destination.SETTINGS to listOf(Destination.HEART, Destination.HOME, Destination.GUARD),
             Destination.GUARD to listOf(Destination.HEART, Destination.HOME),
             Destination.GUARD_SETUP to listOf(Destination.GUARD, Destination.HOME, Destination.HEART),
+            Destination.MOSQUE to listOf(Destination.PRAYER, Destination.PRAYER_SETTINGS),
             Destination.REMINDERS to listOf(Destination.PRAYER, Destination.SETTINGS),
             Destination.CITY to
                 listOf(Destination.PRAYER, Destination.PRAYER_SETTINGS, Destination.REMINDERS, Destination.GUARD),

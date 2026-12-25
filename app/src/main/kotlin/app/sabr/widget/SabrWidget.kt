@@ -37,7 +37,7 @@ class SabrWidget : AppWidgetProvider() {
         )
         setTextViewText(
             R.id.widget_prayer,
-            next?.let { "${context.getString(it.name.label())}  ${context.clock(it.at)}" }
+            next?.let { "${context.getString(it.label())}  ${context.clock(it.moment)}" }
                 ?: context.getString(R.string.widget_no_city),
         )
         val open = PendingIntent.getActivity(

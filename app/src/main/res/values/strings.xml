@@ -342,7 +342,7 @@
     </plurals>
     <string name="long_wait_ready">The 24 hours are over. Tap to apply the change within the hour, or stay protected.</string>
 
-    <string name="prayer_intro">Prayer times and qibla that work without internet and without your location.</string>
+    <string name="prayer_intro">Prayer times and qibla that work without internet.</string>
     <string name="prayer_choose_city">Choose your city</string>
     <string name="prayer_fajr">Fajr</string>
     <string name="prayer_sunrise">Sunrise</string>
@@ -378,9 +378,9 @@
     <string name="method_singapore">Singapore</string>
     <string name="method_north_america">North America (ISNA)</string>
     <string name="method_moonsighting">Moonsighting Committee</string>
-    <string name="method_turkey">Turkey (approximate)</string>
+    <string name="method_turkey">Turkey (Diyanet)</string>
     <string name="city_title">Your city</string>
-    <string name="city_intro">Type your city, or the nearest large one. Sabr never uses your location.</string>
+    <string name="city_intro">Type your city, or the nearest large one.</string>
     <string name="city_field">City</string>
     <string name="city_credit">City list from GeoNames, CC BY 4.0.</string>
     <string name="qibla_title">Qibla</string>
@@ -770,4 +770,36 @@
     <string name="touch_full">Full</string>
 
     <string name="heart_own">Your protection</string>
+
+    <string name="prayer_jumuah">Jumu\'ah</string>
+    <string name="prayer_jumuah_ask">When does your mosque pray Jumu\'ah?</string>
+    <string name="prayer_jumuah_why">Its time begins at %s, as every Dhuhr does. The sermon comes later, when your mosque says so.</string>
+    <string name="prayer_jumuah_begins">Dhuhr begins %s</string>
+    <string name="prayer_at_mosque">At your mosque %s</string>
+    <string name="prayer_mosque_stale">Your mosque\'s time no longer fits the season. Tap to change it.</string>
+    <string name="prayer_estimated">The sun does not rise or set here today, so these times are estimated from the nearest place where it does. Your local mosque knows best.</string>
+    <string name="mosque_title">My mosque\'s times</string>
+    <string name="mosque_row">When the congregation prays, and Jumu\'ah</string>
+    <string name="mosque_intro">Copy the times from the board in your mosque. Sabr shows them next to the start of each prayer, and reminds you before them.</string>
+    <string name="mosque_not_set">Not set</string>
+    <string name="mosque_other_time">Another time</string>
+    <string name="mosque_remove">Remove the time for %s</string>
+    <string name="mosque_maghrib">Maghrib follows the sunset, so it is set in minutes after it begins.</string>
+    <string name="city_here">Find me</string>
+    <string name="city_here_detail">Your phone looks once, and only roughly. The place stays on this phone.</string>
+    <string name="city_here_failed">Your phone could not tell where it is. Please type your city instead.</string>
+    <string name="city_here_looking">Looking…</string>
+    <string name="method_malaysia">Malaysia (JAKIM)</string>
+    <string name="method_indonesia">Indonesia (Kemenag)</string>
+    <string name="method_morocco">Morocco</string>
+    <string name="method_tunisia">Tunisia</string>
+    <string name="method_jordan">Jordan</string>
+    <string name="method_tehran">Tehran</string>
+    <string name="method_russia">Russia</string>
+    <string name="method_france">France (12°)</string>
+    <string name="method_portugal">Portugal (Lisbon)</string>
+
+    <string name="mosque_others">The other prayers</string>
+
+
 </resources>
