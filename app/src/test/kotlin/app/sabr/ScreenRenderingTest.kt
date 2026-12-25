@@ -260,6 +260,10 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     fun guard() = draw("guard") { GuardScreen(state().copy(isGuardAllowed = true), {}, {}, {}) }
 
     @Test
+    @Config(qualifiers = "w411dp-h3800dp-xhdpi")
+    fun wholeGuard() = draw("guard-whole") { GuardScreen(state().copy(isGuardAllowed = true), {}, {}, {}) }
+
+    @Test
     fun guardWithoutPermission() = draw("guard-waiting") { GuardScreen(waitingForGuard(), {}, {}, {}) }
 
     @Test

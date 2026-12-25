@@ -60,10 +60,10 @@ fun BoxScope.HadithSheet(place: FindPlace, id: Int?, actions: FindActions, onClo
                 KeepButton(actions.isKept(hadith), { actions.onKeep(hadith) })
                 ShareHadith(hadith)
             }
-            lesson?.let { Lesson(it) }
         }
         TalkRow("${hadith.text}\n\n${sourceOf(hadith)}")
-        Column(Modifier.padding(horizontal = Spacing.lg)) {
+        Column(Modifier.padding(horizontal = Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            lesson?.let { Lesson(it) }
             Text(
                 stringResource(R.string.hadith_credit, hadith.id),
                 style = MaterialTheme.typography.labelMedium,
