@@ -19,6 +19,8 @@ What was decided and why: [V20.md](V20.md).
 - Qur'an: scroll or turn pages; words light up under the finger or by themselves, and the last one is the bookmark; a page counts only when its end was reached; thirty lanterns, a daily goal and the week on a page of their own.
 - Hadith: choose one or several needs, then a feed of cards with living drawings; like, keep, share as a picture or as text; it learns on the phone, encrypted, visible and erasable; it rests after twelve cards; four calculated sounds without instruments, off until chosen.
 
+**Proven in CI** ([run 51755494392](https://github.com/Safeer1877/Sabr/actions/runs/51755494392), commit a590d20): Android 8, 9, 11, 13, 15 and 16, the restart and always-on tests, and a walk through the shrunken release with its picture check. Not proven, because only a real phone can show it: how the sounds and the touch feel, Guard inside the real social apps, "Find me", and sharing into other apps.
+
 ## 1.0.0, preview 7
 
 **Fixed**
