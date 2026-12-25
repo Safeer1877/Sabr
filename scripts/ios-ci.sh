@@ -65,7 +65,9 @@ photograph() {
 
 SIMULATOR=$(simulator "iPhone")
 SMALL=$(simulator "iPhone SE")
-PAD=$(simulator "iPad")
+# The smallest iPad: a large one has so many pixels to paint without a graphics chip that the camera gives up.
+PAD=$(simulator "iPad mini")
+[ -n "$PAD" ] || PAD=$(simulator "iPad")
 echo "Simulators: $SIMULATOR, small $SMALL, iPad $PAD"
 if [ -z "$SMALL" ]; then
   SMALL=$(xcrun simctl create "Sabr small" "iPhone SE (3rd generation)")
