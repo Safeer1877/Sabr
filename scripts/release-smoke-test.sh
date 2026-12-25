@@ -21,8 +21,8 @@ else:
 ' "$1"
 }
 
-# Taps $1, scrolling down to find it. Below $2, if given, it lies hidden under the tab bar.
-TAB_BAR=1800
+# Taps $1, scrolling down to find it. Below $2, if given, it lies too close to the edge of the page.
+EDGE=1800
 tap() {
   local place lowest=${2:-9999}
   for _ in $(seq 1 12); do
@@ -52,28 +52,30 @@ adb shell appops set "$PACKAGE" ACTIVATE_VPN allow
 adb shell pm grant "$PACKAGE" android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n "$PACKAGE/app.sabr.ui.MainActivity"
 sleep 5
-# The welcome: hello, what the user hopes for, how long to wait, and turning on.
+# The welcome: hello, what the user hopes for, and the first day. It asks for nothing.
 tap "Begin"
+tap "Continue"
+tap "Bismillah"
+# Protection lives in the settings: what to keep away, how long turning off takes, and Android's question.
+tap "Settings"
+tap "Protection"
 tap "Continue"
 tap "Continue"
 tap "I understand, turn it on"
 # Leaves what Android still has to allow for later.
 tap "Back"
-# Guard lives inside Heart, next to everything else that is the user's own.
-tap "Heart"
-tap "Guard" $TAB_BAR
 
 # Every choice comes before Guard is allowed. Reading the screen pauses Guard for a moment, Sabr then
 # shows a card about it, and the rows would move between finding and tapping them.
-tap "Standard" $TAB_BAR
+tap "Standard" $EDGE
 tap "Back"
-tap "Apps that rest" $TAB_BAR
+tap "Apps that rest" $EDGE
 tap "Chrome"
 adb shell input swipe 500 700 500 2000 200
 sleep 2
 tap "Save"
 tap "Back"
-tap "Rest at night" $TAB_BAR
+tap "Rest at night" $EDGE
 
 adb shell settings put secure enabled_accessibility_services "$PACKAGE/$SERVICE"
 adb shell settings put secure accessibility_enabled 1

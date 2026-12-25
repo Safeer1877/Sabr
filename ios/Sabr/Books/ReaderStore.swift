@@ -120,7 +120,7 @@ final class ReaderStore: ObservableObject {
         let language = Say.text("content_language"), day = Day.today
         guard let book, chosenFor != ["\(day)", book.meaningKey] else { return }
         chosenFor = ["\(day)", book.meaningKey]
-        let cards = await books.cards(day, hardest: hardest, language), hadiths = await books.hadiths(language)
+        let cards = await books.homeCards(day, hardest: hardest, language), hadiths = await books.hadiths(language)
         for card in cards {
             let next: WordsOfToday?
             switch card {

@@ -33,6 +33,10 @@ object DailyCards {
         Trigger.SCROLLING to listOf("time", "desire", "heart"),
     )
 
+    /** Not for every age, or not for every eye. Only whoever looks for them, or whose notes ask for them, finds them. */
+    private val personal = setOf("desire", "marriage", "alcohol")
+    private val personalAyahs = setOf("2:187", "3:135")
+
     /** The topics that fit what someone's own notes say is hard for them. */
     fun helpful(hardest: Trigger?): List<String> = help[hardest].orEmpty()
 
@@ -44,10 +48,27 @@ object DailyCards {
         return (0 until longest).flatMap { place -> cards.mapNotNull { it.getOrNull(place) } }.distinct().take(COUNT)
     }
 
-    /** One theme fits the user's notes; the others change from day to day. */
+    /**
+     * Those of the [cards] that may stand on Home, which anyone who looks over a shoulder can read. Words of
+     * the Qur'an are never cut out of anything; these only wait on the page behind the button.
+     */
+    fun forHome(cards: List<Card>, topics: Topics, quran: Quran): List<Card> {
+        val own = topics.all.filter { it.key in personal }
+        val ayahs = (own.flatMap { it.ayahs } + personalAyahs).mapNotNull(quran::ayah).toSet()
+        val sayings = own.flatMap { it.hadiths }.toSet()
+        return cards.filter { card ->
+            when (card) {
+                is Card.Ayah -> card.number !in ayahs
+                is Card.OfHadith -> card.id !in sayings
+            }
+        }
+    }
+
+    /** One theme fits the user's notes; the others change from day to day, and are for everybody. */
     private fun themes(hardest: Trigger?, topics: Topics, chance: Random): List<Topic> {
         val fitting = help[hardest].orEmpty().mapNotNull { key -> topics.all.find { it.key == key } }
-        return (fitting.shuffled(chance).take(1) + topics.all.shuffled(chance)).distinct().take(THEMES)
+        val others = topics.all.filter { it.key !in personal }
+        return (fitting.shuffled(chance).take(1) + others.shuffled(chance)).distinct().take(THEMES)
     }
 
     private fun cardsOf(topic: Topic, quran: Quran, hadiths: Hadiths, chance: Random): List<Card> {

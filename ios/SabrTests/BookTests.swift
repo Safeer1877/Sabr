@@ -225,6 +225,22 @@ final class DailyCardsTests: XCTestCase {
         for day in 20_000...20_060 { XCTAssertNotEqual(try cards(day), try cards(day + 1)) }
     }
 
+    func testNothingOnHomeTellsWhatSomeoneFightsWithAndThereIsAlwaysSomething() throws {
+        let quran = try XCTUnwrap(Books.quran)
+        let own = Books.topics.all.filter { ["desire", "marriage", "alcohol"].contains($0.key) }
+        let ayahs = (own.flatMap(\.ayahs) + ["2:187", "3:135"]).compactMap(quran.ayah)
+        XCTAssertTrue(ayahs.contains(try XCTUnwrap(quran.ayah("17:32"))))
+        let kept = Set(ayahs.map(Card.ayah) + own.flatMap(\.hadiths).map(Card.hadith))
+        for day in 20_000...20_060 {
+            for hardest in Trigger.allCases + [nil] {
+                let home = DailyCards.forHome(try cards(day, hardest), topics: Books.topics, quran: quran)
+                XCTAssertGreaterThan(home.count, 2, "day \(day)")
+                XCTAssertTrue(kept.isDisjoint(with: home), "day \(day)")
+            }
+            if let gaze = quran.ayah("24:30") { XCTAssertFalse(try cards(day).contains(.ayah(gaze)), "day \(day)") }
+        }
+    }
+
     func testWhoeverFindsItHardestAloneGetsWordsAboutItEveryDay() throws {
         let quran = try XCTUnwrap(Books.quran)
         let fitting = Books.topics.all.filter { ["loneliness", "desire", "trust"].contains($0.key) }

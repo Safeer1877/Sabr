@@ -50,6 +50,7 @@ struct ButtonLabel: View {
         Text(text)
             .type(.titleMedium)
             .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundColor(ink)
             .padding(.horizontal, Spacing.lg)
             .padding(.vertical, 12)

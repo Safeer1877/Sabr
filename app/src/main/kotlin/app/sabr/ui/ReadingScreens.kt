@@ -309,7 +309,10 @@ internal fun rememberWordsOfToday(companion: CompanionViewModel, reading: Readin
     val look by reading.look.collectAsStateWithLifecycle()
     val journey by companion.journey.collectAsStateWithLifecycle()
     val place = rememberFindPlace(quran, look, reading)
-    val (hadiths, cards) = rememberCardsOfToday(place, journey) ?: return null
+    val (hadiths, all) = rememberCardsOfToday(place, journey) ?: return null
+    val cards by produceState(emptyList<Card>(), all, quran) {
+        value = DailyCards.forHome(all, reading.books.topics(), quran)
+    }
     val isArabic = place.language == "ar"
     val (card, words) = cards.firstNotNullOfOrNull { card ->
         val words = when (card) {

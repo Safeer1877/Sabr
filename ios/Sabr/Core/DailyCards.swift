@@ -20,14 +20,19 @@ enum DailyCards {
         .scrolling: ["time", "desire", "heart"],
     ]
 
+    /// Not for every age, or not for every eye. Only whoever looks for them, or whose notes ask for them, finds them.
+    private static let personal: Set = ["desire", "marriage", "alcohol"]
+    private static let personalAyahs = ["2:187", "3:135"]
+
     /// The topics that fit what someone's own notes say is hard for them.
     static func helpful(_ hardest: Trigger?) -> [String] { hardest.flatMap { help[$0] } ?? [] }
 
     static func of(_ day: Int, hardest: Trigger?, topics: Topics, quran: Quran, hadiths: Hadiths) -> [Card] {
         var chance = Chance(day)
         let keys = helpful(hardest), fitting = topics.all.filter { keys.contains($0.key) }
-        // One theme fits the user's notes; the others change from day to day.
-        let chosen = (fitting.shuffled(using: &chance).prefix(1) + topics.all.shuffled(using: &chance)).unique.prefix(themes)
+        // One theme fits the user's notes; the others change from day to day, and are for everybody.
+        let others = topics.all.filter { !personal.contains($0.key) }
+        let chosen = (fitting.shuffled(using: &chance).prefix(1) + others.shuffled(using: &chance)).unique.prefix(themes)
         let cards = chosen.map { topic -> [Card] in
             let ayahs = topic.ayahs.compactMap(quran.ayah).filter { quran.words($0).count <= longest }
                 .shuffled(using: &chance).map(Card.ayah)
@@ -37,6 +42,15 @@ enum DailyCards {
         }
         // One card of each theme in turn, so that no two in a row say the same.
         return Array(inTurn(cards).unique.prefix(count))
+    }
+
+    /// Those of the `cards` that may stand on Home, which anyone who looks over a shoulder can read. Words of the
+    /// Qur'an are never cut out of anything; these only wait on the page behind the button.
+    static func forHome(_ cards: [Card], topics: Topics, quran: Quran) -> [Card] {
+        let own = topics.all.filter { personal.contains($0.key) }
+        let ayahs = (own.flatMap(\.ayahs) + personalAyahs).compactMap(quran.ayah).map(Card.ayah)
+        let kept = Set(ayahs + own.flatMap(\.hadiths).map(Card.hadith))
+        return cards.filter { !kept.contains($0) }
     }
 
     private static func inTurn(_ lists: [[Card]]) -> [Card] {

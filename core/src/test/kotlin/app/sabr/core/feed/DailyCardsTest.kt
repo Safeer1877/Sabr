@@ -39,6 +39,30 @@ class DailyCardsTest {
     }
 
     @Test
+    fun `nothing on Home tells what someone fights with, and there is always something`() {
+        val own = topics.all.filter { it.key in setOf("desire", "marriage", "alcohol") }
+        val ayahs = (own.flatMap { it.ayahs } + "2:187" + "3:135").mapNotNull(quran::ayah).toSet()
+        assertTrue(quran.ayah("17:32") in ayahs)
+        val sayings = own.flatMap { it.hadiths }.toSet()
+        for (day in 20_000L..20_400L) {
+            for (hardest in Trigger.entries + null) {
+                val home = DailyCards.forHome(cards(day, hardest), topics, quran)
+                assertTrue("day $day, $hardest", home.size > 2)
+                assertTrue(
+                    home.none { it is Card.Ayah && it.number in ayahs || it is Card.OfHadith && it.id in sayings },
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `without notes that ask for it, nobody's day is about desire`() {
+        val gaze = quran.ayah("24:30")
+        assertTrue((20_000L..20_400L).none { Card.Ayah(gaze ?: 0) in cards(it) })
+        assertTrue((20_000L..20_400L).any { Card.Ayah(gaze ?: 0) in cards(it, Trigger.ALONE) })
+    }
+
+    @Test
     fun `whoever finds it hardest alone gets words about it every day`() {
         val fitting = topics.all.filter { it.key in setOf("loneliness", "desire", "trust") }
         val ayahs = fitting.flatMap { it.ayahs }.mapNotNull(quran::ayah).toSet()

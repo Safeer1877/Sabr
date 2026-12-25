@@ -90,6 +90,12 @@ actor BookLibrary {
         return DailyCards.of(day, hardest: hardest, topics: topics, quran: quran, hadiths: hadiths(language))
     }
 
+    /// Those of the day's cards that may stand on Home.
+    func homeCards(_ day: Int, hardest: Trigger?, _ language: String) -> [Card] {
+        guard let quran = openedQuran else { return [] }
+        return DailyCards.forHome(cards(day, hardest: hardest, language), topics: topics, quran: quran)
+    }
+
     /// Fetches the newest version of a translation from its publisher.
     func fetch(_ key: String, onPart: @escaping @Sendable (Int) -> Void) async throws {
         let list = URL.cachesDirectory.appending(path: "translations.json")

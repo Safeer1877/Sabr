@@ -11,6 +11,12 @@ What was asked, decided and why: [V31.md](V31.md).
 - Turning protection off stands at the end of that page. The hold and the wait are the same as before.
 - The home screen widget shows the days and the next prayer, and nothing about protection.
 - Android and iPhone alike.
+- The words of today on Home are for every age and every eye. An ayah about unlawful desire could stand there before.
+
+**Fixed**
+- "Hold the door": on a busy phone its own step back could close the page that gives the reason.
+- Android: on a slow phone the first screen could show its light without the word in it, and a change that came while a picture was being drawn could be missed.
+- iPhone: a long button kept only its first words at large letter sizes, and the arches reached into the title of their page.
 
 ## 1.0.0, preview 9 (v30)
 

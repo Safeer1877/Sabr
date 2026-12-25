@@ -181,7 +181,7 @@ struct RootView: View {
         Outlook(
             scene: scene,
             stageHeight: Float(room.size.height * stageShare),
-            stageTop: Float(letters >= Room.largeLetters ? Room.lowTop : room.stageTop),
+            stageTop: Float(letters >= Room.largeLetters || router.page == .guarding ? Room.lowTop : room.stageTop),
             horizon: Float(room.size.height - room.bottom - HorizonBar.height),
             isRightToLeft: isRightToLeft,
             isAtPlaces: isAtPlaces,

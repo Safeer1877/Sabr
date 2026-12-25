@@ -88,7 +88,9 @@ private fun LiveWindow(scene: () -> Scene, onFailed: () -> Unit) {
     var window by remember { mutableStateOf<WindowView?>(null) }
     var hasDrawn by remember { mutableStateOf(false) }
     AndroidView(
-        factory = { context -> WindowView(context, onFailed, onFirstFrame = { hasDrawn = true }).also { window = it } },
+        factory = { context ->
+            WindowView(context, scene(), onFailed, onFirstFrame = { hasDrawn = true }).also { window = it }
+        },
         modifier = Modifier.fillMaxSize(),
     )
     // The same sky lies over the window until its first picture is ready, so nothing flashes.

@@ -24,8 +24,13 @@ import javax.microedition.khronos.opengles.GL10
  * something moves, thirty a second while the air drifts, and none at all once everything is still.
  */
 @SuppressLint("ViewConstructor") // Made only from Compose.
-internal class WindowView(context: Context, onFailed: () -> Unit, onFirstFrame: () -> Unit) : GLSurfaceView(context) {
-    private val painter = Renderer(context.assets, { post(onFirstFrame) }, { post(onFailed) })
+internal class WindowView(
+    context: Context,
+    first: Scene,
+    onFailed: () -> Unit,
+    onFirstFrame: () -> Unit,
+) : GLSurfaceView(context) {
+    private val painter = Renderer(context.assets, first, { post(onFirstFrame) }, { post(onFailed) })
     private var lastFrame = 0L
     private var isTicking = false
     private val tick = Choreographer.FrameCallback(::onTick)
@@ -35,8 +40,7 @@ internal class WindowView(context: Context, onFailed: () -> Unit, onFirstFrame: 
         set(value) {
             if (value == painter.scene) return
             painter.scene = value
-            painter.isMoving = true
-            keepTicking()
+            drawAgain()
         }
 
     init {
@@ -68,13 +72,18 @@ internal class WindowView(context: Context, onFailed: () -> Unit, onFirstFrame: 
 
     override fun onResume() {
         super.onResume()
-        painter.isMoving = true
-        keepTicking()
+        drawAgain()
     }
 
     override fun onPause() {
         stopTicking()
         super.onPause()
+    }
+
+    private fun drawAgain() {
+        painter.isChanged = true
+        painter.isMoving = true
+        keepTicking()
     }
 
     private fun keepTicking() {
@@ -91,11 +100,11 @@ internal class WindowView(context: Context, onFailed: () -> Unit, onFirstFrame: 
     private fun onTick(nanos: Long) {
         isTicking = false
         val drifts = scene.moves && scene.drifts && !painter.isTooSlow
-        if (painter.isMoving || (drifts && nanos - lastFrame >= DRIFT_NANOS)) {
+        if (painter.needsFrame || (drifts && nanos - lastFrame >= DRIFT_NANOS)) {
             lastFrame = nanos
             requestRender()
         }
-        if (painter.isMoving || drifts) keepTicking()
+        if (painter.needsFrame || drifts) keepTicking()
     }
 
     private companion object {
@@ -109,15 +118,22 @@ internal class WindowView(context: Context, onFailed: () -> Unit, onFirstFrame: 
 
 private class Renderer(
     private val assets: AssetManager,
+    first: Scene,
     private val onFirstFrame: () -> Unit,
     private val onFailed: () -> Unit,
 ) : GLSurfaceView.Renderer {
     private var drawnFrames = 0
 
-    @Volatile var scene = Scene()
+    /** Never an empty one, or a slow phone would show an empty window until the app's own arrives. */
+    @Volatile var scene = first
+
+    /** Set by the screen after every change, and cleared here before the scene is read, so none is ever missed. */
+    @Volatile var isChanged = true
 
     /** Set by the screen when something changed, and cleared here once everything has come to rest. */
     @Volatile var isMoving = true
+
+    val needsFrame: Boolean get() = isChanged || isMoving
 
     /** The phone cannot keep up even with the smallest picture, so the window stands still between changes. */
     @Volatile var isTooSlow = false
@@ -151,6 +167,7 @@ private class Renderer(
         val now = System.nanoTime()
         val gap = now - last
         last = now
+        isChanged = false
         val shown = scene
         val seconds = (gap / NANOS).coerceIn(0f, LONGEST_STEP)
         painter?.paint(
@@ -162,8 +179,7 @@ private class Renderer(
         if (drawnFrames < 2 && ++drawnFrames == 2) onFirstFrame()
         pace.note(gap, isMoving && motion.isMoving)
         isTooSlow = pace.isTooSlow
-        // The screen may have asked for something new while this frame was drawn.
-        isMoving = motion.isMoving || scene !== shown || drawnFrames < 2
+        isMoving = motion.isMoving || drawnFrames < 2
     }
 
     /** The window is only beautiful, never needed. If a phone cannot draw it, a painted one takes its place. */
