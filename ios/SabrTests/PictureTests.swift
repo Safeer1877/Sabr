@@ -32,8 +32,9 @@ final class PictureTests: XCTestCase {
         let pages: [(String, Page)] = [
             ("settings", .settings), ("prayers", .prayerSettings), ("city", .city(forReminders: false)), ("qibla", .qibla),
             ("reminders", .reminders), ("tawbah", .tawbah), ("adhkar", .adhkar), ("dhikr", .dhikr), ("diary", .journey),
-            ("moment", .moment), ("reader", .reader(nil)), ("find", .find(.ayah)), ("hadith", .find(.hadith)), ("kept", .kept),
-            ("translations", .translations), ("reciters", .reciters), ("calm", .calm),
+            ("moment", .moment), ("reader", .reader(nil)), ("find", .find), ("way", .way), ("guard", .guarding),
+            ("feed", .feed), ("ask", .ask), ("kept", .kept(.ayah)), ("mosque", .mosque), ("translations", .translations),
+            ("reciters", .reciters), ("calm", .calm),
         ]
         // A simulated iPad paints so slowly that a few pages have to stand for all.
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
@@ -42,6 +43,7 @@ final class PictureTests: XCTestCase {
             all.router.open(page.1)
             try await picture("\(language)-3-\(String(format: "%02d", index))-\(page.0)", all)
         }
+        try await feed(language, all)
         all.reader.look.translation = ReaderLook.none
         all.router.goHome()
         all.router.open(.reader(1))
@@ -53,6 +55,28 @@ final class PictureTests: XCTestCase {
         await all.model.change { $0.isOn = false }
         XCTAssertTrue(all.model.isOn, "Turning focus off must wait")
         try await picture("\(language)-5-countdown", all)
+    }
+
+    /// The feed for two chosen needs, further down each time, so that different scenes are seen.
+    private func feed(_ language: String, _ all: Everything) async throws {
+        all.router.goHome()
+        all.feed.needs = ["patience", "paradise"]
+        all.router.tab = .hadith
+        try await picture("\(language)-2-hadith-chosen", all)
+        all.feed.open(language)
+        all.router.open(.feed)
+        try await picture("\(language)-3-feed-chosen", all)
+        for (index, card) in (all.feed.feed?.cards ?? []).prefix(2).enumerated() {
+            let feed = try XCTUnwrap(all.feed.feed), hadith = try XCTUnwrap(feed.hadiths[card.id])
+            for shape in PictureShape.allCases {
+                let picture = Picture(
+                    hadith: hadith, arabic: nil, subject: card.subject, scene: LivingScene(feed.scenes[index], seed: card.id), shape: shape
+                )
+                let painted = try XCTUnwrap(picture.paint().first?.pngData())
+                try painted.write(to: Self.folder.appending(path: "\(language)-6-share-\(index)-\(shape).png"))
+            }
+        }
+        all.feed.needs = []
     }
 
     private func places(_ name: String, _ all: Everything) async throws {
@@ -83,6 +107,7 @@ final class PictureTests: XCTestCase {
             for page in 1...48 { practice.readPage(page, of: Quran.pages) }
             practice.lastAyah = 262
             practice.toggleSaved(.ayah, 262, at: Date())
+            practice.pageGoal = 4
         }
         for _ in 0..<12 { all.practices.nextBead(.bundled) }
         for trigger in [Trigger.alone, .alone, .tired, .scrolling, .alone] { all.journeys.record(.overcame, trigger: trigger) }
@@ -97,8 +122,9 @@ final class PictureTests: XCTestCase {
             model: memory.open(), appearance: appearance, prayers: PrayerStore(defaults: memory.defaults),
             journeys: JourneyStore(SealedFile(file: folder.appending(path: "journey-\(UUID().uuidString)"), keys: memory.keys)),
             practices: PracticeStore(SealedFile(file: folder.appending(path: "practice-\(UUID().uuidString)"), keys: memory.keys)),
+            tastes: TasteStore(SealedFile(file: folder.appending(path: "taste-\(UUID().uuidString)"), keys: memory.keys)),
             reminders: ReminderStore(defaults: memory.defaults, centre: nil), reader: ReaderStore(defaults: memory.defaults),
-            router: Router()
+            bed: BedPlayer(defaults: memory.defaults), router: Router()
         )
     }
 

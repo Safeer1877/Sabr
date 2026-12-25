@@ -134,7 +134,7 @@ final class WindowMotion {
             spin: spin.value, string: string.value, beadsLit: beadsLit.value, read: min(1, max(0, read.value)),
             layers: layers.map(\.value),
             direction: place.isRightToLeft ? -1 : 1,
-            day: day.all, number: number.all, beads: beads.all
+            day: day.all, number: number.all, beads: beads.all, time: time
         )
         var isBreathing = false
         if case .breath = shown { isBreathing = true }

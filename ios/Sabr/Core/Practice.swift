@@ -21,6 +21,8 @@ struct PracticeDay: Codable, Equatable {
     var hadEvening = false
     /// The short daily moment was seen to its end.
     var hadMoment = false
+    /// Pages of the Qur'an that were read to their end.
+    var pages = 0
 
     var dhikrCount: Int { dhikr.values.reduce(0, +) }
 }
@@ -72,6 +74,10 @@ struct Practice: Codable, Equatable {
     private(set) var rounds = 0
     /// The ayah where the user stopped, from 1, or 0 before the first.
     var lastAyah = 0
+    /// How many words of `lastAyah` were read.
+    var lastWord = 0
+    /// Pages of the Qur'an the user wants to read each day, or 0 for no goal.
+    var pageGoal = 0
     var beads = BeadPlace()
 
     func on(_ day: Int) -> PracticeDay { days[day] ?? PracticeDay() }
@@ -138,5 +144,35 @@ struct Practice: Codable, Equatable {
     /// The name under which a remembrance is counted, from how it is written in Latin letters.
     static func key(_ transliteration: String) -> String {
         transliteration.lowercased().filter { ("a"..."z").contains($0) && $0.isASCII }
+    }
+}
+
+// What an older Sabr wrote knows nothing of what came later, and must still be read.
+extension PracticeDay {
+    init(from decoder: Decoder) throws {
+        self.init()
+        let kept = try decoder.container(keyedBy: CodingKeys.self)
+        dhikr = try kept.decodeIfPresent([String: Int].self, forKey: .dhikr) ?? [:]
+        dhikrSeconds = try kept.decodeIfPresent(Int.self, forKey: .dhikrSeconds) ?? 0
+        ayahs = try kept.decodeIfPresent(Int.self, forKey: .ayahs) ?? 0
+        hadMorning = try kept.decodeIfPresent(Bool.self, forKey: .hadMorning) ?? false
+        hadEvening = try kept.decodeIfPresent(Bool.self, forKey: .hadEvening) ?? false
+        hadMoment = try kept.decodeIfPresent(Bool.self, forKey: .hadMoment) ?? false
+        pages = try kept.decodeIfPresent(Int.self, forKey: .pages) ?? 0
+    }
+}
+
+extension Practice {
+    init(from decoder: Decoder) throws {
+        self.init()
+        let kept = try decoder.container(keyedBy: CodingKeys.self)
+        days = try kept.decodeIfPresent([Int: PracticeDay].self, forKey: .days) ?? [:]
+        saved = try kept.decodeIfPresent([Saved].self, forKey: .saved) ?? []
+        pages = try kept.decodeIfPresent(Set<Int>.self, forKey: .pages) ?? []
+        rounds = try kept.decodeIfPresent(Int.self, forKey: .rounds) ?? 0
+        lastAyah = try kept.decodeIfPresent(Int.self, forKey: .lastAyah) ?? 0
+        lastWord = try kept.decodeIfPresent(Int.self, forKey: .lastWord) ?? 0
+        pageGoal = try kept.decodeIfPresent(Int.self, forKey: .pageGoal) ?? 0
+        beads = try kept.decodeIfPresent(BeadPlace.self, forKey: .beads) ?? BeadPlace()
     }
 }

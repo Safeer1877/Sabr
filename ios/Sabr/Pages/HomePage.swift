@@ -1,17 +1,18 @@
 import SwiftUI
 
-/// Home holds only what matters in the moment: the days, floating in the window; a hand to hold in a hard
-/// moment; and, quietly, the way to turn focus off. The number gives way to the words, so that all of it
-/// is in view without scrolling.
+/// Home holds only what matters in the moment: the days, floating in the window; the words of today; and,
+/// quietly, the way to turn focus off. The number gives way to the words, so that all of it is in view
+/// without scrolling.
 struct HomePage: View {
     /// The number keeps at least this much of its room. Only what then still does not fit has to scroll.
     private static let least: CGFloat = 0.62
+    private static let tapWeight: Float = 0.55
 
     @EnvironmentObject private var model: ProtectionModel
-    @EnvironmentObject private var router: Router
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
     @State private var words: CGFloat = 0
+    @State private var bottomHeight: CGFloat = 0
 
     var body: some View {
         let height = numberHeight
@@ -21,9 +22,9 @@ struct HomePage: View {
                 .frame(height: height)
                 .contentShape(Rectangle())
                 .onTapGesture(coordinateSpace: .global) { finger in
-                    Touch.tap()
+                    Touch.play(Feelings.drop(Self.tapWeight))
                     stage.spins += 1
-                    stage.drop(finger, weight: 0.55, in: room)
+                    stage.drop(finger, weight: Self.tapWeight, in: room)
                 }
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
@@ -37,21 +38,22 @@ struct HomePage: View {
             }
             .onHeight { words = $0 + bottomHeight }
             Spacer(minLength: 0)
-            VStack(spacing: 0) {
-                TodayRow()
-                buttons
+            VStack(spacing: Spacing.sm) {
+                // What needs the user comes first, and the words wait behind the button.
+                MomentOfToday(isMain: model.isOn, hasRoom: !model.isAccessMissing && !model.isTampered)
+                focus
             }
+            .padding(.horizontal, Spacing.lg)
+            .padding(.bottom, Spacing.sm)
             .underWater(stage)
             .onHeight { [old = bottomHeight] in
                 bottomHeight = $0
                 words += $0 - old
             }
         }
-        .onAppear { stage.homeHeight = Float(room.placeTop + height) }
-        .onChange(of: height) { stage.homeHeight = Float(room.placeTop + $0) }
+        .onAppear { stage.heights[Tab.home.rawValue] = Float(room.placeTop + height) }
+        .onChange(of: height) { stage.heights[Tab.home.rawValue] = Float(room.placeTop + $0) }
     }
-
-    @State private var bottomHeight: CGFloat = 0
 
     private var numberHeight: CGFloat {
         let most = max(0, room.size.height * room.stageShare - room.placeTop)
@@ -75,55 +77,68 @@ struct HomePage: View {
         return Say.count("home_stars", model.starCount) + " " + Say.count("home_milestone_left", left, [left, milestone])
     }
 
-    private var buttons: some View {
-        VStack(spacing: Spacing.sm) {
-            if model.isOn {
-                PrimaryButton(text: Say.text("home_struggling")) { router.open(.calm) }
-                HoldToTurnOff(text: Say.text("home_hold")) { [stage] in stage.held = $0 } onPulse: { [stage, room] place, held in
-                    stage.drop(place, weight: 0.6 + held, in: room)
-                } onDone: {
-                    Task { await model.change { $0.isOn = false } }
-                }
-            } else {
-                PrimaryButton(text: Say.text("home_turn_on")) { Task { await model.turnOn() } }
-                SoftButton(text: Say.text("home_struggling")) { router.open(.calm) }
+    @ViewBuilder private var focus: some View {
+        if model.isOn {
+            HoldToTurnOff(text: Say.text("home_hold")) { [stage] in stage.held = $0 } onPulse: { [stage, room] place, held in
+                stage.drop(place, weight: 0.6 + held, in: room)
+            } onDone: {
+                Task { await model.change { $0.isOn = false } }
             }
+        } else {
+            PrimaryButton(text: Say.text("home_turn_on")) { Task { await model.turnOn() } }
         }
-        .padding(.horizontal, Spacing.lg)
-        .padding(.vertical, Spacing.sm)
     }
 }
 
-/// A reason to come by today: the few words of the day, and a light for each of the last seven days the
-/// user was here. A day without light is only dark. Nothing is lost by it, and nothing is said about it.
-private struct TodayRow: View {
+/// What Home is for: the words of the day, and a light for each of the last seven days the user was here. A
+/// day without light is only dark. Nothing is lost by it, and nothing is said about it.
+private struct MomentOfToday: View {
+    /// On a lower screen the words wait behind the button.
+    private static let roomy: CGFloat = 780
+
+    let isMain: Bool
+    let hasRoom: Bool
+    @EnvironmentObject private var journeys: JourneyStore
     @EnvironmentObject private var practices: PracticeStore
+    @EnvironmentObject private var reader: ReaderStore
     @EnvironmentObject private var router: Router
+    @Environment(\.room) private var room
     @Environment(\.windowColors) private var colors
 
     var body: some View {
-        let practice = practices.practice, today = Day.today
-        let visits = practice.visitsInARow(today), hadMoment = practice.on(today).hadMoment
-        Button {
-            Touch.tap()
-            router.open(.moment)
-        } label: {
-            HStack(spacing: Spacing.md) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Say.text("moment_title")).type(.titleMedium)
-                    Text(visits > 1 ? Say.count("visits_in_a_row", visits) : Say.text(hadMoment ? "moment_seen" : "moment_new"))
-                        .type(.bodyMedium)
-                        .foregroundColor(colors.inkSoft)
+        let practice = practices.practice, today = Day.today, hadMoment = practice.on(today).hadMoment
+        VStack(spacing: Spacing.sm) {
+            if let words = reader.wordsOfToday, hasRoom, room.size.height >= Self.roomy {
+                VStack(spacing: Spacing.sm) {
+                    if words.isQuran {
+                        Text(words.text.keepingMarks).scripture(24)
+                    } else {
+                        Written(words.text, alignment: .center, hasNotes: true).type(.titleMedium)
+                    }
+                    Text(words.source).type(.labelSmall).foregroundColor(colors.inkSoft)
                 }
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Week(days: practice.week(today), isOpen: !hadMoment).frame(width: 116, height: 28)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .transition(.opacity)
             }
-            .padding(.horizontal, Spacing.lg)
-            .frame(minHeight: 56)
+            Week(days: practice.week(today), isOpen: !hadMoment)
+                .frame(width: 168, height: 28)
+                .accessibilityElement()
+                .accessibilityLabel(Say.count("visits_in_a_row", practice.visitsInARow(today)))
+            if isMain && !hadMoment {
+                PrimaryButton(text: Say.text("moment_open_today")) { router.open(.moment) }
+            } else {
+                SoftButton(text: Say.text(hadMoment ? "moment_open_again" : "moment_open_today")) { router.open(.moment) }
+            }
         }
-        .buttonStyle(RowPress())
-        .accessibilityElement(children: .combine)
+        .animation(.easeOut(duration: 0.5), value: reader.wordsOfToday)
+        .task(id: reader.look.shown) { await prepare() }
+        .onChange(of: router.page) { page in if page == nil { Task { await prepare() } } }
+    }
+
+    private func prepare() async {
+        await reader.open()
+        await reader.chooseWordsOfToday(hardest: journeys.journey.usualTrigger)
     }
 }
 
@@ -146,7 +161,6 @@ private struct Week: View {
             }
         }
         .flipsForRightToLeftLayoutDirection(true)
-        .accessibilityHidden(true)
     }
 }
 

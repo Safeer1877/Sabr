@@ -30,6 +30,24 @@ struct CityDirectory {
         lines(with: "\t" + zone + "\n", limit: limit).compactMap(city)
     }
 
+    private static let nearDegrees = 2.0
+    /// The list begins with the largest city, so its last village counts as some 30 km farther away.
+    private static let smallerIsFarther = 0.3 / 32_000
+
+    /// The place someone at this point would name. Close by a large city wins over a village that is a little closer.
+    func nearest(latitude: Double, longitude: Double) -> City? {
+        let wide = cos(latitude * .pi / 180)
+        var best: Substring.UTF8View?, least = Self.nearDegrees
+        for (rank, line) in (text as String)[...].utf8.split(separator: 10).enumerated() {
+            let fields = line.split(separator: 9)
+            guard fields.count == 6, let north = Double(Substring(fields[3])), abs(north - latitude) < Self.nearDegrees,
+                  let east = Double(Substring(fields[4])) else { continue }
+            let far = hypot(north - latitude, (east - longitude) * wide) + Double(rank) * Self.smallerIsFarther
+            if far < least { (best, least) = (line, far) }
+        }
+        return best.flatMap { city(String(Substring($0))) }
+    }
+
     private func lines(with part: String, limit: Int) -> [NSRange] {
         var found: [NSRange] = []
         var from = 0
@@ -43,8 +61,10 @@ struct CityDirectory {
         return found
     }
 
-    private func city(_ line: NSRange) -> City? {
-        let fields = text.substring(with: line).trimmingCharacters(in: .newlines).components(separatedBy: "\t")
+    private func city(_ line: NSRange) -> City? { city(text.substring(with: line)) }
+
+    private func city(_ line: String) -> City? {
+        let fields = line.trimmingCharacters(in: .newlines).components(separatedBy: "\t")
         guard fields.count == 6, let latitude = Double(fields[3]), let longitude = Double(fields[4]) else { return nil }
         return City(name: fields[0], countryCode: fields[2], latitude: latitude, longitude: longitude, timeZone: fields[5])
     }

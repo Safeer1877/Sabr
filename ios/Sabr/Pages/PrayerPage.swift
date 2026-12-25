@@ -23,11 +23,15 @@ struct PrayerPage: View {
         if isAway(settings, day.now) {
             Notice(Say.text("prayer_away", [settings.city.name])) { router.open(.city(forReminders: false)) }
         }
+        if let next = day.next, next.isJumuah, settings.mosque.jumuah == nil { jumuah(next, settings) }
+        if day.isEstimated { Notice(Say.text("prayer_estimated")) }
         ForEach(day.times, id: \.name) { time in
-            TimeLine(time: time, isPast: time.at <= day.now, isNext: time.at == day.next?.at)
+            TimeLine(time: time, isPast: time.moment <= day.now, isNext: time.at == day.next?.at)
+            if isOvertaken(time, settings.mosque) { Notice(Say.text("prayer_mosque_stale")) { router.open(.mosque) } }
         }
         Spacer(minLength: Spacing.md)
         SettingRow(title: Say.text("qibla_title"), detail: Say.text("qibla_row")) { router.open(.qibla) }
+        SettingRow(title: Say.text("mosque_title"), detail: Say.text("mosque_row")) { router.open(.mosque) }
         RemindersRow()
         SettingRow(
             title: Say.text("prayer_settings"),
@@ -36,9 +40,28 @@ struct PrayerPage: View {
         Paragraph(Say.text("prayer_note")).padding(.top, Spacing.md)
     }
 
+    /// Shown on Fridays until it is answered, because the start of Dhuhr is not when anyone prays Jumu'ah.
+    private func jumuah(_ time: PrayerTime, _ settings: PrayerSettings) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Paragraph(Say.text("prayer_jumuah_why", [Clock.text(time.at)]))
+            Text(Say.text("prayer_jumuah_ask")).type(.titleMedium).padding(.horizontal, Spacing.lg).padding(.top, Spacing.sm)
+            JumuahPills(chosen: nil) { minute in
+                var next = settings
+                next.mosque.jumuah = minute
+                prayers.save(next)
+            } onOther: { router.open(.mosque) }
+        }
+        .padding(.bottom, Spacing.md)
+    }
+
+    /// The mosque's time is known, but lies outside the prayer: the board must have changed since.
+    private func isOvertaken(_ time: PrayerTime, _ mosque: MosqueTimes) -> Bool {
+        time.mosqueAt == nil && (time.isJumuah ? mosque.jumuah : mosque[time.name]) != nil
+    }
+
     private func nextPrayer(_ day: PrayerDay) -> String {
         guard let next = day.next else { return Say.text("prayer_no_times") }
-        let name = Say.text(next.name.textKey), hours = day.minutesLeft / 60, minutes = day.minutesLeft % 60
+        let name = Say.text(next.textKey), hours = day.minutesLeft / 60, minutes = day.minutesLeft % 60
         return hours == 0
             ? Say.text("prayer_begins_minutes", [name, minutes])
             : Say.text("prayer_begins_hours", [name, hours, minutes])
@@ -70,13 +93,21 @@ private struct TimeLine: View {
     @Environment(\.windowColors) private var colors
 
     var body: some View {
-        HStack {
-            Text(Say.text(time.name.textKey))
-            Spacer(minLength: Spacing.md)
-            Text(Clock.text(time.at))
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text(Say.text(time.textKey))
+                Spacer(minLength: Spacing.md)
+                Text(Clock.text(time.moment))
+            }
+            .type(isNext ? .headlineSmall : .titleMedium, weight: isNext ? 800 : isPast ? 500 : 700)
+            .foregroundColor(isPast ? colors.inkSoft : colors.ink)
+            if let mosqueAt = time.mosqueAt {
+                Text(time.isJumuah
+                    ? Say.text("prayer_jumuah_begins", [Clock.text(time.at)]) : Say.text("prayer_at_mosque", [Clock.text(mosqueAt)]))
+                    .type(.bodyLarge)
+                    .foregroundColor(colors.inkSoft)
+            }
         }
-        .type(isNext ? .headlineSmall : .titleMedium, weight: isNext ? 800 : isPast ? 500 : 700)
-        .foregroundColor(isPast ? colors.inkSoft : colors.ink)
         .padding(.horizontal, Spacing.lg)
         .padding(.vertical, 11)
         .frame(minHeight: 50)
@@ -100,6 +131,7 @@ struct PrayerSettingsPage: View {
                 SettingRow(title: Say.text("city_title"), detail: "\(settings.city.name), \(settings.city.country)") {
                     router.open(.city(forReminders: false))
                 }
+                SettingRow(title: Say.text("mosque_title"), detail: Say.text("mosque_row")) { router.open(.mosque) }
                 SectionTitle(Say.text("prayer_method"))
                 Paragraph(Say.text("prayer_method_detail"))
                 ChoicePills(
@@ -171,6 +203,7 @@ struct CityChoice: View {
     var body: some View {
         ScreenColumn {
             ScreenHeader(title: Say.text("city_title"), onBack: onBack)
+            HereRow(onPick: onPick)
             Paragraph(Say.text("city_intro"))
             WritingField(label: Say.text("city_field"), text: $query)
             ForEach(Array(results.enumerated()), id: \.offset) { _, city in
@@ -182,14 +215,56 @@ struct CityChoice: View {
     }
 }
 
+/// Lets the phone find the city, for those who live in a place too small for the list.
+private struct HereRow: View {
+    let onPick: (City) -> Void
+    @State private var isLooking = false
+    @State private var hasFailed = false
+    @State private var whereIAm = WhereIAm()
+
+    var body: some View {
+        SettingRow(
+            title: Say.text(isLooking ? "city_here_looking" : "city_here"),
+            detail: Say.text(hasFailed ? "city_here_failed" : "city_here_detail")
+        ) { Task { await look() } }
+        .disabled(isLooking)
+    }
+
+    private func look() async {
+        isLooking = true
+        var found: City?
+        if let here = await whereIAm.find() { found = await Atlas.shared.nearest(here.latitude, here.longitude) }
+        isLooking = false
+        hasFailed = found == nil
+        if let found { onPick(found) }
+    }
+}
+
 /// The city list is large, so it is read once and searched away from the screen's own work.
 private actor Atlas {
     static let shared = Atlas()
     private var cities: CityDirectory?
 
+    private func opened() -> CityDirectory {
+        let opened = cities ?? CityDirectory(bundledText("cities.tsv"))
+        cities = opened
+        return opened
+    }
+
+    /// The nearest place that has a name, at the user's own coordinates to about a kilometre, which moves no
+    /// prayer by more than a few seconds.
+    func nearest(_ latitude: Double, _ longitude: Double) -> City? {
+        func roughly(_ degrees: Double) -> Double { (degrees * 100).rounded() / 100 }
+        return opened().nearest(latitude: latitude, longitude: longitude).map {
+            City(
+                name: $0.name, countryCode: $0.countryCode, latitude: roughly(latitude), longitude: roughly(longitude),
+                timeZone: $0.timeZone
+            )
+        }
+    }
+
     func find(_ query: String) -> [City] {
-        let cities = cities ?? CityDirectory(bundledText("cities.tsv"))
-        self.cities = cities
+        let cities = opened()
         let isBlank = query.trimmingCharacters(in: .whitespaces).isEmpty
         return isBlank ? cities.inTimeZone(TimeZone.current.identifier) : cities.search(query)
     }
@@ -198,12 +273,16 @@ private actor Atlas {
 /// Points to the Ka'bah. The bearing is worked out from the city; the phone's compass turns the arrow.
 struct QiblaPage: View {
     private static let facingDegrees = 5.0
+    /// Within so many degrees the way can be felt, a little firmer with every step.
+    private static let nearDegrees = 60.0, stepDegrees = 10.0
     private static let share: CGFloat = 0.4
 
     @EnvironmentObject private var prayers: PrayerStore
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var stage: WindowStage
     @State private var way: Way?
+    /// How many steps are left to the qibla, 0 when the phone points there.
+    @State private var near = Int.max
 
     private enum Way { case right, left, facing }
 
@@ -226,8 +305,13 @@ struct QiblaPage: View {
         }
         .onChange(of: way) { way in
             guard let way else { return }
-            if way == .facing { Touch.done() }
             UIAccessibility.post(notification: .announcement, argument: words(way))
+        }
+        .onChange(of: near) { near in
+            // The qibla can be found with the eyes closed.
+            if near == 0 { Touch.play(Feelings.qiblaFound) }
+            let nearness = 1 - Double(near) * Self.stepDegrees / Self.nearDegrees
+            if near > 0, nearness > 0 { Touch.play(Feelings.qiblaNear(Float(nearness))) }
         }
         .onDisappear {
             PhoneMotion.shared.compass(nil)
@@ -256,6 +340,8 @@ struct QiblaPage: View {
             stage.needle = .needle(turn: Float(turn), isFacing: isFacing)
             let now: Way = isFacing ? .facing : turn > 0 ? .right : .left
             if way != now { way = now }
+            let steps = isFacing ? 0 : Int(abs(turn) / Self.stepDegrees) + 1
+            if near != steps { near = steps }
         }
     }
 }

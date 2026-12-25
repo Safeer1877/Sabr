@@ -15,7 +15,7 @@ struct QuranPage: View {
             // The book floats here. A tap opens it.
             StageSpace(above: room.placeTop)
                 .onTapGesture(coordinateSpace: .global) { finger in
-                    Touch.tap()
+                    Touch.play(Feelings.page)
                     stage.drop(finger, weight: 0.8, in: room)
                     router.open(.reader(nil))
                 }
@@ -35,80 +35,20 @@ struct QuranPage: View {
             }
             .underWater(stage)
             if player.isOpen { RecitationBar().padding(.bottom, Spacing.sm) }
-            SettingRow(title: Say.text("quran_find"), detail: Say.text("quran_find_detail")) { router.open(.find(.ayah)) }
-            SettingRow(title: Say.text("hadith_find"), detail: Say.text("hadith_find_detail")) { router.open(.find(.hadith)) }
-            SettingRow(title: Say.text("kept_title"), detail: kept(practice.saved.count)) { router.open(.kept) }
-            SectionTitle(Say.text("quran_journey"))
-            Paragraph(journey(practice))
+            SettingRow(title: Say.text("quran_find"), detail: Say.text("quran_find_detail")) { router.open(.find) }
+            SettingRow(title: Say.text("ayahs_kept_title"), detail: kept(practice, .ayah)) { router.open(.kept(.ayah)) }
             if let quran = reader.book?.quran {
-                PagesOfLight(quran: quran, read: practice.pages) { router.open(.reader(quran.ayahs(ofPage: $0).lowerBound)) }
-                    .padding(.horizontal, Spacing.lg)
-                    .padding(.vertical, Spacing.sm)
+                WayGlimpse(way: QuranWay(quran, practice, today: Day.today)) { router.open(.way) }
             }
         }
         .task(id: reader.look.shown) { await reader.open() }
     }
-
-    private func kept(_ count: Int) -> String { count == 0 ? Say.text("kept_none") : Say.count("kept_count", count) }
-
-    private func journey(_ practice: Practice) -> String {
-        if !practice.pages.isEmpty { return Say.count("quran_pages_read", practice.pages.count, [practice.pages.count, Quran.pages]) }
-        return practice.rounds > 0 ? Say.count("quran_rounds", practice.rounds) : Say.text("quran_journey_empty")
-    }
 }
 
-/// The whole Qur'an as 604 small lights, one row for each of its thirty parts, from right to left. A page
-/// that was read glows, so the way through it fills with light in whatever order it is read. A tap on a
-/// light opens its page.
-private struct PagesOfLight: View {
-    private static let rowHeight: CGFloat = 19
-
-    let read: Set<Int>
-    let onOpen: (Int) -> Void
-    private let rows: [ClosedRange<Int>]
-    private let widest: Int
-    @Environment(\.windowColors) private var colors
-    @State private var width: CGFloat = 1
-
-    init(quran: Quran, read: Set<Int>, onOpen: @escaping (Int) -> Void) {
-        self.read = read
-        self.onOpen = onOpen
-        rows = (1...Quran.parts).map(quran.pages(ofJuz:))
-        widest = rows.map(\.count).max() ?? 1
-    }
-
-    var body: some View {
-        Canvas { context, size in
-            for (line, pages) in rows.enumerated() {
-                for (place, page) in pages.enumerated() {
-                    let x = size.width * (1 - (CGFloat(place) + 0.5) / CGFloat(widest))
-                    draw(context, CGPoint(x: x, y: (CGFloat(line) + 0.5) * Self.rowHeight), isRead: read.contains(page))
-                }
-            }
-        }
-        .frame(height: Self.rowHeight * CGFloat(rows.count))
-        .background(GeometryReader { area in
-            Color.clear.onAppear { width = area.size.width }.onChange(of: area.size.width) { width = $0 }
-        })
-        .contentShape(Rectangle())
-        .onTapGesture { finger in
-            let row = rows[min(rows.count - 1, max(0, Int(finger.y / Self.rowHeight)))]
-            let place = Int((1 - finger.x / max(1, width)) * CGFloat(widest))
-            Touch.tap()
-            onOpen(min(row.upperBound, row.lowerBound + max(0, place)))
-        }
-        // It is already placed from right to left, whichever way Sabr is read.
-        .environment(\.layoutDirection, .leftToRight)
-        .accessibilityElement()
-        .accessibilityLabel(Say.count("quran_pages_read", read.count, [read.count, Quran.pages]))
-    }
-
-    private func draw(_ context: GraphicsContext, _ centre: CGPoint, isRead: Bool) {
-        let leaf = Path(CGRect(x: centre.x - 3.25, y: centre.y - 4.5, width: 6.5, height: 9))
-        guard isRead else { return context.stroke(leaf, with: .color(colors.ink.opacity(0.3)), lineWidth: 1) }
-        context.glow(centre, 11, colors.light, 0.75)
-        context.fill(leaf, with: .color(colors.isDark ? colors.light : colors.ink))
-    }
+/// How many ayahs or hadiths were kept.
+func kept(_ practice: Practice, _ kind: Saved.Kind) -> String {
+    let count = practice.saved.filter { $0.kind == kind }.count
+    return count == 0 ? Say.text("kept_none") : Say.count("kept_count", count)
 }
 
 /// The voice: back, pause, on, how often each ayah is said, and an end to it.
@@ -175,50 +115,64 @@ struct RecitationBar: View {
     }
 }
 
-/// A light at the foot of every page. It glows once the page was read, and a tap changes it.
+/// The leaf of a page. It fills with light from below as the page is read, and glows once it was read to its end.
 struct PageLight: View {
-    let isRead: Bool
-    let onToggle: () -> Void
+    let share: Float
+    let label: String
+    let onOpen: () -> Void
 
     var body: some View {
         Button {
             Touch.tap()
-            onToggle()
+            onOpen()
         } label: {
             HStack(spacing: 10) {
-                Text(Say.text(isRead ? "page_read" : "page_mark")).type(.label)
-                LitLeaf(lit: isRead ? 1 : 0)
+                Text(label).type(.label)
+                LitLeaf(share: Double(share))
                     .frame(width: 26, height: 26)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.6), value: isRead)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.8), value: share)
             }
             .padding(.horizontal, 10)
             .frame(minHeight: 48)
             .contentShape(Rectangle())
         }
         .buttonStyle(PressDepth())
-        .accessibilityAddTraits(isRead ? .isSelected : [])
     }
 }
 
 private struct LitLeaf: View, Animatable {
-    var lit: Double
+    /// The glow reaches beyond the leaf.
+    private static let glow = 13.0
+
+    var share: Double
     @Environment(\.windowColors) private var colors
 
     var animatableData: Double {
-        get { lit }
-        set { lit = newValue }
+        get { share }
+        set { share = newValue }
     }
 
     var body: some View {
-        let lit = min(1, max(0, lit))
-        ZStack {
-            Circle()
-                .fill(RadialGradient(colors: [colors.light.opacity(lit), colors.light.opacity(0)], center: .center, startRadius: 0, endRadius: 26))
-                .frame(width: 52, height: 52)
-            Rectangle().fill(colors.ink.opacity(0.3 * (1 - lit))).frame(width: 11, height: 15)
-            Rectangle().fill((colors.isDark ? colors.light : colors.ink).opacity(lit)).frame(width: 11, height: 15)
+        Canvas { context, size in
+            context.leaf(CGPoint(x: size.width / 2, y: size.height / 2), CGSize(width: 11, height: 15), share, colors)
         }
-        .frame(width: 26, height: 26)
+        .padding(-Self.glow)
         .accessibilityHidden(true)
+    }
+}
+
+extension GraphicsContext {
+    /// One page as a small leaf, filled as high as `share`.
+    func leaf(_ centre: CGPoint, _ size: CGSize, _ share: Double, _ colors: WindowColors, glows: Bool = true) {
+        let filled = min(1, max(0, share))
+        if glows, filled > 0 { glow(centre, size.height * 1.5, colors.light, 0.8 * filled * filled) }
+        let area = CGRect(x: centre.x - size.width / 2, y: centre.y - size.height / 2, width: size.width, height: size.height)
+        let leaf = Path(roundedRect: area, cornerRadius: size.width * 0.16)
+        fill(leaf, with: .color(colors.ink.opacity(0.3)))
+        let high = size.height * filled
+        guard high >= 1 else { return }
+        var part = self
+        part.clip(to: Path(CGRect(x: area.minX, y: area.maxY - high, width: area.width, height: high)))
+        part.fill(leaf, with: .color(colors.isDark ? colors.light : colors.ink))
     }
 }

@@ -56,6 +56,10 @@ photograph() {
   done
   wait "$walk" || status=1
   report "$log" 15
+  # The cards to share, which the walk paints itself.
+  for painted in "$PICTURES"/*.png; do
+    [ -e "$painted" ] && mv "$painted" "build-logs/screenshots/$prefix$(basename "$painted")"
+  done
   rm -rf "$PICTURES"
 }
 

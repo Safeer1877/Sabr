@@ -1,1 +1,3 @@
 "NSFaceIDUsageDescription" = "آپ کی ڈائری کھولتا ہے، اگر آپ نے اسے مقفل کیا ہو۔";
+"NSLocationWhenInUseUsageDescription" = "وہ شہر معلوم کرنے کے لیے جس کے مطابق آپ کی نمازوں کے اوقات نکالے جاتے ہیں۔ آپ کی جگہ اسی فون پر رہتی ہے۔";
+"NSPhotoLibraryAddUsageDescription" = "جب آپ چاہیں تو حدیث کا کارڈ آپ کی تصاویر میں محفوظ کرنے کے لیے۔";

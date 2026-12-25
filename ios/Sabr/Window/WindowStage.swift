@@ -24,8 +24,8 @@ final class WindowStage: ObservableObject {
     var scrolls: [Float] = Array(repeating: 0, count: placeCount) { didSet { if scrolls != oldValue { wake() } } }
     /// How far any other page has been scrolled up.
     var pageScroll: Float = 0 { didSet { if pageScroll != oldValue { wake() } } }
-    /// The room for the number on Home, which gives way so that Home fits the screen without scrolling.
-    var homeHeight: Float? { didSet { if homeHeight != oldValue { wake() } } }
+    /// The room for the object of a place, which gives way where the page should fit the screen without scrolling.
+    var heights: [Int: Float] = [:] { didSet { if heights != oldValue { wake() } } }
     var held: Float = 0 { didSet { if held != oldValue { wake() } } }
     var spins = 0 { didSet { wake() } }
     var nudges = 0 { didSet { wake() } }
@@ -48,12 +48,14 @@ final class WindowStage: ObservableObject {
     /// Set by the view that draws the window.
     var onWake: () -> Void = {}
 
+    /// The heights as they are shown. They follow gently when the words of a page change.
+    private var shownHeights: [Int: Spring] = [:]
     /// 0 while the horizon stands in its place, 1 once it has sunk away.
     private var away = Spring(0, stiffness: 260, damping: 27)
     private var feltTilt: Float = 0
 
     var scene: Scene { outlook.scene }
-    var isMoving: Bool { !away.isResting }
+    var isMoving: Bool { !away.isResting || shownHeights.values.contains { !$0.isResting } }
 
     private func wake() { onWake() }
 
@@ -80,6 +82,12 @@ final class WindowStage: ObservableObject {
     func step(_ seconds: Float) {
         away.target = outlook.isAtPlaces ? 0 : 1
         if scene.moves { away.step(seconds) } else { away.settle() }
+        for (place, height) in heights {
+            var shown = shownHeights[place] ?? Spring(height, stiffness: 90, damping: 19)
+            shown.target = height
+            if scene.moves { shown.step(seconds) } else { shown.settle() }
+            shownHeights[place] = shown
+        }
     }
 
     /// The whole scene of this moment.
@@ -111,13 +119,15 @@ final class WindowStage: ObservableObject {
 
     /// Between two places the scroll of one turns into that of the other.
     private var placesScroll: Float {
-        let at = min(Float(scrolls.count - 1), max(0, page))
-        let before = Int(at), after = min(before + 1, scrolls.count - 1)
-        return mix(scrolls[before], scrolls[after], at - Float(before))
+        between { scrolls[$0] }
     }
 
-    private var placesHeight: Float {
-        mix(homeHeight ?? outlook.stageHeight, outlook.stageHeight, min(1, max(0, page)))
+    private var placesHeight: Float { between { shownHeights[$0]?.value ?? heights[$0] ?? outlook.stageHeight } }
+
+    private func between(_ value: (Int) -> Float) -> Float {
+        let at = min(Float(placeCount - 1), max(0, page))
+        let before = Int(at), after = min(before + 1, placeCount - 1)
+        return mix(value(before), value(after), at - Float(before))
     }
 
     /// How far the horizon sinks when it leaves.

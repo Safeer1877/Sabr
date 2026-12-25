@@ -2,29 +2,32 @@ import SwiftUI
 
 /// The five places in Sabr. Everything else is one step inside one of them.
 enum Tab: Int, CaseIterable, Identifiable {
-    case home, guarding, prayer, quran, heart
+    case home, prayer, quran, hadith, heart
 
     var id: Int { rawValue }
     var textKey: String {
         switch self {
         case .home: return "tab_home"
-        case .guarding: return "tab_guard"
         case .prayer: return "tab_prayer"
         case .quran: return "tab_quran"
+        case .hadith: return "tab_hadith"
         case .heart: return "tab_heart"
         }
     }
 }
 
 enum Page: Hashable {
-    case settings, credits, calm
-    case reminders, prayerSettings, qibla
+    case settings, credits, calm, guarding
+    case reminders, prayerSettings, mosque, qibla
     /// Whoever switched prayer reminders on without a city chooses it first, and then they are on.
     case city(forReminders: Bool)
     case tawbah, adhkar, dhikr, journey, moment
     /// At an ayah, or where the user stopped.
     case reader(Int?)
-    case find(Saved.Kind), kept, translations, reciters
+    case find, way, translations, reciters
+    /// What the Prophet, peace be upon him, said about something, asked for in the user's own words.
+    case ask, feed
+    case kept(Saved.Kind)
 }
 
 /// Where the user is: in one of the five places, or some steps further in.
@@ -60,7 +63,7 @@ final class Router: ObservableObject {
 
     /// Where a reminder leads that was tapped.
     func answer(_ reminder: DailyReminder) {
-        go(to: .heart)
+        go(to: reminder == .moment ? .home : .heart)
         open(reminder == .moment ? .moment : .adhkar)
     }
 }

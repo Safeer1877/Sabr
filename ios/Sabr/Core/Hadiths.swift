@@ -3,6 +3,7 @@ import Foundation
 /// One hadith as HadeethEnc publishes it. `id` is its number there.
 struct Hadith: Hashable, Identifiable {
     let id: Int
+    let categories: [Int]
     let title: String, text: String
     /// The books it stands in.
     let source: String
@@ -31,7 +32,8 @@ final class Hadiths {
         all = text.cut("\n").filter { !$0.isEmpty && !$0.hasPrefix("#") }.compactMap { line in
             let fields = line.cut("\t").map(Self.unfold)
             guard fields.count >= 6, let id = Int(fields[0]) else { return nil }
-            return Hadith(id: id, title: fields[2], text: fields[3], source: fields[4], grade: fields[5])
+            let categories = fields[1].split(separator: ",").compactMap { Int($0) }
+            return Hadith(id: id, categories: categories, title: fields[2], text: fields[3], source: fields[4], grade: fields[5])
         }
         byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
     }

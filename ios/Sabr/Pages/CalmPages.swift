@@ -69,12 +69,24 @@ private struct BreathWord: View {
                 ))
         }
         .animation(.easeInOut(duration: 0.7), value: step)
+        // The breath can be felt too, so the eyes may close.
+        .onAppear { feel(step) }
+        .onChange(of: step, perform: feel)
+        .onDisappear { Touch.stop() }
         .task {
             while !Task.isCancelled {
                 let now = Breathing.step(CACurrentMediaTime() - since)
                 if now != step { step = now }
                 try? await Task.sleep(nanoseconds: 100_000_000)
             }
+        }
+    }
+
+    private func feel(_ step: Breathing.Step) {
+        switch step {
+        case .breatheIn: Touch.play(Feelings.breathIn)
+        case .hold: break
+        case .breatheOut: Touch.play(Feelings.breathOut)
         }
     }
 

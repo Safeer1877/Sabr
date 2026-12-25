@@ -14,6 +14,35 @@ final class NothingIsLeftOutTests: XCTestCase {
         try keepsItsHeight(HadithWords(String(repeating: "How astonishing the believer's affair is! ", count: 6), style: .bodyLarge))
     }
 
+    /// However long a hadith is, its picture holds every word of it, on as many pictures as that takes.
+    func testAPictureHoldsTheWholeHadith() throws {
+        let subjects = Subjects(bundledText("subjects.tsv"), topics: Books.topics)
+        func words(_ parts: [NSAttributedString?]) -> String { parts.compactMap { $0?.string }.joined().filter { !$0.isWhitespace } }
+        for language in ["en", "ar", "ur"] {
+            let feed = HadithFeed(Hadiths(bundledText("\(language).tsv"), topics: Books.topics), Books.topics, subjects)
+            // Those that the feed can show, with the longest sentences first.
+            let cards = Set(subjects.all.flatMap { feed.cards(for: [$0], HadithTaste(), before: [], count: 5_000) }.map(\.id))
+            func sentence(_ hadith: Hadith) -> Int { Spoken.inParts(hadith.text, most: 1).map(\.count).max() ?? 0 }
+            let hardest = cards.compactMap { feed.hadiths[$0] }.sorted { sentence($0) > sentence($1) }.prefix(12)
+            for hadith in hardest {
+                for shape in PictureShape.allCases {
+                    let pages = Picture(
+                        hadith: hadith, arabic: hadith.text, subject: "patience", scene: LivingScene(.night, seed: 1), shape: shape
+                    ).pages
+                    let whole = hadith.text.filter { !$0.isWhitespace }
+                    XCTAssertEqual(words(pages.map(\.text)), whole)
+                    XCTAssertEqual(words(pages.map(\.arabic)), whole)
+                    for page in pages { XCTAssertLessThanOrEqual(page.height, shape.room, "\(language) \(hadith.id)") }
+                }
+            }
+        }
+    }
+
+    func testEveryNeedHasItsSignAndEverySignIsDrawn() {
+        for need in FeedStore.allNeeds + ["sound", "tune"] { XCTAssertFalse(Signs.of(need)?.isEmpty ?? true, need) }
+        XCTAssertEqual(FeedStore.allNeeds.count, 31)
+    }
+
     private func keepsItsHeight(_ view: some View) throws {
         let host = UIHostingController(rootView: view)
         let free = host.sizeThatFits(in: CGSize(width: 320, height: 10_000)).height

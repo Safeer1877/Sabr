@@ -18,6 +18,10 @@ struct GuardLayers {
 
 /// The layers iPhone allows an app like Sabr to put around its user.
 struct GuardPage: View {
+    private static let header: CGFloat = 72
+    /// The page has a title of its own above the arches, so they stand on a little less room.
+    static func share(_ room: Room) -> CGFloat { room.stageShare - 0.06 }
+
     @EnvironmentObject private var journeys: JourneyStore
     @EnvironmentObject private var model: ProtectionModel
     @EnvironmentObject private var router: Router
@@ -25,8 +29,9 @@ struct GuardPage: View {
 
     var body: some View {
         let layers = GuardLayers(model), settings = model.settings
-        PlacePage(tab: .guarding) {
-            StageSpace(above: room.placeTop).accessibilityHidden(true)
+        ScreenColumn(spacing: 0) {
+            ScreenHeader(title: Say.text("heart_guard")) { router.back() }
+            StageSpace(above: room.top + Self.header, share: Self.share(room)).accessibilityHidden(true)
             UnderStage(
                 title: Say.text("guard_layers", [layers.lit, layers.all.count]), detail: Say.text("guard_layers_detail")
             )

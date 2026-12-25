@@ -55,8 +55,8 @@ struct ReminderSettings: Codable, Equatable {
 /// One notice that iPhone shows for Sabr.
 struct Reminder: Equatable {
     enum Kind: Equatable {
-        case prayer(PrayerName)
-        case beforePrayer(PrayerName, minutes: Int)
+        case prayer(PrayerTime)
+        case beforePrayer(PrayerTime, minutes: Int)
         case daily(DailyReminder)
     }
 
@@ -121,8 +121,9 @@ enum ReminderPlan {
         let times = PrayerCalculator(settings: prayer).times(from: 0, to: days, now: now, in: zone)
         return times.filter { $0.name.isPrayer && settings.prayers.contains($0.name) }.flatMap { time -> [Reminder] in
             let minutes = settings.minutesBefore
-            let before = Reminder(at: time.at.addingTimeInterval(Double(-minutes) * 60), kind: .beforePrayer(time.name, minutes: minutes))
-            return (minutes > 0 ? [before] : []) + [Reminder(at: time.at, kind: .prayer(time.name))]
+            // The call belongs to the start of a prayer. The early notice is for those who still have to walk to the mosque.
+            let before = Reminder(at: time.prayedAt.addingTimeInterval(Double(-minutes) * 60), kind: .beforePrayer(time, minutes: minutes))
+            return (minutes > 0 ? [before] : []) + [Reminder(at: time.at, kind: .prayer(time))]
         }.filter { $0.at > now }
     }
 }

@@ -55,16 +55,19 @@ final class Everything {
     let prayers: PrayerStore
     let journeys: JourneyStore
     let practices: PracticeStore
+    let tastes: TasteStore
     let reminders: ReminderStore
     let reader: ReaderStore
     let player: RecitationPlayer
+    let feed: FeedStore
+    let bed: BedPlayer
     let router: Router
     let stage = WindowStage()
     let position = PlacePosition()
 
     init(
         model: ProtectionModel, appearance: AppearanceStore, prayers: PrayerStore, journeys: JourneyStore,
-        practices: PracticeStore, reminders: ReminderStore, reader: ReaderStore, router: Router
+        practices: PracticeStore, tastes: TasteStore, reminders: ReminderStore, reader: ReaderStore, bed: BedPlayer, router: Router
     ) {
         self.router = router
         self.model = model
@@ -72,15 +75,19 @@ final class Everything {
         self.prayers = prayers
         self.journeys = journeys
         self.practices = practices
+        self.tastes = tastes
         self.reminders = reminders
         self.reader = reader
+        self.bed = bed
+        feed = FeedStore(reader.books, tastes, journeys)
         player = RecitationPlayer(reader.books) { [reader] in reader.look.reciter }
     }
 
     convenience init(router: Router) {
         self.init(
             model: ProtectionModel(), appearance: AppearanceStore(), prayers: PrayerStore(), journeys: JourneyStore(),
-            practices: PracticeStore(), reminders: ReminderStore(), reader: ReaderStore(), router: router
+            practices: PracticeStore(), tastes: TasteStore(), reminders: ReminderStore(), reader: ReaderStore(), bed: BedPlayer(),
+            router: router
         )
     }
 
@@ -92,7 +99,8 @@ extension View {
     func with(_ all: Everything) -> some View {
         environmentObject(all.model).environmentObject(all.appearance).environmentObject(all.prayers)
             .environmentObject(all.journeys).environmentObject(all.practices).environmentObject(all.reminders)
-            .environmentObject(all.reader).environmentObject(all.player)
+            .environmentObject(all.reader).environmentObject(all.player).environmentObject(all.tastes)
+            .environmentObject(all.feed).environmentObject(all.bed)
             .environmentObject(all.router).environmentObject(all.stage)
     }
 }

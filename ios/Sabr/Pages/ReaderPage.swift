@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The Qur'an, page by page as in the mushaf of Madinah, turned from left to right as a book in Arabic is.
+/// The Qur'an, as one long page or in the pages of the mushaf of Madinah, which are turned from left to
+/// right as a book in Arabic is. A light goes with the reader and is their bookmark.
 struct ReaderPage: View {
     /// Where to open it. Nil: where the user stopped.
     let startAt: Int?
@@ -10,7 +11,7 @@ struct ReaderPage: View {
     var body: some View {
         Group {
             if let book = reader.book {
-                Mushaf(book: book, startAt: startAt ?? max(1, practices.practice.lastAyah))
+                Mushaf(book: book, startAt: startAt, practices: practices)
             } else {
                 Waiting()
             }
@@ -20,99 +21,163 @@ struct ReaderPage: View {
 }
 
 private struct Mushaf: View {
-    /// A page counts as read when the reader has stayed with it this long and then turns it.
-    private static let reading = 15.0
+    private static let glance = 0.5
 
     let book: OpenBook
-    @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var player: RecitationPlayer
     @EnvironmentObject private var reader: ReaderStore
     @EnvironmentObject private var router: Router
-    @State private var startAt: Int
-    @State private var index: Int
-    @State private var since = Date()
+    @Environment(\.accessibilityVoiceOverEnabled) private var isListened
+    // Neither is watched here: a word that lights up must not lay out the whole book again.
+    @State private var lamp: Lamp
+    @State private var sight: BookSight
     @State private var opened = 1
     @State private var isAyahOpen = false
     @State private var isLookOpen = false
-    @State private var lastRecited: Int?
+    @State private var asked = 1
+    @State private var isPageOpen = false
+    @State private var recited = 0
 
-    init(book: OpenBook, startAt: Int) {
+    init(book: OpenBook, startAt: Int?, practices: PracticeStore) {
         self.book = book
-        _startAt = State(initialValue: startAt)
-        _index = State(initialValue: book.quran.page(of: startAt) - 1)
+        let practice = practices.practice
+        let start = startAt.map { WordPlace(ayah: $0) } ?? WordPlace(ayah: max(1, practice.lastAyah), read: practice.lastWord)
+        _lamp = State(initialValue: Lamp(book.quran, start: start, isResumed: startAt == nil, practices: practices))
+        _sight = State(initialValue: BookSight(book.quran, page: book.quran.page(of: start.ayah)))
     }
 
+    /// With VoiceOver every ayah has to be a thing that can be found and opened, so the light stays away.
+    private var isLit: Bool { reader.look.guide != .none && !isListened }
+
     var body: some View {
-        let quran = book.quran
         VStack(spacing: 0) {
-            header
-            Leaves(count: Quran.pages, isRightToLeft: true, index: $index) { page in
-                MushafPage(book: book, page: page + 1, startAt: startAt) {
-                    opened = $0
-                    isAyahOpen = true
-                }
-            }
-            foot
+            ReaderHeader(sight: sight, quran: book.quran) { isLookOpen = true }
+            BookView(book: book, sight: sight, recited: player.ayah, guide: guide, onPage: ask)
+                .overlay(alignment: .top) { ReaderNews(lamp: lamp) }
+                .overlay(alignment: .bottom) { if isLit { BackToLight(sight: sight, lamp: lamp) } }
+            if isLit, !reader.look.knowsLight, !player.isOpen { LightHint(lamp: lamp) }
+            ReaderFoot(sight: sight, lamp: lamp, onPage: ask)
         }
         .overlay { ReaderLookSheet(isOpen: $isLookOpen, credit: book.shown == nil ? nil : book.credit) }
+        .overlay { PageSheet(isOpen: $isPageOpen, page: asked, lamp: lamp) }
         .overlay {
             AyahSheet(isOpen: $isAyahOpen, book: book, ayah: opened) {
                 isAyahOpen = false
                 player.play(opened)
             }
         }
-        .onChange(of: index) { [index] next in turn(from: index, to: next) }
-        .onChange(of: player.ayah) { ayah in
-            guard player.isOpen else { return }
-            // The page turns by itself when the voice reaches the next one, unless the reader has gone elsewhere.
-            let page = quran.page(of: ayah) - 1
-            if lastRecited == nil || index == lastRecited { index = page }
-            lastRecited = page
+        .onChange(of: player.ayah, perform: follow)
+        .onChange(of: reader.look) { [look = reader.look] next in
+            if next.guide != .itself { lamp.rest() }
+            // The words stand elsewhere now, but the reader goes on where they were.
+            if next.size != look.size || next.turnsPages != look.turnsPages { reopen() }
         }
+        .onChange(of: book.shown) { _ in reopen() }
+        .task(id: isLit) { await watch() }
         .onAppear {
-            practices.change { $0.lastAyah = startAt }
+            sight.turnsPages = reader.look.turnsPages
+            lamp.onMove = { [weak sight, weak lamp] in if let lamp { sight?.follow(lamp.place) } }
+            sight.bring(lamp.place, isSmooth: false)
             // Nobody should have to touch the screen again and again to keep reading.
             UIApplication.shared.isIdleTimerDisabled = true
         }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-    }
-
-    private func turn(from page: Int, to next: Int) {
-        if next == page + 1, Date().timeIntervalSince(since) >= Self.reading {
-            practices.change { $0.readPage(next, of: Quran.pages) }
+        .onDisappear {
+            lamp.leave()
+            UIApplication.shared.isIdleTimerDisabled = false
         }
-        since = Date()
-        practices.change { $0.lastAyah = book.quran.ayahs(ofPage: next + 1).lowerBound }
     }
 
-    private var header: some View {
-        let quran = book.quran, first = quran.ayahs(ofPage: index + 1).lowerBound
-        return HStack(spacing: Spacing.xs) {
+    private var guide: PageGuide {
+        PageGuide(lamp: lamp, isLit: isLit, waitsForHold: reader.look.turnsPages) { ayah in
+            opened = ayah
+            isAyahOpen = true
+        } onRest: { sight.follow(lamp.place) }
+    }
+
+    private func ask(_ page: Int) {
+        asked = page
+        isPageOpen = true
+    }
+
+    private func reopen() {
+        let place = isLit ? lamp.place : WordPlace(ayah: sight.firstAyah)
+        sight.turnsPages = reader.look.turnsPages
+        sight.bring(place, isSmooth: false)
+    }
+
+    /// The page and the light go with the recitation, unless the reader has gone elsewhere.
+    private func follow(_ ayah: Int) {
+        let before = recited
+        recited = ayah
+        guard ayah > 0 else { return }
+        let isFollowing = before == 0 || abs(sight.page - book.quran.page(of: before)) <= 1
+        guard isFollowing else { return }
+        if before > 0, ayah == before + 1 { lamp.hear(before) }
+        sight.bring(WordPlace(ayah: ayah), isSmooth: before > 0)
+    }
+
+    /// Lets time and sight count for those who read without the light.
+    private func watch() async {
+        guard !isLit else { return }
+        let first = sight.firstAyah
+        while !Task.isCancelled {
+            try? await Task.sleep(nanoseconds: UInt64(Self.glance * 1_000_000_000))
+            guard !Task.isCancelled else { return }
+            lamp.watch(sight.page, seconds: Self.glance, isEndInView: sight.isEndInView)
+            if sight.firstAyah != first { lamp.stop(at: WordPlace(ayah: sight.firstAyah)) }
+        }
+    }
+}
+
+private struct ReaderHeader: View {
+    @ObservedObject var sight: BookSight
+    let quran: Quran
+    let onLook: () -> Void
+    @EnvironmentObject private var router: Router
+    @Environment(\.windowColors) private var colors
+
+    var body: some View {
+        let first = quran.ayahs(ofPage: sight.page).lowerBound
+        HStack(spacing: Spacing.xs) {
             RoundButton(icon: "chevron.backward", label: Say.text("back")) { router.back() }
             VStack(alignment: .leading, spacing: 0) {
                 Text(quran.sura(of: first).name).type(.titleMedium).lineLimit(1).accessibilityAddTraits(.isHeader)
-                PagePart(page: index + 1, part: quran.juz(of: first))
+                Text(Say.text("quran_page_part", [sight.page, quran.juz(of: first)])).type(.labelSmall).foregroundColor(colors.inkSoft)
             }
             Spacer(minLength: 0)
-            RoundButton(icon: "textformat.size", label: Say.text("reader_look")) { isLookOpen = true }
+            RoundButton(icon: "textformat.size", label: Say.text("reader_look"), action: onLook)
         }
         .padding(.horizontal, Spacing.sm)
         .padding(.vertical, Spacing.xs)
     }
+}
 
-    /// Below the page: the voice, and the light that says that this page was read.
-    private var foot: some View {
-        let page = index + 1, isRead = practices.practice.pages.contains(page)
-        return VStack(spacing: 0) {
+/// Below the page: the voice, the light that goes on by itself, and how much of this page was read.
+private struct ReaderFoot: View {
+    @ObservedObject var sight: BookSight
+    @ObservedObject var lamp: Lamp
+    let onPage: (Int) -> Void
+    @EnvironmentObject private var practices: PracticeStore
+    @EnvironmentObject private var player: RecitationPlayer
+    @EnvironmentObject private var reader: ReaderStore
+
+    var body: some View {
+        let page = sight.page, share = lamp.share(page), quran = lamp.light.quran
+        VStack(spacing: 0) {
             if player.isOpen { RecitationBar().transition(.opacity) }
             HStack(spacing: 0) {
                 if !player.isOpen {
-                    IconWord(icon: "play.fill", text: Say.text("listen_play")) { player.play(book.quran.ayahs(ofPage: page).lowerBound) }
+                    IconWord(icon: "play.fill", text: Say.text("listen_play")) {
+                        player.play(quran.page(of: lamp.place.ayah) == page ? lamp.place.ayah : quran.ayahs(ofPage: page).lowerBound)
+                    }
+                    if reader.look.guide == .itself {
+                        QuietButton(text: Say.text(lamp.isRunning ? "light_rest" : "light_go")) {
+                            lamp.isRunning ? lamp.rest() : lamp.run { [reader] in reader.look.pace }
+                        }
+                    }
                 }
                 Spacer(minLength: 0)
-                PageLight(isRead: isRead) {
-                    practices.change { if isRead { $0.unreadPage(page) } else { $0.readPage(page, of: Quran.pages) } }
-                }
+                PageLight(share: share, label: share >= 1 ? Say.text("page_read") : Say.text("page_share", [Int(share * 100)])) { onPage(page) }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, Spacing.xs)
@@ -122,144 +187,105 @@ private struct Mushaf: View {
     }
 }
 
-private struct PagePart: View {
-    let page: Int
-    let part: Int
+/// The reader looks at something elsewhere in the book, and the light still waits where they stopped.
+private struct BackToLight: View {
+    @ObservedObject var sight: BookSight
+    let lamp: Lamp
     @Environment(\.windowColors) private var colors
-
-    var body: some View { Text(Say.text("quran_page_part", [page, part])).type(.labelSmall).foregroundColor(colors.inkSoft) }
-}
-
-/// One page. With a translation it goes ayah by ayah; without one the Arabic flows.
-private struct MushafPage: View {
-    let book: OpenBook
-    let page: Int
-    let startAt: Int
-    let onAyah: (Int) -> Void
-    @EnvironmentObject private var reader: ReaderStore
-    @EnvironmentObject private var player: RecitationPlayer
-    @Environment(\.windowColors) private var colors
-
-    private struct Part: Identifiable {
-        let sura: Sura
-        let ayahs: ClosedRange<Int>
-        var id: Int { sura.number }
-    }
-
-    private var parts: [Part] {
-        let quran = book.quran, all = quran.ayahs(ofPage: page)
-        return (quran.sura(of: all.lowerBound).number...quran.sura(of: all.upperBound).number).map {
-            let sura = quran.suras[$0 - 1]
-            return Part(sura: sura, ayahs: max(sura.first, all.lowerBound)...min(sura.last, all.upperBound))
-        }
-    }
 
     var body: some View {
-        ScrollViewReader { scroller in
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: Spacing.xs) {
-                    ForEach(parts) { part in
-                        if part.ayahs.lowerBound == part.sura.first {
-                            SuraHead(sura: part.sura, opening: book.quran.opening(part.sura.first), size: reader.look.points)
-                        }
-                        if let translation = book.translation {
-                            ForEach(part.ayahs, id: \.self) { ayah in withMeaning(ayah, translation).id(ayah) }
-                        } else {
-                            flowing(part.ayahs)
-                        }
-                    }
-                    if book.translation != nil, let credit = book.credit {
-                        Text(credit).type(.labelSmall).foregroundColor(colors.inkSoft).multilineTextAlignment(.center).padding(Spacing.md)
-                    }
+        ZStack {
+            if sight.isAway {
+                Button {
+                    Touch.tap()
+                    sight.bring(lamp.place, isSmooth: false)
+                } label: {
+                    Text(Say.text("light_back"))
+                        .type(.label)
+                        .foregroundColor(colors.onInk)
+                        .padding(.horizontal, Spacing.lg)
+                        .padding(.vertical, 14)
+                        .background(colors.ink, in: Capsule())
                 }
-                .padding(.top, Spacing.sm)
-                .padding(.bottom, Spacing.xl)
-                .frame(maxWidth: Spacing.widest)
-                .frame(maxWidth: .infinity)
-            }
-            .mask(EdgeFade(top: 14, bottom: 26))
-            .onAppear {
-                let all = book.quran.ayahs(ofPage: page)
-                if book.translation != nil, all.contains(startAt), startAt != all.lowerBound { scroller.scrollTo(startAt, anchor: .top) }
-            }
-            .onChange(of: player.ayah) { ayah in
-                guard book.translation != nil, book.quran.ayahs(ofPage: page).contains(ayah) else { return }
-                withAnimation(.easeInOut(duration: 0.5)) { scroller.scrollTo(ayah, anchor: .top) }
+                .buttonStyle(PressDepth())
+                .transition(.opacity)
             }
         }
-    }
-
-    private var script: Script { Script(size: reader.look.points, ink: colors.ink) }
-
-    private func written(_ ayahs: ClosedRange<Int>, recited: Int) -> NSAttributedString {
-        script.write(
-            ayahs.map { (number: $0, inSura: book.quran.inSura($0), words: book.quran.words($0)) }, recited: recited, light: colors.light
-        )
-    }
-
-    /// Ayah after ayah, as on a printed page. Each one can be tapped.
-    private func flowing(_ ayahs: ClosedRange<Int>) -> some View {
-        ArabicText(text: written(ayahs, recited: player.ayah)) { ayah in
-            Touch.tap()
-            onAyah(ayah)
-        }
-        .padding(.horizontal, 22)
-    }
-
-    private func withMeaning(_ ayah: Int, _ translation: Translation) -> some View {
-        Button {
-            Touch.tap()
-            onAyah(ayah)
-        } label: {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ArabicText(text: written(ayah...ayah, recited: 0)).allowsHitTesting(false)
-                Written(translation[ayah].text, hasNotes: true).type(.bodyLarge)
-            }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 10)
-            .background(
-                colors.light.opacity(ayah == player.ayah ? 0.3 : 0), in: RoundedRectangle(cornerRadius: 21, style: .continuous)
-            )
-            .animation(.easeOut(duration: 0.3), value: player.ayah)
-        }
-        .buttonStyle(RowPress())
-        .padding(.horizontal, 6)
-        .accessibilityHint(Say.text("ayah_open"))
+        .padding(.bottom, Spacing.sm)
+        .animation(.easeOut(duration: 0.25), value: sight.isAway)
+        .onReceive(lamp.$light) { sight.look(for: $0.place) }
     }
 }
 
-/// Where a sura begins: its name between two lines of light, and the opening words.
-private struct SuraHead: View {
-    let sura: Sura
-    let opening: String?
-    let size: Double
-    @Environment(\.windowColors) private var colors
+/// Told once, and gone as soon as the reader has done it.
+private struct LightHint: View {
+    private static let wordsToKnow = 5
+
+    @ObservedObject var lamp: Lamp
+    @EnvironmentObject private var reader: ReaderStore
+    @State private var words = 0
 
     var body: some View {
-        VStack(spacing: 0) {
-            line
-            Text(sura.arabic).font(Font(Typeface.quran(size + 4))).accessibilityAddTraits(.isHeader)
-            if needsTransliteration {
-                Text(sura.latin).type(.titleMedium)
-                Text(sura.english).type(.bodyMedium).foregroundColor(colors.inkSoft)
+        Paragraph(Say.text(reader.look.turnsPages ? "light_hint_hold" : "light_hint"))
+            .onChange(of: lamp.place) { _ in
+                words += 1
+                if words == Self.wordsToKnow { reader.look.knowsLight = true }
             }
-            line.padding(.top, Spacing.md)
-            if let opening {
-                ArabicText(text: Script(size: size, ink: colors.ink, alignment: .center).write(opening)).padding(.top, Spacing.sm)
-            }
-        }
-        .padding(.horizontal, Spacing.lg)
-        .padding(.vertical, Spacing.sm)
-    }
-
-    private var line: some View {
-        LinearGradient(colors: [colors.light.opacity(0), colors.light, colors.light.opacity(0)], startPoint: .leading, endPoint: .trailing)
-            .frame(height: 2)
-            .accessibilityHidden(true)
     }
 }
 
-/// How the Qur'an is shown and heard: three things to choose, and the page behind changes at once.
+/// A quiet word when the day's pages, a part or the whole Qur'an were read. It leaves by itself.
+private struct ReaderNews: View {
+    private static let shown: UInt64 = 6_000_000_000
+
+    @ObservedObject var lamp: Lamp
+
+    var body: some View {
+        ZStack {
+            if let news = lamp.news { Notice(text(news)) { lamp.news = nil }.transition(.opacity.combined(with: .move(edge: .top))) }
+        }
+        .animation(.easeOut(duration: 0.3), value: lamp.news)
+        .task(id: lamp.news) {
+            guard lamp.news != nil else { return }
+            try? await Task.sleep(nanoseconds: Self.shown)
+            if !Task.isCancelled { lamp.news = nil }
+        }
+    }
+
+    private func text(_ news: ReadingNews) -> String {
+        switch news {
+        case .goalReached: return Say.text("news_goal")
+        case .partDone(let juz): return Say.text("news_part", [juz])
+        case .roundDone: return Say.text("news_round")
+        }
+    }
+}
+
+/// A page that was read in another book can be lit by hand, and one that was not read well can be given back.
+private struct PageSheet: View {
+    @Binding var isOpen: Bool
+    let page: Int
+    let lamp: Lamp
+    @EnvironmentObject private var practices: PracticeStore
+    /// The sheet keeps saying the same while it goes down.
+    @State private var isRead = false
+
+    var body: some View {
+        Sheet(isOpen: $isOpen, title: Say.text("quran_page", [page])) {
+            Paragraph(Say.text(isRead ? "page_forget_ask" : "page_mark_ask"))
+            PrimaryButton(text: Say.text(isRead ? "page_forget" : "page_mark")) {
+                isRead ? lamp.forget(page) : lamp.read(page)
+                isOpen = false
+            }
+            .padding(.horizontal, Spacing.lg)
+            .padding(.top, Spacing.md)
+            QuietButton(text: Say.text("page_leave")) { isOpen = false }.frame(maxWidth: .infinity)
+        }
+        .onChange(of: isOpen) { if $0 { isRead = practices.practice.pages.contains(page) } }
+    }
+}
+
+/// How the Qur'an is shown, followed and heard. The page behind changes at once.
 private struct ReaderLookSheet: View {
     @Binding var isOpen: Bool
     let credit: String?
@@ -267,14 +293,56 @@ private struct ReaderLookSheet: View {
     @EnvironmentObject private var router: Router
 
     var body: some View {
-        Sheet(isOpen: $isOpen, title: Say.text("reader_look")) {
-            Text(Say.text("reader_size")).type(.titleMedium).padding(.horizontal, Spacing.lg)
+        Sheet(isOpen: $isOpen, title: Say.text("reader_look"), highest: 0.88) {
+            title("reader_size")
             Sizes(selected: reader.look.size) { reader.look.size = $0 }
+            guide
+            title("reader_pages")
+            ChoicePills(options: [false, true], selected: reader.look.turnsPages, label: { Say.text($0 ? "pages_turn" : "pages_scroll") }) {
+                reader.look.turnsPages = $0
+            }
             SettingRow(title: Say.text("reader_meaning"), detail: credit ?? Say.text("translation_none")) { router.open(.translations) }
             SettingRow(title: Say.text("reader_voice"), detail: reader.look.reciter.name) { router.open(.reciters) }
             PrimaryButton(text: Say.text("after_off_done")) { isOpen = false }
                 .padding(.horizontal, Spacing.lg)
                 .padding(.top, Spacing.md)
+        }
+    }
+
+    private func title(_ key: String) -> some View {
+        Text(Say.text(key)).type(.titleMedium).padding(.horizontal, Spacing.lg).padding(.top, Spacing.sm)
+    }
+
+    /// What goes with the reader from word to word, and how fast when it goes by itself.
+    private var guideDetail: String {
+        switch reader.look.guide {
+        case .finger: return Say.text("guide_finger_detail")
+        case .itself: return Say.text("guide_itself_detail")
+        case .none: return Say.text("guide_none_detail")
+        }
+    }
+
+    @ViewBuilder private var guide: some View {
+        title("reader_guide")
+        ChoicePills(options: Guide.allCases, selected: reader.look.guide, label: { Say.text($0.textKey) }) { reader.look.guide = $0 }
+        Paragraph(guideDetail)
+        if reader.look.guide == .itself {
+            HStack(spacing: 0) {
+                QuietButton(text: Say.text("pace_slower")) { reader.look.pace = reader.look.pace.moved(by: -1) }
+                Text(Say.text("pace_words", [reader.look.pace.rawValue])).type(.bodyLarge).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                QuietButton(text: Say.text("pace_faster")) { reader.look.pace = reader.look.pace.moved(by: 1) }
+            }
+            .padding(.horizontal, Spacing.sm)
+        }
+    }
+}
+
+private extension Guide {
+    var textKey: String {
+        switch self {
+        case .finger: return "guide_finger"
+        case .itself: return "guide_itself"
+        case .none: return "guide_none"
         }
     }
 }

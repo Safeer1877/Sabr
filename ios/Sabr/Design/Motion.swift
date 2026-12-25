@@ -1,15 +1,4 @@
 import SwiftUI
-import UIKit
-
-/// What the finger feels.
-enum Touch {
-    private static let light = UIImpactFeedbackGenerator(style: .light)
-    private static let firm = UIImpactFeedbackGenerator(style: .heavy)
-
-    static func tap() { light.impactOccurred() }
-    /// For the end of something: a round of beads, a hold, the qibla found.
-    static func done() { firm.impactOccurred() }
-}
 
 /// Lets a page melt away at its top and bottom edge instead of being cut off.
 struct EdgeFade: View {

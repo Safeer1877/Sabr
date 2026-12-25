@@ -26,7 +26,8 @@ final class AppearanceStore: ObservableObject {
     }
 }
 
-/// The user's city and what follows from it. The city is chosen by name; Sabr never asks where the phone is.
+/// The user's city and what follows from it. The city is chosen by name, or found by
+/// the phone when the user asks for that.
 @MainActor
 final class PrayerStore: ObservableObject {
     @Published private(set) var settings: PrayerSettings?

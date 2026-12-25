@@ -99,7 +99,7 @@ final class WindowMotionTests: XCTestCase {
     func testEveryDigitTheAppCanShowIsInTheShapesFile() throws {
         let shapes = try Shapes.read(try Shared.asset("window/shapes.bin"))
         for digit in "0123456789:٠١٢٣٤٥٦٧٨٩۴۵۶۷" { XCTAssertNotNil(shapes[String(digit)], "No shape for \(digit)") }
-        for name in ["sabr", "moon", "needle", "arch0", "arch1", "arch2"] { XCTAssertNotNil(shapes[name], name) }
+        for name in ["sabr", "moon", "needle", "arch0", "arch1", "arch2", "foot", "pane", "roof", "ring", "flame"] { XCTAssertNotNil(shapes[name], name) }
         for (name, shape) in shapes {
             let mesh = shape.solid()
             XCTAssertGreaterThan(shape.width, 0, name)
@@ -109,11 +109,26 @@ final class WindowMotionTests: XCTestCase {
     }
 
     func testEverySubjectComesToRestSoThatNothingIsDrawnWhileNothingMoves() throws {
-        let subjects: [Subject] = [.places, .nothing, .number("6:59"), .word, .needle(turn: 0.2, isFacing: false)]
+        let subjects: [Subject] = [.places, .nothing, .number("6:59"), .word, .arches, .needle(turn: 0.2, isFacing: false)]
         for subject in subjects {
             let motion = try motion()
             run(motion, Scene(subject: subject, day: "23", stars: 23, layers: [true, false]))
             XCTAssertFalse(motion.isMoving, "\(subject) never rests")
+        }
+    }
+
+    func testEveryPlaceHasAnObjectOfItsOwn() throws {
+        let motion = try motion()
+        let expected = ["2", "moon", nil, "flame", nil]
+        for (place, name) in expected.enumerated() {
+            var scene = Scene(subject: .places, day: "23", stars: 23, layers: [true])
+            scene.sun = nil
+            scene.place = ScenePlace(page: Float(place), isRightToLeft: false, scroll: 0, stage: 460, top: 0, horizon: 700)
+            run(motion, scene)
+            let shapes = motion.step(scene, width: width, height: height, seconds: frame, now: 11).solids.map(\.shape)
+            XCTAssertFalse(shapes.isEmpty, "Nothing in place \(place)")
+            if let name { XCTAssertTrue(shapes.contains(name), "\(shapes) in place \(place)") }
+            XCTAssertEqual(shapes.contains("flame"), place == 3, "The flame belongs to the hadiths alone")
         }
     }
 

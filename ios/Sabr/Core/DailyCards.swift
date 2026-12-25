@@ -20,9 +20,12 @@ enum DailyCards {
         .scrolling: ["time", "desire", "heart"],
     ]
 
+    /// The topics that fit what someone's own notes say is hard for them.
+    static func helpful(_ hardest: Trigger?) -> [String] { hardest.flatMap { help[$0] } ?? [] }
+
     static func of(_ day: Int, hardest: Trigger?, topics: Topics, quran: Quran, hadiths: Hadiths) -> [Card] {
         var chance = Chance(day)
-        let fitting = hardest.flatMap { help[$0] }.map { keys in topics.all.filter { keys.contains($0.key) } } ?? []
+        let keys = helpful(hardest), fitting = topics.all.filter { keys.contains($0.key) }
         // One theme fits the user's notes; the others change from day to day.
         let chosen = (fitting.shuffled(using: &chance).prefix(1) + topics.all.shuffled(using: &chance)).unique.prefix(themes)
         let cards = chosen.map { topic -> [Card] in
@@ -42,7 +45,7 @@ enum DailyCards {
 }
 
 /// Always the same numbers for the same day.
-private struct Chance: RandomNumberGenerator {
+struct Chance: RandomNumberGenerator {
     private var state: UInt64
 
     init(_ day: Int) { state = UInt64(bitPattern: Int64(day)) }

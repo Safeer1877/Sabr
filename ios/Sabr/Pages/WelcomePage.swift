@@ -41,7 +41,7 @@ struct WelcomePage: View {
         }
         .animation(.easeOut(duration: 0.36), value: step)
         .animation(.easeOut(duration: 0.3), value: isPickingCity)
-        .modifier(GreetingPage(page: CGFloat(place(of: last).rawValue), stage: stage))
+        .modifier(GreetingPage(page: CGFloat((place(of: last) ?? .home).rawValue), stage: stage))
         .animation(isStill ? nil : .spring(response: 0.7, dampingFraction: 1), value: last)
         .onChange(of: step) { _ in stage.pageScroll = 0 }
         .task(id: greeting) { greeting.show(in: stage) }
@@ -126,7 +126,7 @@ struct WelcomePage: View {
     @ViewBuilder private var hello: some View {
         StageSpace(above: room.top + Self.headerHeight, share: share)
             .onTapGesture(coordinateSpace: .global) { finger in
-                Touch.tap()
+                Touch.play(Feelings.drop(1.2))
                 stage.drop(finger, weight: 1.2, in: room)
             }
             .accessibilityHidden(true)
@@ -205,7 +205,7 @@ struct WelcomePage: View {
         switch step {
         case .hello: greeting.subject = .word
         case .wishes where hasRoomForWishes:
-            greeting.subject = .places
+            greeting.subject = place(of: last) == nil ? .arches : .places
             greeting.top = Float(room.top + Self.lights)
         case .wait: greeting.subject = .number(Numerals.sculpted(minutes))
         case .wishes, .reminders, .turnOn: break
@@ -213,10 +213,10 @@ struct WelcomePage: View {
         return greeting
     }
 
-    /// The place in Sabr where a hope is at home.
-    private func place(of hope: Hope) -> Tab {
+    /// The place in Sabr where a hope is at home. The arches of the guard have none among the five.
+    private func place(of hope: Hope) -> Tab? {
         switch hope {
-        case .pictures: return .guarding
+        case .pictures: return nil
         case .prayer: return .prayer
         case .quran: return .quran
         }

@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Where the finger is between the four places: 0 on the first, 0.5 halfway to the second.
+/// Where the finger is between the five places: 0 on the first, 0.5 halfway to the second.
 final class PlacePosition: ObservableObject {
     @Published var at: CGFloat = 0
     /// A finger drawn along the horizon takes the pages with it.
@@ -11,7 +11,7 @@ final class PlacePosition: ObservableObject {
     var nearest: Tab { Tab(rawValue: Int(at.rounded())) ?? .home }
 }
 
-/// The four places side by side, to swipe between. The window and the horizon follow the finger, not
+/// The five places side by side, to swipe between. The window and the horizon follow the finger, not
 /// only the page it ends on, which is more than iPhone's own pages can tell.
 struct Pager<Pages: View>: UIViewControllerRepresentable {
     @Binding var tab: Tab

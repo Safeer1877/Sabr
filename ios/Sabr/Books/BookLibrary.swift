@@ -18,6 +18,7 @@ actor BookLibrary {
     private(set) lazy var topics = Topics(bundledText("topics.tsv"))
     private var openedTranslations: [String: Translation] = [:]
     private var openedHadiths: [String: Hadiths] = [:]
+    private var openedFeed: (language: String, feed: HadithFeed)?
     /// The index of a whole translation is large, so only the one in use is kept.
     private var openedSearch: (key: String?, search: QuranSearch)?
 
@@ -52,8 +53,18 @@ actor BookLibrary {
         let language = Self.known(language)
         if let opened = openedHadiths[language] { return opened }
         let hadiths = Hadiths(bundledText("\(language).tsv"), topics: topics)
-        openedHadiths = [language: hadiths]
+        // Two are enough: the one that is read, and the Arabic for a picture.
+        if openedHadiths.count > 1 { openedHadiths = [:] }
+        openedHadiths[language] = hadiths
         return hadiths
+    }
+
+    /// What puts hadiths together for one reader.
+    func feed(_ language: String) -> HadithFeed {
+        if let openedFeed, openedFeed.language == language { return openedFeed.feed }
+        let feed = HadithFeed(hadiths(language), topics, Subjects(bundledText("subjects.tsv"), topics: topics))
+        openedFeed = (language, feed)
+        return feed
     }
 
     func find(hadith question: String, _ language: String) -> [Hadith] { hadiths(language).find(question) }

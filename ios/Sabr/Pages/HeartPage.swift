@@ -1,25 +1,31 @@
 import SwiftUI
 
-/// Help for the heart: beads to count on, the way back after a slip, daily remembrance and the diary.
+/// Help for the heart, and everything that is the user's own: a hand in a hard moment, beads to count on, the
+/// way back after a slip, the diary, and the guard and the settings.
 struct HeartPage: View {
+    @EnvironmentObject private var model: ProtectionModel
     @EnvironmentObject private var journeys: JourneyStore
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var stage: WindowStage
 
     var body: some View {
-        let today = practices.today
+        let today = practices.today, layers = GuardLayers(model)
         PlacePage(tab: .heart) {
             BeadSpace()
             VStack(alignment: .leading, spacing: 0) {
                 BeadWords()
+                PrimaryButton(text: Say.text("home_struggling")) { router.open(.calm) }
+                    .padding(.horizontal, Spacing.lg)
+                    .padding(.vertical, Spacing.md)
                 SettingRow(title: Say.text("tawbah_row"), detail: Say.text("tawbah_row_detail")) { router.open(.tawbah) }
-                    .padding(.top, Spacing.md)
                 SettingRow(title: Say.text("adhkar_title"), detail: Say.text(adhkar(today))) { router.open(.adhkar) }
-                SettingRow(title: Say.text("moment_title"), detail: Say.text(today.hadMoment ? "moment_seen" : "moment_new")) {
-                    router.open(.moment)
-                }
                 SettingRow(title: Say.text("diary_title"), detail: diary) { router.open(.journey) }
+                SectionTitle(Say.text("heart_own"))
+                SettingRow(
+                    title: Say.text("heart_guard"), detail: Say.text("guard_layers", [layers.lit, layers.all.count])
+                ) { router.open(.guarding) }
+                SettingRow(title: Say.text("heart_settings"), detail: Say.text("heart_settings_detail")) { router.open(.settings) }
                 Paragraph(Say.text("heart_intro")).padding(.top, Spacing.md)
             }
             .underWater(stage)
@@ -64,9 +70,9 @@ private struct BeadSpace: View {
     private func count() -> Bool {
         practices.nextBead(.bundled)
         stage.nudges += 1
-        let isDone = practices.practice.beads.isRoundDone
-        if isDone { Touch.done() } else { Touch.tap() }
-        return isDone
+        let place = practices.practice.beads
+        Touch.play(place.isRoundDone ? Feelings.roundDone : Feelings.bead(place.count, of: BeadPlace.round))
+        return place.isRoundDone
     }
 }
 
@@ -272,10 +278,10 @@ struct AdhkarPage: View {
         Button {
             if let known = ReflectionLibrary.bundled.remembrance(in: dhikr) { practices.countDhikr(known.key) }
             if count + 1 >= dhikr.times {
-                Touch.done()
+                Touch.play(Feelings.roundDone)
                 next(isLast: isLast)
             } else {
-                Touch.tap()
+                Touch.play(Feelings.bead(count + 1, of: dhikr.times))
                 count += 1
             }
         } label: {

@@ -12,6 +12,8 @@ enum Subject: Equatable {
     case number(String)
     /// The word sabr.
     case word
+    /// One arch for each layer of protection, on the page of the guard.
+    case arches
     /// An arrow lying in the window, turned by this many degrees clockwise from straight ahead.
     case needle(turn: Float, isFacing: Bool)
 
@@ -24,6 +26,7 @@ enum Subject: Equatable {
         case .number: return 3
         case .word: return 4
         case .needle: return 5
+        case .arches: return 6
         }
     }
 

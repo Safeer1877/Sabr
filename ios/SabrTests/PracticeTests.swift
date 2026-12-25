@@ -22,6 +22,18 @@ final class PracticeTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(Practice.self, from: JSONEncoder().encode(practice)), practice)
     }
 
+    func testWhatAnOlderSabrWroteIsStillRead() throws {
+        var practice = visited(20_000)
+        practice.lastAyah = 255
+        var written = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(practice)) as? [String: Any])
+        written["lastWord"] = nil
+        written["pageGoal"] = nil
+        var days = try XCTUnwrap(written["days"] as? [String: [String: Any]])
+        days["20000"]?["pages"] = nil
+        written["days"] = days
+        XCTAssertEqual(try JSONDecoder().decode(Practice.self, from: JSONSerialization.data(withJSONObject: written)), practice)
+    }
+
     func testDhikrAddsUpAndALongRestIsNotCountedAsTime() {
         var practice = Practice()
         practice.count(1, "subhanallah", seconds: 2)
@@ -176,10 +188,20 @@ final class ReminderTests: XCTestCase {
 
     func testOnlyTheChosenPrayersAreCalled() {
         let plan = plan(ReminderSettings(prayers: [.asr], minutesBefore: 10), prayer(remind: true))
-        XCTAssertEqual(plan.first?.kind, .beforePrayer(.asr, minutes: 10))
-        XCTAssertEqual(plan.dropFirst().first?.kind, .prayer(.asr))
+        guard case .beforePrayer(let first, 10) = plan[0].kind, case .prayer(let second) = plan[1].kind else { return XCTFail("\(plan[0])") }
+        XCTAssertEqual([first.name, second.name], [.asr, .asr])
         XCTAssertEqual(plan[1].at.timeIntervalSince(plan[0].at), 600)
-        XCTAssertFalse(plan.contains { $0.kind == .prayer(.dhuhr) })
+        XCTAssertFalse(plan.contains { if case .prayer(let time) = $0.kind { return time.name != .asr } else { return false } })
+    }
+
+    func testTheEarlyNoticeComesBeforeTheMosquePraysAndTheCallWhenTheTimeBegins() throws {
+        var lahore = prayer(remind: true)
+        lahore.mosque[.dhuhr] = 13 * 60
+        let plan = plan(ReminderSettings(prayers: [.dhuhr], minutesBefore: 20), lahore)
+        guard case .prayer(let called) = plan[0].kind, case .beforePrayer(let time, 20) = plan[1].kind else { return XCTFail("\(plan[0])") }
+        XCTAssertEqual(called, time)
+        XCTAssertEqual(plan[0].at, time.at)
+        XCTAssertEqual(plan[1].at, try XCTUnwrap(time.mosqueAt).addingTimeInterval(-1_200))
     }
 
     func testDailyRemindersRestAfterThreeAndStayAwayWhenNotNeeded() {

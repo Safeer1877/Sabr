@@ -1,1 +1,3 @@
 "NSFaceIDUsageDescription" = "Opens your diary, if you chose to lock it.";
+"NSLocationWhenInUseUsageDescription" = "Finds the city your prayer times are worked out for. Your place stays on this phone.";
+"NSPhotoLibraryAddUsageDescription" = "Saves a hadith card to your photos, when you choose to.";

@@ -46,13 +46,13 @@ final class ReminderStore: ObservableObject {
     private func content(_ reminder: Reminder) -> UNNotificationContent {
         let content = UNMutableNotificationContent()
         switch reminder.kind {
-        case .prayer(let name):
-            content.title = Say.text("notification_prayer_title", [Say.text(name.textKey)])
-            content.body = Say.text("notification_prayer_text", [Clock.text(reminder.at)])
-            content.sound = Self.sound(Reminder.sound(name, settings.sound))
-        case .beforePrayer(let name, let minutes):
-            content.title = Say.text("notification_before_title", [Say.text(name.textKey), minutes])
-            content.body = Clock.text(reminder.at.addingTimeInterval(Double(minutes) * 60))
+        case .prayer(let time):
+            content.title = Say.text("notification_prayer_title", [Say.text(time.textKey)])
+            content.body = Say.text("notification_prayer_text", [Clock.text(time.at)])
+            content.sound = Self.sound(Reminder.sound(time.name, settings.sound))
+        case .beforePrayer(let time, let minutes):
+            content.title = Say.text("notification_before_title", [Say.text(time.textKey), minutes])
+            content.body = Clock.text(time.prayedAt)
         case .daily(let kind):
             content.title = Say.text(kind.titleKey)
             content.body = Say.text(kind == .moment ? "notification_moment_text" : "notification_adhkar_text")

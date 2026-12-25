@@ -99,6 +99,12 @@ struct RecitersPage: View {
     }
 }
 
+extension ChoiceRow where Trailing == EmptyView {
+    init(title: String, detail: String, isSelected: Bool, onSelect: @escaping () -> Void) {
+        self.init(title: title, detail: detail, isSelected: isSelected, onSelect: onSelect) { EmptyView() }
+    }
+}
+
 /// One of several things, of which exactly one is chosen.
 struct ChoiceRow<Trailing: View>: View {
     let title: String

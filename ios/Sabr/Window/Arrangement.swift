@@ -17,6 +17,11 @@ struct Arrangement {
         static let top: Float = 0.8, under: Float = 0.62, cover: Float = 0.35
     }
 
+    /// The lamp: its height with the ring, its sides, and where its windows begin.
+    private enum Lamp {
+        static let height: Float = 640, sides = 6, pane: Float = 330, paneLow: Float = 44, flame: Float = 96
+    }
+
     let shapes: [String: Shape]
 
     /// Everything that decides where the solids are in one frame.
@@ -30,6 +35,7 @@ struct Arrangement {
         let layers: [Float]
         let direction: Float
         let day: [Wheels.Wheel], number: [Wheels.Wheel], beads: [Wheels.Wheel]
+        let time: Float
 
         var material: Material { scene.material ?? scene.light.material }
 
@@ -53,6 +59,8 @@ struct Arrangement {
             return line(now, now.base(turn: now.spin), now.number, size: now.size * 0.8, widest: now.width * 0.8, alpha: now.alpha)
         case .word:
             return [fitted(now, "sabr", now.base(turn: now.spin), width: now.width * 0.74, alpha: now.alpha)].compactMap { $0 }
+        case .arches:
+            return arches(now, now.base(), alpha: now.alpha)
         case .needle(let turn, let isFacing):
             return [needle(now, turn: turn, isFacing: isFacing)].compactMap { $0 }
         case .nothing, .breath:
@@ -69,12 +77,12 @@ struct Arrangement {
             case 0:
                 return line(now, now.base(aside: aside, turn: now.spin), now.day, size: now.size, widest: now.width * 0.85, alpha: alpha)
             case 1:
-                return arches(now, now.base(aside: aside), alpha: alpha)
-            case 2:
                 if let sun = now.scene.sun { return self.sun(now, now.base(aside: aside), alpha: alpha, sun) }
                 return [fitted(now, "moon", now.base(aside: aside), width: now.size * 0.92, alpha: alpha)].compactMap { $0 }
-            case 3:
+            case 2:
                 return book(now, now.base(aside: aside), alpha: alpha)
+            case 3:
+                return lamp(now, now.base(aside: aside), alpha: alpha)
             default:
                 return string(now, now.base(aside: aside), alpha: alpha)
             }
@@ -181,6 +189,37 @@ struct Arrangement {
     /// One leaf of the book, lifted so that it lies on those beneath it.
     private func leaf(_ name: String, _ side: Matrix, lift: Float, _ now: Moment, alpha: Float, lit: Float) -> Placed {
         Placed(shape: name, model: side * .move(0, 0, lift), alpha: alpha, height: 220, material: now.material, lit: lit)
+    }
+
+    /// A lamp with six sides, each with a star in its window, and the flame in the middle. It hangs from its
+    /// ring and turns slowly, so that light and lattice pass over each other.
+    private func lamp(_ now: Moment, _ base: Matrix, alpha: Float) -> [Placed] {
+        let hung = Matrix.chain(
+            base, .turnY(now.time * 0.16), .scale(now.size * 1.12 / Lamp.height), .move(0, -Lamp.height * 0.47)
+        )
+        let sides = (0..<Lamp.sides).flatMap { index -> [Placed] in
+            func side(_ name: String, low: Float, out: Float, lean: Float, lit: Float) -> Placed {
+                let model = Matrix.chain(hung, .turnY(Float(index) * fullTurn / Float(Lamp.sides)), .move(0, low, out), .turnX(lean))
+                return Placed(shape: name, model: model, alpha: alpha, height: Lamp.pane, material: now.material, lit: lit)
+            }
+            return [
+                side("foot", low: 0, out: 130, lean: 0.8, lit: 0.6),
+                side("pane", low: Lamp.paneLow, out: 165, lean: 0.08, lit: 0.86),
+                side("roof", low: Lamp.paneLow + Lamp.pane - 2, out: 224, lean: -0.93, lit: 0.72),
+            ]
+        }
+        // The flame is never quite still, and it is all light.
+        let flicker = 1 + 0.05 * sin(now.time * 7.3) + 0.04 * sin(now.time * 11.9 + 1)
+        let flame = Matrix.chain(
+            hung, .move(0, Lamp.paneLow + 142), .turnY(now.time * -0.16), .turnZ(0.05 * sin(now.time * 2.1)),
+            .scale(1.15, 1.15 * flicker, 1.15)
+        )
+        let ring = hung * .move(0, Lamp.height - 62), knob = Matrix.chain(hung, .move(0, Lamp.height - 138), .scale(33))
+        return sides + [
+            Placed(shape: "flame", model: flame, alpha: alpha, height: Lamp.flame, material: .porcelain, lit: 1, warmth: 1),
+            Placed(shape: "ring", model: ring, alpha: alpha, height: 60, material: now.material, lit: 0.8),
+            Placed(shape: Self.bead, model: knob, alpha: alpha, height: 1, material: now.material),
+        ]
     }
 
     /// A string of 33 beads round the count. The bead at the top has just been counted.

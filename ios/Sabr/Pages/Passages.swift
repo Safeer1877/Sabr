@@ -93,8 +93,8 @@ struct TasbihCounter: View {
     private func button(_ remembrance: Remembrance) -> some View {
         Button {
             count += 1
-            let isDone = count % Self.round == 0
-            if isDone { Touch.done() } else { Touch.tap() }
+            let place = count % Self.round, isDone = place == 0
+            Touch.play(isDone ? Feelings.roundDone : Feelings.bead(place, of: Self.round))
             stage.drop(bead.place, weight: isDone ? 1.3 : 0.4, in: room)
             practices.countDhikr(remembrance.key)
         } label: {

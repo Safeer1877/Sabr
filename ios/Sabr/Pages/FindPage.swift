@@ -1,103 +1,129 @@
 import SwiftUI
 
-/// One place to ask: for a sura or an ayah, or for what the Prophet, peace be upon him, said about something.
-struct FindPage: View {
-    private static let typing: UInt64 = 260_000_000
+/// Asks for something in the user's own words. `question` changes with every letter, `asked` only once they pause.
+private struct Asking<Results: View>: View {
+    private static var typing: UInt64 { 260_000_000 }
 
-    /// What was found for a question.
+    let title: String
+    let hint: String
+    @Binding var question: String
+    let onAsk: (String) async -> Void
+    @ViewBuilder let results: () -> Results
+    @EnvironmentObject private var router: Router
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScreenHeader(title: title) { router.back() }
+            SearchField(hint: hint, text: $question)
+            results()
+        }
+        .task(id: question) {
+            // Nobody waits for the answer to half a word.
+            if !question.isBlank {
+                do { try await Task.sleep(nanoseconds: Self.typing) } catch { return }
+            }
+            await onAsk(question)
+        }
+    }
+}
+
+private extension String {
+    var isBlank: Bool { trimmingCharacters(in: .whitespaces).isEmpty }
+}
+
+/// Finds a sura by its name or number, or ayahs by what they say.
+struct FindPage: View {
     private struct Found {
         var question = ""
         var suras: [Sura] = []
         var ayahs: [Int] = []
-        var hadiths: [Hadith] = []
-        var isEmpty: Bool { suras.isEmpty && ayahs.isEmpty && hadiths.isEmpty }
-    }
-
-    private struct Ask: Equatable {
-        let question: String
-        let kind: Saved.Kind
-        let meaning: String?
     }
 
     @EnvironmentObject private var reader: ReaderStore
     @EnvironmentObject private var router: Router
-    @State private var kind: Saved.Kind
     @State private var question = ""
     @State private var found: Found?
     @State private var topics: [Topic] = []
-    @State private var opened: Hadith?
-    @State private var isHadithOpen = false
-
-    init(kind: Saved.Kind) { _kind = State(initialValue: kind) }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScreenHeader(title: Say.text("find_title")) { router.back() }
-            SearchField(hint: Say.text(kind == .hadith ? "find_hint_hadith" : "find_hint_quran"), text: $question)
-            ChoicePills(
-                options: [Saved.Kind.ayah, .hadith], selected: kind, label: { Say.text($0 == .hadith ? "hadith_name" : "tab_quran") }
-            ) { kind = $0 }
+        Asking(title: Say.text("find_title"), hint: Say.text("find_hint_quran"), question: $question, onAsk: find) {
             if let found, let book = reader.book { results(found, book) } else { Waiting() }
         }
-        .overlay { HadithSheet(isOpen: $isHadithOpen, hadith: opened) }
-        .task(id: reader.look.shown) { await reader.open() }
-        .task(id: Ask(question: question, kind: kind, meaning: reader.book?.meaningKey)) { await find() }
+        .task(id: reader.look.shown) {
+            await reader.open()
+            await find(question)
+        }
+        .task { topics = await reader.books.topics.all }
     }
 
-    private func find() async {
+    private func find(_ question: String) async {
         guard let book = reader.book else { return }
-        let question = question, isBlank = question.trimmingCharacters(in: .whitespaces).isEmpty, books = reader.books
-        if topics.isEmpty { topics = await books.topics.all }
-        if !isBlank {
-            // Nobody waits for the answer to half a word.
-            do { try await Task.sleep(nanoseconds: Self.typing) } catch { return }
-        }
         var next = Found(question: question)
-        if kind == .hadith {
-            if !isBlank { next.hadiths = await books.find(hadith: question, Say.text("content_language")) }
-        } else if isBlank {
+        if question.isBlank {
             next.suras = book.quran.suras
         } else {
             next.suras = book.quran.suras(named: question)
-            next.ayahs = await books.find(ayah: question, translation: book.meaningKey)
+            next.ayahs = await reader.books.find(ayah: question, translation: book.meaningKey)
         }
         if !Task.isCancelled { found = next }
     }
 
     private func results(_ found: Found, _ book: OpenBook) -> some View {
         LongList {
-            if question.trimmingCharacters(in: .whitespaces).isEmpty {
+            if question.isBlank {
                 SectionTitle(Say.text("find_topics"))
-                topicPills
-                if kind == .ayah { SectionTitle(Say.text("find_suras")) }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: Spacing.sm) {
+                        ForEach(topics, id: \.key) { topic in
+                            Pill(text: Say.text(topic.textKey), isSelected: false) { question = Say.text(topic.textKey) }
+                        }
+                    }
+                    .padding(.horizontal, Spacing.lg)
+                    .padding(.vertical, Spacing.sm)
+                }
+                SectionTitle(Say.text("find_suras"))
             }
-            if kind == .hadith { Paragraph(Say.text("hadith_note")) }
-            if found.isEmpty, !found.question.isEmpty { Paragraph(Say.text("find_nothing")) }
+            if found.suras.isEmpty, found.ayahs.isEmpty { Paragraph(Say.text("find_nothing")) }
             ForEach(found.suras, id: \.number) { sura in SuraRow(sura: sura) { router.open(.reader(sura.first)) } }
             ForEach(found.ayahs, id: \.self) { ayah in
                 AyahRow(quran: book.quran, ayah: ayah, meaning: book.meaning?[ayah].text) { router.open(.reader(ayah)) }
             }
-            ForEach(found.hadiths) { hadith in
-                HadithRow(hadith: hadith) {
-                    opened = hadith
-                    isHadithOpen = true
+        }
+    }
+}
+
+/// Finds what the Prophet, peace be upon him, said about something.
+struct AskPage: View {
+    private struct Found {
+        let question: String
+        let hadiths: [Hadith]
+    }
+
+    @EnvironmentObject private var reader: ReaderStore
+    @State private var question = ""
+    @State private var found = Found(question: "", hadiths: [])
+    @State private var opened: Hadith?
+    @State private var isOpen = false
+
+    var body: some View {
+        Asking(title: Say.text("ask_title"), hint: Say.text("find_hint_hadith"), question: $question, onAsk: find) {
+            LongList {
+                Paragraph(Say.text("hadith_note"))
+                if found.hadiths.isEmpty, !found.question.isBlank { Paragraph(Say.text("find_nothing")) }
+                ForEach(found.hadiths) { hadith in
+                    HadithRow(hadith: hadith) {
+                        opened = hadith
+                        isOpen = true
+                    }
                 }
             }
         }
+        .overlay { HadithSheet(isOpen: $isOpen, hadith: opened) }
     }
 
-    /// What people need help with, ready to be tapped. For hadiths all of them are in view, as there is no other list.
-    @ViewBuilder private var topicPills: some View {
-        let pills = ForEach(topics, id: \.key) { topic in
-            Pill(text: Say.text(topic.textKey), isSelected: false) { question = Say.text(topic.textKey) }
-        }
-        if kind == .hadith {
-            Lines(alignment: .leading) { pills }.padding(.horizontal, Spacing.lg).padding(.vertical, Spacing.sm)
-        } else {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Spacing.sm) { pills }.padding(.horizontal, Spacing.lg).padding(.vertical, Spacing.sm)
-            }
-        }
+    private func find(_ question: String) async {
+        let hadiths = question.isBlank ? [] : await reader.books.find(hadith: question, Say.text("content_language"))
+        if !Task.isCancelled { found = Found(question: question, hadiths: hadiths) }
     }
 }
 
@@ -133,8 +159,10 @@ private struct SuraRow: View {
     }
 }
 
-/// What the user kept, the newest first. Something let go here stays in the list until the page is left.
+/// The ayahs or the hadiths the user kept, the newest first. Something let go here stays in the list until
+/// the page is left.
 struct KeptPage: View {
+    let kind: Saved.Kind
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var reader: ReaderStore
     @EnvironmentObject private var router: Router
@@ -145,8 +173,8 @@ struct KeptPage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScreenHeader(title: Say.text("kept_title")) { router.back() }
-            if practices.practice.saved.isEmpty, shown.isEmpty {
+            ScreenHeader(title: Say.text(kind == .ayah ? "ayahs_kept_title" : "hadith_kept_title")) { router.back() }
+            if saved.isEmpty, shown.isEmpty {
                 Paragraph(Say.text("kept_empty")).frame(maxWidth: .infinity, alignment: .leading)
                 Spacer()
             } else if let book = reader.book, let hadiths {
@@ -163,10 +191,12 @@ struct KeptPage: View {
             }
         }
         .overlay { HadithSheet(isOpen: $isHadithOpen, hadith: opened) }
-        .onAppear { shown = practices.practice.saved.reversed() }
+        .onAppear { shown = saved.reversed() }
         .task(id: reader.look.shown) { await reader.open() }
         .task { hadiths = await reader.books.hadiths(Say.text("content_language")) }
     }
+
+    private var saved: [Saved] { practices.practice.saved.filter { $0.kind == kind } }
 
     @ViewBuilder private func row(_ kept: Saved, _ book: OpenBook, _ hadiths: Hadiths) -> some View {
         if kept.kind == .ayah {
@@ -181,9 +211,10 @@ struct KeptPage: View {
 }
 
 /// One hadith, whole: its words, where it stands, how sound it is, and what the scholars take from it.
-private struct HadithSheet: View {
+struct HadithSheet: View {
     @Binding var isOpen: Bool
     let hadith: Hadith?
+    var onKept: () -> Void = {}
     @EnvironmentObject private var reader: ReaderStore
     @Environment(\.windowLight) private var light
     @State private var lesson: HadithLesson?
@@ -196,7 +227,7 @@ private struct HadithSheet: View {
                     HadithWords(hadith.text, style: .titleMedium)
                     HStack(spacing: 0) {
                         Text(hadith.origin).type(.label).foregroundColor(colors.inkSoft).frame(maxWidth: .infinity, alignment: .leading)
-                        KeepButton(kind: .hadith, id: hadith.id)
+                        KeepButton(kind: .hadith, id: hadith.id, onKept: onKept)
                         ShareButton(text: hadith.shareable)
                     }
                     if let lesson { explained(lesson) }

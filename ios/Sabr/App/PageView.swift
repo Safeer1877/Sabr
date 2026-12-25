@@ -7,9 +7,9 @@ struct PlaceView: View {
     var body: some View {
         switch tab {
         case .home: HomePage()
-        case .guarding: GuardPage()
         case .prayer: PrayerPage()
         case .quran: QuranPage()
+        case .hadith: HadithPage()
         case .heart: HeartPage()
         }
     }
@@ -30,9 +30,16 @@ struct PageView: View {
             .opacity(Double(1 - pulled / 600))
             .animation(.spring(response: 0.3), value: pulled == 0)
             .overlay(alignment: .leading) {
-                Color.clear.frame(width: 22).contentShape(Rectangle()).gesture(pull).accessibilityHidden(true)
+                Color.clear.frame(width: isReadFromEdge ? 0 : 22).contentShape(Rectangle()).gesture(pull).accessibilityHidden(true)
             }
             .accessibilityAction(.escape) { router.back() }
+    }
+
+    /// Where the user's own language begins on the right as the Qur'an does, a finger that sets out along a
+    /// line would close the book instead.
+    private var isReadFromEdge: Bool {
+        if case .reader = page { return direction == .rightToLeft }
+        return false
     }
 
     @ViewBuilder private var content: some View {
@@ -40,8 +47,10 @@ struct PageView: View {
         case .settings: SettingsPage()
         case .credits: CreditsPage()
         case .calm: CalmPage()
+        case .guarding: GuardPage()
         case .reminders: RemindersPage()
         case .prayerSettings: PrayerSettingsPage()
+        case .mosque: MosquePage()
         case .qibla: QiblaPage()
         case .city(let forReminders): CityPage(isForReminders: forReminders)
         case .tawbah: TawbahPage()
@@ -50,8 +59,11 @@ struct PageView: View {
         case .journey: DiaryPage()
         case .moment: MomentPage()
         case .reader(let ayah): ReaderPage(startAt: ayah)
-        case .find(let kind): FindPage(kind: kind).id(kind)
-        case .kept: KeptPage()
+        case .find: FindPage()
+        case .way: WayPage()
+        case .ask: AskPage()
+        case .feed: FeedPage()
+        case .kept(let kind): KeptPage(kind: kind)
         case .translations: TranslationsPage()
         case .reciters: RecitersPage()
         }
@@ -66,7 +78,7 @@ struct PageView: View {
     private func inward(_ width: CGFloat) -> CGFloat { direction == .rightToLeft ? -width : width }
 }
 
-/// The name of the place, and the two things that can be reached from everywhere: the look, and settings.
+/// The name of the place, and what can be changed from everywhere: the look.
 struct TopBar: View {
     @ObservedObject var position: PlacePosition
     @EnvironmentObject private var model: ProtectionModel
@@ -95,13 +107,6 @@ struct TopBar: View {
                 .contentShape(Rectangle())
             }
             .accessibilityLabel(Say.text("look"))
-            Button {
-                Touch.tap()
-                router.open(.settings)
-            } label: {
-                Image(systemName: "gearshape.fill").font(.system(size: 20)).frame(width: 48, height: 48).contentShape(Rectangle())
-            }
-            .accessibilityLabel(Say.text("settings_title"))
         }
         .buttonStyle(PressDepth())
         .foregroundColor(colors.ink)
@@ -146,18 +151,33 @@ private struct Sunrise: View {
 
 /// A page below one of the five objects, between the title and the horizon. It must end there, not run
 /// on behind them: whoever jumps to a button with VoiceOver would otherwise find it covered.
-struct PlacePage<Content: View>: View {
+struct PlacePage<Content: View, Foot: View>: View {
     private static var fadeBottom: CGFloat { 60 }
 
     let tab: Tab
     /// The page is as high as the screen, and its last part stands at the bottom.
     var fills = false
     @ViewBuilder let content: () -> Content
+    /// Stands above the horizon, however far the page has been scrolled.
+    @ViewBuilder let foot: () -> Foot
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
+    @State private var footHeight: CGFloat = 0
 
     var body: some View {
-        let height = max(0, room.size.height - room.placeTop - room.bottom - HorizonBar.height)
+        let height = max(0, room.size.height - room.placeTop - room.bottom - HorizonBar.height - footHeight)
+        VStack(spacing: 0) {
+            words(height)
+            foot()
+                .frame(maxWidth: Spacing.widest)
+                .underWater(stage)
+                .onHeight { footHeight = $0 }
+        }
+        .padding(.top, room.placeTop)
+        .padding(.bottom, room.bottom + HorizonBar.height)
+    }
+
+    private func words(_ height: CGFloat) -> some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 0, content: content)
                 .padding(.bottom, fills ? 0 : Self.fadeBottom)
@@ -169,7 +189,11 @@ struct PlacePage<Content: View>: View {
         .stillIfItFits()
         .mask(EdgeFade(top: 42, bottom: fills ? Spacing.sm : Self.fadeBottom))
         .frame(height: height)
-        .padding(.top, room.placeTop)
-        .padding(.bottom, room.bottom + HorizonBar.height)
+    }
+}
+
+extension PlacePage where Foot == EmptyView {
+    init(tab: Tab, fills: Bool = false, @ViewBuilder content: @escaping () -> Content) {
+        self.init(tab: tab, fills: fills, content: content) { EmptyView() }
     }
 }

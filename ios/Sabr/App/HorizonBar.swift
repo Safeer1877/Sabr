@@ -41,6 +41,7 @@ struct HorizonBar: View {
         .accessibilityElement(children: .contain)
         .modifier(TabBarTrait())
         .onChange(of: router.tab) { _ in
+            Touch.play(Feelings.place)
             if isStill { return }
             since = 0
             // Only once the start has been drawn, or there would be nothing to animate from.
@@ -59,7 +60,6 @@ struct HorizonBar: View {
     private func item(_ tab: Tab) -> some View {
         let isSelected = tab == position.nearest
         return Button {
-            Touch.tap()
             router.tab = tab
         } label: {
             Text(Say.text(tab.textKey))
@@ -241,10 +241,6 @@ private extension Tab {
             M2.5,24 L2.5,12.5 L12,4.5 L21.5,12.5 L21.5,24 L15,24 L15,18 C15,16.34 13.66,15 12,15 \
             C10.34,15 9,16.34 9,18 L9,24 L2.5,24 Z
             """),
-        .guarding: Path(drawing: """
-            M3,24 L3,13 C3,8 7.5,3.5 12,1.5 C16.5,3.5 21,8 21,13 L21,24 L16.5,24 L16.5,13.6 \
-            C16.5,11 14.3,8.8 12,7.4 C9.7,8.8 7.5,11 7.5,13.6 L7.5,24 L3,24 Z
-            """),
         .prayer: Path(drawing: """
             M1.5,24 L1.5,6.5 L3.5,2.5 L5.5,6.5 L5.5,15 L6.8,15 C6.5,11.3 9.5,9.3 12.7,6.5 \
             C15.9,9.3 18.9,11.3 18.6,15 L22.5,15 L22.5,24 L15.5,24 L15.5,20.8 C15.5,19.25 14.25,18 12.7,18 \
@@ -253,6 +249,13 @@ private extension Tab {
         .quran: Path(drawing: """
             M11,7.2 C8.6,5.2 5.2,4.4 1.2,4.6 L1.2,20.4 C5.2,20.2 8.6,21.1 11,23.6 Z \
             M13,7.2 C15.4,5.2 18.8,4.4 22.8,4.6 L22.8,20.4 C18.8,20.2 15.4,21.1 13,23.6 Z
+            """),
+        // A lamp with a flame in its window.
+        .hadith: Path(drawing: """
+            M12,1 C13.16,1 14.1,1.94 14.1,3.1 C14.1,3.94 13.6,4.66 12.9,5 L18.6,9 L20,9 L20,11.4 L18.9,11.4 L17.9,21 \
+            L19,21 L19,24 L5,24 L5,21 L6.1,21 L5.1,11.4 L4,11.4 L4,9 L5.4,9 L11.1,5 C10.4,4.66 9.9,3.94 9.9,3.1 \
+            C9.9,1.94 10.84,1 12,1 Z M12,12.2 C10.5,14.2 9.7,15.3 9.7,16.7 C9.7,17.97 10.73,19 12,19 \
+            C13.27,19 14.3,17.97 14.3,16.7 C14.3,15.3 13.5,14.2 12,12.2 Z
             """),
         .heart: Path(drawing: """
             M12,24 C5.5,18.8 1.5,15.3 1.5,10.7 C1.5,7.3 4.1,4.8 7.2,4.8 C9.1,4.8 10.9,5.7 12,7.3 \

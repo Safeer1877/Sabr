@@ -1,1 +1,3 @@
 "NSFaceIDUsageDescription" = "يفتح مذكراتك إذا اخترت قفلها.";
+"NSLocationWhenInUseUsageDescription" = "لمعرفة المدينة التي تُحسب لها مواقيت صلاتك. يبقى مكانك على هذا الهاتف.";
+"NSPhotoLibraryAddUsageDescription" = "لحفظ بطاقة حديث في صورك عندما تختار ذلك.";

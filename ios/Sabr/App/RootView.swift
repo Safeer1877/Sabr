@@ -71,12 +71,16 @@ struct RootView: View {
         }
         .onChange(of: phase) { phase in
             feelTheHand()
-            if phase == .background { practices.save() }
+            if phase == .background {
+                practices.save()
+                all.tastes.save()
+            }
             guard phase != .inactive else { return }
             prayers.refresh()
             if phase == .active {
                 practices.wake()
                 all.journeys.wake()
+                all.tastes.wake()
             }
             Task {
                 if phase == .active { await model.refresh() }
@@ -166,13 +170,22 @@ struct RootView: View {
     private var outlook: Outlook {
         Outlook(
             scene: scene,
-            stageHeight: Float(room.size.height * (router.page == .qibla ? Self.needleShare : room.stageShare)),
+            stageHeight: Float(room.size.height * stageShare),
             stageTop: Float(room.stageTop),
             horizon: Float(room.size.height - room.bottom - HorizonBar.height),
             isRightToLeft: isRightToLeft,
             isAtPlaces: isAtPlaces,
             isWelcome: !model.isOnboarded
         )
+    }
+
+    private var stageShare: CGFloat {
+        switch router.page {
+        case .qibla: return Self.needleShare
+        case .guarding: return GuardPage.share(room)
+        case .way: return WayPage.share(room)
+        default: return room.stageShare
+        }
     }
 
     private var scene: Scene {
@@ -198,6 +211,8 @@ struct RootView: View {
         switch router.page {
         case nil: return .places
         case .calm: return .breath(since: router.breathSince)
+        case .guarding: return .arches
+        case .way: return .number(Numerals.sculpted(practices.practice.pages.count))
         default: return .nothing
         }
     }
@@ -221,7 +236,10 @@ struct RootView: View {
             shownDay = day
             try? await Task.sleep(nanoseconds: Self.rollAfter)
             if Task.isCancelled { return }
-            if model.isOn, Milestones.next(from: today) == today { all.stage.spins += 1 }
+            if model.isOn, Milestones.next(from: today) == today {
+                all.stage.spins += 1
+                Touch.play(Feelings.milestone)
+            }
         }
         shownDay = today
         if model.isOn { appearance.lastSeenDay = today }

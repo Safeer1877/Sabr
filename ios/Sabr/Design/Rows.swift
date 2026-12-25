@@ -128,7 +128,7 @@ struct SwitchRow: View {
 
     var body: some View {
         Button {
-            Touch.tap()
+            Touch.play(isOn ? Feelings.turnedOff : Feelings.turnedOn)
             onChange(!isOn)
         } label: { RowLayout(title: title, detail: detail) { SabrSwitch(isOn: isOn) } }
             .buttonStyle(RowPress())

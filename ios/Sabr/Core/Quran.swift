@@ -112,7 +112,9 @@ struct Quran {
         return whole.cut(" ", most: Self.openingWords).last.map(String.init) ?? whole
     }
 
-    /// How many of `starts` are not after `ayah`.
+    /// How many words an ayah has. Signs are not words.
+    func wordCount(_ ayah: Int) -> Int { wordEnds(words(ayah)).count }
+
     /// An ayah of so many words and signs is always shown in full.
     private static let short = 14
     /// The signs that allow the reader to pause: must, may as well not, may, and may as well.
@@ -129,6 +131,7 @@ struct Quran {
         return parts.prefix(end + 1).joined(separator: " ") + " …"
     }
 
+    /// How many of `starts` are not after `ayah`.
     private static func count(_ starts: [Int], upTo ayah: Int) -> Int {
         var low = 0, high = starts.count
         while low < high {
@@ -239,7 +242,7 @@ extension Quran {
     }
 }
 
-private extension Unicode.GeneralCategory {
+extension Unicode.GeneralCategory {
     var isLetter: Bool {
         [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter].contains(self)
     }

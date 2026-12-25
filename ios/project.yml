@@ -60,6 +60,10 @@ targets:
         buildPhase: resources
       - path: ../app/src/main/assets/hadith/topics.tsv
         buildPhase: resources
+      - path: ../app/src/main/assets/hadith/subjects.tsv
+        buildPhase: resources
+      - path: ../app/src/main/assets/hadith/signs.tsv
+        buildPhase: resources
       - path: ../app/src/main/assets/window/shapes.bin
         buildPhase: resources
       - path: ../app/src/main/res/font/alexandria.ttf
@@ -81,6 +85,8 @@ targets:
         # A recitation goes on when the screen is locked.
         UIBackgroundModes: [audio]
         NSFaceIDUsageDescription: Opens your diary, if you chose to lock it.
+        NSLocationWhenInUseUsageDescription: Finds the city your prayer times are worked out for. Your place stays on this phone.
+        NSPhotoLibraryAddUsageDescription: Saves a hadith card to your photos, when you choose to.
         CADisableMinimumFrameDurationOnPhone: true
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations:

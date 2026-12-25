@@ -100,11 +100,12 @@ struct RoundFace: View {
 struct RoundButton: View {
     let icon: String
     let label: String
+    var feeling = Feelings.tap
     let action: () -> Void
 
     var body: some View {
         Button {
-            Touch.tap()
+            Touch.play(feeling)
             action()
         } label: { RoundFace(icon: icon) }
             .buttonStyle(PressDepth())
@@ -116,12 +117,18 @@ struct RoundButton: View {
 struct KeepButton: View {
     let kind: Saved.Kind
     let id: Int
+    /// Hears that it was kept.
+    var onKept: () -> Void = {}
     @EnvironmentObject private var practices: PracticeStore
 
     var body: some View {
         let isKept = practices.practice.isSaved(kind, id)
-        RoundButton(icon: isKept ? "heart.fill" : "heart", label: Say.text(isKept ? "keep_undo" : "keep")) {
+        RoundButton(
+            icon: isKept ? "bookmark.fill" : "bookmark", label: Say.text(isKept ? "keep_undo" : "keep"),
+            feeling: isKept ? Feelings.letGo : Feelings.kept
+        ) {
             practices.toggleSaved(kind, id)
+            if !isKept { onKept() }
         }
     }
 }

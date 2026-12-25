@@ -385,7 +385,7 @@ struct HoldToTurnOff: View {
             .onMiddle { finger.middle = $0 }
             .contentShape(Rectangle())
             .onLongPressGesture(minimumDuration: Self.seconds, maximumDistance: 40) {
-                Touch.done()
+                Touch.play(Feelings.decided)
                 onDone()
             } onPressingChanged: { isPressing in
                 isPressing ? begin() : letGo()
@@ -402,7 +402,6 @@ struct HoldToTurnOff: View {
     }
 
     private func begin() {
-        Touch.tap()
         holding?.cancel()
         holding = Task { @MainActor in
             let began = Date()
@@ -413,6 +412,7 @@ struct HoldToTurnOff: View {
                 onHeld(Float(held))
                 if time >= drops * Water.every {
                     drops += 1
+                    Touch.play(Feelings.drop(Float(held)))
                     onPulse(finger.place ?? finger.middle, Float(held))
                 }
                 try? await Task.sleep(nanoseconds: 16_000_000)
@@ -439,6 +439,8 @@ private final class Finger {
 /// confirm with a double tap.
 struct SlideToConfirm: View {
     private static let height: CGFloat = 68
+    /// The groove is felt like beads that pass under the finger, each firmer than the last.
+    private static let notches = 9
 
     let text: String
     let onConfirm: () -> Void
@@ -477,16 +479,20 @@ struct SlideToConfirm: View {
         .accessibilityAction { onConfirm() }
     }
 
+    private func notch(_ travel: CGFloat) -> Int { Int(pulled / travel * CGFloat(Self.notches)) }
+
     private func slide(_ travel: CGFloat) -> some Gesture {
         DragGesture(minimumDistance: 2, coordinateSpace: .global)
             .onChanged { drag in
                 let forward = direction == .rightToLeft ? -drag.translation.width : drag.translation.width
+                let before = notch(travel)
                 pulled = min(travel, max(0, forward))
+                if notch(travel) != before { Touch.play(Feelings.bead(notch(travel), of: Self.notches)) }
             }
             .onEnded { _ in
                 if pulled >= travel * 0.85 {
                     withAnimation(.spring(response: 0.25)) { pulled = travel }
-                    Touch.done()
+                    Touch.play(Feelings.decided)
                     onConfirm()
                 } else {
                     withAnimation(.spring(response: 0.31, dampingFraction: 0.5)) { pulled = 0 }
