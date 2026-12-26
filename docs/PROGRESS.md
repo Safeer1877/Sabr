@@ -22,6 +22,9 @@ What was asked, decided and why: [V31.md](V31.md).
 
 iPhone ([run 51876011183](https://github.com/Safeer1877/Sabr/actions/runs/51876011183), commit ab3bc01): the unit tests, the pages in English, Arabic and Urdu, on a small iPhone and an iPad in English, large letters, and the Release build for a real iPhone. A button whose words need two lines at large letter sizes now grows with them. It has not run on a real iPhone.
 
+After preview 10, for the next one:
+- The window behind every screen takes a change from any thread. A test on Android 15 once handed it one from a background thread, which phones do not do ([run 51903153083](https://github.com/Safeer1877/Sabr/actions/runs/51903153083)).
+
 ## 1.0.0, preview 9 (v30)
 
 What was reviewed, decided and left out, and why: [V30.md](V30.md).
