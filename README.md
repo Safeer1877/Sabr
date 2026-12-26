@@ -2,50 +2,123 @@
   <img src="docs/images/cover.webp" alt="Sabr on five phones, each in the light of a different time of day: Fajr, Duha, Asr, Maghrib and Isha. Each shows a floating 3D number, 23 days with Sabr." width="100%">
 </p>
 
-<p align="center">
-  <b>A quiet companion for your prayers, the Qur'an and the remembrance of Allah.</b><br>
-  It works offline, keeps what is yours on your phone, and is free for the sake of Allah.
-</p>
+<h3 align="center">A quiet companion for your prayers, the Qur'an and the remembrance of Allah</h3>
+
+<p align="center">Free for the sake of Allah. It works offline, and what is yours stays on your phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Safeer1877/Sabr/releases"><img src="https://img.shields.io/github/v/release/Safeer1877/Sabr?include_prereleases&label=newest&color=5A47A0&labelColor=0B1131" alt="Newest version"></a>
-  <img src="https://img.shields.io/badge/Android-8.0%20or%20newer-1B2F86?labelColor=0B1131" alt="Android 8.0 or newer">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-1B2F86?labelColor=0B1131" alt="License GPL-3.0"></a>
+  <a href="https://github.com/Safeer1877/Sabr/releases/download/preview-10/Sabr-preview-10.apk"><img src="docs/images/download.webp" width="310" alt="Download Sabr for Android"></a>
 </p>
+
+<p align="center"><a href="https://github.com/Safeer1877/Sabr/releases/tag/preview-10">Preview 10</a> for Android 8.0 or newer. <a href="#install-it-in-a-minute">How to install it</a></p>
+
+<br>
 
 <p align="center">
-  <a href="https://github.com/Safeer1877/Sabr/releases/tag/preview-10"><b>Download preview 10 for Android</b></a>
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/prayer-phone.webp">
+    <img src="docs/images/prayer.webp" width="100%" alt="Pray on time, anywhere. Prayer times and the qibla for about 31,800 cities, without internet. The adhan or a quiet reminder, the times of your own mosque, Jumu'ah and the Hijri date.">
+  </picture>
 </p>
 
-> "O ye who believe! Seek help in steadfastness and prayer. Lo! Allah is with the steadfast." (Qur'an 2:153, Pickthall)
+<details>
+<summary><b>Everything in Prayer</b></summary>
+<br>
 
-## Five places
+- Prayer times worked out on your phone, with the method usually followed in your country. You can choose another, and adjust each prayer.
+- The adhan, a soft sound or a silent notice, for the prayers you choose.
+- The times your own mosque prays, next to the time each prayer begins, and Jumu'ah on Friday.
+- A qibla compass and the Hijri date.
+- Your location only if you tap **Find me**, once and roughly. It is neither kept nor sent.
+
+</details>
+
+<br>
 
 <p align="center">
-  <img src="docs/images/prayer.webp" width="24%" alt="Prayer: the time of the next prayer floats under an arc of six lights">
-  <img src="docs/images/quran.webp" width="24%" alt="Qur'an: an open book, and the ayah where you stopped">
-  <img src="docs/images/hadith.webp" width="24%" alt="Hadith: a lantern, and the question: What do you need today?">
-  <img src="docs/images/heart.webp" width="24%" alt="Heart: a ring of beads that light up as you count">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/quran-phone.webp">
+    <img src="docs/images/quran.webp" width="100%" alt="The whole Qur'an, word by word. The words light up as you read, and Sabr remembers where you stopped. 79 translations in 59 languages, thirteen reciters, and search by name, words or need.">
+  </picture>
 </p>
 
-- **Home** shows the days you have come by, a few good words, and one button for what is good now: the prayer that has begun, the morning adhkar, Al-Kahf on Friday.
-- **Prayer** has the times for about 31,800 cities, the qibla, the Hijri date, the adhan, and the times of your own mosque.
-- **Qur'an** has the pages of the Madinah mushaf, 79 translations in 59 languages, and thirteen reciters. It remembers the word where you stopped.
-- **Hadith** has about 2,300 in English, graded authentic or good, each with its source and explanation. Say what you need today, and it brings them to you.
-- **Heart** has dhikr, the morning and evening adhkar, a private diary, and help for a hard moment.
+<details>
+<summary><b>Everything in the Qur'an</b></summary>
+<br>
 
-**The welcome asks for no permissions.** Sabr is for any age, in English, Arabic and Urdu. Choose one of seven lights, or let it follow the sky from Fajr to Isha.
+- The pages of the Madinah mushaf, with the text of Tanzil, unchanged.
+- Draw your finger along the words and they light up. Your place is kept to the word.
+- 79 translations in 59 languages, from QuranEnc, and thirteen reciters, from EveryAyah. Once downloaded, they work offline.
+- Search by sura, by words, or by what you need.
+- A record of every page you have read, ayahs you keep, and a way through the whole book at your own pace.
 
-**Your days are never taken back.** When you change phones, an encrypted file that only your password opens takes everything with you, also between Android and iPhone.
+</details>
 
-## Protection, when you want it
+<br>
 
-Sabr can also keep explicit websites, pictures and videos away. It is off until you want it, it lives behind the gear, and Home never mentions it, because others often see your phone.
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/hadith-phone.webp">
+    <img src="docs/images/hadith.webp" width="100%" alt="Say what you need today. About 2,300 authentic and good hadiths, each with its source and explanation. Cards that learn what helps you, asking in everyday words, and sharing one as a picture.">
+  </picture>
+</p>
 
-- **Websites.** Every website name is checked on your phone against about 980,000 known addresses. SafeSearch is enforced on Google, Bing, DuckDuckGo and Yandex, and Restricted Mode on YouTube.
-- **Inside your apps, if you choose it.** Sabr Guard covers explicit pictures, closes Reels and Shorts while the rest of the app keeps working, and lets chosen apps rest at prayer time, at night, or after a daily limit you set.
-- **Patience.** Turning protection on is instant. Turning it off waits 7 to 60 minutes, as you chose, because most urges pass within minutes.
-- **Someone you trust.** A friend can hold a code. Without it, a change waits 24 hours, so nobody is ever locked in.
+<details>
+<summary><b>Everything in Hadith</b></summary>
+<br>
+
+- About 2,300 hadiths in English, 2,200 in Urdu and 3,500 in Arabic. Only those graded authentic or good, each with its source, grade and explanation, from HadeethEnc.
+- Choose one need or several: patience, sadness, anger, repentance, parents, and more.
+- Ask in everyday words, such as "I feel sad".
+- Read them as cards over living drawings, with soft sounds of nature if you like. After twelve cards the feed rests, so you can too.
+- Like, keep, or share one as a picture. What the feed learns stays on your phone, and you can erase it.
+
+</details>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/heart-phone.webp">
+    <img src="docs/images/heart.webp" width="100%" alt="For the heart, and its hard moments. A calm screen when it is hard, and a gentle way back after a slip. Dhikr on beads you can feel, morning and evening adhkar, and a private, encrypted diary.">
+  </picture>
+</p>
+
+<details>
+<summary><b>Everything in Heart</b></summary>
+<br>
+
+- **I'm struggling right now** opens a calm screen that breathes with you, with words of the Qur'an and your own reason.
+- **I slipped** is a gentle way back: tawbah, step by step, and nobody else sees it.
+- Dhikr on a string of beads that light up and that your finger can feel, with a record for each phrase.
+- The morning and evening adhkar, with their sources.
+- A private diary, encrypted on your phone.
+
+</details>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/protection-phone.webp">
+    <img src="docs/images/protection.webp" width="100%" alt="Protection, when you want it. Off until you turn it on, and never mentioned on Home. Filters explicit websites in every app, covers explicit pictures, closes Reels. Turning it off takes patience.">
+  </picture>
+</p>
+
+<details>
+<summary><b>Everything in Protection</b></summary>
+<br>
+
+- **Websites.** Every website name is checked on your phone against about 980,000 known addresses, in every browser and app. SafeSearch is enforced on Google, Bing, DuckDuckGo and Yandex, and Restricted Mode on YouTube.
+- **Inside your apps, if you choose it.** Sabr Guard covers explicit pictures, and closes Reels and Shorts while the rest of the app keeps working.
+- **Rest.** Chosen apps can rest at prayer time, at night, or after a daily limit you set.
+- **Patience.** Turning it on is instant. Turning it off waits 7 to 60 minutes, as you chose, because most urges pass within minutes.
+- **Someone you trust** can hold a code. Without it, a change waits 24 hours, so nobody is ever locked in.
+- **Discreet.** It lives behind the gear, and Home never mentions it, because others often see your phone.
+
+</details>
+
+<br>
 
 <details>
 <summary><b>What it cannot do</b></summary>
@@ -63,42 +136,89 @@ No filter is perfect, and we would rather tell you.
 
 </details>
 
-## Private by design
+<br>
 
-- **No account, no ads, no tracking, no server of ours.** There is nothing to sign up for and nobody to sell your data to.
-- **It works without internet.** Sabr downloads something only when you ask for it: another translation from quranenc.com, or a recitation from everyayah.com.
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/yours-phone.webp">
+    <img src="docs/images/yours.webp" width="100%" alt="Yours, for life. Your days are counted and never taken back, and all of it stays on your phone. No account, no ads, no tracking. One good thing at a time on Home. Your days and diary move with you.">
+  </picture>
+</p>
+
+<details>
+<summary><b>How your privacy is kept</b></summary>
+<br>
+
+- **No account, no ads, no tracking, and no server of ours.** There is nothing to sign up for, and nobody to sell your data to.
+- **It works without internet.** Sabr downloads something only when you ask for it: a translation from quranenc.com, or a recitation from everyayah.com.
 - **What Guard sees stays in memory.** It is never saved, logged or sent.
-- **Your settings are signed** with a key inside the Android Keystore that even Sabr cannot read. If they are tampered with, Sabr blocks rather than allows.
+- **The settings of protection are signed** with a key inside the Android Keystore that even Sabr cannot read. If they are tampered with, Sabr blocks rather than allows.
+- **A new phone.** An encrypted file that only your password opens carries your days, your reading and your diary, also between Android and iPhone.
+- **On iPhone,** an optional second filter sends website names to CleanBrowsing. It is off until you turn it on, and Sabr says so there.
 - **All of it is open source,** so anyone can check these promises.
 
-On iPhone, an optional second filter sends website names to CleanBrowsing. It is off until you turn it on, and Sabr says so there.
+</details>
 
-## Install on Android
+<br>
 
-1. Open [preview 10](https://github.com/Safeer1877/Sabr/releases/tag/preview-10) on your phone and download `Sabr-preview-10.apk`.
-2. Open the file. Android asks whether your browser may install apps. Allow it.
-3. If a Samsung phone blocks it, turn off **Auto Blocker** under Settings, Security and privacy. Turn it on again afterwards.
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/lights-phone.webp">
+    <img src="docs/images/lights.webp" width="100%" alt="Seven lights, three languages. English, Arabic and Urdu. Choose your light, or let it follow the sky from Fajr to Isha: Fajr, Duha, Asr, Maghrib, Isha, Ward and Lulu.">
+  </picture>
+</p>
 
-If you want protection, tap the gear and then **Protection**. Sabr leads you through it and asks for each permission there, with its reason. If you turn on Android's **Always-on VPN** for Sabr, leave **Block connections without VPN** off, or websites will not open.
+## Install it in a minute
 
-**This is a preview, for trying out.** This version was tested on Android 8, 9, 11, 13, 14, 15 and 16 in emulators, and it installs next to the older 0.1.3 instead of replacing it. Let only one of the two filter websites, because Android allows one VPN at a time. Before you delete a preview, save your days under the gear, **Move to another phone**.
+1. **Download** it with the button below, on your phone.
+2. **Open** the file. Android asks whether your browser may install apps. Allow it.
+3. **Begin.** The welcome asks what you hope for, and for no permissions.
 
-## Where it stands
+<p align="center">
+  <a href="https://github.com/Safeer1877/Sabr/releases/download/preview-10/Sabr-preview-10.apk"><img src="docs/images/download.webp" width="310" alt="Download Sabr for Android"></a>
+</p>
 
-| | Android | iPhone and iPad |
-|---|---|---|
-| Prayer, Qur'an, Hadith, Heart, Home | In the preview | Built, tested on Apple's simulator |
-| Website filter | In the preview | Built with Apple's Screen Time, waits for Apple's approval |
-| Inside other apps | In the preview | Apple does not allow it |
-| Download | [Preview 10](https://github.com/Safeer1877/Sabr/releases/tag/preview-10) | Not yet |
+<details>
+<summary><b>My Samsung phone blocks it</b></summary>
+<br>
 
-What changed in each version is in the [progress log](docs/PROGRESS.md).
+Open Settings, then **Security and privacy**, and turn off **Auto Blocker**. Install Sabr, then turn it on again.
 
-## Help
+</details>
 
-Did Sabr block a good website, miss a bad one, or show a word that sounds wrong in your language? [Open an issue](https://github.com/Safeer1877/Sabr/issues). Issues are public, so please leave out anything private. Native speakers of Arabic and Urdu are especially welcome, and so is your dua.
+<details>
+<summary><b>How do I turn on protection?</b></summary>
+<br>
 
-## For developers
+Tap the gear, then **Protection**. Sabr leads you through it and asks for each permission there, with its reason. If you also turn on Android's **Always-on VPN** for Sabr, leave **Block connections without VPN** off, or websites will not open.
+
+</details>
+
+<details>
+<summary><b>What does "preview" mean?</b></summary>
+<br>
+
+It is for trying out. It was tested on Android 8, 9, 11, 13, 14, 15 and 16 in emulators, and we are still learning how it behaves on real phones. It installs next to the older 0.1.3 instead of replacing it. Let only one of the two filter websites, because Android allows one VPN at a time. A later version may have to be installed as a new app, so save your days first, under the gear, **Move to another phone**.
+
+</details>
+
+<details>
+<summary><b>Is there an iPhone app?</b></summary>
+<br>
+
+It is built and tested on Apple's simulator, but you cannot download it yet. Its protection uses Apple's Screen Time, which needs Apple's approval. Apple does not let any app look inside other apps, so covering pictures and closing Reels stay on Android. See [docs/IOS.md](docs/IOS.md).
+
+</details>
+
+## Help Sabr grow
+
+Did it block a good website, miss a bad one, or show a word that sounds wrong in your language? [Tell us](https://github.com/Safeer1877/Sabr/issues). Issues are public, so please leave out anything private. Native speakers of Arabic and Urdu are especially welcome, and so is your dua.
+
+> "O ye who believe! Seek help in steadfastness and prayer. Lo! Allah is with the steadfast." (Qur'an 2:153, Pickthall)
+
+<details>
+<summary><b>For developers</b></summary>
+<br>
 
 ```bash
 ./gradlew :core:test :app:assembleDebug
@@ -114,15 +234,15 @@ The first build downloads the pinned blocklists and verifies their hashes. `scri
 | `blocklists/`, `blocklist-compiler/` | Pinned sources, and the tool that verifies and compiles them |
 | `tools/image-model/` | Rebuilds and measures the picture model, see [docs/IMAGE-SHIELD.md](docs/IMAGE-SHIELD.md) |
 
-Start with [docs/HANDOFF.md](docs/HANDOFF.md). The threat model and the reasons behind each decision are in [docs/PLAN.md](docs/PLAN.md).
+Start with [docs/HANDOFF.md](docs/HANDOFF.md). The threat model and the reasons behind each decision are in [docs/PLAN.md](docs/PLAN.md), and what changed in each version is in the [progress log](docs/PROGRESS.md).
 
-## Credits
-
-Sabr stands on the work of others. May Allah reward everyone who shared theirs.
+</details>
 
 <details>
 <summary><b>Everyone whose work is in Sabr</b></summary>
 <br>
+
+May Allah reward everyone who shared theirs.
 
 - **Qur'an:** text by [Tanzil](https://tanzil.net), CC BY 3.0, unchanged. Translations by [QuranEnc](https://quranenc.com). Recitations from [EveryAyah](https://everyayah.com). The verses for hard moments use Marmaduke Pickthall's English and Fateh Muhammad Jalandhry's Urdu, through [quran-api](https://github.com/fawazahmed0/quran-api).
 - **Hadith:** [HadeethEnc](https://hadeethenc.com), texts, sources, grades and explanations unchanged
@@ -137,8 +257,8 @@ Sabr stands on the work of others. May Allah reward everyone who shared theirs.
 
 The full notices are in the app under Settings, Credits and licences.
 
+The full notices are in the app under Settings, Credits and licences.
+
 </details>
 
-## License
-
-GPL-3.0. See [LICENSE](LICENSE).
+Sabr is free software under [GPL-3.0](LICENSE).
