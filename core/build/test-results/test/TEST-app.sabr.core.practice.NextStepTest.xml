@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.practice.NextStepTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:08.445Z" hostname="runnervmee2he" time="0.033">
+  <properties/>
+  <testcase name="the morning adhkar last until midday" classname="app.sabr.core.practice.NextStepTest" time="0.005"/>
+  <testcase name="Home offers what fits the hour and the day" classname="app.sabr.core.practice.NextStepTest" time="0.005"/>
+  <testcase name="no habit is stronger than a prayer that has just begun" classname="app.sabr.core.practice.NextStepTest" time="0.0"/>
+  <testcase name="what is done is not offered again" classname="app.sabr.core.practice.NextStepTest" time="0.003"/>
+  <testcase name="what someone never takes up makes room, and comes back when they want it" classname="app.sabr.core.practice.NextStepTest" time="0.0"/>
+  <testcase name="it works without a city too" classname="app.sabr.core.practice.NextStepTest" time="0.001"/>
+  <testcase name="nothing changes under the finger on the day it is offered" classname="app.sabr.core.practice.NextStepTest" time="0.0"/>
+  <testcase name="what the user hopes for in the welcome is set up, and comes first" classname="app.sabr.core.practice.NextStepTest" time="0.004"/>
+  <testcase name="habits are read back as they were written" classname="app.sabr.core.practice.NextStepTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

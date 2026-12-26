@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.cooldown.CooldownTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:32:56.115Z" hostname="runnervmee2he" time="0.015">
+  <properties/>
+  <testcase name="durations below the minimum are raised to seven minutes" classname="app.sabr.core.cooldown.CooldownTest" time="0.001"/>
+  <testcase name="runs for the full duration and then completes" classname="app.sabr.core.cooldown.CooldownTest" time="0.001"/>
+  <testcase name="a session shorter than the minimum is never trusted" classname="app.sabr.core.cooldown.CooldownTest" time="0.001"/>
+  <testcase name="a clock that goes backwards invalidates the countdown" classname="app.sabr.core.cooldown.CooldownTest" time="0.0"/>
+  <testcase name="one millisecond early is still running" classname="app.sabr.core.cooldown.CooldownTest" time="0.0"/>
+  <testcase name="wall clock changes cannot affect a monotonic countdown" classname="app.sabr.core.cooldown.CooldownTest" time="0.001"/>
+  <testcase name="a reboot invalidates the countdown" classname="app.sabr.core.cooldown.CooldownTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

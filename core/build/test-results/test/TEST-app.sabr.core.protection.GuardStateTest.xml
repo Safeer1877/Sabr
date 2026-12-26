@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.GuardStateTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:12.741Z" hostname="runnervmee2he" time="0.033">
+  <properties/>
+  <testcase name="states saved up to preview 8 still decode, with the door open and no limit for a day" classname="app.sabr.core.protection.GuardStateTest" time="0.001"/>
+  <testcase name="every way of giving up a guard waits, and every way of adding one is instant" classname="app.sabr.core.protection.GuardStateTest" time="0.0"/>
+  <testcase name="an app is only left out of the picture check when the user chose it" classname="app.sabr.core.protection.GuardStateTest" time="0.0"/>
+  <testcase name="bad package names and empty night windows are dropped" classname="app.sabr.core.protection.GuardStateTest" time="0.0"/>
+  <testcase name="settings that cannot be trusted never hold the door" classname="app.sabr.core.protection.GuardStateTest" time="0.0"/>
+  <testcase name="states saved by the first 1_0_0 preview still decode, with every app checked" classname="app.sabr.core.protection.GuardStateTest" time="0.0"/>
+  <testcase name="the guard and ally survive the signed store" classname="app.sabr.core.protection.GuardStateTest" time="0.03"/>
+  <testcase name="states saved by 0_1_3 still decode, with the guard off" classname="app.sabr.core.protection.GuardStateTest" time="0.001"/>
+  <testcase name="unverified settings check for explicit content" classname="app.sabr.core.protection.GuardStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

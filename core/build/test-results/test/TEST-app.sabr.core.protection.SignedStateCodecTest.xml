@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.SignedStateCodecTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:15.740Z" hostname="runnervmee2he" time="0.002">
+  <properties/>
+  <testcase name="nothing stored is reported as missing" classname="app.sabr.core.protection.SignedStateCodecTest" time="0.001"/>
+  <testcase name="a state signed with another key is rejected" classname="app.sabr.core.protection.SignedStateCodecTest" time="0.0"/>
+  <testcase name="an edited payload is rejected" classname="app.sabr.core.protection.SignedStateCodecTest" time="0.0"/>
+  <testcase name="state round trips with and without a pending change" classname="app.sabr.core.protection.SignedStateCodecTest" time="0.001"/>
+  <testcase name="garbage and unsigned values are rejected" classname="app.sabr.core.protection.SignedStateCodecTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

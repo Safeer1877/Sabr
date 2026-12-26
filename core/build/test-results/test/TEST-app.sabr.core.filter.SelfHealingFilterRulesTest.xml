@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.filter.SelfHealingFilterRulesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.262Z" hostname="runnervmee2he" time="0.017">
+  <properties/>
+  <testcase name="a failed load blocks everything and heals after the backoff" classname="app.sabr.core.filter.SelfHealingFilterRulesTest" time="0.009"/>
+  <testcase name="retry soon skips the remaining wait" classname="app.sabr.core.filter.SelfHealingFilterRulesTest" time="0.0"/>
+  <testcase name="backoff grows and then stays at the last delay" classname="app.sabr.core.filter.SelfHealingFilterRulesTest" time="0.0"/>
+  <testcase name="a loader that throws counts as unavailable" classname="app.sabr.core.filter.SelfHealingFilterRulesTest" time="0.007"/>
+  <testcase name="ready rules are loaded once and announced once" classname="app.sabr.core.filter.SelfHealingFilterRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.FullyProtectedTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:12.710Z" hostname="runnervmee2he" time="0.03">
+  <properties/>
+  <testcase name="unverified settings never send lookups to a resolver the user did not choose" classname="app.sabr.core.protection.FullyProtectedTest" time="0.0"/>
+  <testcase name="unverified settings are on with the longest countdown" classname="app.sabr.core.protection.FullyProtectedTest" time="0.0"/>
+  <testcase name="hardened mode is kept while sabr is device owner so its release stays reachable" classname="app.sabr.core.protection.FullyProtectedTest" time="0.0"/>
+  <testcase name="no allowed countdown is longer, and every shorter one must wait" classname="app.sabr.core.protection.FullyProtectedTest" time="0.03"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

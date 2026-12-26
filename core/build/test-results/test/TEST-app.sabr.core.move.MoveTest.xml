@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.move.MoveTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:06.080Z" hostname="runnervmee2he" time="2.213">
+  <properties/>
+  <testcase name="what was on this phone is joined with what comes, and twice is the same as once" classname="app.sabr.core.move.MoveTest" time="0.009"/>
+  <testcase name="a new phone knows the habits of the old one" classname="app.sabr.core.move.MoveTest" time="0.001"/>
+  <testcase name="a file that was changed or is not from Sabr is refused" classname="app.sabr.core.move.MoveTest" time="0.915"/>
+  <testcase name="years that are only kept as a sum are not counted twice" classname="app.sabr.core.move.MoveTest" time="0.504"/>
+  <testcase name="a file from an earlier Sabr is opened" classname="app.sabr.core.move.MoveTest" time="0.161"/>
+  <testcase name="the file of this very phone brings nothing twice" classname="app.sabr.core.move.MoveTest" time="0.001"/>
+  <testcase name="protection only becomes stronger" classname="app.sabr.core.move.MoveTest" time="0.0"/>
+  <testcase name="everything arrives as it left, and only with the password" classname="app.sabr.core.move.MoveTest" time="0.62"/>
+  <testcase name="the stars go on counting, and are never fewer than before" classname="app.sabr.core.move.MoveTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

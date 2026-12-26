@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.filter.DnsQueryDeciderTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.206Z" hostname="runnervmee2he" time="0.003">
+  <properties/>
+  <testcase name="bypass domains are always blocked even if not enabled" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.001"/>
+  <testcase name="https records cannot skip the safe search rewrite" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <testcase name="social apps are blocked only when the category is chosen" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <testcase name="safe search covers every listed google country domain" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <testcase name="invalid names are blocked rather than forwarded" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <testcase name="lookalike and ordinary domains are forwarded" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <testcase name="adult domains and their subdomains are blocked" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <testcase name="search engines are rewritten to their safe hosts" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <testcase name="fails closed when the filter is unavailable" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.001"/>
+  <testcase name="fails closed when an enforced list is missing" classname="app.sabr.core.filter.DnsQueryDeciderTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

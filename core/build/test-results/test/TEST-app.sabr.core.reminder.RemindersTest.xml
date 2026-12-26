@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.reminder.RemindersTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:16.897Z" hostname="runnervmee2he" time="0.011">
+  <properties/>
+  <testcase name="they stay away when they are not needed" classname="app.sabr.core.reminder.RemindersTest" time="0.001"/>
+  <testcase name="nothing is planned until something is chosen" classname="app.sabr.core.reminder.RemindersTest" time="0.0"/>
+  <testcase name="a prayer is not called long after its time" classname="app.sabr.core.reminder.RemindersTest" time="0.0"/>
+  <testcase name="what came due while the phone slept is found once" classname="app.sabr.core.reminder.RemindersTest" time="0.001"/>
+  <testcase name="after three without an answer they rest until Sabr is opened" classname="app.sabr.core.reminder.RemindersTest" time="0.0"/>
+  <testcase name="settings that make no sense are put right" classname="app.sabr.core.reminder.RemindersTest" time="0.001"/>
+  <testcase name="daily reminders come at the user's own time and again the next day" classname="app.sabr.core.reminder.RemindersTest" time="0.0"/>
+  <testcase name="every prayer wakes Sabr, and an early notice only for a chosen one" classname="app.sabr.core.reminder.RemindersTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.practice.PracticeTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:08.480Z" hostname="runnervmee2he" time="0.02">
+  <properties/>
+  <testcase name="saving twice takes it away again" classname="app.sabr.core.practice.PracticeTest" time="0.001"/>
+  <testcase name="visits in a row forgive one missed day in seven" classname="app.sabr.core.practice.PracticeTest" time="0.0"/>
+  <testcase name="dhikr adds up over the days, and a long rest is not counted as time" classname="app.sabr.core.practice.PracticeTest" time="0.0"/>
+  <testcase name="the beads go through the three after the prayer, or stay with the one that was chosen" classname="app.sabr.core.practice.PracticeTest" time="0.0"/>
+  <testcase name="what an older Sabr wrote is still read, and the new fields are kept" classname="app.sabr.core.practice.PracticeTest" time="0.001"/>
+  <testcase name="a remembrance is counted under a plain key" classname="app.sabr.core.practice.PracticeTest" time="0.0"/>
+  <testcase name="the week shows today last" classname="app.sabr.core.practice.PracticeTest" time="0.002"/>
+  <testcase name="reading the last page counts the round and begins a new one" classname="app.sabr.core.practice.PracticeTest" time="0.01"/>
+  <testcase name="a damaged line loses only itself, and an unknown file is not read" classname="app.sabr.core.practice.PracticeTest" time="0.001"/>
+  <testcase name="everything is read back as it was written" classname="app.sabr.core.practice.PracticeTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

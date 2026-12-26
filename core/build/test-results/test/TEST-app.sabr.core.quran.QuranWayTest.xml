@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.quran.QuranWayTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:16.597Z" hostname="runnervmee2he" time="0.051">
+  <properties/>
+  <testcase name="the way goes on where the reader stopped, and past a part that is finished" classname="app.sabr.core.quran.QuranWayTest" time="0.009"/>
+  <testcase name="the end is reckoned from what was really read, and from the goal before that" classname="app.sabr.core.quran.QuranWayTest" time="0.012"/>
+  <testcase name="a finished part is greater news than the goal, and the whole Qur'an greater than both" classname="app.sabr.core.quran.QuranWayTest" time="0.013"/>
+  <testcase name="the goal of the day is told once, when it is reached" classname="app.sabr.core.quran.QuranWayTest" time="0.009"/>
+  <testcase name="the parts fill with the pages that were read" classname="app.sabr.core.quran.QuranWayTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

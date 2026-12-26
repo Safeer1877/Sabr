@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.feed.HadithFeedTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:32:57.773Z" hostname="runnervmee2he" time="4.266">
+  <properties/>
+  <testcase name="the feed brings more of what is liked, and still other things" classname="app.sabr.core.feed.HadithFeedTest" time="0.488"/>
+  <testcase name="what only has the words of a need comes once the others have run out" classname="app.sabr.core.feed.HadithFeedTest" time="1.268"/>
+  <testcase name="nobody is shown punishments or warfare without having asked" classname="app.sabr.core.feed.HadithFeedTest" time="0.238"/>
+  <testcase name="what was learned fades, and is never without end" classname="app.sabr.core.feed.HadithFeedTest" time="0.118"/>
+  <testcase name="less of something means less of it" classname="app.sabr.core.feed.HadithFeedTest" time="0.29"/>
+  <testcase name="when everything was seen the feed goes on with what there is" classname="app.sabr.core.feed.HadithFeedTest" time="0.178"/>
+  <testcase name="nothing comes twice, not in one sitting and not on the days after" classname="app.sabr.core.feed.HadithFeedTest" time="0.132"/>
+  <testcase name="every need has enough to read in every language" classname="app.sabr.core.feed.HadithFeedTest" time="1.204"/>
+  <testcase name="without leave the feed learns nothing, and it can forget everything but the hearts" classname="app.sabr.core.feed.HadithFeedTest" time="0.167"/>
+  <testcase name="everything is read back as it was written" classname="app.sabr.core.feed.HadithFeedTest" time="0.119"/>
+  <testcase name="several needs take turns, and what was chosen by hand comes first" classname="app.sabr.core.feed.HadithFeedTest" time="0.055"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

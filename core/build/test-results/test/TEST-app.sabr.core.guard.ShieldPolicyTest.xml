@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.guard.ShieldPolicyTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.454Z" hostname="runnervmee2he" time="0.008">
+  <properties/>
+  <testcase name="the slow second model is asked only when there is a doubt" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.002"/>
+  <testcase name="gore is covered in strict only" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="what is hidden already is not asked about again" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.001"/>
+  <testcase name="after a find Sabr is careful for a minute, and never looser than was chosen" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="pictures are clipped to the window, biggest first, without small or repeated ones" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.001"/>
+  <testcase name="what was seen takes the place of what the app named" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="strict covers everything standard covers, and off covers nothing" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.003"/>
+  <testcase name="a cover stays through one harmless moment of a video, but not through two" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.001"/>
+  <testcase name="an app that exposes no pictures is still checked in tiles that cover the whole window" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="a tall video is also looked at in squares that reach both ends" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="certain alone, in doubt together" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="pictures that touch are judged one by one" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="the plan never grows past its limit" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <testcase name="without the second model the first one decides alone" classname="app.sabr.core.guard.ShieldPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

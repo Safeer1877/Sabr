@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.prayer.PrayerWorldTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:12.265Z" hostname="runnervmee2he" time="0.144">
+  <properties/>
+  <testcase name="an independent source agrees everywhere" classname="app.sabr.core.prayer.PrayerWorldTest" time="0.093"/>
+  <testcase name="asr begins when the shadow has grown by one length" classname="app.sabr.core.prayer.PrayerWorldTest" time="0.016"/>
+  <testcase name="the list covers the world" classname="app.sabr.core.prayer.PrayerWorldTest" time="0.01"/>
+  <testcase name="official calendars agree to within two minutes" classname="app.sabr.core.prayer.PrayerWorldTest" time="0.012"/>
+  <testcase name="every country has a method and every method can be reckoned with" classname="app.sabr.core.prayer.PrayerWorldTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

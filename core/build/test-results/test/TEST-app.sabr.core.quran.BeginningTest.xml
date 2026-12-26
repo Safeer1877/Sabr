@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.quran.BeginningTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:15.744Z" hostname="runnervmee2he" time="0.002">
+  <properties/>
+  <testcase name="the notes of the translator stay with their sentence" classname="app.sabr.core.quran.BeginningTest" time="0.001"/>
+  <testcase name="a sentence is never broken off" classname="app.sabr.core.quran.BeginningTest" time="0.0"/>
+  <testcase name="a short text stays whole" classname="app.sabr.core.quran.BeginningTest" time="0.0"/>
+  <testcase name="it ends with the last sentence that fits" classname="app.sabr.core.quran.BeginningTest" time="0.0"/>
+  <testcase name="a comma is no place to stop" classname="app.sabr.core.quran.BeginningTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

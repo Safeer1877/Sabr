@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.guard.DoorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.304Z" hostname="runnervmee2he" time="0.007">
+  <properties/>
+  <testcase name="a newer Sabr can always be installed" classname="app.sabr.core.guard.DoorTest" time="0.003"/>
+  <testcase name="everything else in the settings stays open" classname="app.sabr.core.guard.DoorTest" time="0.003"/>
+  <testcase name="without a description nothing is closed by mistake" classname="app.sabr.core.guard.DoorTest" time="0.001"/>
+  <testcase name="the pages on which Sabr can be switched off or removed are known" classname="app.sabr.core.guard.DoorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

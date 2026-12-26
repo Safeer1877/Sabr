@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.StarsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:15.743Z" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="a new count adds to the stars that are there" classname="app.sabr.core.protection.StarsTest" time="0.0"/>
+  <testcase name="every day with focus on is a star, from the first" classname="app.sabr.core.protection.StarsTest" time="0.0"/>
+  <testcase name="a clock that was set back never takes a star" classname="app.sabr.core.protection.StarsTest" time="0.0"/>
+  <testcase name="starting the count anew while focus is on keeps the stars too" classname="app.sabr.core.protection.StarsTest" time="0.0"/>
+  <testcase name="switching off and on many times in one day makes no stars" classname="app.sabr.core.protection.StarsTest" time="0.0"/>
+  <testcase name="other changes leave the stars alone" classname="app.sabr.core.protection.StarsTest" time="0.0"/>
+  <testcase name="milestones go on for as long as the days do" classname="app.sabr.core.protection.StarsTest" time="0.0"/>
+  <testcase name="turning focus off keeps every star" classname="app.sabr.core.protection.StarsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

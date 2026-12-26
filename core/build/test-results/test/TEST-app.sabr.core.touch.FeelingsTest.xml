@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.touch.FeelingsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:16.914Z" hostname="runnervmee2he" time="0.009">
+  <properties/>
+  <testcase name="the breath can be felt for as long as it takes" classname="app.sabr.core.touch.FeelingsTest" time="0.001"/>
+  <testcase name="nothing that is touched goes on longer than a moment" classname="app.sabr.core.touch.FeelingsTest" time="0.004"/>
+  <testcase name="beads grow firmer towards the end of the round" classname="app.sabr.core.touch.FeelingsTest" time="0.0"/>
+  <testcase name="every strength can be played" classname="app.sabr.core.touch.FeelingsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

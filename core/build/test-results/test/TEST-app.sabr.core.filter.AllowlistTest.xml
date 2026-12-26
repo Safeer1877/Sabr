@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.filter.AllowlistTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:02.042Z" hostname="runnervmee2he" time="0.041">
+  <properties/>
+  <testcase name="the curated unlockable list parses and contains only the archive" classname="app.sabr.core.filter.AllowlistTest" time="0.016"/>
+  <testcase name="social entries unlock a social host" classname="app.sabr.core.filter.AllowlistTest" time="0.014"/>
+  <testcase name="the archive unlocks through the curated list, other bypass hosts never do" classname="app.sabr.core.filter.AllowlistTest" time="0.0"/>
+  <testcase name="invalid, single label and duplicate entries are refused" classname="app.sabr.core.filter.AllowlistTest" time="0.001"/>
+  <testcase name="an entry unlocks only its own host and its www twin" classname="app.sabr.core.filter.AllowlistTest" time="0.0"/>
+  <testcase name="typed names are normalised to one host" classname="app.sabr.core.filter.AllowlistTest" time="0.004"/>
+  <testcase name="an allowed alias target is not treated as blocked, others still are" classname="app.sabr.core.filter.AllowlistTest" time="0.001"/>
+  <testcase name="safe search still applies to an allowed host" classname="app.sabr.core.filter.AllowlistTest" time="0.001"/>
+  <testcase name="safe search hosts and their safe targets can never be unlocked" classname="app.sabr.core.filter.AllowlistTest" time="0.0"/>
+  <testcase name="bypass hosts are refused unless curated as unlockable" classname="app.sabr.core.filter.AllowlistTest" time="0.001"/>
+  <testcase name="the list is capped" classname="app.sabr.core.filter.AllowlistTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

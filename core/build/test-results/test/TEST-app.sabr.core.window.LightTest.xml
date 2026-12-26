@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.window.LightTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:16.924Z" hostname="runnervmee2he" time="0.012">
+  <properties/>
+  <testcase name="text can be read on the ground and on buttons in every light" classname="app.sabr.core.window.LightTest" time="0.008"/>
+  <testcase name="text can be read on every part of the sky in every light" classname="app.sabr.core.window.LightTest" time="0.003"/>
+  <testcase name="without a city the clock decides, and the night belongs to Isha" classname="app.sabr.core.window.LightTest" time="0.0"/>
+  <testcase name="the light follows the last prayer that has begun" classname="app.sabr.core.window.LightTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

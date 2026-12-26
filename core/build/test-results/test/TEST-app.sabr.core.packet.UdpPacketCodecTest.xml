@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.packet.UdpPacketCodecTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:08.444Z" hostname="runnervmee2he" time="0.0">
+  <properties/>
+  <testcase name="ipv6 packets round trip with mandatory udp checksum" classname="app.sabr.core.packet.UdpPacketCodecTest" time="0.0"/>
+  <testcase name="ipv4 packets round trip with valid checksums" classname="app.sabr.core.packet.UdpPacketCodecTest" time="0.0"/>
+  <testcase name="rejects non udp, fragments, truncation and unknown versions" classname="app.sabr.core.packet.UdpPacketCodecTest" time="0.0"/>
+  <testcase name="checksum matches the rfc 1071 example" classname="app.sabr.core.packet.UdpPacketCodecTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.guard.DayCounterTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.296Z" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="only the time in the apps counts" classname="app.sabr.core.guard.DayCounterTest" time="0.001"/>
+  <testcase name="a phone that slept in between does not count" classname="app.sabr.core.guard.DayCounterTest" time="0.0"/>
+  <testcase name="a new day begins at nothing, and setting the date back gives no more" classname="app.sabr.core.guard.DayCounterTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

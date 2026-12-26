@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.filter.DnsFilterPropertyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:02.089Z" hostname="runnervmee2he" time="2.115">
+  <properties/>
+  <testcase name="whenever an upstream answer is passed through, a strict reference parser finds no blocked alias" classname="app.sabr.core.filter.DnsFilterPropertyTest" time="1.268"/>
+  <testcase name="mixed case blocked names are blocked" classname="app.sabr.core.filter.DnsFilterPropertyTest" time="0.265"/>
+  <testcase name="any bytes in front of a blocked name are answered locally and never forwarded" classname="app.sabr.core.filter.DnsFilterPropertyTest" time="0.582"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

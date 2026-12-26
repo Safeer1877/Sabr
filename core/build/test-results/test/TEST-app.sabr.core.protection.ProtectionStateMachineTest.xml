@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.ProtectionStateMachineTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:15.738Z" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="strengthening is applied instantly" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.001"/>
+  <testcase name="every weakening waits for the countdown" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <testcase name="leaving the screen cancels the countdown" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <testcase name="the countdown uses the current length, not the requested one" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <testcase name="a reboot during the countdown discards it and stays protected" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <testcase name="streak counts the first day as day one" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <testcase name="turning off completes only after the full countdown" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <testcase name="a stored countdown below the minimum is sanitized" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <testcase name="a countdown survives process death through the signed store" classname="app.sabr.core.protection.ProtectionStateMachineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

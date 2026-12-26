@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.AllyLockTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:12.429Z" hostname="runnervmee2he" time="0.275">
+  <properties/>
+  <testcase name="only the right code opens the lock, however it is typed" classname="app.sabr.core.protection.AllyLockTest" time="0.127"/>
+  <testcase name="the same code never stores the same hash twice, and damaged locks do not parse" classname="app.sabr.core.protection.AllyLockTest" time="0.041"/>
+  <testcase name="the long wait finishes without the ally so nobody is trapped, and then lapses" classname="app.sabr.core.protection.AllyLockTest" time="0.015"/>
+  <testcase name="the code gives the normal countdown and no code gives the long wait" classname="app.sabr.core.protection.AllyLockTest" time="0.03"/>
+  <testcase name="removing or replacing the ally is itself a weakening, and adding one is not" classname="app.sabr.core.protection.AllyLockTest" time="0.061"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

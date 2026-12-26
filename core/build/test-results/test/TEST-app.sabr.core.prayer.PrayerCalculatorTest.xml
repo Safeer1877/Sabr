@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.prayer.PrayerCalculatorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:12.106Z" hostname="runnervmee2he" time="0.157">
+  <properties/>
+  <testcase name="umm al qura isha follows maghrib by 90 minutes, and by 120 in ramadan" classname="app.sabr.core.prayer.PrayerCalculatorTest" time="0.03"/>
+  <testcase name="the next prayer after isha is tomorrow's fajr" classname="app.sabr.core.prayer.PrayerCalculatorTest" time="0.0"/>
+  <testcase name="the qibla matches well known bearings" classname="app.sabr.core.prayer.PrayerCalculatorTest" time="0.004"/>
+  <testcase name="where the sun does not set there are no wrong times and no crash" classname="app.sabr.core.prayer.PrayerCalculatorTest" time="0.005"/>
+  <testcase name="hijri dates follow umm al qura and can be moved a day" classname="app.sabr.core.prayer.PrayerCalculatorTest" time="0.0"/>
+  <testcase name="hanafi asr is later and the mosque adjustment moves one prayer" classname="app.sabr.core.prayer.PrayerCalculatorTest" time="0.001"/>
+  <testcase name="every day of the year has six ordered times on the right date" classname="app.sabr.core.prayer.PrayerCalculatorTest" time="0.116"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

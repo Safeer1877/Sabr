@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.hadith.SpokenTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.840Z" hostname="runnervmee2he" time="1.221">
+  <properties/>
+  <testcase name="what is said stands between quotation marks of any kind" classname="app.sabr.core.hadith.SpokenTest" time="0.0"/>
+  <testcase name="every hadith can be cut into parts without losing or splitting a word" classname="app.sabr.core.hadith.SpokenTest" time="1.22"/>
+  <testcase name="a sentence is never stopped in the middle, however long it is" classname="app.sabr.core.hadith.SpokenTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

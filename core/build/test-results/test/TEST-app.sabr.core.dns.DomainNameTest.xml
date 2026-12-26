@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.dns.DomainNameTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:32:56.838Z" hostname="runnervmee2he" time="0.122">
+  <properties/>
+  <testcase name="rejects empty, oversized and malformed names" classname="app.sabr.core.dns.DomainNameTest" time="0.001"/>
+  <testcase name="lists self and every parent for suffix matching" classname="app.sabr.core.dns.DomainNameTest" time="0.003"/>
+  <testcase name="converts unicode names to punycode" classname="app.sabr.core.dns.DomainNameTest" time="0.116"/>
+  <testcase name="normalizes case and trailing root dot" classname="app.sabr.core.dns.DomainNameTest" time="0.0"/>
+  <testcase name="keeps existing punycode unchanged" classname="app.sabr.core.dns.DomainNameTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.guard.PictureFinderTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.404Z" hostname="runnervmee2he" time="0.048">
+  <properties/>
+  <testcase name="lines of text, small icons and plain buttons are no pictures" classname="app.sabr.core.guard.PictureFinderTest" time="0.024"/>
+  <testcase name="finds each picture of a grid by the thin lines between them" classname="app.sabr.core.guard.PictureFinderTest" time="0.01"/>
+  <testcase name="a picture inside a coloured bubble is found with its own edges" classname="app.sabr.core.guard.PictureFinderTest" time="0.005"/>
+  <testcase name="a picture that fills the screen is one picture" classname="app.sabr.core.guard.PictureFinderTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

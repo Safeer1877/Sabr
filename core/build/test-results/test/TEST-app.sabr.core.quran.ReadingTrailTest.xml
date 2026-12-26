@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.quran.ReadingTrailTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:16.650Z" hostname="runnervmee2he" time="0.243">
+  <properties/>
+  <testcase name="a page counts once its words were gone over to the end" classname="app.sabr.core.quran.ReadingTrailTest" time="0.011"/>
+  <testcase name="the light goes about as fast as it says, and rests at the end of an ayah" classname="app.sabr.core.quran.ReadingTrailTest" time="0.069"/>
+  <testcase name="a sign belongs to the word it follows, and one at the start to the first word" classname="app.sabr.core.quran.ReadingTrailTest" time="0.015"/>
+  <testcase name="who comes back to the middle of a page has read what stands before it" classname="app.sabr.core.quran.ReadingTrailTest" time="0.018"/>
+  <testcase name="what was heard to its end counts like what was read" classname="app.sabr.core.quran.ReadingTrailTest" time="0.019"/>
+  <testcase name="a jump to the last word is not reading, but a finger that skips a word is" classname="app.sabr.core.quran.ReadingTrailTest" time="0.013"/>
+  <testcase name="going back does not take anything away, and a page can be given back" classname="app.sabr.core.quran.ReadingTrailTest" time="0.01"/>
+  <testcase name="every word of the Qur'an ends where its letters end, and no sign stands alone" classname="app.sabr.core.quran.ReadingTrailTest" time="0.08"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

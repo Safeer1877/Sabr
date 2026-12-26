@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.prayer.MosqueTimesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:11.928Z" hostname="runnervmee2he" time="0.174">
+  <properties/>
+  <testcase name="jumu'ah stays next until it is prayed" classname="app.sabr.core.prayer.MosqueTimesTest" time="0.022"/>
+  <testcase name="on friday the day waits for the sermon, on other days for the start of dhuhr" classname="app.sabr.core.prayer.MosqueTimesTest" time="0.003"/>
+  <testcase name="a time that the season has overtaken is not shown" classname="app.sabr.core.prayer.MosqueTimesTest" time="0.003"/>
+  <testcase name="apps rest while the mosque prays" classname="app.sabr.core.prayer.MosqueTimesTest" time="0.003"/>
+  <testcase name="the early reminder comes before the mosque prays, the call when the time begins" classname="app.sabr.core.prayer.MosqueTimesTest" time="0.007"/>
+  <testcase name="where the sun does not set, the nearest place where it does is followed" classname="app.sabr.core.prayer.MosqueTimesTest" time="0.131"/>
+  <testcase name="maghrib is counted from sunset" classname="app.sabr.core.prayer.MosqueTimesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.practice.StoryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:08.505Z" hostname="runnervmee2he" time="1.348">
+  <properties/>
+  <testcase name="someone new begins today" classname="app.sabr.core.practice.StoryTest" time="0.528"/>
+  <testcase name="a day away takes nothing back" classname="app.sabr.core.practice.StoryTest" time="0.37"/>
+  <testcase name="nothing is lost after years, although old days are no longer kept one by one" classname="app.sabr.core.practice.StoryTest" time="0.45"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

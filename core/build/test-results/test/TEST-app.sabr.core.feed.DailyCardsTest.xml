@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.feed.DailyCardsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:32:56.973Z" hostname="runnervmee2he" time="0.796">
+  <properties/>
+  <testcase name="nothing on Home tells what someone fights with, and there is always something" classname="app.sabr.core.feed.DailyCardsTest" time="0.443"/>
+  <testcase name="the same day always has the same cards, and the next day has others" classname="app.sabr.core.feed.DailyCardsTest" time="0.065"/>
+  <testcase name="whoever finds it hardest alone gets words about it every day" classname="app.sabr.core.feed.DailyCardsTest" time="0.051"/>
+  <testcase name="without notes that ask for it, nobody's day is about desire" classname="app.sabr.core.feed.DailyCardsTest" time="0.106"/>
+  <testcase name="every day has its seven different cards, for every kind of day" classname="app.sabr.core.feed.DailyCardsTest" time="0.128"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

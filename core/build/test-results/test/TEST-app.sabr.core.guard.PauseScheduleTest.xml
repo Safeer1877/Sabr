@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.guard.PauseScheduleTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:04.364Z" hostname="runnervmee2he" time="0.038">
+  <properties/>
+  <testcase name="saying the prayer is done ends that pause only" classname="app.sabr.core.guard.PauseScheduleTest" time="0.025"/>
+  <testcase name="covers matches a minute by minute comparison" classname="app.sabr.core.guard.PauseScheduleTest" time="0.002"/>
+  <testcase name="apps rest for twenty minutes from the prayer time" classname="app.sabr.core.guard.PauseScheduleTest" time="0.004"/>
+  <testcase name="sunrise is not a prayer" classname="app.sabr.core.guard.PauseScheduleTest" time="0.0"/>
+  <testcase name="the night window runs past midnight" classname="app.sabr.core.guard.PauseScheduleTest" time="0.001"/>
+  <testcase name="when the time for a day is used up the apps rest until midnight" classname="app.sabr.core.guard.PauseScheduleTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

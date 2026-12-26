@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.protection.BeginningTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:12.708Z" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="it never makes anything weaker" classname="app.sabr.core.protection.BeginningTest" time="0.001"/>
+  <testcase name="no choice changes nothing" classname="app.sabr.core.protection.BeginningTest" time="0.0"/>
+  <testcase name="whoever never turned protection on has not begun, and turning it off is no such thing" classname="app.sabr.core.protection.BeginningTest" time="0.0"/>
+  <testcase name="a choice turns on what it is about and nothing else" classname="app.sabr.core.protection.BeginningTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

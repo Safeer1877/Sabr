@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.packet.UdpPacketAdversarialTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:08.300Z" hostname="runnervmee2he" time="0.142">
+  <properties/>
+  <testcase name="random mutation never throws and accepted payloads stay inside the read length" classname="app.sabr.core.packet.UdpPacketAdversarialTest" time="0.14"/>
+  <testcase name="ipv4 options are skipped using the header length" classname="app.sabr.core.packet.UdpPacketAdversarialTest" time="0.001"/>
+  <testcase name="udp length must fit inside the ip packet and shorter udp lengths trim the payload" classname="app.sabr.core.packet.UdpPacketAdversarialTest" time="0.0"/>
+  <testcase name="every truncation is rejected for both ip versions" classname="app.sabr.core.packet.UdpPacketAdversarialTest" time="0.0"/>
+  <testcase name="stale bytes after the packet in the read buffer are ignored" classname="app.sabr.core.packet.UdpPacketAdversarialTest" time="0.0"/>
+  <testcase name="ipv6 extension headers and fragments are dropped, not misread" classname="app.sabr.core.packet.UdpPacketAdversarialTest" time="0.0"/>
+  <testcase name="replies are addressed back to the sender" classname="app.sabr.core.packet.UdpPacketAdversarialTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

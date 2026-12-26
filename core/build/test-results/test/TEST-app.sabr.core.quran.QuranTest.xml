@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.quran.QuranTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:15.747Z" hostname="runnervmee2he" time="0.845">
+  <properties/>
+  <testcase name="every sura follows the one before it and none has a gap" classname="app.sabr.core.quran.QuranTest" time="0.008"/>
+  <testcase name="the list of translations has the three in the app and many more" classname="app.sabr.core.quran.QuranTest" time="0.01"/>
+  <testcase name="the pages and the thirty parts hold every ayah exactly once" classname="app.sabr.core.quran.QuranTest" time="0.013"/>
+  <testcase name="a sura is found however its name is spelled" classname="app.sabr.core.quran.QuranTest" time="0.068"/>
+  <testcase name="every sura but two begins with the name of Allah on its own line" classname="app.sabr.core.quran.QuranTest" time="0.015"/>
+  <testcase name="well known places are where they should be" classname="app.sabr.core.quran.QuranTest" time="0.014"/>
+  <testcase name="an ayah is found by its place, its words and its meaning" classname="app.sabr.core.quran.QuranTest" time="0.336"/>
+  <testcase name="an ayah and its opening together are the published text, sign for sign" classname="app.sabr.core.quran.QuranTest" time="0.026"/>
+  <testcase name="a list ends an ayah only where the reader may pause" classname="app.sabr.core.quran.QuranTest" time="0.034"/>
+  <testcase name="the translations in the app are whole" classname="app.sabr.core.quran.QuranTest" time="0.238"/>
+  <testcase name="a translation that was cut off on the way is not used" classname="app.sabr.core.quran.QuranTest" time="0.051"/>
+  <testcase name="the notes of the translator stay with their ayah" classname="app.sabr.core.quran.QuranTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

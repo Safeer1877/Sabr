@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.blocklist.GolombCodedSetPropertyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:32:54.672Z" hostname="runnervmee2he" time="0.543">
+  <properties/>
+  <testcase name="random byte corruption never loads a set that answers differently" classname="app.sabr.core.blocklist.GolombCodedSetPropertyTest" time="0.086"/>
+  <testcase name="every single bit flip is rejected or leaves every answer unchanged" classname="app.sabr.core.blocklist.GolombCodedSetPropertyTest" time="0.008"/>
+  <testcase name="lookups agree exactly with the reduced hash model across block boundaries" classname="app.sabr.core.blocklist.GolombCodedSetPropertyTest" time="0.449"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

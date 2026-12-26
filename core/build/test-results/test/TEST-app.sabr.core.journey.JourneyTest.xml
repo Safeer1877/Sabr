@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.journey.JourneyTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-26T05:33:06.071Z" hostname="runnervmee2he" time="0.006">
+  <properties/>
+  <testcase name="old moments fall off the end instead of growing forever" classname="app.sabr.core.journey.JourneyTest" time="0.002"/>
+  <testcase name="a journey survives storage, whatever the user writes" classname="app.sabr.core.journey.JourneyTest" time="0.001"/>
+  <testcase name="writing a page again replaces it, and removing it leaves the others" classname="app.sabr.core.journey.JourneyTest" time="0.001"/>
+  <testcase name="a memory is a page with words from exactly some time ago" classname="app.sabr.core.journey.JourneyTest" time="0.001"/>
+  <testcase name="what was hard long ago is not held against anyone" classname="app.sabr.core.journey.JourneyTest" time="0.0"/>
+  <testcase name="a pattern is only named when the user's own notes really show one" classname="app.sabr.core.journey.JourneyTest" time="0.001"/>
+  <testcase name="a journey from before the diary is still read" classname="app.sabr.core.journey.JourneyTest" time="0.0"/>
+  <testcase name="a diary survives storage, and an empty page keeps its mood" classname="app.sabr.core.journey.JourneyTest" time="0.0"/>
+  <testcase name="a damaged line loses only that moment, and a foreign file is refused" classname="app.sabr.core.journey.JourneyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
