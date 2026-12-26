@@ -50,11 +50,12 @@ struct ButtonLabel: View {
         Text(text)
             .type(.titleMedium)
             .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
             .foregroundColor(ink)
             .padding(.horizontal, Spacing.lg)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, minHeight: 60)
+            // Grows with its words, whatever height it is offered. A page that measures it first would keep it low.
+            .fixedSize(horizontal: false, vertical: true)
             .background(fill, in: RoundedRectangle(cornerRadius: 21, style: .continuous))
     }
 }
