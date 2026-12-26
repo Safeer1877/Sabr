@@ -20,6 +20,8 @@ What was asked, decided and why: [V31.md](V31.md).
 
 **Proven in CI** ([run 51875939354](https://github.com/Safeer1877/Sabr/actions/runs/51875939354), commit 6e69fdf): Android 8, 9, 11, 13, 15 and 16, the restart and always-on tests, and a walk through the shrunken release: the welcome, turning protection on from the settings, the picture check, and an app that rests at night. Not proven, because only a real phone can show it: how the new way feels, and updating over preview 9 with one's own data.
 
+iPhone ([run 51876011183](https://github.com/Safeer1877/Sabr/actions/runs/51876011183), commit ab3bc01): the unit tests, the pages in English, Arabic and Urdu, on a small iPhone and an iPad in English, large letters, and the Release build for a real iPhone. A button whose words need two lines at large letter sizes now grows with them. It has not run on a real iPhone.
+
 ## 1.0.0, preview 9 (v30)
 
 What was reviewed, decided and left out, and why: [V30.md](V30.md).
