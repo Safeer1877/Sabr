@@ -1,0 +1,8 @@
+12-26 06:49:47.433  9112  9142 I TestRunner: started: lookupsStayFastOnDevice(app.sabr.FilterAssetsTest)
+12-26 06:49:47.537   833   908 D EGL_emulation: app_time_stats: avg=1789.09ms min=1789.09ms max=1789.09ms count=1
+12-26 06:49:49.356   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 06:49:49.755   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 06:49:52.759   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 06:49:53.339  9112  9145 D ProfileInstaller: Installing profile for app.sabr
+12-26 06:49:54.638  9112  9142 I System.out: On-device lookup µs per round: [83.947909, 70.70141385, 62.94963765, 57.28387365, 53.538003249999996]
+12-26 06:49:54.638  9112  9142 I TestRunner: finished: lookupsStayFastOnDevice(app.sabr.FilterAssetsTest)

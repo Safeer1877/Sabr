@@ -1,0 +1,59 @@
+EXECUTING: /usr/local/lib/android/sdk/build-tools/35.0.0/aapt dump badging /home/runner/work/Sabr/Sabr/app/build/outputs/apk/debug/app-debug.apk
+CURRENT_WORKING_DIRECTORY: /home/runner/work/Sabr/Sabr
+START_TIME: 2026-12-26 06:53:02.793
+START_TIME-NANOS: 2026-12-26 06:53:02.793969119
+ENVIRONMENT:
+
+*****************************************
+STDOUT/STDERR BELOW
+===================
+package: name='app.sabr' versionCode='13' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'
+uses-permission: name='android.permission.SCHEDULE_EXACT_ALARM' maxSdkVersion='32'
+uses-permission: name='android.permission.USE_EXACT_ALARM'
+uses-permission: name='app.sabr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Sabr'
+application-label-ar:'صبر'
+application-label-ur:'صبر'
+application-icon-160:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application-icon-65534:'res/mipmap-anydpi-v21/ic_launcher.xml'
+application: label='Sabr' icon='res/mipmap-anydpi-v21/ic_launcher.xml'
+application-debuggable
+launchable-activity: name='app.sabr.ui.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.sensor.compass'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.location'
+  uses-implied-feature: name='android.hardware.location' reason='requested android.permission.ACCESS_COARSE_LOCATION permission'
+provides-component:'app-widget'
+provides-component:'device-admin'
+provides-component:'accessibility'
+main
+other-activities
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--' 'ar' 'ur'
+densities: '160' '240' '320' '640' '65534'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+===================
+END_TIME: 2026-12-26 06:53:03.000
+END_TIME-NANOS: 2026-12-26 06:53:03.000918814
+DURATION: 206ms
+EXIT CODE: 0

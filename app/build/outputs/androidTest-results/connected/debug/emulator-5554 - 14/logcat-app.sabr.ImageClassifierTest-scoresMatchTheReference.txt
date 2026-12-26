@@ -1,0 +1,13 @@
+12-26 06:50:53.070  9722  9752 I TestRunner: started: scoresMatchTheReference(app.sabr.ImageClassifierTest)
+12-26 06:50:53.077  9722  9752 I TensorFlowLite: Loaded native library: tensorflowlite_jni
+12-26 06:50:53.077  9722  9752 I TensorFlowLite: Didn't load native library: tensorflowlite_jni_gms_client
+12-26 06:50:53.087   518   762 D ConnectivityService: releasing NetworkRequest [ REQUEST id=179, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-26 06:50:53.088  9722  9752 I tflite  : Initialized TensorFlow Lite runtime.
+12-26 06:50:53.088   518   762 I ConnectivityService: Update capabilities for net 101 : -FOREGROUND
+12-26 06:50:53.090  9722  9752 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-26 06:50:53.090  9722  9752 I tflite  : Replacing 356 out of 360 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 9 partitions for subgraph 0.
+12-26 06:50:53.091   335   335 I netd    : networkSetPermissionForNetwork(101, 1) <1.76ms>
+12-26 06:50:53.099   518   762 E IPCThreadState: Binder transaction failure: 845690/29201/-28
+12-26 06:50:53.099   518   762 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 544)
+12-26 06:50:53.099   518   762 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-26 06:50:53.410  9722  9752 I TestRunner: finished: scoresMatchTheReference(app.sabr.ImageClassifierTest)

@@ -1,0 +1,9 @@
+12-26 06:50:51.131  9652  9684 I TestRunner: started: theSecondModelMatchesTheReferenceToo(app.sabr.ImageClassifierTest)
+12-26 06:50:51.143  9652  9684 I TensorFlowLite: Loaded native library: tensorflowlite_jni
+12-26 06:50:51.145  9652  9684 I TensorFlowLite: Didn't load native library: tensorflowlite_jni_gms_client
+12-26 06:50:51.183  1047  1093 D EGL_emulation: app_time_stats: avg=124.24ms min=20.57ms max=756.31ms count=8
+12-26 06:50:51.433  9652  9684 I tflite  : Initialized TensorFlow Lite runtime.
+12-26 06:50:51.438  9652  9684 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-26 06:50:51.443  9652  9684 I tflite  : Replacing 399 out of 435 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 25 partitions for subgraph 0.
+12-26 06:50:52.121   833   908 D EGL_emulation: app_time_stats: avg=967.50ms min=217.35ms max=1717.65ms count=2
+12-26 06:50:52.200  9652  9684 I TestRunner: finished: theSecondModelMatchesTheReferenceToo(app.sabr.ImageClassifierTest)

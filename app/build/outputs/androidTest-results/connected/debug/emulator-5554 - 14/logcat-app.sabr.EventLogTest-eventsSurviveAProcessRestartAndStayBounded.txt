@@ -1,0 +1,2 @@
+12-26 06:49:41.837  8700  8730 I TestRunner: started: eventsSurviveAProcessRestartAndStayBounded(app.sabr.EventLogTest)
+12-26 06:49:42.110  8700  8730 I TestRunner: finished: eventsSurviveAProcessRestartAndStayBounded(app.sabr.EventLogTest)

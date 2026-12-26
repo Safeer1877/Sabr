@@ -1,0 +1,33 @@
+== Control: Sabr running normally, no Always-on settings, to check the probes themselves work
+Sabr's VPN service is running (attempt 1)
+Android reports Sabr's VPN network (attempt 1)
+  DNS probe (example.com): PING example.com (104.20.23.154) 56(84) bytes of data.
+  web probe (example.com:80): HTTP/1.1 200 OK
+CONTROL: probes work
+== Scenario A: Always-on VPN on, Block connections without VPN off (what Sabr now recommends)
+Android settings: always_on_vpn_app=app.sabr always_on_vpn_lockdown=0
+Rebooting the emulator gracefully
+Emulator booted again
+Sabr's VPN service is running (attempt 2)
+Android reports Sabr's VPN network (attempt 7)
+  What Android reports:
+      Lockdown filtering rules:
+  DNS probe (example.com): PING example.com (104.20.23.154) 56(84) bytes of data.
+  web probe (example.com:80): HTTP/1.1 200 OK
+  DNS probe (pornhub.com): ping: unknown host pornhub.com
+RESULT A: Sabr started by Always-on, ordinary websites load, blocked domains do not resolve
+== Scenario B: Always-on VPN on, Block connections without VPN on (what 0.1.0 recommended)
+Android settings: always_on_vpn_app=app.sabr always_on_vpn_lockdown=1
+Rebooting the emulator gracefully
+Emulator booted again
+Sabr's VPN service is running (attempt 2)
+Android reports Sabr's VPN network (attempt 7)
+  What Android reports:
+      Lockdown filtering rules:
+  DNS probe (example.com): Do you want to ping broadcast? Then -b
+  web probe (example.com:80): nc: connect: Permission denied
+  connection probe (example.com:80): nc: connect: Permission denied
+RESULT B: DNS through Sabr works: yes; ordinary website loads: no; Android refuses the connection (EACCES): yes
+Android settings: always_on_vpn_app=app.sabr always_on_vpn_lockdown=0
+PROVEN: with lockdown on, DNS still goes through Sabr but Android refuses every website connection (EACCES).
+This is the Galaxy S23 Ultra outage. Sabr must not recommend lockdown while it filters DNS only.

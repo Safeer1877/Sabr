@@ -1,0 +1,2 @@
+12-26 06:51:09.097 10011 10041 I TestRunner: started: turningOnAfterKeyLossKeepsTheStrongestSettings(app.sabr.ProtectionStoreTest)
+12-26 06:51:09.285 10011 10041 I TestRunner: finished: turningOnAfterKeyLossKeepsTheStrongestSettings(app.sabr.ProtectionStoreTest)

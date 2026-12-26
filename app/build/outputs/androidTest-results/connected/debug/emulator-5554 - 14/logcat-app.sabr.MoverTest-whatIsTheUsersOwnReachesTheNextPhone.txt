@@ -1,0 +1,28 @@
+12-26 06:50:54.300  9790  9821 I TestRunner: started: whatIsTheUsersOwnReachesTheNextPhone(app.sabr.MoverTest)
+12-26 06:50:55.287   833   908 D EGL_emulation: app_time_stats: avg=1232.87ms min=1232.87ms max=1232.87ms count=1
+12-26 06:50:58.299  1022  1330 D BtGatt.ScanManager: uid 10130 isForeground true scanMode -1
+12-26 06:50:58.299  1022  1330 D BtGatt.ScanManager: uid 10130 isForeground true scanMode 1
+12-26 06:50:58.299  1022  1330 D BtGatt.ScanManager: uid 10130 isForeground true scanMode -1
+12-26 06:50:58.490   518   535 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+12-26 06:50:58.491   518  9825 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+12-26 06:50:58.879   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 06:50:59.359   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 06:50:59.579  9790  9826 D ProfileInstaller: Installing profile for app.sabr
+12-26 06:50:59.972  6670  6670 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-26 06:51:00.042   833   908 D EGL_emulation: app_time_stats: avg=4753.93ms min=4753.93ms max=4753.93ms count=1
+12-26 06:51:00.044  1633  1878 I AiAiEcho: Predicting[0]:
+12-26 06:51:00.044  1633  1878 I AiAiEcho: EchoTargets:
+12-26 06:51:00.044  1633  1878 I AiAiEcho: Filtered by AiAi flag check:
+12-26 06:51:00.044  1633  1878 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-26 06:51:00.045  1633  1878 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 06:51:00.059   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 06:51:01.883   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 06:51:03.191   833   833 D TileServices: Couldn't find tile for ComponentInfo{app.sabr/app.sabr.system.ProtectionTileService}(0)
+12-26 06:51:04.178  2914  2914 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+12-26 06:51:04.178  2914  2914 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-26 06:51:04.182  2914  3057 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=725fb795-997d-4fc9-84f0-9695f8d43293, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+12-26 06:51:04.194  2914  3069 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+12-26 06:51:04.195  2914  3069 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+12-26 06:51:04.372  2914  2914 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+12-26 06:51:04.380  2914  3070 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=88f13ad2-0583-4558-b43a-cfde46c4be21, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+12-26 06:51:06.138  9790  9821 I TestRunner: finished: whatIsTheUsersOwnReachesTheNextPhone(app.sabr.MoverTest)

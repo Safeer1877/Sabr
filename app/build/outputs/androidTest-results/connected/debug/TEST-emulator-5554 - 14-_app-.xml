@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.sabr.BypassVectorTest" tests="38" failures="0" errors="0" skipped="0" time="388.631" timestamp="2026-12-26T06:53:04" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 14" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="hardcodedPlainDnsResolversAreFilteredInsteadOfBypassingSabr" classname="app.sabr.BypassVectorTest" time="7.09" />
+  <testcase name="dnsOverHttpsByIpAddressIsDropped" classname="app.sabr.BypassVectorTest" time="15.122" />
+  <testcase name="socialAppsAreBlockedOnlyAfterChoosingStricter" classname="app.sabr.BypassVectorTest" time="5.841" />
+  <testcase name="translationCacheAndArchiveProxiesAreBlocked" classname="app.sabr.BypassVectorTest" time="3.83" />
+  <testcase name="dnsOverHttpsHostnamesAreBlocked" classname="app.sabr.BypassVectorTest" time="3.381" />
+  <testcase name="firefoxCanaryDisablesDefaultDnsOverHttps" classname="app.sabr.BypassVectorTest" time="3.309" />
+  <testcase name="dnsOverTlsIsDropped" classname="app.sabr.BypassVectorTest" time="10.569" />
+  <testcase name="torAndProxyServicesAreBlocked" classname="app.sabr.BypassVectorTest" time="3.031" />
+  <testcase name="comingBackAfterASlipIsKeptOnlyInThePrivateJournal" classname="app.sabr.CompanionFlowTest" time="13.299" />
+  <testcase name="hadithsForAChosenNeedCanBeLikedAndWhatIsLearnedCannotBeRead" classname="app.sabr.CompanionFlowTest" time="12.438" />
+  <testcase name="aCityIsFoundByNameAndGivesPrayerTimes" classname="app.sabr.CompanionFlowTest" time="11.724" />
+  <testcase name="leavingTheScreenResetsTheCountdown" classname="app.sabr.CooldownFlowTest" time="10.387" />
+  <testcase name="stayingProtectedCancelsTheCountdown" classname="app.sabr.CooldownFlowTest" time="9.061" />
+  <testcase name="theChangeCannotBeConfirmedBeforeTheCountdownEnds" classname="app.sabr.CooldownFlowTest" time="8.951" />
+  <testcase name="rotatingThePhoneKeepsTheCountdown" classname="app.sabr.CooldownFlowTest" time="10.469" />
+  <testcase name="eventsSurviveAProcessRestartAndStayBounded" classname="app.sabr.EventLogTest" time="0.278" />
+  <testcase name="runningFlagDetectsUnexpectedStops" classname="app.sabr.EventLogTest" time="0.029" />
+  <testcase name="aTransientLoadFailureHealsWithoutRestartingTheProcess" classname="app.sabr.FilterAssetsTest" time="0.053" />
+  <testcase name="corruptedBlocklistFailsClosed" classname="app.sabr.FilterAssetsTest" time="0.001" />
+  <testcase name="missingBlocklistFailsClosed" classname="app.sabr.FilterAssetsTest" time="0.002" />
+  <testcase name="realListsClassifyKnownDomains" classname="app.sabr.FilterAssetsTest" time="0.056" />
+  <testcase name="lookupsStayFastOnDevice" classname="app.sabr.FilterAssetsTest" time="7.227" />
+  <testcase name="bundledBlocklistsLoadFromMemoryMap" classname="app.sabr.FilterAssetsTest" time="0.027" />
+  <testcase name="followsEachSettingAsItIsTurnedOn" classname="app.sabr.GuardTest" time="51.499" />
+  <testcase name="theSecondModelMatchesTheReferenceToo" classname="app.sabr.ImageClassifierTest" time="1.093" />
+  <testcase name="scoresMatchTheReference" classname="app.sabr.ImageClassifierTest" time="0.355" />
+  <testcase name="whatIsTheUsersOwnReachesTheNextPhone" classname="app.sabr.MoverTest" time="11.842" />
+  <testcase name="anythingElseIsRefusedAndLeftAlone" classname="app.sabr.MoverTest" time="0.031" />
+  <testcase name="losingTheKeystoreKeyGivesTheStrongestSettingsNotTheDefaults" classname="app.sabr.ProtectionStoreTest" time="0.354" />
+  <testcase name="turningOnAfterKeyLossKeepsTheStrongestSettings" classname="app.sabr.ProtectionStoreTest" time="0.178" />
+  <testcase name="aSavedStateIsReadBackByAFreshStoreWithTheRealKeystore" classname="app.sabr.ProtectionStoreTest" time="0.027" />
+  <testcase name="protectionIsActiveBeforeReboot" classname="app.sabr.RebootPreparationTest" time="2.799" />
+  <testcase name="captureKeyScreens" classname="app.sabr.ScreenshotTest" time="58.385" />
+  <testcase name="ordinaryDomainsStillResolve" classname="app.sabr.VpnFilteringTest" time="3.17" />
+  <testcase name="vpnIsRunningWithFilterReady" classname="app.sabr.VpnFilteringTest" time="2.78" />
+  <testcase name="safeSearchIsEnforcedForSearchEnginesAndYouTube" classname="app.sabr.VpnFilteringTest" time="4.72" />
+  <testcase name="adultDomainsDoNotResolve" classname="app.sabr.VpnFilteringTest" time="2.735" />
+  <testcase name="ipv6LookupsAreFilteredToo" classname="app.sabr.VpnFilteringTest" time="3.01" />
+</testsuite>

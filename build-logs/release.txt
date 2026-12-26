@@ -1,0 +1,36 @@
+Deleted 0 rows
+Installed on 1 device.
+Starting: Intent { cmp=app.sabr.preview/app.sabr.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.sabr.preview/app.sabr.ui.MainActivity
+TotalTime: 1853
+WaitTime: 1864
+Complete
+Starting: Intent { act=android.settings.SETTINGS }
+Status: ok
+LaunchState: WARM
+Activity: com.android.settings/.homepage.SettingsHomepageActivity
+TotalTime: 909
+WaitTime: 915
+Complete
+12-26 07:01:47.959  4517  5334 I tflite  : Replacing 356 out of 360 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 9 partitions for subgraph 0.
+12-26 07:01:48.376  4517  5334 I tflite  : Replacing 399 out of 435 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 25 partitions for subgraph 0.
+Opening Chrome at 23:30, when it should rest
+Sat Dec 26 23:30:00 UTC 2026
+  bash arg: -p
+  bash arg: com.android.chrome
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.android.chrome, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.android.chrome"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.android.chrome"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=98ms (0ms mobile, 0ms wifi, 98ms not connected)
+The release build runs, starts its picture check and lets an app rest
