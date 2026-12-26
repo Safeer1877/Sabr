@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.res.AssetManager
 import android.opengl.EGL14
 import android.opengl.GLSurfaceView
+import android.os.Looper
 import android.util.Log
 import android.view.Choreographer
 import androidx.core.graphics.get
@@ -83,7 +84,8 @@ internal class WindowView(
     private fun drawAgain() {
         painter.isChanged = true
         painter.isMoving = true
-        keepTicking()
+        // Frames are counted on the main thread, whichever thread the change came from.
+        if (Looper.myLooper() == Looper.getMainLooper()) keepTicking() else post(::keepTicking)
     }
 
     private fun keepTicking() {
