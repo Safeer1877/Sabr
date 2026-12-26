@@ -1,0 +1,48 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project ios/Sabr.xcodeproj -scheme Sabr -destination id=D9737D6D-D935-49FF-B021-A9AB89B59DFC -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO -testLanguage en -testRegion US "-only-testing:SabrTests/PictureTests" test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Adhan: https://github.com/batoulapps/adhan-swift @ 1.4.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:D9737D6D-D935-49FF-B021-A9AB89B59DFC, OS:26.2, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:x86_64, id:D9737D6D-D935-49FF-B021-A9AB89B59DFC, OS:26.2, name:iPad mini (A17 Pro) }
+2026-12-26 07:34:55.358884+0000 Sabr[98104:267669] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 07:34:55.360816+0000 Sabr[98104:267669] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 07:34:55.685616+0000 Sabr[98104:267669] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 07:34:55.685987+0000 Sabr[98104:267669] Errors found! Invalidating cache...
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-26 07:35:22.712221+0000 Sabr[98104:267669] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 07:35:22.712458+0000 Sabr[98104:267669] Errors found! Invalidating cache...
+2026-12-26 07:35:23.573347+0000 Sabr[98104:273168] [Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2026-12-26 07:35:23.620211+0000 Sabr[98104:273168] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c382a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-26 07:35:24.151728+0000 Sabr[98104:273154] [] current generation is 0, notification state == 0, token == 144
+2026-12-26 07:35:24.180921+0000 Sabr[98104:273154] [] current generation is 0, notification state == 0, token == 144
+Test Suite 'Selected tests' started at 2026-12-26 07:35:25.495.
+Test Suite 'SabrTests.xctest' started at 2026-12-26 07:35:25.496.
+Test Suite 'PictureTests' started at 2026-12-26 07:35:25.496.
+Test Case '-[SabrTests.PictureTests testEveryScreen]' started.
+2026-12-26 07:35:54.749874+0000 Sabr[98104:267669] [error] building pipeline primitive_color-fica5ca8feba4 took 0.535112 seconds
+Test Case '-[SabrTests.PictureTests testEveryScreen]' passed (363.467 seconds).
+Test Suite 'PictureTests' passed at 2026-12-26 07:41:28.965.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.467 (363.469) seconds
+Test Suite 'SabrTests.xctest' passed at 2026-12-26 07:41:28.965.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.467 (363.469) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 07:41:28.965.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.467 (363.470) seconds
+2026-12-26 07:41:40.928 xcodebuild[94192:255521] [MT] IDETestOperationsObserverDebug: 484.505 elapsed -- Testing started completed.
+2026-12-26 07:41:40.929 xcodebuild[94192:255521] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 07:41:40.929 xcodebuild[94192:255521] [MT] IDETestOperationsObserverDebug: 484.505 sec, +484.505 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Sabr/Sabr/build/ios/Logs/Test/Test-Sabr-2026.12.26_07-33-36-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

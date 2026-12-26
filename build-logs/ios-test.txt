@@ -1,0 +1,494 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project ios/Sabr.xcodeproj -scheme Sabr -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Adhan: https://github.com/batoulapps/adhan-swift @ 1.4.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-26 06:38:56.727610+0000 Sabr[4297:18429] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 06:38:56.729118+0000 Sabr[4297:18429] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 06:38:56.919190+0000 Sabr[4297:18429] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 06:38:56.919476+0000 Sabr[4297:18429] Errors found! Invalidating cache...
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-26 06:38:57.874777+0000 Sabr[4297:18429] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 06:38:57.874999+0000 Sabr[4297:18429] Errors found! Invalidating cache...
+2026-12-26 06:38:58.193306+0000 Sabr[4297:20164] [Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2026-12-26 06:38:58.197510+0000 Sabr[4297:20164] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c31f80 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-26 06:39:00.954658+0000 Sabr[4297:20087] [] current generation is 0, notification state == 0, token == 142
+2026-12-26 06:39:01.395432+0000 Sabr[4297:20098] [] current generation is 0, notification state == 0, token == 142
+Test Suite 'All tests' started at 2026-12-26 06:39:17.858.
+Test Suite 'SabrTests.xctest' started at 2026-12-26 06:39:17.859.
+Test Suite 'BundleTests' started at 2026-12-26 06:39:17.860.
+Test Case '-[SabrTests.BundleTests testRowsSkipCommentsAndBrokenLines]' started.
+Test Case '-[SabrTests.BundleTests testRowsSkipCommentsAndBrokenLines]' passed (0.007 seconds).
+Test Case '-[SabrTests.BundleTests testSabrSpeaksThreeLanguages]' started.
+Test Case '-[SabrTests.BundleTests testSabrSpeaksThreeLanguages]' passed (0.007 seconds).
+Test Case '-[SabrTests.BundleTests testTheSoundsAreThere]' started.
+Test Case '-[SabrTests.BundleTests testTheSoundsAreThere]' passed (0.002 seconds).
+Test Case '-[SabrTests.BundleTests testTheTextsThatComeWithSabrAreThere]' started.
+Test Case '-[SabrTests.BundleTests testTheTextsThatComeWithSabrAreThere]' passed (0.229 seconds).
+Test Case '-[SabrTests.BundleTests testTheTypefacesAreThere]' started.
+Test Case '-[SabrTests.BundleTests testTheTypefacesAreThere]' passed (0.008 seconds).
+Test Case '-[SabrTests.BundleTests testTheWindowCanBePainted]' started.
+Test Case '-[SabrTests.BundleTests testTheWindowCanBePainted]' passed (0.051 seconds).
+Test Suite 'BundleTests' passed at 2026-12-26 06:39:18.335.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.303 (0.476) seconds
+Test Suite 'CooldownTests' started at 2026-12-26 06:39:18.336.
+Test Case '-[SabrTests.CooldownTests testClockGoingBackwardsInvalidatesTheCountdown]' started.
+Test Case '-[SabrTests.CooldownTests testClockGoingBackwardsInvalidatesTheCountdown]' passed (0.001 seconds).
+Test Case '-[SabrTests.CooldownTests testForgedShortSessionIsNeverTrusted]' started.
+Test Case '-[SabrTests.CooldownTests testForgedShortSessionIsNeverTrusted]' passed (0.000 seconds).
+Test Case '-[SabrTests.CooldownTests testRebootInvalidatesTheCountdown]' started.
+Test Case '-[SabrTests.CooldownTests testRebootInvalidatesTheCountdown]' passed (0.003 seconds).
+Test Case '-[SabrTests.CooldownTests testRunsForTheFullDurationThenCompletes]' started.
+Test Case '-[SabrTests.CooldownTests testRunsForTheFullDurationThenCompletes]' passed (0.001 seconds).
+Test Suite 'CooldownTests' passed at 2026-12-26 06:39:25.042.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (6.706) seconds
+Test Suite 'DailyCardsTests' started at 2026-12-26 06:39:25.042.
+Test Case '-[SabrTests.DailyCardsTests testEveryDayHasItsSevenDifferentCardsForEveryKindOfDay]' started.
+Test Case '-[SabrTests.DailyCardsTests testEveryDayHasItsSevenDifferentCardsForEveryKindOfDay]' passed (0.505 seconds).
+Test Case '-[SabrTests.DailyCardsTests testNothingOnHomeTellsWhatSomeoneFightsWithAndThereIsAlwaysSomething]' started.
+Test Case '-[SabrTests.DailyCardsTests testNothingOnHomeTellsWhatSomeoneFightsWithAndThereIsAlwaysSomething]' passed (0.336 seconds).
+Test Case '-[SabrTests.DailyCardsTests testTheSameDayHasTheSameCardsAndTheNextDayHasOthers]' started.
+Test Case '-[SabrTests.DailyCardsTests testTheSameDayHasTheSameCardsAndTheNextDayHasOthers]' passed (0.068 seconds).
+Test Case '-[SabrTests.DailyCardsTests testWhoeverFindsItHardestAloneGetsWordsAboutItEveryDay]' started.
+Test Case '-[SabrTests.DailyCardsTests testWhoeverFindsItHardestAloneGetsWordsAboutItEveryDay]' passed (0.034 seconds).
+Test Suite 'DailyCardsTests' passed at 2026-12-26 06:39:25.988.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.944 (0.946) seconds
+Test Suite 'DiaryTests' started at 2026-12-26 06:39:32.497.
+Test Case '-[SabrTests.DiaryTests testALongerWaitIsOfferedOnlyToWhoeverTurnedFocusOffMoreThanOnce]' started.
+Test Case '-[SabrTests.DiaryTests testALongerWaitIsOfferedOnlyToWhoeverTurnedFocusOffMoreThanOnce]' passed (0.028 seconds).
+Test Case '-[SabrTests.DiaryTests testAMemoryIsFromTheSameDayAndTheOldestCountsMost]' started.
+Test Case '-[SabrTests.DiaryTests testAMemoryIsFromTheSameDayAndTheOldestCountsMost]' passed (0.037 seconds).
+Test Case '-[SabrTests.DiaryTests testAPageIsAddedChangedAndRemoved]' started.
+Test Case '-[SabrTests.DiaryTests testAPageIsAddedChangedAndRemoved]' passed (0.005 seconds).
+Test Case '-[SabrTests.DiaryTests testWhatWasWrittenBeforeThereWasADiaryCanStillBeRead]' started.
+Test Case '-[SabrTests.DiaryTests testWhatWasWrittenBeforeThereWasADiaryCanStillBeRead]' passed (0.056 seconds).
+Test Suite 'DiaryTests' passed at 2026-12-26 06:39:32.632.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.127 (0.135) seconds
+Test Suite 'FeelingsTests' started at 2026-12-26 06:39:32.632.
+Test Case '-[SabrTests.FeelingsTests testBeadsGrowFirmerTowardsTheEndOfTheRound]' started.
+Test Case '-[SabrTests.FeelingsTests testBeadsGrowFirmerTowardsTheEndOfTheRound]' passed (0.001 seconds).
+Test Case '-[SabrTests.FeelingsTests testEveryStrengthCanBePlayedAndNothingThatIsTouchedGoesOnLongerThanAMoment]' started.
+Test Case '-[SabrTests.FeelingsTests testEveryStrengthCanBePlayedAndNothingThatIsTouchedGoesOnLongerThanAMoment]' passed (0.002 seconds).
+Test Suite 'FeelingsTests' passed at 2026-12-26 06:39:32.725.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.094) seconds
+Test Suite 'HadithFeedTests' started at 2026-12-26 06:39:32.726.
+Test Case '-[SabrTests.HadithFeedTests testEveryNeedHasEnoughToReadInEveryLanguage]' started.
+Test Case '-[SabrTests.HadithFeedTests testEveryNeedHasEnoughToReadInEveryLanguage]' passed (4.220 seconds).
+Test Case '-[SabrTests.HadithFeedTests testNobodyIsShownPunishmentsOrWarfareWithoutHavingAsked]' started.
+Test Case '-[SabrTests.HadithFeedTests testNobodyIsShownPunishmentsOrWarfareWithoutHavingAsked]' passed (0.632 seconds).
+Test Case '-[SabrTests.HadithFeedTests testNothingComesTwiceUntilEverythingWasSeen]' started.
+Test Case '-[SabrTests.HadithFeedTests testNothingComesTwiceUntilEverythingWasSeen]' passed (0.232 seconds).
+Test Case '-[SabrTests.HadithFeedTests testSeveralNeedsTakeTurnsAndWhatWasChosenByHandComesFirst]' started.
+Test Case '-[SabrTests.HadithFeedTests testSeveralNeedsTakeTurnsAndWhatWasChosenByHandComesFirst]' passed (0.003 seconds).
+Test Case '-[SabrTests.HadithFeedTests testTheFeedBringsMoreOfWhatIsLikedAndStillOtherThings]' started.
+Test Case '-[SabrTests.HadithFeedTests testTheFeedBringsMoreOfWhatIsLikedAndStillOtherThings]' passed (1.477 seconds).
+Test Case '-[SabrTests.HadithFeedTests testWhatOnlyHasTheWordsOfANeedComesOnceTheOthersHaveRunOut]' started.
+Test Case '-[SabrTests.HadithFeedTests testWhatOnlyHasTheWordsOfANeedComesOnceTheOthersHaveRunOut]' passed (0.605 seconds).
+Test Case '-[SabrTests.HadithFeedTests testWhatWasLearnedFadesAndIsNeverWithoutEnd]' started.
+Test Case '-[SabrTests.HadithFeedTests testWhatWasLearnedFadesAndIsNeverWithoutEnd]' passed (0.005 seconds).
+Test Case '-[SabrTests.HadithFeedTests testWithoutLeaveTheFeedLearnsNothingAndItCanForgetEverythingButTheHearts]' started.
+Test Case '-[SabrTests.HadithFeedTests testWithoutLeaveTheFeedLearnsNothingAndItCanForgetEverythingButTheHearts]' passed (0.033 seconds).
+Test Suite 'HadithFeedTests' passed at 2026-12-26 06:39:39.937.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 7.207 (7.210) seconds
+Test Suite 'HadithTests' started at 2026-12-26 06:39:39.937.
+Test Case '-[SabrTests.HadithTests testAHadithIsFoundByItsWords]' started.
+Test Case '-[SabrTests.HadithTests testAHadithIsFoundByItsWords]' passed (0.009 seconds).
+Test Case '-[SabrTests.HadithTests testEveryHadithHasItsTextItsSourceAndItsGradeInEveryLanguage]' started.
+Test Case '-[SabrTests.HadithTests testEveryHadithHasItsTextItsSourceAndItsGradeInEveryLanguage]' passed (0.736 seconds).
+Test Case '-[SabrTests.HadithTests testEverythingChosenForATopicExists]' started.
+Test Case '-[SabrTests.HadithTests testEverythingChosenForATopicExists]' passed (0.001 seconds).
+Test Case '-[SabrTests.HadithTests testQuestionsInEverydayWordsLeadToTheRightTopicInEveryLanguage]' started.
+Test Case '-[SabrTests.HadithTests testQuestionsInEverydayWordsLeadToTheRightTopicInEveryLanguage]' passed (0.001 seconds).
+Test Case '-[SabrTests.HadithTests testTheLessonBelongsToTheHadithThatWasOpened]' started.
+Test Case '-[SabrTests.HadithTests testTheLessonBelongsToTheHadithThatWasOpened]' passed (0.015 seconds).
+Test Suite 'HadithTests' passed at 2026-12-26 06:39:40.861.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.762 (0.924) seconds
+Test Suite 'JourneyStoreTests' started at 2026-12-26 06:39:40.862.
+Test Case '-[SabrTests.JourneyStoreTests testADiaryThatCannotBeReadYetIsNeverWrittenOver]' started.
+Test Case '-[SabrTests.JourneyStoreTests testADiaryThatCannotBeReadYetIsNeverWrittenOver]' passed (0.017 seconds).
+Test Case '-[SabrTests.JourneyStoreTests testFocusIsReadAgainAfterTheFirstUnlock]' started.
+Test Case '-[SabrTests.JourneyStoreTests testFocusIsReadAgainAfterTheFirstUnlock]' passed (0.204 seconds).
+Test Case '-[SabrTests.JourneyStoreTests testTheJournalIsKeptAndCannotBeReadWithoutTheKey]' started.
+Test Case '-[SabrTests.JourneyStoreTests testTheJournalIsKeptAndCannotBeReadWithoutTheKey]' passed (0.021 seconds).
+Test Suite 'JourneyStoreTests' passed at 2026-12-26 06:39:41.126.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.242 (0.265) seconds
+Test Suite 'JourneyTests' started at 2026-12-26 06:39:41.127.
+Test Case '-[SabrTests.JourneyTests testAPatternIsShownOnlyWhenThereIsEnoughToSaySoHonestly]' started.
+Test Case '-[SabrTests.JourneyTests testAPatternIsShownOnlyWhenThereIsEnoughToSaySoHonestly]' passed (0.009 seconds).
+Test Case '-[SabrTests.JourneyTests testTheIntentionIsTrimmedAndTheNotesStayFew]' started.
+Test Case '-[SabrTests.JourneyTests testTheIntentionIsTrimmedAndTheNotesStayFew]' passed (0.001 seconds).
+Test Suite 'JourneyTests' passed at 2026-12-26 06:39:41.144.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.011 (0.017) seconds
+Test Suite 'LibraryTests' started at 2026-12-26 06:39:41.145.
+Test Case '-[SabrTests.LibraryTests testTheBooksAreAllThere]' started.
+Test Case '-[SabrTests.LibraryTests testTheBooksAreAllThere]' passed (2.160 seconds).
+Test Case '-[SabrTests.LibraryTests testTheReaderRemembersHowTheUserLikesToRead]' started.
+Test Case '-[SabrTests.LibraryTests testTheReaderRemembersHowTheUserLikesToRead]' passed (0.398 seconds).
+Test Suite 'LibraryTests' passed at 2026-12-26 06:39:43.703.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2.557 (2.559) seconds
+Test Suite 'LightTests' started at 2026-12-26 06:39:43.704.
+Test Case '-[SabrTests.LightTests testTextCanBeReadOnEveryPartOfTheSkyInEveryLight]' started.
+Test Case '-[SabrTests.LightTests testTextCanBeReadOnEveryPartOfTheSkyInEveryLight]' passed (0.012 seconds).
+Test Case '-[SabrTests.LightTests testTextCanBeReadOnTheGroundAndOnButtonsInEveryLight]' started.
+Test Case '-[SabrTests.LightTests testTextCanBeReadOnTheGroundAndOnButtonsInEveryLight]' passed (0.001 seconds).
+Test Case '-[SabrTests.LightTests testTheColoursAreTheSameAsOnAndroid]' started.
+Test Case '-[SabrTests.LightTests testTheColoursAreTheSameAsOnAndroid]' passed (0.006 seconds).
+Test Case '-[SabrTests.LightTests testTheLightFollowsTheLastPrayerThatHasBegun]' started.
+Test Case '-[SabrTests.LightTests testTheLightFollowsTheLastPrayerThatHasBegun]' passed (0.003 seconds).
+Test Case '-[SabrTests.LightTests testWithoutACityTheClockDecidesAndTheNightBelongsToIsha]' started.
+Test Case '-[SabrTests.LightTests testWithoutACityTheClockDecidesAndTheNightBelongsToIsha]' passed (0.001 seconds).
+Test Suite 'LightTests' passed at 2026-12-26 06:39:43.784.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.023 (0.080) seconds
+Test Suite 'LuggageTests' started at 2026-12-26 06:39:43.784.
+Test Case '-[SabrTests.LuggageTests testADamagedLineLosesOnlyItself]' started.
+Test Case '-[SabrTests.LuggageTests testADamagedLineLosesOnlyItself]' passed (0.005 seconds).
+Test Case '-[SabrTests.LuggageTests testANewPhoneKnowsTheHabitsOfTheOldOne]' started.
+Test Case '-[SabrTests.LuggageTests testANewPhoneKnowsTheHabitsOfTheOldOne]' passed (0.006 seconds).
+Test Case '-[SabrTests.LuggageTests testAReasonOnlyAndroidKnowsIsLeftOpen]' started.
+Test Case '-[SabrTests.LuggageTests testAReasonOnlyAndroidKnowsIsLeftOpen]' passed (0.002 seconds).
+Test Case '-[SabrTests.LuggageTests testEverythingArrivesAsItLeft]' started.
+Test Case '-[SabrTests.LuggageTests testEverythingArrivesAsItLeft]' passed (0.032 seconds).
+Test Case '-[SabrTests.LuggageTests testProtectionOnlyBecomesStronger]' started.
+Test Case '-[SabrTests.LuggageTests testProtectionOnlyBecomesStronger]' passed (0.001 seconds).
+Test Case '-[SabrTests.LuggageTests testTheFileOfThisVeryPhoneBringsNothingTwice]' started.
+Test Case '-[SabrTests.LuggageTests testTheFileOfThisVeryPhoneBringsNothingTwice]' passed (0.002 seconds).
+Test Case '-[SabrTests.LuggageTests testTheStarsGoOnCountingAndAreNeverFewer]' started.
+Test Case '-[SabrTests.LuggageTests testTheStarsGoOnCountingAndAreNeverFewer]' passed (0.002 seconds).
+Test Case '-[SabrTests.LuggageTests testWhatWasHereIsJoinedAndTwiceIsTheSameAsOnce]' started.
+Test Case '-[SabrTests.LuggageTests testWhatWasHereIsJoinedAndTwiceIsTheSameAsOnce]' passed (0.004 seconds).
+Test Suite 'LuggageTests' passed at 2026-12-26 06:39:43.887.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.054 (0.103) seconds
+Test Suite 'MosqueTests' started at 2026-12-26 06:39:43.888.
+Test Case '-[SabrTests.MosqueTests testMaghribIsCountedFromSunsetAndATimeTheSeasonHasOvertakenIsNotShown]' started.
+Test Case '-[SabrTests.MosqueTests testMaghribIsCountedFromSunsetAndATimeTheSeasonHasOvertakenIsNotShown]' passed (0.009 seconds).
+Test Case '-[SabrTests.MosqueTests testOnFridayTheDayWaitsForTheSermonAndOnOtherDaysForTheStartOfDhuhr]' started.
+Test Case '-[SabrTests.MosqueTests testOnFridayTheDayWaitsForTheSermonAndOnOtherDaysForTheStartOfDhuhr]' passed (0.006 seconds).
+Test Case '-[SabrTests.MosqueTests testWhatAnOlderSabrWroteIsStillRead]' started.
+Test Case '-[SabrTests.MosqueTests testWhatAnOlderSabrWroteIsStillRead]' passed (0.034 seconds).
+Test Suite 'MosqueTests' passed at 2026-12-26 06:39:43.938.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.049 (0.050) seconds
+Test Suite 'MoveFileTests' started at 2026-12-26 06:39:43.938.
+Test Case '-[SabrTests.MoveFileTests testAFileFromAndroidOpens]' started.
+Test Case '-[SabrTests.MoveFileTests testAFileFromAndroidOpens]' passed (0.204 seconds).
+Test Case '-[SabrTests.MoveFileTests testAFileThatWasChangedOrIsNotFromSabrIsRefused]' started.
+Test Case '-[SabrTests.MoveFileTests testAFileThatWasChangedOrIsNotFromSabrIsRefused]' passed (0.528 seconds).
+Test Case '-[SabrTests.MoveFileTests testItOpensOnlyWithThePasswordAndNobodyCanReadItFromOutside]' started.
+Test Case '-[SabrTests.MoveFileTests testItOpensOnlyWithThePasswordAndNobodyCanReadItFromOutside]' passed (0.598 seconds).
+Test Suite 'MoveFileTests' passed at 2026-12-26 06:39:45.270.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.330 (1.332) seconds
+Test Suite 'MoverTests' started at 2026-12-26 06:39:45.271.
+Test Case '-[SabrTests.MoverTests testEverythingComesToTheNewPhoneAndNothingOnItIsLost]' started.
+Test Case '-[SabrTests.MoverTests testEverythingComesToTheNewPhoneAndNothingOnItIsLost]' passed (0.795 seconds).
+Test Suite 'MoverTests' passed at 2026-12-26 06:39:46.067.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.795 (0.796) seconds
+Test Suite 'NextStepTests' started at 2026-12-26 06:39:46.067.
+Test Case '-[SabrTests.NextStepTests testHomeOffersWhatFitsTheHourAndTheDay]' started.
+Test Case '-[SabrTests.NextStepTests testHomeOffersWhatFitsTheHourAndTheDay]' passed (0.005 seconds).
+Test Case '-[SabrTests.NextStepTests testItWorksWithoutACityToo]' started.
+Test Case '-[SabrTests.NextStepTests testItWorksWithoutACityToo]' passed (0.002 seconds).
+Test Case '-[SabrTests.NextStepTests testNoHabitIsStrongerThanAPrayerThatHasJustBegun]' started.
+Test Case '-[SabrTests.NextStepTests testNoHabitIsStrongerThanAPrayerThatHasJustBegun]' passed (0.001 seconds).
+Test Case '-[SabrTests.NextStepTests testNothingChangesUnderTheFinger]' started.
+Test Case '-[SabrTests.NextStepTests testNothingChangesUnderTheFinger]' passed (0.001 seconds).
+Test Case '-[SabrTests.NextStepTests testTheMorningAdhkarLastUntilMidday]' started.
+Test Case '-[SabrTests.NextStepTests testTheMorningAdhkarLastUntilMidday]' passed (0.001 seconds).
+Test Case '-[SabrTests.NextStepTests testWhatIsDoneIsNotOfferedAgain]' started.
+Test Case '-[SabrTests.NextStepTests testWhatIsDoneIsNotOfferedAgain]' passed (0.001 seconds).
+Test Case '-[SabrTests.NextStepTests testWhatSomeoneNeverTakesUpMakesRoomAndComesBackWhenTheyWantIt]' started.
+Test Case '-[SabrTests.NextStepTests testWhatSomeoneNeverTakesUpMakesRoomAndComesBackWhenTheyWantIt]' passed (0.001 seconds).
+Test Case '-[SabrTests.NextStepTests testWhatTheUserHopesForInTheWelcomeIsSetUpAndComesFirst]' started.
+Test Case '-[SabrTests.NextStepTests testWhatTheUserHopesForInTheWelcomeIsSetUpAndComesFirst]' passed (0.019 seconds).
+Test Case '-[SabrTests.NextStepTests testWhoeverNeverTurnedProtectionOnHasNotBegun]' started.
+Test Case '-[SabrTests.NextStepTests testWhoeverNeverTurnedProtectionOnHasNotBegun]' passed (0.000 seconds).
+Test Suite 'NextStepTests' passed at 2026-12-26 06:39:46.162.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.030 (0.095) seconds
+Test Suite 'NothingIsLeftOutTests' started at 2026-12-26 06:39:46.162.
+Test Case '-[SabrTests.NothingIsLeftOutTests testAHadithKeepsItsHeight]' started.
+Test Case '-[SabrTests.NothingIsLeftOutTests testAHadithKeepsItsHeight]' passed (0.121 seconds).
+Test Case '-[SabrTests.NothingIsLeftOutTests testAPictureHoldsTheWholeHadith]' started.
+Test Case '-[SabrTests.NothingIsLeftOutTests testAPictureHoldsTheWholeHadith]' passed (26.471 seconds).
+Test Case '-[SabrTests.NothingIsLeftOutTests testAVerseAndItsMeaningKeepTheirHeight]' started.
+Test Case '-[SabrTests.NothingIsLeftOutTests testAVerseAndItsMeaningKeepTheirHeight]' passed (0.058 seconds).
+Test Case '-[SabrTests.NothingIsLeftOutTests testEveryNeedHasItsSignAndEverySignIsDrawn]' started.
+Test Case '-[SabrTests.NothingIsLeftOutTests testEveryNeedHasItsSignAndEverySignIsDrawn]' passed (0.007 seconds).
+Test Case '-[SabrTests.NothingIsLeftOutTests testTheNumberOfAHadithIsWrittenAsItsPublisherWritesIt]' started.
+Test Case '-[SabrTests.NothingIsLeftOutTests testTheNumberOfAHadithIsWrittenAsItsPublisherWritesIt]' passed (0.005 seconds).
+Test Case '-[SabrTests.NothingIsLeftOutTests testTheTypefaceHasTheSignOfTheBlessing]' started.
+Test Case '-[SabrTests.NothingIsLeftOutTests testTheTypefaceHasTheSignOfTheBlessing]' passed (0.002 seconds).
+Test Suite 'NothingIsLeftOutTests' passed at 2026-12-26 06:40:13.016.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 26.665 (26.854) seconds
+Test Suite 'PictureTests' started at 2026-12-26 06:40:13.016.
+Test Case '-[SabrTests.PictureTests testEveryScreen]' started.
+/Users/runner/work/Sabr/Sabr/ios/SabrTests/PictureTests.swift:17: -[SabrTests.PictureTests testEveryScreen] : Test skipped - Nobody is waiting for pictures
+Test Case '-[SabrTests.PictureTests testEveryScreen]' skipped (0.026 seconds).
+Test Suite 'PictureTests' passed at 2026-12-26 06:40:13.043.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.026 (0.027) seconds
+Test Suite 'PolicyTests' started at 2026-12-26 06:40:13.043.
+Test Case '-[SabrTests.PolicyTests testEveryWeakeningWaits]' started.
+Test Case '-[SabrTests.PolicyTests testEveryWeakeningWaits]' passed (0.035 seconds).
+Test Case '-[SabrTests.PolicyTests testStrengtheningIsInstant]' started.
+Test Case '-[SabrTests.PolicyTests testStrengtheningIsInstant]' passed (0.000 seconds).
+Test Case '-[SabrTests.PolicyTests testTurningOffCompletesOnlyAfterTheCountdown]' started.
+Test Case '-[SabrTests.PolicyTests testTurningOffCompletesOnlyAfterTheCountdown]' passed (0.000 seconds).
+Test Suite 'PolicyTests' passed at 2026-12-26 06:40:13.080.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.036 (0.037) seconds
+Test Suite 'PracticeStoreTests' started at 2026-12-26 06:40:13.081.
+Test Case '-[SabrTests.PracticeStoreTests testBeadsAreCountedAndKept]' started.
+Test Case '-[SabrTests.PracticeStoreTests testBeadsAreCountedAndKept]' passed (0.015 seconds).
+Test Suite 'PracticeStoreTests' passed at 2026-12-26 06:40:13.096.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.015 (0.015) seconds
+Test Suite 'PracticeTests' started at 2026-12-26 06:40:13.326.
+Test Case '-[SabrTests.PracticeTests testADayIsCountedWhereTheUserIs]' started.
+Test Case '-[SabrTests.PracticeTests testADayIsCountedWhereTheUserIs]' passed (0.002 seconds).
+Test Case '-[SabrTests.PracticeTests testDhikrAddsUpAndALongRestIsNotCountedAsTime]' started.
+Test Case '-[SabrTests.PracticeTests testDhikrAddsUpAndALongRestIsNotCountedAsTime]' passed (0.001 seconds).
+Test Case '-[SabrTests.PracticeTests testEveryAdhkarFindsTheRemembranceItBeginsWith]' started.
+Test Case '-[SabrTests.PracticeTests testEveryAdhkarFindsTheRemembranceItBeginsWith]' passed (0.019 seconds).
+Test Case '-[SabrTests.PracticeTests testEverythingIsReadBackAsItWasWritten]' started.
+Test Case '-[SabrTests.PracticeTests testEverythingIsReadBackAsItWasWritten]' passed (0.018 seconds).
+Test Case '-[SabrTests.PracticeTests testReadingTheLastPageCountsTheRoundAndBeginsANewOne]' started.
+Test Case '-[SabrTests.PracticeTests testReadingTheLastPageCountsTheRoundAndBeginsANewOne]' passed (0.002 seconds).
+Test Case '-[SabrTests.PracticeTests testSavingTwiceTakesItAwayAgain]' started.
+Test Case '-[SabrTests.PracticeTests testSavingTwiceTakesItAwayAgain]' passed (0.002 seconds).
+Test Case '-[SabrTests.PracticeTests testTheBeadsGoThroughTheThreeOrStayWithTheOneThatWasChosen]' started.
+Test Case '-[SabrTests.PracticeTests testTheBeadsGoThroughTheThreeOrStayWithTheOneThatWasChosen]' passed (0.001 seconds).
+Test Case '-[SabrTests.PracticeTests testVisitsInARowForgiveOneMissedDayInSeven]' started.
+Test Case '-[SabrTests.PracticeTests testVisitsInARowForgiveOneMissedDayInSeven]' passed (0.001 seconds).
+Test Case '-[SabrTests.PracticeTests testWhatAnOlderSabrWroteIsStillRead]' started.
+Test Case '-[SabrTests.PracticeTests testWhatAnOlderSabrWroteIsStillRead]' passed (0.003 seconds).
+Test Suite 'PracticeTests' passed at 2026-12-26 06:40:13.384.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.049 (0.058) seconds
+Test Suite 'PrayerTests' started at 2026-12-26 06:40:13.385.
+Test Case '-[SabrTests.PrayerTests testAPointOnTheMapBecomesTheCitySomeoneThereWouldName]' started.
+Test Case '-[SabrTests.PrayerTests testAPointOnTheMapBecomesTheCitySomeoneThereWouldName]' passed (1.280 seconds).
+Test Case '-[SabrTests.PrayerTests testCitiesAreFoundHoweverTheyAreTyped]' started.
+Test Case '-[SabrTests.PrayerTests testCitiesAreFoundHoweverTheyAreTyped]' passed (0.228 seconds).
+Test Case '-[SabrTests.PrayerTests testEveryDayOfTheYearHasSixOrderedTimesOnTheRightDate]' started.
+Test Case '-[SabrTests.PrayerTests testEveryDayOfTheYearHasSixOrderedTimesOnTheRightDate]' passed (0.054 seconds).
+Test Case '-[SabrTests.PrayerTests testHanafiAsrIsLaterAndTheMosqueAdjustmentMovesOnePrayer]' started.
+Test Case '-[SabrTests.PrayerTests testHanafiAsrIsLaterAndTheMosqueAdjustmentMovesOnePrayer]' passed (0.001 seconds).
+Test Case '-[SabrTests.PrayerTests testHijriDatesFollowUmmAlQura]' started.
+Test Case '-[SabrTests.PrayerTests testHijriDatesFollowUmmAlQura]' passed (0.000 seconds).
+Test Case '-[SabrTests.PrayerTests testTheCompassIsCorrectedByTheWorldMagneticModel]' started.
+Test Case '-[SabrTests.PrayerTests testTheCompassIsCorrectedByTheWorldMagneticModel]' passed (0.003 seconds).
+Test Case '-[SabrTests.PrayerTests testTheNextPrayerAfterIshaIsTomorrowsFajr]' started.
+Test Case '-[SabrTests.PrayerTests testTheNextPrayerAfterIshaIsTomorrowsFajr]' passed (0.001 seconds).
+Test Case '-[SabrTests.PrayerTests testTheQiblaMatchesWellKnownBearings]' started.
+Test Case '-[SabrTests.PrayerTests testTheQiblaMatchesWellKnownBearings]' passed (0.000 seconds).
+Test Case '-[SabrTests.PrayerTests testTheTimesAreTheSameAsOnAndroid]' started.
+Test Case '-[SabrTests.PrayerTests testTheTimesAreTheSameAsOnAndroid]' passed (0.002 seconds).
+Test Case '-[SabrTests.PrayerTests testUmmAlQuraIshaFollowsMaghribBy90MinutesAndBy120InRamadan]' started.
+Test Case '-[SabrTests.PrayerTests testUmmAlQuraIshaFollowsMaghribBy90MinutesAndBy120InRamadan]' passed (0.229 seconds).
+Test Case '-[SabrTests.PrayerTests testWhereTheSunDoesNotSetTheNearestPlaceWhereItDoesIsFollowed]' started.
+Test Case '-[SabrTests.PrayerTests testWhereTheSunDoesNotSetTheNearestPlaceWhereItDoesIsFollowed]' passed (0.003 seconds).
+Test Case '-[SabrTests.PrayerTests testWhereTheSunDoesNotSetThereAreNoWrongTimesAndNoCrash]' started.
+Test Case '-[SabrTests.PrayerTests testWhereTheSunDoesNotSetThereAreNoWrongTimesAndNoCrash]' passed (0.001 seconds).
+Test Suite 'PrayerTests' passed at 2026-12-26 06:40:17.457.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 1.802 (4.072) seconds
+Test Suite 'PrayerWorldTests' started at 2026-12-26 06:40:17.458.
+Test Case '-[SabrTests.PrayerWorldTests testTheTimesAgreeWithOfficialCalendarsAndAnIndependentSource]' started.
+Test Case '-[SabrTests.PrayerWorldTests testTheTimesAgreeWithOfficialCalendarsAndAnIndependentSource]' passed (1.293 seconds).
+Test Suite 'PrayerWorldTests' passed at 2026-12-26 06:40:18.751.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.293 (1.293) seconds
+Test Suite 'ProtectionModelTests' started at 2026-12-26 06:40:18.751.
+Test Case '-[SabrTests.ProtectionModelTests testAPhoneThatWasGuardedStaysGuarded]' started.
+Test Case '-[SabrTests.ProtectionModelTests testAPhoneThatWasGuardedStaysGuarded]' passed (0.355 seconds).
+Test Case '-[SabrTests.ProtectionModelTests testAskingForAccessAgainKeepsTheDays]' started.
+Test Case '-[SabrTests.ProtectionModelTests testAskingForAccessAgainKeepsTheDays]' passed (3.031 seconds).
+Test Case '-[SabrTests.ProtectionModelTests testClosingSabrEndsTheCountdown]' started.
+Test Case '-[SabrTests.ProtectionModelTests testClosingSabrEndsTheCountdown]' passed (0.033 seconds).
+Test Case '-[SabrTests.ProtectionModelTests testForgedSettingsFallBackToTheStrongest]' started.
+Test Case '-[SabrTests.ProtectionModelTests testForgedSettingsFallBackToTheStrongest]' passed (0.008 seconds).
+Test Case '-[SabrTests.ProtectionModelTests testProtectionTurnsOnOnlyWithScreenTimeAccess]' started.
+Test Case '-[SabrTests.ProtectionModelTests testProtectionTurnsOnOnlyWithScreenTimeAccess]' passed (0.005 seconds).
+Test Case '-[SabrTests.ProtectionModelTests testStrongerIsInstantAndWeakerWaitsForTheWholeCountdown]' started.
+Test Case '-[SabrTests.ProtectionModelTests testStrongerIsInstantAndWeakerWaitsForTheWholeCountdown]' passed (0.009 seconds).
+Test Case '-[SabrTests.ProtectionModelTests testTheFirstTimeSetsTheWaitAndNothingElseCanShortenIt]' started.
+Test Case '-[SabrTests.ProtectionModelTests testTheFirstTimeSetsTheWaitAndNothingElseCanShortenIt]' passed (0.006 seconds).
+Test Case '-[SabrTests.ProtectionModelTests testTheWelcomeAsksForNothingAndProtectionWaitsInTheSettings]' started.
+Test Case '-[SabrTests.ProtectionModelTests testTheWelcomeAsksForNothingAndProtectionWaitsInTheSettings]' passed (0.007 seconds).
+Test Suite 'ProtectionModelTests' passed at 2026-12-26 06:40:22.768.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 3.455 (4.017) seconds
+Test Suite 'QuranTests' started at 2026-12-26 06:40:22.768.
+Test Case '-[SabrTests.QuranTests testAListEndsAnAyahOnlyWhereTheReaderMayPause]' started.
+Test Case '-[SabrTests.QuranTests testAListEndsAnAyahOnlyWhereTheReaderMayPause]' passed (0.599 seconds).
+Test Case '-[SabrTests.QuranTests testAListNeverBreaksOffASentence]' started.
+Test Case '-[SabrTests.QuranTests testAListNeverBreaksOffASentence]' passed (0.003 seconds).
+Test Case '-[SabrTests.QuranTests testAnAyahAndItsOpeningTogetherAreThePublishedTextSignForSign]' started.
+Test Case '-[SabrTests.QuranTests testAnAyahAndItsOpeningTogetherAreThePublishedTextSignForSign]' passed (0.569 seconds).
+Test Case '-[SabrTests.QuranTests testAnAyahIsFoundByItsPlaceItsWordsAndItsMeaning]' started.
+Test Case '-[SabrTests.QuranTests testAnAyahIsFoundByItsPlaceItsWordsAndItsMeaning]' passed (1.213 seconds).
+Test Case '-[SabrTests.QuranTests testASuraIsFoundHoweverItsNameIsSpelled]' started.
+Test Case '-[SabrTests.QuranTests testASuraIsFoundHoweverItsNameIsSpelled]' passed (0.169 seconds).
+Test Case '-[SabrTests.QuranTests testEverySuraButTwoBeginsWithTheNameOfAllahOnItsOwnLine]' started.
+Test Case '-[SabrTests.QuranTests testEverySuraButTwoBeginsWithTheNameOfAllahOnItsOwnLine]' passed (0.006 seconds).
+Test Case '-[SabrTests.QuranTests testTheListOfTranslationsHasTheThreeInTheAppAndManyMore]' started.
+Test Case '-[SabrTests.QuranTests testTheListOfTranslationsHasTheThreeInTheAppAndManyMore]' passed (0.013 seconds).
+Test Case '-[SabrTests.QuranTests testTheNotesOfTheTranslatorStayWithTheirAyah]' started.
+Test Case '-[SabrTests.QuranTests testTheNotesOfTheTranslatorStayWithTheirAyah]' passed (0.001 seconds).
+Test Case '-[SabrTests.QuranTests testThePagesAndTheThirtyPartsHoldEveryAyahExactlyOnce]' started.
+Test Case '-[SabrTests.QuranTests testThePagesAndTheThirtyPartsHoldEveryAyahExactlyOnce]' passed (0.008 seconds).
+Test Case '-[SabrTests.QuranTests testTheTranslationsInTheAppAreWhole]' started.
+Test Case '-[SabrTests.QuranTests testTheTranslationsInTheAppAreWhole]' passed (0.836 seconds).
+Test Case '-[SabrTests.QuranTests testWellKnownPlacesAreWhereTheyShouldBe]' started.
+Test Case '-[SabrTests.QuranTests testWellKnownPlacesAreWhereTheyShouldBe]' passed (0.001 seconds).
+Test Suite 'QuranTests' passed at 2026-12-26 06:40:28.314.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 3.418 (5.545) seconds
+Test Suite 'QuranWayTests' started at 2026-12-26 06:40:28.314.
+Test Case '-[SabrTests.QuranWayTests testTheEndIsReckonedFromWhatWasReallyReadAndFromTheGoalBeforeThat]' started.
+Test Case '-[SabrTests.QuranWayTests testTheEndIsReckonedFromWhatWasReallyReadAndFromTheGoalBeforeThat]' passed (0.002 seconds).
+Test Case '-[SabrTests.QuranWayTests testTheGreatestNewsIsToldAndOnlyOnce]' started.
+Test Case '-[SabrTests.QuranWayTests testTheGreatestNewsIsToldAndOnlyOnce]' passed (0.003 seconds).
+Test Case '-[SabrTests.QuranWayTests testThePartsFillWithThePagesThatWereRead]' started.
+Test Case '-[SabrTests.QuranWayTests testThePartsFillWithThePagesThatWereRead]' passed (0.001 seconds).
+Test Suite 'QuranWayTests' passed at 2026-12-26 06:40:28.331.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.017) seconds
+Test Suite 'ReadingLightTests' started at 2026-12-26 06:40:28.331.
+Test Case '-[SabrTests.ReadingLightTests testAJumpIsNotReadingAndWhoeverComesBackKeepsWhatTheyRead]' started.
+Test Case '-[SabrTests.ReadingLightTests testAJumpIsNotReadingAndWhoeverComesBackKeepsWhatTheyRead]' passed (0.004 seconds).
+Test Case '-[SabrTests.ReadingLightTests testEveryWordIsFoundWhereItStands]' started.
+Test Case '-[SabrTests.ReadingLightTests testEveryWordIsFoundWhereItStands]' passed (0.007 seconds).
+Test Case '-[SabrTests.ReadingLightTests testTheLightTellsWordsAyahsAndPagesApartAndAPageIsReadOnce]' started.
+Test Case '-[SabrTests.ReadingLightTests testTheLightTellsWordsAyahsAndPagesApartAndAPageIsReadOnce]' passed (0.012 seconds).
+Test Case '-[SabrTests.ReadingLightTests testWithoutTheLightAPageNeedsItsTimeAndItsEnd]' started.
+Test Case '-[SabrTests.ReadingLightTests testWithoutTheLightAPageNeedsItsTimeAndItsEnd]' passed (0.001 seconds).
+Test Suite 'ReadingLightTests' passed at 2026-12-26 06:40:28.450.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.023 (0.119) seconds
+Test Suite 'ReadingTrailTests' started at 2026-12-26 06:40:28.450.
+Test Case '-[SabrTests.ReadingTrailTests testAPageCountsOnceItsWordsWereGoneOverToTheEnd]' started.
+Test Case '-[SabrTests.ReadingTrailTests testAPageCountsOnceItsWordsWereGoneOverToTheEnd]' passed (0.051 seconds).
+Test Case '-[SabrTests.ReadingTrailTests testEveryWordOfTheQuranEndsWhereItsLettersEndAndNoSignStandsAlone]' started.
+Test Case '-[SabrTests.ReadingTrailTests testEveryWordOfTheQuranEndsWhereItsLettersEndAndNoSignStandsAlone]' passed (0.577 seconds).
+Test Case '-[SabrTests.ReadingTrailTests testTheLightGoesAboutAsFastAsItSays]' started.
+Test Case '-[SabrTests.ReadingTrailTests testTheLightGoesAboutAsFastAsItSays]' passed (0.128 seconds).
+Test Case '-[SabrTests.ReadingTrailTests testWhoComesBackHasReadWhatStandsBeforeAndWhatWasHeardCounts]' started.
+Test Case '-[SabrTests.ReadingTrailTests testWhoComesBackHasReadWhatStandsBeforeAndWhatWasHeardCounts]' passed (0.032 seconds).
+Test Suite 'ReadingTrailTests' passed at 2026-12-26 06:40:29.241.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.788 (0.791) seconds
+Test Suite 'ReminderTests' started at 2026-12-26 06:40:29.242.
+Test Case '-[SabrTests.ReminderTests testDailyRemindersRestAfterThreeAndStayAwayWhenNotNeeded]' started.
+Test Case '-[SabrTests.ReminderTests testDailyRemindersRestAfterThreeAndStayAwayWhenNotNeeded]' passed (0.003 seconds).
+Test Case '-[SabrTests.ReminderTests testFajrNeverHasTheAdhanOfTheOtherPrayers]' started.
+Test Case '-[SabrTests.ReminderTests testFajrNeverHasTheAdhanOfTheOtherPrayers]' passed (0.001 seconds).
+Test Case '-[SabrTests.ReminderTests testNothingIsPlannedUntilSomethingIsChosen]' started.
+Test Case '-[SabrTests.ReminderTests testNothingIsPlannedUntilSomethingIsChosen]' passed (0.001 seconds).
+Test Case '-[SabrTests.ReminderTests testOnlyTheChosenPrayersAreCalled]' started.
+Test Case '-[SabrTests.ReminderTests testOnlyTheChosenPrayersAreCalled]' passed (0.003 seconds).
+Test Case '-[SabrTests.ReminderTests testTheEarlyNoticeComesBeforeTheMosquePraysAndTheCallWhenTheTimeBegins]' started.
+Test Case '-[SabrTests.ReminderTests testTheEarlyNoticeComesBeforeTheMosquePraysAndTheCallWhenTheTimeBegins]' passed (0.003 seconds).
+Test Case '-[SabrTests.ReminderTests testThePlanFitsIntoWhatIPhoneKeeps]' started.
+Test Case '-[SabrTests.ReminderTests testThePlanFitsIntoWhatIPhoneKeeps]' passed (0.003 seconds).
+Test Case '-[SabrTests.ReminderTests testTheSettingsAreReadBackAsTheyWereWritten]' started.
+Test Case '-[SabrTests.ReminderTests testTheSettingsAreReadBackAsTheyWereWritten]' passed (0.019 seconds).
+Test Suite 'ReminderTests' passed at 2026-12-26 06:40:29.519.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.033 (0.277) seconds
+Test Suite 'SayTests' started at 2026-12-26 06:40:29.519.
+Test Case '-[SabrTests.SayTests testArabicHasItsSixForms]' started.
+Test Case '-[SabrTests.SayTests testArabicHasItsSixForms]' passed (0.001 seconds).
+Test Case '-[SabrTests.SayTests testDigitsKeepTheirScript]' started.
+Test Case '-[SabrTests.SayTests testDigitsKeepTheirScript]' passed (0.001 seconds).
+Test Case '-[SabrTests.SayTests testOnlyAMixedSentenceThatBeginsWithANameNeedsTheMark]' started.
+Test Case '-[SabrTests.SayTests testOnlyAMixedSentenceThatBeginsWithANameNeedsTheMark]' passed (0.001 seconds).
+Test Suite 'SayTests' passed at 2026-12-26 06:40:29.521.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'SceneKindTests' started at 2026-12-26 06:40:29.522.
+Test Case '-[SabrTests.SceneKindTests testEveryNeedHasScenesOfItsOwn]' started.
+Test Case '-[SabrTests.SceneKindTests testEveryNeedHasScenesOfItsOwn]' passed (0.002 seconds).
+Test Case '-[SabrTests.SceneKindTests testNoCardHasTheSceneOfTheCardBeforeItAndTheSameCardsKeepTheirs]' started.
+Test Case '-[SabrTests.SceneKindTests testNoCardHasTheSceneOfTheCardBeforeItAndTheSameCardsKeepTheirs]' passed (0.001 seconds).
+Test Suite 'SceneKindTests' passed at 2026-12-26 06:40:29.526.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'SearchTests' started at 2026-12-26 06:40:29.526.
+Test Case '-[SabrTests.SearchTests testATextThatAnswersMoreOfTheQuestionComesFirst]' started.
+Test Case '-[SabrTests.SearchTests testATextThatAnswersMoreOfTheQuestionComesFirst]' passed (0.001 seconds).
+Test Case '-[SabrTests.SearchTests testAWordIsFoundWhileItIsStillBeingTyped]' started.
+Test Case '-[SabrTests.SearchTests testAWordIsFoundWhileItIsStillBeingTyped]' passed (0.001 seconds).
+Test Case '-[SabrTests.SearchTests testEverydayWordsLeadToTheTopic]' started.
+Test Case '-[SabrTests.SearchTests testEverydayWordsLeadToTheTopic]' passed (0.002 seconds).
+Test Case '-[SabrTests.SearchTests testWordsThatDifferOnlyInSpellingOrEndingAreOne]' started.
+Test Case '-[SabrTests.SearchTests testWordsThatDifferOnlyInSpellingOrEndingAreOne]' passed (0.001 seconds).
+Test Suite 'SearchTests' passed at 2026-12-26 06:40:29.640.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.114) seconds
+Test Suite 'SignedStoreTests' started at 2026-12-26 06:40:29.640.
+Test Case '-[SabrTests.SignedStoreTests testMissingAndTamperedStates]' started.
+Test Case '-[SabrTests.SignedStoreTests testMissingAndTamperedStates]' passed (0.419 seconds).
+Test Case '-[SabrTests.SignedStoreTests testRoundTrip]' started.
+Test Case '-[SabrTests.SignedStoreTests testRoundTrip]' passed (0.005 seconds).
+Test Suite 'SignedStoreTests' passed at 2026-12-26 06:40:30.065.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.425 (0.425) seconds
+Test Suite 'SpokenTests' started at 2026-12-26 06:40:30.065.
+Test Case '-[SabrTests.SpokenTests testASentenceIsNeverStoppedInTheMiddleHoweverLongItIs]' started.
+Test Case '-[SabrTests.SpokenTests testASentenceIsNeverStoppedInTheMiddleHoweverLongItIs]' passed (0.001 seconds).
+Test Case '-[SabrTests.SpokenTests testEveryHadithCanBeCutIntoPartsWithoutLosingOrSplittingAWord]' started.
+Test Case '-[SabrTests.SpokenTests testEveryHadithCanBeCutIntoPartsWithoutLosingOrSplittingAWord]' passed (4.970 seconds).
+Test Case '-[SabrTests.SpokenTests testWhatIsSaidStandsBetweenQuotationMarksOfAnyKind]' started.
+Test Case '-[SabrTests.SpokenTests testWhatIsSaidStandsBetweenQuotationMarksOfAnyKind]' passed (0.002 seconds).
+Test Suite 'SpokenTests' passed at 2026-12-26 06:40:35.039.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 4.973 (4.974) seconds
+Test Suite 'StarsTests' started at 2026-12-26 06:40:35.040.
+Test Case '-[SabrTests.StarsTests testEveryDayBringsAStarAndNoneIsLostWhenFocusIsTurnedOff]' started.
+Test Case '-[SabrTests.StarsTests testEveryDayBringsAStarAndNoneIsLostWhenFocusIsTurnedOff]' passed (0.001 seconds).
+Test Case '-[SabrTests.StarsTests testMilestones]' started.
+Test Case '-[SabrTests.StarsTests testMilestones]' passed (0.001 seconds).
+Test Case '-[SabrTests.StarsTests testOtherChangesDoNotTouchTheStars]' started.
+Test Case '-[SabrTests.StarsTests testOtherChangesDoNotTouchTheStars]' passed (0.001 seconds).
+Test Case '-[SabrTests.StarsTests testTurningFocusOffAndOnAgainDoesNotMakeANewDay]' started.
+Test Case '-[SabrTests.StarsTests testTurningFocusOffAndOnAgainDoesNotMakeANewDay]' passed (0.001 seconds).
+Test Suite 'StarsTests' passed at 2026-12-26 06:40:35.045.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Suite 'StoryTests' started at 2026-12-26 06:40:35.051.
+Test Case '-[SabrTests.StoryTests testADayAwayTakesNothingBackAndSomeoneNewBeginsToday]' started.
+Test Case '-[SabrTests.StoryTests testADayAwayTakesNothingBackAndSomeoneNewBeginsToday]' passed (0.003 seconds).
+Test Case '-[SabrTests.StoryTests testNothingIsLostAfterYears]' started.
+Test Case '-[SabrTests.StoryTests testNothingIsLostAfterYears]' passed (4.502 seconds).
+Test Case '-[SabrTests.StoryTests testYearsThatAreOnlyKeptAsASumAreNotCountedTwice]' started.
+Test Case '-[SabrTests.StoryTests testYearsThatAreOnlyKeptAsASumAreNotCountedTwice]' passed (0.012 seconds).
+Test Suite 'StoryTests' passed at 2026-12-26 06:40:39.572.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 4.518 (4.520) seconds
+Test Suite 'WindowMotionTests' started at 2026-12-26 06:40:39.572.
+Test Case '-[SabrTests.WindowMotionTests testAChangeStartsTheDrawingAgainAndItRestsAgain]' started.
+Test Case '-[SabrTests.WindowMotionTests testAChangeStartsTheDrawingAgainAndItRestsAgain]' passed (0.777 seconds).
+Test Case '-[SabrTests.WindowMotionTests testBreathingKeepsMovingButNotWhereTheUserAskedForLessMotion]' started.
+Test Case '-[SabrTests.WindowMotionTests testBreathingKeepsMovingButNotWhereTheUserAskedForLessMotion]' passed (0.094 seconds).
+Test Case '-[SabrTests.WindowMotionTests testDigitsRollOnlyWhereTheyChanged]' started.
+Test Case '-[SabrTests.WindowMotionTests testDigitsRollOnlyWhereTheyChanged]' passed (0.004 seconds).
+Test Case '-[SabrTests.WindowMotionTests testEveryDigitTheAppCanShowIsInTheShapesFile]' started.
+Test Case '-[SabrTests.WindowMotionTests testEveryDigitTheAppCanShowIsInTheShapesFile]' passed (0.820 seconds).
+Test Case '-[SabrTests.WindowMotionTests testEveryPlaceHasAnObjectOfItsOwn]' started.
+Test Case '-[SabrTests.WindowMotionTests testEveryPlaceHasAnObjectOfItsOwn]' passed (0.436 seconds).
+Test Case '-[SabrTests.WindowMotionTests testEverySubjectComesToRestSoThatNothingIsDrawnWhileNothingMoves]' started.
+Test Case '-[SabrTests.WindowMotionTests testEverySubjectComesToRestSoThatNothingIsDrawnWhileNothingMoves]' passed (0.435 seconds).
+Test Case '-[SabrTests.WindowMotionTests testOneFrameIsEnoughForAnyChangeWhereMotionIsOff]' started.
+Test Case '-[SabrTests.WindowMotionTests testOneFrameIsEnoughForAnyChangeWhereMotionIsOff]' passed (0.023 seconds).
+Test Case '-[SabrTests.WindowMotionTests testTheBreathIsFourSecondsInOneHeldAndSixOut]' started.
+Test Case '-[SabrTests.WindowMotionTests testTheBreathIsFourSecondsInOneHeldAndSixOut]' passed (0.001 seconds).
+Test Case '-[SabrTests.WindowMotionTests testTheNumberHangsInTheMiddleOfTheWindow]' started.
+Test Case '-[SabrTests.WindowMotionTests testTheNumberHangsInTheMiddleOfTheWindow]' passed (0.120 seconds).
+Test Case '-[SabrTests.WindowMotionTests testTheStringOfBeadsStaysInTheRoomThatAPageLeavesForIt]' started.
+Test Case '-[SabrTests.WindowMotionTests testTheStringOfBeadsStaysInTheRoomThatAPageLeavesForIt]' passed (0.508 seconds).
+Test Suite 'WindowMotionTests' passed at 2026-12-26 06:40:42.807.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 3.218 (3.235) seconds
+Test Suite 'SabrTests.xctest' passed at 2026-12-26 06:40:42.807.
+	 Executed 170 tests, with 1 test skipped and 0 failures (0 unexpected) in 65.196 (84.948) seconds
+Test Suite 'All tests' passed at 2026-12-26 06:40:42.808.
+	 Executed 170 tests, with 1 test skipped and 0 failures (0 unexpected) in 65.196 (84.950) seconds
+2026-12-26 06:40:47.632 xcodebuild[2887:12514] [MT] IDETestOperationsObserverDebug: 327.022 elapsed -- Testing started completed.
+2026-12-26 06:40:47.643 xcodebuild[2887:12514] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 06:40:47.643 xcodebuild[2887:12514] [MT] IDETestOperationsObserverDebug: 327.023 sec, +327.023 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Sabr/Sabr/build/ios/Logs/Test/Test-Sabr-2026.12.26_06-35-20-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
