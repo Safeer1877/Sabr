@@ -48,7 +48,6 @@ adb shell settings delete secure always_on_vpn_app
 adb shell settings put global private_dns_mode off
 ./gradlew --quiet :app:installPreview
 adb logcat -c
-adb shell appops set "$PACKAGE" ACTIVATE_VPN allow
 adb shell pm grant "$PACKAGE" android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n "$PACKAGE/app.sabr.ui.MainActivity"
 sleep 5
@@ -56,6 +55,9 @@ sleep 5
 tap "Begin"
 tap "Continue"
 tap "Bismillah"
+# Only now, as on a new phone: with this consent but no settings Sabr takes itself for one that lost them, and
+# turns itself on again after the welcome.
+adb shell appops set "$PACKAGE" ACTIVATE_VPN allow
 # Protection lives in the settings: what to keep away, how long turning off takes, and Android's question.
 tap "Settings"
 tap "Protection"
