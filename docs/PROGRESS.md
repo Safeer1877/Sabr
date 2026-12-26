@@ -18,6 +18,8 @@ What was asked, decided and why: [V31.md](V31.md).
 - Android: on a slow phone the first screen could show its light without the word in it, and a change that came while a picture was being drawn could be missed.
 - iPhone: a long button kept only its first words at large letter sizes, and the arches reached into the title of their page.
 
+**Proven in CI** ([run 51875939354](https://github.com/Safeer1877/Sabr/actions/runs/51875939354), commit 6e69fdf): Android 8, 9, 11, 13, 15 and 16, the restart and always-on tests, and a walk through the shrunken release: the welcome, turning protection on from the settings, the picture check, and an app that rests at night. Not proven, because only a real phone can show it: how the new way feels, and updating over preview 9 with one's own data.
+
 ## 1.0.0, preview 9 (v30)
 
 What was reviewed, decided and left out, and why: [V30.md](V30.md).
