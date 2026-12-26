@@ -21,22 +21,18 @@
 
 ## Five places
 
-<table>
-  <tr>
-    <td width="25%"><img src="docs/images/prayer.webp" alt="Prayer: the time of the next prayer floats under an arc of six lights"></td>
-    <td width="25%"><img src="docs/images/quran.webp" alt="Qur'an: an open book, and the ayah where you stopped"></td>
-    <td width="25%"><img src="docs/images/hadith.webp" alt="Hadith: a lantern, and the question: What do you need today?"></td>
-    <td width="25%"><img src="docs/images/heart.webp" alt="Heart: a ring of beads that light up as you count"></td>
-  </tr>
-  <tr>
-    <td valign="top"><b>Prayer</b><br>Times for about 31,800 cities, the qibla, the Hijri date, the adhan, and the times of your own mosque.</td>
-    <td valign="top"><b>Qur'an</b><br>The pages of the Madinah mushaf, 79 translations in 59 languages, and thirteen reciters. It remembers the word where you stopped.</td>
-    <td valign="top"><b>Hadith</b><br>About 2,300 in English, graded authentic or good, each with its source and explanation. Say what you need today.</td>
-    <td valign="top"><b>Heart</b><br>Dhikr, the morning and evening adhkar, a private diary, and help for a hard moment.</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/prayer.webp" width="24%" alt="Prayer: the time of the next prayer floats under an arc of six lights">
+  <img src="docs/images/quran.webp" width="24%" alt="Qur'an: an open book, and the ayah where you stopped">
+  <img src="docs/images/hadith.webp" width="24%" alt="Hadith: a lantern, and the question: What do you need today?">
+  <img src="docs/images/heart.webp" width="24%" alt="Heart: a ring of beads that light up as you count">
+</p>
 
-The fifth is **Home**. It shows the days you have come by, a few good words, and one button for what is good now: the prayer that has begun, the morning adhkar, Al-Kahf on Friday.
+- **Home** shows the days you have come by, a few good words, and one button for what is good now: the prayer that has begun, the morning adhkar, Al-Kahf on Friday.
+- **Prayer** has the times for about 31,800 cities, the qibla, the Hijri date, the adhan, and the times of your own mosque.
+- **Qur'an** has the pages of the Madinah mushaf, 79 translations in 59 languages, and thirteen reciters. It remembers the word where you stopped.
+- **Hadith** has about 2,300 in English, graded authentic or good, each with its source and explanation. Say what you need today, and it brings them to you.
+- **Heart** has dhikr, the morning and evening adhkar, a private diary, and help for a hard moment.
 
 **The welcome asks for no permissions.** Sabr is for any age, in English, Arabic and Urdu. Choose one of seven lights, or let it follow the sky from Fajr to Isha.
 
