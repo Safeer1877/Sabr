@@ -1,5 +1,23 @@
 # Progress log
 
+## 1.0.0, preview 11 (v40)
+
+What the owner found with preview 10, what was decided, and what the walk through the app found: [V40.md](V40.md).
+
+**Fixed**
+- Choosing Post or Story a few times could crash Sabr.
+- The ayah of Home, and other texts, were shared as text only. Every ayah and hadith is now a picture, with a look chosen by chance.
+- The language is changed inside Sabr, at once, on Android and iPhone.
+- On a slow start Android showed an empty screen until the picture in 3D was ready.
+- The last button of the page for sharing could lie under the phone's own buttons.
+
+**New**
+- The light of the Qur'an is led by a thumb on a bar at the bottom of the phone. It walks from word to word, goes on alone while the thumb rests, and the page rises by itself.
+- The tasbih has a page of its own, and the whole page counts.
+
+**How it is tested now**
+- Two tests use Sabr from beginning to end like a person does, on every Android version, with a picture of each step. A phone that hangs or dies during the tests now leaves a record of where it was.
+
 ## 1.0.0, preview 10 (v31)
 
 What was asked, decided and why: [V31.md](V31.md).

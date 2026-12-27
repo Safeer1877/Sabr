@@ -49,7 +49,6 @@ class WalkTest {
         await(hasTestTag(TestTags.MOMENT))
         capture("home-moment")
         shareInAHurry("home-share")
-        back()
         repeat(SEVEN) { tap(R.string.moment_next) }
         await(hasText(words(R.string.moment_enough)))
         capture("home-moment-end")

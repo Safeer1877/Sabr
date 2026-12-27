@@ -51,7 +51,7 @@ private fun bend(shader: RuntimeShader, rings: FloatArray, density: Float) = sha
 
 /** The rings are the window's own, and only the words around them differ. Null if the phone refuses them. */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun waterShader(context: Context): RuntimeShader? = runCatching {
+internal fun waterShader(context: Context): RuntimeShader? = runCatching {
     val water = context.assets.open("window/water.glsl").use { it.readBytes().decodeToString() }
     RuntimeShader("uniform shader content;\nuniform float density;\n$water\n$BEND")
 }.onFailure { Log.w("SabrWindow", "The words stay dry", it) }.getOrNull()
