@@ -37,9 +37,7 @@ class DoorGuard(private val service: AccessibilityService, private val main: Han
         // Stepping back answers a question with no. If the page is still there, only Home leaves it.
         val isStuck = sinceLast < SAME_VISIT_MILLIS
         main.post {
-            service.performGlobalAction(
-                if (isStuck) AccessibilityService.GLOBAL_ACTION_HOME else AccessibilityService.GLOBAL_ACTION_BACK,
-            )
+            if (isStuck) service.goHome() else service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
         }
         main.postDelayed({ service.startActivity(PauseActivity.doorIntent(service)) }, REASON_MILLIS)
         return true

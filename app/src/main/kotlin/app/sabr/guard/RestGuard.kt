@@ -41,7 +41,7 @@ class RestGuard(
         lastRestedAt = now
         // Still open after the first try, as in split screen. Home closes that, and then the reason follows.
         val isStuck = sinceLast < SAME_VISIT_MILLIS
-        if (isStuck) main.post { service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME) }
+        if (isStuck) main.post { service.goHome() }
         main.postDelayed(
             { service.startActivity(PauseActivity.intent(service, pause)) },
             if (isStuck) HOME_MILLIS else 0,

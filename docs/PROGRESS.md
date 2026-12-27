@@ -1,5 +1,12 @@
 # Progress log
 
+## 1.0.0, preview 12
+
+Preview 11 with one correction, found by the complete check of the main branch on Android 13 ([run 52171689056](https://github.com/Safeer1877/Sabr/actions/runs/52171689056)).
+
+**Fixed**
+- "Hold the door" and resting apps: if a page or an app stayed open after the first try, Sabr pressed Home and then opened the page that gives the reason. On a busy phone the key arrived last and covered the reason. The page was closed as asked, but nobody was told why. Both now take the same way through Android, which keeps their order.
+
 ## 1.0.0, preview 11 (v40)
 
 What the owner found with preview 10, what was decided, and what the walk through the app found: [V40.md](V40.md).

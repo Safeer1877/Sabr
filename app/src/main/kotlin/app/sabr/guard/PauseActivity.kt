@@ -57,7 +57,7 @@ class PauseActivity : ComponentActivity() {
             val stage = remember { WindowStage() }
             CompositionLocalProvider(LocalTouch provides remember { Touch(this) }) {
                 SabrTheme(light) {
-                    BackHandler { if (pause != null || !isDoorsOwnStepBack()) goHome() }
+                    BackHandler { if (pause != null || !isDoorsOwnStepBack()) close() }
                     stage.scene = Scene(light, subject = if (prayer != null) Subject.Doorway else Subject.Moon)
                     SabrWindow(
                         stage,
@@ -75,7 +75,7 @@ class PauseActivity : ComponentActivity() {
                                 startActivity(MainActivity.openIntent(this@PauseActivity, Destination.GUARD))
                                 finish()
                             },
-                            onClose = ::goHome,
+                            onClose = ::close,
                         )
                     }
                 }
@@ -101,10 +101,8 @@ class PauseActivity : ComponentActivity() {
      */
     private fun isDoorsOwnStepBack(): Boolean = SystemClock.uptimeMillis() - seenAt < LATE_STEP_MILLIS
 
-    private fun goHome() {
-        startActivity(
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-        )
+    private fun close() {
+        goHome()
         finish()
     }
 
