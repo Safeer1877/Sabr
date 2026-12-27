@@ -19,9 +19,19 @@ class MainThreadWatch : RunListener() {
             while (true) {
                 val stack = main.stackTrace
                 if (stack.isNotEmpty() && stack[0].methodName != WAITING) Log.i(TAG, stack.inShort())
+                drawing()?.stackTrace?.takeIf { it.isNotEmpty() && it[0].methodName != "wait" }?.let {
+                    Log.i(TAG, "3D " + it.inShort())
+                }
                 SystemClock.sleep(PERIOD_MILLIS)
             }
         }, TAG).apply { isDaemon = true }.start()
+    }
+
+    /** The thread that paints the window in 3D. */
+    private fun drawing(): Thread? {
+        val all = arrayOfNulls<Thread>(MOST_THREADS)
+        Thread.enumerate(all)
+        return all.lastOrNull { it?.name?.startsWith("GLThread") == true }
     }
 
     /** What it does this very moment, and which of Sabr's own functions led there. */
@@ -36,6 +46,7 @@ class MainThreadWatch : RunListener() {
     private companion object {
         const val TAG = "MainThreadWatch"
         const val WAITING = "nativePollOnce"
+        const val MOST_THREADS = 200
         const val PERIOD_MILLIS = 50L
         const val NOW = 7
         const val OWN = 6

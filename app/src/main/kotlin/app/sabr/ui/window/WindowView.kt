@@ -35,6 +35,7 @@ internal class WindowView(
     private val painter = Renderer(context.assets, first, { post(onFirstFrame) }, { post(onFailed) })
     private var lastFrame = 0L
     private var isTicking = false
+    private var isResting = false
     private val tick = Choreographer.FrameCallback(::onTick)
 
     var scene: Scene
@@ -48,7 +49,6 @@ internal class WindowView(
     init {
         setEGLContextClientVersion(GL_VERSION)
         setEGLConfigChooser(SmoothEdges { post(onFailed) })
-        preserveEGLContextOnPause = true
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         isFocusable = false
         setRenderer(painter)
@@ -81,14 +81,21 @@ internal class WindowView(
         super.onDetachedFromWindow()
     }
 
-    override fun onResume() {
-        super.onResume()
-        drawAgain()
+    /**
+     * Android's own way to pause makes the whole app wait until the picture that is being drawn is done, and to
+     * wake it waits for the next one. A slow phone needs seconds for that, and then says that Sabr does not
+     * answer. No pictures are drawn that nobody asks for, so it is enough to stop asking.
+     */
+    @SuppressLint("MissingSuperCall")
+    override fun onPause() {
+        isResting = true
+        stopTicking()
     }
 
-    override fun onPause() {
-        stopTicking()
-        super.onPause()
+    @SuppressLint("MissingSuperCall")
+    override fun onResume() {
+        isResting = false
+        drawAgain()
     }
 
     private fun drawAgain() {
@@ -99,7 +106,7 @@ internal class WindowView(
     }
 
     private fun keepTicking() {
-        if (isTicking) return
+        if (isTicking || isResting) return
         isTicking = true
         Choreographer.getInstance().postFrameCallback(tick)
     }
