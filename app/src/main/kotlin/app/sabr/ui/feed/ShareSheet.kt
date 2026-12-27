@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,8 +35,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import app.sabr.R
@@ -85,7 +90,8 @@ private fun ColumnScope.Choices(what: Shareable, onClose: () -> Unit) {
     val original by produceState<String?>(null) { value = (what as? Shareable.OfHadith)?.original?.invoke() }
     val wish = listOf(look, shape, isFull)
     val painted = rememberPainted(what, wish, look, shape, original.takeIf { isFull }, isFull)
-    Preview(painted)
+    val hasSwitch = original != null || (what as? Shareable.OfAyah)?.meaning != null
+    Preview(painted, previewHeight(hasSwitch))
     ChoicePills(PictureShape.entries, shape, { stringResource(it.label) }, { shape = it })
     if (what is Shareable.OfAyah && what.meaning != null) {
         ShareSwitch(R.string.share_meaning, R.string.share_meaning_detail, isFull) { isFull = it }
@@ -112,9 +118,19 @@ private fun ColumnScope.Choices(what: Shareable, onClose: () -> Unit) {
 private fun ShareSwitch(title: Int, detail: Int, isOn: Boolean, onChange: (Boolean) -> Unit) =
     SwitchRow(stringResource(title), stringResource(detail), checked = isOn, onCheckedChange = onChange)
 
+/** As much as the screen can spare, so that the button that shares is in view without scrolling. */
+@Composable
+private fun previewHeight(hasSwitch: Boolean): Dp {
+    val density = LocalDensity.current
+    val screen = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val phoneButtons = with(density) { WindowInsets.navigationBars.getBottom(this).toDp() }
+    val rest = if (hasSwitch) REST + SWITCH else REST
+    return (screen * TALL - phoneButtons - rest.dp).coerceIn(LEAST_PREVIEW.dp, PREVIEW.dp)
+}
+
 /** The last picture stays until the next one is ready, so that nothing flickers. */
 @Composable
-private fun Preview(painted: Painted?) = Crossfade(painted, label = "picture") { now ->
+private fun Preview(painted: Painted?, height: Dp) = Crossfade(painted, label = "picture") { now ->
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -125,7 +141,7 @@ private fun Preview(painted: Painted?) = Crossfade(painted, label = "picture") {
     ) {
         val shape = now?.shape ?: PictureShape.STORY
         val size = Modifier
-            .height(PREVIEW.dp)
+            .height(height)
             .aspectRatio(shape.wide.toFloat() / shape.high)
             .clip(RoundedCornerShape(18.dp))
         if (now == null) Box(size.background(LocalWindowColors.current.groove))
@@ -213,4 +229,9 @@ internal suspend fun Context.sharePictures(pictures: List<Bitmap>) {
 
 private const val TALL = 0.92f
 private const val PREVIEW = 330
+private const val LEAST_PREVIEW = 150
+
+/** What the title, the shapes and the three buttons need, and what a switch adds. */
+private const val REST = 370
+private const val SWITCH = 90
 private const val QUALITY = 95

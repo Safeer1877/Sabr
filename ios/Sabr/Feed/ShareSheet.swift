@@ -2,17 +2,20 @@ import SwiftUI
 
 /// Lets the user see the picture before anyone else does, and choose how it looks.
 struct ShareSheet: View {
+    fileprivate static let highest: CGFloat = 0.92
     @EnvironmentObject private var router: Router
 
     var body: some View {
-        Sheet(isOpen: $router.isSharing, title: Say.text("share_title"), highest: 0.92) {
+        Sheet(isOpen: $router.isSharing, title: Say.text("share_title"), highest: Self.highest) {
             if let what = router.shared { Choices(what: what).id(what.id) }
         }
     }
 }
 
 private struct Choices: View {
-    private static let high: CGFloat = 330
+    private static let most: CGFloat = 330, least: CGFloat = 150
+    /// What the title, the shapes and the three buttons need, and what a switch adds.
+    private static let rest: CGFloat = 390, aSwitch: CGFloat = 90
     /// The sheet rises first, and whoever taps quickly through the choices gets only the last one.
     private static let first: UInt64 = 250_000_000, next: UInt64 = 60_000_000
 
@@ -33,6 +36,7 @@ private struct Choices: View {
     @EnvironmentObject private var reader: ReaderStore
     @EnvironmentObject private var router: Router
     @Environment(\.windowColors) private var colors
+    @Environment(\.room) private var room
     @State private var wish: Wish
     @State private var original: String?
     @State private var painted: Painted?
@@ -69,16 +73,27 @@ private struct Choices: View {
         }
     }
 
+    private var hasSwitch: Bool {
+        if case .ayah(_, .some, _, _) = what.what { return true }
+        return original != nil
+    }
+
+    /// As much as the screen can spare, so that the button that shares is in view without scrolling.
+    private var previewHeight: CGFloat {
+        let spare = room.size.height * ShareSheet.highest - room.bottom - Self.rest - (hasSwitch ? Self.aSwitch : 0)
+        return min(Self.most, max(Self.least, spare))
+    }
+
     /// The last picture stays until the next one is ready, so that nothing flickers.
     private var preview: some View {
-        let size = (painted?.wish.shape ?? .story).size, wide = Self.high * size.width / size.height
+        let size = (painted?.wish.shape ?? .story).size, high = previewHeight, wide = high * size.width / size.height
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: Spacing.sm) {
                 if painted == nil {
-                    RoundedRectangle(cornerRadius: 18, style: .continuous).fill(colors.groove).frame(width: wide, height: Self.high)
+                    RoundedRectangle(cornerRadius: 18, style: .continuous).fill(colors.groove).frame(width: wide, height: high)
                 }
                 ForEach(Array((painted?.pictures ?? []).enumerated()), id: \.offset) { _, picture in
-                    Image(uiImage: picture).resizable().frame(width: wide, height: Self.high)
+                    Image(uiImage: picture).resizable().frame(width: wide, height: high)
                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                         .accessibilityLabel(Say.text("share_picture"))
                 }

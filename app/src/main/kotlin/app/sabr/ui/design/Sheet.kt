@@ -101,8 +101,9 @@ private fun SheetContent(
             .background(colors.ground)
             // A tap on the sheet itself must not reach the window behind it.
             .pointerInput(Unit) { detectTapGestures { } }
-            .verticalScroll(rememberScrollState())
+            // What does not fit ends above the phone's own buttons, and never lies under them.
             .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
             .padding(bottom = Spacing.lg),
     ) {
         Text(

@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -589,6 +590,19 @@ class ScreenRenderingTest(private val language: String, private val light: Light
     @Test
     fun ayahShare() = draw("ayah-share", needsBooks = true) {
         Share(Shareable.OfAyah(quran.words(262), meaning?.get(262)?.text, placeOf(quran, 262), credit))
+    }
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun ayahShareOnASmallPhone() {
+        draw("ayah-share-small", needsBooks = true) {
+            Share(Shareable.OfAyah(quran.words(262), meaning?.get(262)?.text, placeOf(quran, 262), credit))
+        }
+        if (letters == 1f) {
+            compose.onNodeWithText(
+                compose.activity.getString(R.string.feed_share_text),
+            ).assertIsDisplayed()
+        }
     }
 
     @Composable
