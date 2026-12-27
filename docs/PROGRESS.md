@@ -2,13 +2,15 @@
 
 ## 1.0.0, preview 12
 
-Preview 11 with one page corrected: the one that says why Sabr closed something. The complete checks found it on slow emulators, on Android 13 ([run 52171689056](https://github.com/Safeer1877/Sabr/actions/runs/52171689056)) and Android 15 ([run 52182221432](https://github.com/Safeer1877/Sabr/actions/runs/52182221432)). Preview 11 was never released on GitHub.
+Preview 11 with three corrections in Guard. The checks found them on slow emulators, the first two on Android 13 ([run 52171689056](https://github.com/Safeer1877/Sabr/actions/runs/52171689056)) and Android 15 ([run 52182221432](https://github.com/Safeer1877/Sabr/actions/runs/52182221432)). Preview 11 was never released on GitHub.
 
 **Fixed**
 - "Hold the door" and resting apps: if a page or an app stayed open after the first try, Sabr pressed Home and then opened the reason. On a busy phone the key arrived last and covered it. Both now take the same way through Android, which keeps their order.
 - "Hold the door": Sabr pressed Back and opened the reason a quarter of a second later. On a busy phone the key arrived in the reason and closed it. The reason now opens when Sabr sees that the page is gone.
 
 In both cases the page was closed as asked, but nobody was told why.
+
+- Guard looked once at every new page. A busy phone can still show the page before it at that moment, and if the new one then stood still, nothing called Guard again: a short video stayed open on Android 13 ([run 52189203924](https://github.com/Safeer1877/Sabr/actions/runs/52189203924)). Guard now looks up to four more times within nine seconds, and then rests.
 
 ## 1.0.0, preview 11 (v40)
 
