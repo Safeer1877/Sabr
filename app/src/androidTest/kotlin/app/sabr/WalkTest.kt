@@ -14,6 +14,7 @@ import app.sabr.ui.MainActivity
 import app.sabr.ui.TestTags
 import app.sabr.ui.screens.Tab
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -73,7 +74,9 @@ class WalkTest {
         capture("$name-chooser")
         TestEnvironment.shell("input keyevent KEYCODE_BACK")
         SystemClock.sleep(CHOOSER_MILLIS)
-        await(hasTestTag(TestTags.SHARE_PREVIEW))
+        // What was shared is done with: one is back where one was reading.
+        await(hasTestTag(TestTags.SHARE))
+        assertFalse("the page for sharing is still there", isThere(hasTestTag(TestTags.SHARE_PREVIEW)))
     }
 
     @Test

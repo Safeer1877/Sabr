@@ -55,6 +55,10 @@ class PictureLetters(val usual: TextStyle, val isLatin: Boolean)
  * Paints words as a picture that can be sent to others. They are always there to the last one, with their
  * source. What is too long goes on in a second picture. Every picture has a drawing of its own: two that are
  * painted at the same time must never share one, or the phone ends the app.
+ *
+ * The drawing and the measuring take long, and are done away from the screen. The words are written on the
+ * screen's own thread and nowhere else: Compose has a single pen for all text of the app, and a picture that is
+ * written while the screen writes too loses lines of an ayah to it.
  */
 class PicturePainter(
     private val measurer: TextMeasurer,
@@ -65,13 +69,34 @@ class PicturePainter(
 
     /** Stops between two steps when nobody waits for the picture any more. */
     suspend fun paint(words: PictureWords, look: PictureLook, shape: PictureShape): List<Bitmap> =
-        withContext(oneAtATime) {
-            val pages = pagesOf(words, shape) { ensureActive() }
+        withContext(oneAtATime) { pagesOf(words, shape) { ensureActive() } }.let { pages ->
             pages.mapIndexed { index, page ->
-                ensureActive()
-                paint(page, words, look, shape, if (pages.size > 1) "${index + 1}/${pages.size}" else null)
+                val part = if (pages.size > 1) "${index + 1}/${pages.size}" else null
+                writeOn(ground(look, shape), shape) { write(page, words, shape, part) }
             }
         }
+
+    /** The drawing alone, before anything is written on it. */
+    private suspend fun ground(look: PictureLook, shape: PictureShape): Bitmap = withContext(oneAtATime) {
+        ensureActive()
+        createBitmap(shape.wide, shape.high).also { picture ->
+            picture.draw(shape) {
+                with(LivingScene(look.kind, look.seed)) { draw(MOMENT) }
+                veil(look.kind)
+            }
+        }
+    }
+
+    private suspend fun writeOn(ground: Bitmap, shape: PictureShape, write: DrawScope.() -> Unit): Bitmap =
+        withContext(Dispatchers.Main.immediate) { ground.apply { draw(shape, write) } }
+
+    private fun Bitmap.draw(shape: PictureShape, what: DrawScope.() -> Unit) = CanvasDrawScope().draw(
+        DENSITY,
+        LayoutDirection.Ltr,
+        Canvas(asImageBitmap()),
+        Size(shape.wide.toFloat(), shape.high.toFloat()),
+        what,
+    )
 
     /** The largest letters with which everything fits on one picture, or else the smallest on several. */
     internal fun pagesOf(words: PictureWords, shape: PictureShape, onStep: () -> Unit = {}): List<Page> {
@@ -173,28 +198,16 @@ class PicturePainter(
         density = DENSITY,
     )
 
-    private fun paint(page: Page, words: PictureWords, look: PictureLook, shape: PictureShape, part: String?): Bitmap {
-        val picture = createBitmap(shape.wide, shape.high)
-        val size = Size(shape.wide.toFloat(), shape.high.toFloat())
-        CanvasDrawScope().draw(DENSITY, LayoutDirection.Ltr, Canvas(picture.asImageBitmap()), size) {
-            scenery(look)
-            var top = topOf(shape) * UNIT + (roomIn(shape) - page.height()) / 2
-            signs[words.sign]?.let {
-                drawSign(
-                    it,
-                    34 * UNIT,
-                    Offset(center.x, topOf(shape) * UNIT - 36 * UNIT),
-                    CARD_LIGHT,
-                )
-            }
-            page.arabic?.let {
-                drawText(it, topLeft = Offset((size.width - it.size.width) / 2, top))
-                top += it.size.height + BETWEEN * UNIT
-            }
-            page.text?.let { drawText(it, topLeft = Offset((size.width - it.size.width) / 2, top)) }
-            foot(words, shape, part)
+    private fun DrawScope.write(page: Page, words: PictureWords, shape: PictureShape, part: String?) {
+        var top = topOf(shape) * UNIT + (roomIn(shape) - page.height()) / 2
+        signs[words.sign]?.let {
+            drawSign(it, 34 * UNIT, Offset(center.x, topOf(shape) * UNIT - 36 * UNIT), CARD_LIGHT)
         }
-        return picture
+        listOfNotNull(page.arabic, page.text).forEach {
+            drawText(it, topLeft = Offset((size.width - it.size.width) / 2, top))
+            top += it.size.height + BETWEEN * UNIT
+        }
+        foot(words, shape, part)
     }
 
     /** As large as it can be in one line, also after ten thousand days. */
@@ -203,19 +216,8 @@ class PicturePainter(
         return sizes.firstOrNull { it.lineCount == 1 } ?: sizes.last()
     }
 
-    private fun DrawScope.scenery(look: PictureLook) {
-        with(LivingScene(look.kind, look.seed)) { draw(MOMENT) }
-        veil(look.kind)
-    }
-
     suspend fun paintDays(days: Int, words: String, look: PictureLook, shape: PictureShape): Bitmap =
-        withContext(oneAtATime) { daysPicture(days, words, look, shape) }
-
-    private fun daysPicture(days: Int, words: String, look: PictureLook, shape: PictureShape): Bitmap {
-        val picture = createBitmap(shape.wide, shape.high)
-        val size = Size(shape.wide.toFloat(), shape.high.toFloat())
-        CanvasDrawScope().draw(DENSITY, LayoutDirection.Ltr, Canvas(picture.asImageBitmap()), size) {
-            scenery(look)
+        writeOn(ground(look, shape), shape) {
             val lines = listOf(numberOf(days), small(words, CARD_INK, WORDS))
             var top = (size.height - lines.sumOf { it.size.height }) / 2
             lines.forEach {
@@ -225,8 +227,6 @@ class PicturePainter(
             val name = small("Sabr", CARD_LIGHT, NAME)
             drawText(name, topLeft = Offset((size.width - name.size.width) / 2, size.height - footOf(shape) * UNIT))
         }
-        return picture
-    }
 
     private fun DrawScope.foot(words: PictureWords, shape: PictureShape, part: String?) {
         var top = size.height - (footOf(shape) - 14) * UNIT

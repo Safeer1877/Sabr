@@ -101,7 +101,7 @@ private fun rememberHeading(city: City): Float? {
             override fun onSensorChanged(event: SensorEvent) {
                 SensorManager.getRotationMatrixFromVector(matrix, event.values.copyOf(ROTATION_VALUES))
                 SensorManager.getOrientation(matrix, orientation)
-                heading = Math.toDegrees(orientation[0].toDouble()).toFloat() + declination
+                heading = steady(heading, Math.toDegrees(orientation[0].toDouble()).toFloat() + declination)
             }
 
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
@@ -113,6 +113,13 @@ private fun rememberHeading(city: City): Float? {
     return heading
 }
 
+/** A phone that lies still trembles in its own sensor. What nobody can see is not drawn anew. */
+internal fun steady(before: Float?, now: Float): Float {
+    if (before == null) return now
+    val change = (now - before + HALF_TURN).mod(FULL_TURN) - HALF_TURN
+    return if (abs(change) < VISIBLE_DEGREES) before else now
+}
+
 /** How far the magnetic needle is from true north at the city. */
 private fun City.declination(): Float =
     GeomagneticField(latitude.toFloat(), longitude.toFloat(), 0f, System.currentTimeMillis()).declination
@@ -120,6 +127,7 @@ private fun City.declination(): Float =
 /** The header above it already takes a part of the screen. */
 private const val NEEDLE_SHARE = 0.4f
 private const val FACING_DEGREES = 5f
+private const val VISIBLE_DEGREES = 0.5f
 
 /** From here on the way can be felt, with one tick for every few degrees. */
 private const val NEAR_DEGREES = 60f

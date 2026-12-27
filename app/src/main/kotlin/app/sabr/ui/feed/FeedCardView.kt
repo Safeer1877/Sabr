@@ -276,7 +276,7 @@ private fun Actions(isLiked: Boolean, isKept: Boolean, actions: CardActions) = R
         feeling = if (isLiked) Feelings.letGo else Feelings.kept,
     )
     KeepButton(isKept, actions.onKeep)
-    RoundButton(Icons.Filled.Share, stringResource(R.string.share), actions.onShare)
+    RoundButton(Icons.Filled.Share, stringResource(R.string.share), actions.onShare, Modifier.testTag(TestTags.SHARE))
     Spacer(Modifier.weight(1f))
     QuietButton(stringResource(R.string.feed_explain), actions.onOpen)
     RoundButton(Icons.Filled.MoreVert, stringResource(R.string.feed_more_of_card), actions.onMore)

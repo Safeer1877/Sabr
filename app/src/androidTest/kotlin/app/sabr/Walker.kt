@@ -28,7 +28,7 @@ class Walker(private val compose: Rule) {
     private val storage = TestStorage()
 
     /** The words as Sabr shows them just now, in the language that was chosen in it. */
-    fun words(id: Int): String = TestEnvironment.context.getString(id)
+    fun words(id: Int): String = compose.activity.getString(id)
 
     fun tap(id: Int) = tap(hasText(words(id)))
 

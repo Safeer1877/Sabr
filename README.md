@@ -47,7 +47,7 @@
 <br>
 
 - The pages of the Madinah mushaf, with the text of Tanzil, unchanged.
-- Draw your finger along the words and they light up. Your place is kept to the word.
+- Slide your thumb along the bar below the page, and the words light up one by one while the lines move up by themselves. Your place is kept to the word.
 - 79 translations in 59 languages, from QuranEnc, and thirteen reciters, from EveryAyah. Once downloaded, they work offline.
 - Search by sura, by words, or by what you need.
 - A record of every page you have read, ayahs you keep, and a way through the whole book at your own pace.
@@ -90,7 +90,7 @@
 
 - **I'm struggling right now** opens a calm screen that breathes with you, with words of the Qur'an and your own reason.
 - **I slipped** is a gentle way back: tawbah, step by step, and nobody else sees it.
-- Dhikr on a string of beads that light up and that your finger can feel, with a record for each phrase.
+- Dhikr on a string of beads that light up and that your finger can feel. Tap anywhere on the page to count, without looking. Every phrase has its record.
 - The morning and evening adhkar, with their sources.
 - A private diary, encrypted on your phone.
 
