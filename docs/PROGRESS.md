@@ -10,6 +10,7 @@ What the owner found with preview 10, what was decided, and what the walk throug
 - The language is changed inside Sabr, at once, on Android and iPhone.
 - On a slow start Android showed an empty screen until the picture in 3D was ready.
 - The last button of the page for sharing could lie under the phone's own buttons.
+- Leaving Sabr waited until the 3D picture in progress was done. On a slow phone Android could take it for stuck and close it. It no longer waits, and pages show their number sooner.
 
 **New**
 - The light of the Qur'an is led by a thumb on a bar at the bottom of the phone. It walks from word to word, goes on alone while the thumb rests, and the page rises by itself.
