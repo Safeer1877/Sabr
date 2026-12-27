@@ -95,11 +95,10 @@ class Walker(private val compose: Rule) {
             !compose.activity.hasWindowFocus()
         }
         capture(name)
-        TestEnvironment.waitUntil("the way back from sharing") {
-            if (!compose.activity.hasWindowFocus()) TestEnvironment.shell("input keyevent KEYCODE_BACK")
-            SystemClock.sleep(WINDOW_SETTLES_MILLIS)
-            compose.activity.hasWindowFocus()
-        }
+        // Once, and then patience: a second step back would arrive in Sabr and leave the page.
+        SystemClock.sleep(WINDOW_SETTLES_MILLIS)
+        TestEnvironment.shell("input keyevent KEYCODE_BACK")
+        TestEnvironment.waitUntil("the way back from sharing") { compose.activity.hasWindowFocus() }
         settle()
     }
 
