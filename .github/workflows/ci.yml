@@ -111,7 +111,8 @@ jobs:
           # The size of a real phone. Without a profile the screen is a tiny 320 by 640.
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # Not swiftshader: it dies in Android's own gradients, where it reads a list at a place that was never set.
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
           script: bash scripts/ci-emulator.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -180,7 +181,7 @@ jobs:
           cores: ${{ matrix.cores }}
           ram-size: ${{ matrix.ram }}
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
           script: bash scripts/ci-phones.sh
         env:
           TESTS: ${{ inputs.tests }}
