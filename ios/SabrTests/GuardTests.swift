@@ -121,6 +121,27 @@ final class ProtectionModelTests: XCTestCase {
 }
 
 @MainActor
+final class InTurnTests: XCTestCase {
+    func testAnOlderAndSlowerWishNeverArrivesLast() async {
+        let turns = InTurn()
+        var wanted = "weaker", hasBegun = false, told: [String] = []
+        let older = Task {
+            await turns.run {
+                hasBegun = true
+                let wish = wanted
+                try? await Task.sleep(nanoseconds: 200_000_000)
+                told.append(wish)
+            }
+        }
+        while !hasBegun { await Task.yield() }
+        wanted = "stronger"
+        await turns.run { told.append(wanted) }
+        await older.value
+        XCTAssertEqual(told, ["weaker", "stronger"])
+    }
+}
+
+@MainActor
 final class JourneyStoreTests: XCTestCase {
     func testTheJournalIsKeptAndCannotBeReadWithoutTheKey() throws {
         let file = FileManager.default.temporaryDirectory.appending(path: "journey-\(UUID().uuidString)")

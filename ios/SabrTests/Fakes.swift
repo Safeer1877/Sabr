@@ -38,11 +38,14 @@ final class FakeShields: Shields {
     init(isAuthorized: Bool = false) { subject = CurrentValueSubject(isAuthorized) }
 
     var authorization: AnyPublisher<Bool, Never> { subject.eraseToAnyPublisher() }
+    @MainActor
     func requestAuthorization() async -> Bool {
         subject.send(willAllow)
         return willAllow
     }
+    @MainActor
     func apply(_ settings: ProtectionSettings) async { applied.append(settings) }
+    @MainActor
     func isFamilyDNSEnabled() async -> Bool { applied.last.map { $0.isOn && $0.useFamilyDNS } ?? false }
 }
 
