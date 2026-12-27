@@ -12,8 +12,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -27,6 +25,7 @@ typealias Rule = AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, Main
 /** Goes through Sabr the way a person does: looks for a word, touches it, and looks at what comes. */
 class Walker(private val compose: Rule) {
     private val storage = TestStorage()
+    private val scroller = Scroller(compose, ::settle)
 
     /** The words as Sabr shows them just now, in the language that was chosen in it. */
     fun words(id: Int): String = compose.activity.getString(id)
@@ -40,19 +39,14 @@ class Walker(private val compose: Rule) {
     fun tap(what: SemanticsMatcher) {
         say("tap ${what.description}")
         await(what)
-        compose.onAllNodes(what).onFirst().run {
-            // What does not scroll is in view already.
-            runCatching { performScrollTo() }
-            performClick()
-        }
+        scroller.bring(what)
+        compose.onAllNodes(what).onFirst().performClick()
         settle()
     }
 
-    /** Rows of a long list are only there once one scrolls to them. */
     fun scrollTo(what: SemanticsMatcher) {
         await(hasScrollToNodeAction())
-        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(what)
-        settle()
+        scroller.find(what)
     }
 
     fun isThere(what: SemanticsMatcher): Boolean = compose.onAllNodes(what).fetchSemanticsNodes().isNotEmpty()
