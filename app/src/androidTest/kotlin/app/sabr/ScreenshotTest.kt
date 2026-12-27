@@ -45,7 +45,7 @@ class ScreenshotTest {
         compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
         openSettings()
         capture("04-settings")
-        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
+        Walker(compose).tapTag(TestTags.PROTECTION_OPEN)
         capture("16-protection")
         compose.onNodeWithTag(TestTags.STRENGTH_OPEN).performScrollTo().performClick()
         compose.onNodeWithText(string(R.string.strength_hardened)).performScrollTo().performClick()
@@ -72,7 +72,7 @@ class ScreenshotTest {
             capture("${index + 11}-${tab.name.lowercase()}-light")
         }
         openSettings()
-        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
+        Walker(compose).tapTag(TestTags.PROTECTION_OPEN)
         capture("15-guard-light")
     }
 
@@ -80,7 +80,7 @@ class ScreenshotTest {
 
     private fun open(tab: Tab) = compose.onNodeWithTag(TestTags.tab(tab.name)).performClick()
 
-    private fun openSettings() = compose.onNodeWithTag(TestTags.SETTINGS_OPEN).performClick()
+    private fun openSettings() = Walker(compose).tapTag(TestTags.SETTINGS_OPEN)
 
     private fun openCalm() {
         open(Tab.HEART)
@@ -89,7 +89,7 @@ class ScreenshotTest {
 
     private fun openCountdown() {
         openSettings()
-        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
+        Walker(compose).tapTag(TestTags.PROTECTION_OPEN)
         compose.onNodeWithTag(
             TestTags.PROTECTION_TURN_OFF,
         ).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)

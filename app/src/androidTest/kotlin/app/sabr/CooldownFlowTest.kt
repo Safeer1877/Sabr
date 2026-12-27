@@ -34,8 +34,10 @@ class CooldownFlowTest {
     fun turnOnAndOpenCountdown() {
         protection.turnOn()
         compose.waitForIdle()
-        compose.onNodeWithTag(TestTags.SETTINGS_OPEN).performClick()
-        compose.onNodeWithTag(TestTags.PROTECTION_OPEN).performClick()
+        // One touch each. On a slow phone the page may take a moment, but a touch that is lost still fails here.
+        val walker = Walker(compose)
+        walker.tapTag(TestTags.SETTINGS_OPEN)
+        walker.tapTag(TestTags.PROTECTION_OPEN)
         compose.onNodeWithTag(
             TestTags.PROTECTION_TURN_OFF,
         ).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
