@@ -97,7 +97,8 @@ private enum class FeedSheet { SOUND, LEARNED }
 @Composable
 fun FeedScreen(place: FindPlace, state: FeedState, actions: FeedActions) {
     var opened by rememberSaveable { mutableStateOf<Int?>(null) }
-    var shared by rememberSaveable { mutableStateOf<Int?>(null) }
+    val share = LocalShare.current
+    val context = LocalContext.current
     var more by rememberSaveable { mutableStateOf<Int?>(null) }
     var sheet by rememberSaveable { mutableStateOf<FeedSheet?>(null) }
     val list = rememberLazyListState()
@@ -120,7 +121,14 @@ fun FeedScreen(place: FindPlace, state: FeedState, actions: FeedActions) {
                         opened = it.id
                         actions.onLearn(it, Signal.OPENED)
                     },
-                    onShare = { shared = it.id },
+                    onShare = { card ->
+                        feed.hadiths[card.id]?.let { hadith ->
+                            // The picture begins with the drawing that is on the card.
+                            val look = PictureLook(feed.scenes[feed.cards.indexOf(card)], card.id)
+                            val onShared = { actions.onLearn(card, Signal.SHARED) }
+                            share.open(context.shareable(hadith, place.books, card.subject, look, onShared))
+                        }
+                    },
                     onMoreOf = { more = it.id },
                 )
             }
@@ -134,7 +142,6 @@ fun FeedScreen(place: FindPlace, state: FeedState, actions: FeedActions) {
             ),
         ) { opened = null }
         CardMenu(card(more), feed, { actions.onLess(it) }) { more = null }
-        ShareSheet(place, card(shared), feed, { actions.onLearn(it, Signal.SHARED) }) { shared = null }
         BedSheet(sheet == FeedSheet.SOUND, state.bed, actions.onBed) { sheet = null }
         LearnedSheet(sheet == FeedSheet.LEARNED, state.taste, actions) { sheet = null }
     }

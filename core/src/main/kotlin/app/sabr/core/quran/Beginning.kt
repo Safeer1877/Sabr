@@ -23,3 +23,23 @@ private fun String.endBehind(mark: Int): Int? {
     while (after < length && !this[after].isLetter() && !this[after].isWhitespace()) after++
     return after.takeIf { it == length || this[it].isWhitespace() }
 }
+
+/**
+ * Parts of an ayah of at most about [most] letters each, for a picture that cannot hold it whole. An ayah is only
+ * ever parted at a sign that allows the reader to pause, never at one that forbids it, and no word is left out.
+ */
+fun ayahInParts(ayah: String, most: Int): List<String> {
+    val pauses = ayah.indices.filter { ayah[it] in MAY_PAUSE }
+    val parts = mutableListOf<String>()
+    var from = 0
+    while (ayah.length - from > most) {
+        val ahead = pauses.map { it + 1 }.filter { it > from && it < ayah.length }
+        val end = ahead.lastOrNull { it - from <= most } ?: ahead.firstOrNull() ?: break
+        parts += ayah.substring(from, end).trim()
+        from = end
+    }
+    return parts + ayah.substring(from).trim()
+}
+
+/** The signs that ask for a pause or allow one. Two others beside them forbid it, or allow it only once of twice. */
+private const val MAY_PAUSE = "\u06D6\u06D7\u06D8\u06DA"

@@ -49,20 +49,20 @@ object DailyCards {
     }
 
     /**
-     * Those of the [cards] that may stand on Home, which anyone who looks over a shoulder can read. Words of
-     * the Qur'an are never cut out of anything; these only wait on the page behind the button.
+     * Everything that may stand on Home, which anyone who looks over a shoulder can read. The [chance] of
+     * each visit decides which comes first, so that Home greets with other words every time.
      */
-    fun forHome(cards: List<Card>, topics: Topics, quran: Quran): List<Card> {
-        val own = topics.all.filter { it.key in personal }
+    fun forHome(topics: Topics, quran: Quran, hadiths: Hadiths, chance: Random): List<Card> {
+        val (own, open) = topics.all.partition { it.key in personal }
         val ayahs = (own.flatMap { it.ayahs } + personalAyahs).mapNotNull(quran::ayah).toSet()
         val sayings = own.flatMap { it.hadiths }.toSet()
-        return cards.filter { card ->
-            when (card) {
-                is Card.Ayah -> card.number !in ayahs
-                is Card.OfHadith -> card.id !in sayings
-            }
-        }
+        val fitting = open.flatMap { it.ayahs }.mapNotNull(quran::ayah).filter { it !in ayahs }.map(Card::Ayah) +
+            open.flatMap { it.hadiths }.filter { it !in sayings && hadiths[it] != null }.map(Card::OfHadith)
+        return fitting.distinct().shuffled(chance)
     }
+
+    /** The cards of the day, after the [first], whose words were on Home when they were opened. */
+    fun after(first: Card?, cards: List<Card>): List<Card> = (listOfNotNull(first) + cards).distinct().take(COUNT)
 
     /** One theme fits the user's notes; the others change from day to day, and are for everybody. */
     private fun themes(hardest: Trigger?, topics: Topics, chance: Random): List<Topic> {

@@ -996,4 +996,8 @@
     </plurals>
 
     <string name="guard_needs_permission">Sabr cannot work inside your apps yet. One permission is missing.</string>
+
+    <string name="share_meaning">With the meaning</string>
+    <string name="share_meaning_detail">The translation below the Arabic, with the name of who translated it.</string>
+    <string name="share_other_look">Another look</string>
 </resources>

@@ -153,7 +153,7 @@ internal fun Place(
         Tab.HOME -> HomeScreen(
             practice = companion.practice.collectAsStateWithLifecycle().value,
             needsUser = rememberNeedsUser(state),
-            words = rememberWordsOfToday(companion, reading),
+            words = rememberWordsOfToday(reading),
             step = rememberNextStep(day, companion),
             actions = HomeActions(
                 onNavigate = {

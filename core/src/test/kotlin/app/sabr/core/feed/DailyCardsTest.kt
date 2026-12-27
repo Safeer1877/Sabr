@@ -9,6 +9,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import kotlin.random.Random
 
 class DailyCardsTest {
     private val assets = File("../app/src/main/assets")
@@ -44,15 +45,22 @@ class DailyCardsTest {
         val ayahs = (own.flatMap { it.ayahs } + "2:187" + "3:135").mapNotNull(quran::ayah).toSet()
         assertTrue(quran.ayah("17:32") in ayahs)
         val sayings = own.flatMap { it.hadiths }.toSet()
-        for (day in 20_000L..20_400L) {
-            for (hardest in Trigger.entries + null) {
-                val home = DailyCards.forHome(cards(day, hardest), topics, quran)
-                assertTrue("day $day, $hardest", home.size > 2)
-                assertTrue(
-                    home.none { it is Card.Ayah && it.number in ayahs || it is Card.OfHadith && it.id in sayings },
-                )
-            }
+        val visits = List(40) { DailyCards.forHome(topics, quran, hadiths, Random(it)) }
+        visits.forEach { home ->
+            assertTrue(home.size > 100)
+            assertTrue(home.none { it is Card.Ayah && it.number in ayahs || it is Card.OfHadith && it.id in sayings })
         }
+        assertTrue("every visit has other words", visits.map { it.first() }.distinct().size > 30)
+    }
+
+    @Test
+    fun `the words that were on Home open first, and never twice`() {
+        val today = cards(20_000)
+        val onHome = DailyCards.forHome(topics, quran, hadiths, Random(3)).first()
+        assertEquals(onHome, DailyCards.after(onHome, today).first())
+        assertEquals(DailyCards.COUNT, DailyCards.after(onHome, today).size)
+        assertEquals(today.toSet(), DailyCards.after(today[4], today).toSet())
+        assertEquals(today, DailyCards.after(null, today))
     }
 
     @Test

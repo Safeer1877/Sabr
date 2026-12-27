@@ -1,5 +1,6 @@
 package app.sabr.ui.reading
 
+import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
@@ -159,8 +161,10 @@ fun TextStyle.forHadith(): TextStyle = if (isLatin()) this else copy(lineHeight 
 
 /** Where a hadith stands and how sound it is, such as "Narrated by Muslim (Authentic)". */
 @Composable
-fun sourceOf(hadith: Hadith): String =
-    stringResource(R.string.hadith_source, hadith.source.trimEnd('.', '۔'), hadith.grade.trimEnd('.', '۔'))
+fun sourceOf(hadith: Hadith): String = hadith.sourceIn(LocalContext.current)
+
+fun Hadith.sourceIn(context: Context): String =
+    context.getString(R.string.hadith_source, source.trimEnd('.', '۔'), grade.trimEnd('.', '۔'))
 
 @Composable
 fun HadithRow(hadith: Hadith, onOpen: () -> Unit) {

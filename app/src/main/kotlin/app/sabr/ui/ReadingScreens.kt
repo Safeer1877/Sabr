@@ -3,6 +3,7 @@ package app.sabr.ui
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -16,6 +17,7 @@ import app.sabr.content.ReaderLook
 import app.sabr.core.feed.Card
 import app.sabr.core.feed.DailyCards
 import app.sabr.core.feed.Signal
+import app.sabr.core.hadith.Hadith
 import app.sabr.core.hadith.Hadiths
 import app.sabr.core.journey.Journey
 import app.sabr.core.practice.SavedKind
@@ -52,6 +54,7 @@ import app.sabr.ui.reading.placeOf
 import app.sabr.ui.reading.sourceOf
 import app.sabr.ui.screens.WordsOfToday
 import java.time.ZoneId
+import kotlin.random.Random
 
 @Composable
 internal fun QuranPlace(viewModel: MainViewModel, scroll: ScrollState, reading: ReadingViewModel = viewModel()) {
@@ -267,7 +270,7 @@ private fun Moment(
 ) {
     val practice by reading.practice.collectAsStateWithLifecycle()
     val journey by companion.journey.collectAsStateWithLifecycle()
-    val (hadiths, cards) = rememberCardsOfToday(place, journey) ?: return Waiting()
+    val (hadiths, cards) = rememberCardsOfToday(place, journey, reading.momentFirst) ?: return Waiting()
     val credit = place.books.translations.find { it.key == place.translationKey }?.title
     LaunchedEffect(Unit) { companion.visit() }
     MomentScreen(
@@ -292,39 +295,51 @@ private fun Moment(
 
 /** The cards stay as they were when the page was opened, whatever is written or whichever day begins. */
 @Composable
-private fun rememberCardsOfToday(place: FindPlace, journey: Journey): Pair<Hadiths, List<Card>>? {
+private fun rememberCardsOfToday(place: FindPlace, journey: Journey, first: Card?): Pair<Hadiths, List<Card>>? {
     val day = remember { today() }
     val hardest = remember { journey.pattern(ZoneId.systemDefault()).trigger }
     val cards by produceState<Pair<Hadiths, List<Card>>?>(null, place.language) {
         val hadiths = place.books.hadiths(place.language)
-        value = hadiths to DailyCards.of(day, hardest, place.books.topics(), place.quran, hadiths)
+        val ofDay = DailyCards.of(day, hardest, place.books.topics(), place.quran, hadiths)
+        value = hadiths to DailyCards.after(first, ofDay)
     }
     return cards
 }
 
-/** How the first of today's cards that is short enough for Home begins. Null until it has been read. */
+/** How a card that is short enough for Home begins, another one at every visit. Null until it has been read. */
 @Composable
-internal fun rememberWordsOfToday(companion: CompanionViewModel, reading: ReadingViewModel): WordsOfToday? {
+internal fun rememberWordsOfToday(reading: ReadingViewModel): WordsOfToday? {
+    LifecycleResumeEffect(reading) {
+        reading.greetAgain()
+        onPauseOrDispose { }
+    }
     val quran = reading.quran.collectAsStateWithLifecycle().value ?: return null
     val look by reading.look.collectAsStateWithLifecycle()
-    val journey by companion.journey.collectAsStateWithLifecycle()
     val place = rememberFindPlace(quran, look, reading)
-    val (hadiths, all) = rememberCardsOfToday(place, journey) ?: return null
-    val cards by produceState(emptyList<Card>(), all, quran) {
-        value = DailyCards.forHome(all, reading.books.topics(), quran)
+    val visit = reading.homeVisit
+    val words by produceState<HomeWords?>(null, place, visit) {
+        // The translation is on its way. Choosing without it would leave every ayah out.
+        if (place.language != "ar" && place.translation == null) return@produceState
+        val hadiths = reading.books.hadiths(place.language)
+        value = DailyCards.forHome(reading.books.topics(), quran, hadiths, Random(visit))
+            .firstNotNullOfOrNull { place.wordsForHome(it, hadiths) }
     }
-    val isArabic = place.language == "ar"
-    val (card, words) = cards.firstNotNullOfOrNull { card ->
-        val words = when (card) {
-            is Card.Ayah -> if (isArabic) quran.beginning(card.number) else place.translation?.get(card.number)?.text
-            is Card.OfHadith -> hadiths[card.id]?.text
-        }
-        words?.beginning(HOME_LETTERS)?.takeIf { it.length <= HOME_MOST }?.let { card to it }
-    } ?: return null
-    return when (card) {
-        is Card.Ayah -> WordsOfToday(words, placeOf(quran, card.number), isQuran = isArabic)
-        is Card.OfHadith -> WordsOfToday(words, sourceOf(hadiths[card.id] ?: return null), isQuran = false)
+    val (card, text, hadith) = words ?: return null
+    SideEffect { reading.homeCard = card }
+    val source = if (card is Card.Ayah) placeOf(quran, card.number) else sourceOf(hadith ?: return null)
+    return WordsOfToday(text, source, isQuran = card is Card.Ayah && place.language == "ar")
+}
+
+private data class HomeWords(val card: Card, val text: String, val hadith: Hadith?)
+
+private fun FindPlace.wordsForHome(card: Card, hadiths: Hadiths): HomeWords? {
+    val hadith = (card as? Card.OfHadith)?.let { hadiths[it.id] }
+    val whole = when (card) {
+        is Card.Ayah -> if (language == "ar") quran.beginning(card.number) else translation?.get(card.number)?.text
+        is Card.OfHadith -> hadith?.text
     }
+    val text = whole?.beginning(HOME_LETTERS)?.takeIf { it.length <= HOME_MOST } ?: return null
+    return HomeWords(card, text, hadith)
 }
 
 /** Searching goes through a meaning in the user's language, even when they read the Arabic alone. */

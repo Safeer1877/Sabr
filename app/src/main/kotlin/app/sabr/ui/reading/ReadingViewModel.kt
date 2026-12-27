@@ -9,6 +9,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.sabr.appContainer
 import app.sabr.content.ReaderLook
+import app.sabr.core.feed.Card
 import app.sabr.core.practice.SavedKind
 import app.sabr.core.quran.Quran
 import app.sabr.core.quran.ReadingNews
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 /** The Qur'an and the hadiths: what is open, and what the user reads, hears and keeps. */
 class ReadingViewModel(application: Application) : AndroidViewModel(application) {
@@ -50,6 +52,18 @@ class ReadingViewModel(application: Application) : AndroidViewModel(application)
     var momentFrom by mutableStateOf(Destination.HOME)
         private set
     var momentCard by mutableIntStateOf(0)
+    var momentFirst: Card? = null
+        private set
+
+    /** Which words greet on Home. Every visit has others. */
+    var homeVisit by mutableIntStateOf(Random.nextInt())
+        private set
+    var homeCard: Card? = null
+
+    fun greetAgain() {
+        homeVisit = Random.nextInt()
+    }
+
     var question by mutableStateOf("")
 
     /** Whether the list of what was kept shows ayahs or hadiths. */
@@ -70,8 +84,10 @@ class ReadingViewModel(application: Application) : AndroidViewModel(application)
 
     fun openSura(number: Int, from: Destination) = open(quran.value?.let { it.suras[number - 1].first }, from)
 
+    /** The words of Home open first: whoever taps them wants to read exactly those. */
     fun openMoment(from: Destination) {
         momentFrom = from
+        momentFirst = homeCard
         momentCard = 0
     }
 

@@ -871,7 +871,7 @@
     </plurals>
     <string name="hadith_ask_detail">ابحث بكلماتك</string>
     <string name="feed_for_you">لك</string>
-    <string name="feed_comma">"، "</string>
+    <string name="feed_comma">، </string>
     <string name="feed_read_all">المس لقراءة الحديث كاملًا</string>
     <string name="feed_like">أعجبني</string>
     <string name="feed_unlike">إلغاء الإعجاب</string>
@@ -1093,4 +1093,8 @@
     </plurals>
 
     <string name="guard_needs_permission">لا يستطيع صبر العمل داخل تطبيقاتك بعد. ينقصه إذن واحد.</string>
+
+    <string name="share_meaning">مع التفسير</string>
+    <string name="share_meaning_detail">التفسير الميسّر تحت الآية.</string>
+    <string name="share_other_look">شكل آخر</string>
 </resources>

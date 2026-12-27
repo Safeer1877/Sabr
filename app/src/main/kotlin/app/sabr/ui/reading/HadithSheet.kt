@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -27,8 +28,12 @@ import app.sabr.core.hadith.Hadith
 import app.sabr.core.hadith.HadithLesson
 import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
+import app.sabr.ui.TestTags
 import app.sabr.ui.design.Sheet
 import app.sabr.ui.design.TALL_SHEET
+import app.sabr.ui.feed.LocalShare
+import app.sabr.ui.feed.Shareable
+import app.sabr.ui.feed.shareable
 import app.sabr.ui.screens.Chevron
 import app.sabr.ui.screens.SettingRow
 import app.sabr.ui.screens.shareText
@@ -58,7 +63,7 @@ fun BoxScope.HadithSheet(place: FindPlace, id: Int?, actions: FindActions, onClo
                     modifier = Modifier.weight(1f),
                 )
                 KeepButton(actions.isKept(hadith), { actions.onKeep(hadith) })
-                ShareHadith(hadith)
+                ShareHadith(hadith, place)
             }
         }
         TalkRow("${hadith.text}\n\n${sourceOf(hadith)}")
@@ -74,12 +79,21 @@ fun BoxScope.HadithSheet(place: FindPlace, id: Int?, actions: FindActions, onClo
 }
 
 @Composable
-fun ShareHadith(hadith: Hadith) {
+fun ShareHadith(hadith: Hadith, place: FindPlace) {
     val context = LocalContext.current
-    val credit = stringResource(R.string.hadith_credit, hadith.id)
-    RoundButton(Icons.Filled.Share, stringResource(R.string.share), {
-        context.shareText("${hadith.text}\n\n${hadith.source}\n${hadith.grade}\n\n$credit")
-    })
+    ShareRound { context.shareable(hadith, place.books) }
+}
+
+/** Shows the picture first. Everything that can be shared goes this way. */
+@Composable
+fun ShareRound(what: () -> Shareable) {
+    val share = LocalShare.current
+    RoundButton(
+        Icons.Filled.Share,
+        stringResource(R.string.share),
+        { share.open(what()) },
+        Modifier.testTag(TestTags.SHARE),
+    )
 }
 
 /** Begins a talk in the group people already have, about the very words, with their source beside them. */

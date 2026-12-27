@@ -92,8 +92,12 @@ import app.sabr.ui.feed.FeedScreen
 import app.sabr.ui.feed.FeedState
 import app.sabr.ui.feed.LearnedSheet
 import app.sabr.ui.feed.LivingScene
+import app.sabr.ui.feed.PictureLook
 import app.sabr.ui.feed.SceneKind
+import app.sabr.ui.feed.ShareBox
 import app.sabr.ui.feed.ShareSheet
+import app.sabr.ui.feed.Shareable
+import app.sabr.ui.feed.shareable
 import app.sabr.ui.reading.AskScreen
 import app.sabr.ui.reading.AyahSheet
 import app.sabr.ui.reading.FindActions
@@ -564,8 +568,17 @@ class ScreenRenderingTest(private val language: String, private val light: Light
 
     @Test
     fun feedShare() = draw("feed-share", needsBooks = true) {
-        Box { ShareSheet(place, FeedCard(5845, "speech"), feedOf(5845 to "speech"), {}) {} }
+        val hadith = runBlocking { books.hadiths(language) }[5845]!!
+        Share(LocalContext.current.shareable(hadith, books, "speech", PictureLook(SceneKind.GARDEN, 3)))
     }
+
+    @Test
+    fun ayahShare() = draw("ayah-share", needsBooks = true) {
+        Share(Shareable.OfAyah(quran.words(262), meaning?.get(262)?.text, placeOf(quran, 262), credit))
+    }
+
+    @Composable
+    private fun Share(what: Shareable) = Box { ShareSheet(remember { ShareBox() }.apply { open(what) }) }
 
     @Test
     fun feedSound() = draw("feed-sound") { Box { BedSheet(isOpen = true, Bed.SEA, {}) {} } }

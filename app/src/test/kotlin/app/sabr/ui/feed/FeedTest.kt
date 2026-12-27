@@ -22,6 +22,7 @@ import app.sabr.core.feed.FeedCard
 import app.sabr.core.feed.HadithTaste
 import app.sabr.core.feed.Signal
 import app.sabr.core.practice.Practice
+import app.sabr.core.quran.ayahInParts
 import app.sabr.core.window.Light
 import app.sabr.sound.Bed
 import app.sabr.ui.SabrTheme
@@ -131,19 +132,16 @@ class FeedTest {
     fun `a hadith becomes one picture, or several when its words would get too small`() {
         lateinit var painter: PicturePainter
         val longest = (hadiths.all.filter { it.text.length <= 700 }.maxBy { it.text.length })
-        lateinit var words: Map<Int, CardWords>
         compose.setContent {
-            SabrTheme(Light.FAJR) {
-                painter = rememberPicturePainter()
-                words = (cards + FeedCard(longest.id, "knowledge")).associate { it.id to wordsOf(it, hadiths[it.id]!!) }
-            }
+            SabrTheme(Light.FAJR) { painter = rememberPicturePainter() }
         }
         compose.waitForIdle()
         val arabic = runBlocking { books.hadiths("ar") }
         val folder = File("build/screens/shared").apply { mkdirs() }
         fun paint(id: Int, kind: SceneKind, shape: PictureShape, hasArabic: Boolean): Int {
-            val picture = PictureWords(words.getValue(id), arabic[id]?.text.takeIf { hasArabic })
-            val all = painter.paint(picture, LivingScene(kind, id), shape)
+            val hadith = context.shareable(hadiths[id]!!, books, sign = "heart") as Shareable.OfHadith
+            val words = hadith.words(arabic[id]?.text.takeIf { hasArabic })
+            val all = runBlocking { painter.paint(words, PictureLook(kind, id), shape) }
             all.forEachIndexed { index, bitmap ->
                 assertEquals(shape.wide to shape.high, bitmap.width to bitmap.height)
                 File(
@@ -159,11 +157,52 @@ class FeedTest {
         assertTrue(paint(longest.id, SceneKind.DUNES, PictureShape.POST, hasArabic = true) in 2..4)
         // The longest single sentences there are. They are never cut, and never run over the edge.
         val hardest = listOf(66234, 3503, 3293, 4817).map { id ->
-            PictureWords(CardWords(hadiths[id] ?: arabic[id]!!, "patience", "", ""), arabic[id]!!.text)
+            PictureWords(arabic[id]!!.text, (hadiths[id] ?: arabic[id]!!).text, "")
         }
         PictureShape.entries.forEach { shape ->
             val pages = hardest.flatMap { painter.pagesOf(it, shape) }
             assertTrue(pages.all { with(painter) { it.height() <= roomIn(shape) } })
+        }
+    }
+
+    /** Every one of the 6236 can be shared. None runs over the edge, and none loses a word. */
+    @Test
+    fun `an ayah of any length becomes pictures with every word of it`() {
+        lateinit var painter: PicturePainter
+        compose.setContent {
+            SabrTheme(Light.FAJR) { painter = rememberPicturePainter() }
+        }
+        compose.waitForIdle()
+        val quran = runBlocking { books.quran() }
+        val meaning = runBlocking { books.translation("english_saheeh") }!!
+        val folder = File("build/screens/shared").apply { mkdirs() }
+        // The verse of the debt, the longest between two pauses, the verse of the throne, and a short one.
+        val shown = listOf("2:282", "4:23", "33:35", "2:255", "94:5").map { quran.ayah(it)!! }
+        shown.forEach { ayah ->
+            val what = Shareable.OfAyah(quran.words(ayah), meaning[ayah].text, quran.reference(ayah), "Saheeh")
+            PictureShape.entries.forEach { shape ->
+                val pages = painter.pagesOf(what.words(hasMeaning = true), shape)
+                assertTrue("$ayah $shape", pages.all { with(painter) { it.height() <= roomIn(shape) } })
+                val pictures = runBlocking { painter.paint(what.words(hasMeaning = true), what.look, shape) }
+                pictures.forEachIndexed { index, bitmap ->
+                    File(folder, "ayah-$ayah-${shape.name}-$index.png").outputStream()
+                        .use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                }
+            }
+        }
+        quran.suras.flatMap { it.first..it.last }.forEach { ayah ->
+            val words = quran.words(ayah)
+            assertEquals(words, ayahInParts(words, 90).joinToString(" "))
+        }
+    }
+
+    @Test
+    fun `another look is never the same drawing`() {
+        var look = PictureLook.any()
+        repeat(50) {
+            val next = look.other()
+            assertNotEquals(look.kind, next.kind)
+            look = next
         }
     }
 
@@ -178,10 +217,9 @@ class FeedTest {
         listOf(7, 412, 1_204, 11_000).forEach { assertEquals(1, painter.numberOf(it).lineCount) }
         val file = File("build/screens/shared").apply { mkdirs() }.resolve("days.png")
         file.outputStream().use {
-            painter.paintDays(
-                1_204,
-                "days with Sabr",
-            ).compress(Bitmap.CompressFormat.PNG, 100, it)
+            runBlocking {
+                painter.paintDays(1_204, "days with Sabr", PictureLook(SceneKind.NIGHT, 1), PictureShape.STORY)
+            }.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }
 }

@@ -13,7 +13,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -46,11 +44,11 @@ import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.Sheet
 import app.sabr.ui.design.TALL_SHEET
 import app.sabr.ui.design.rememberTapFeedback
+import app.sabr.ui.feed.Shareable
 import app.sabr.ui.screens.Chevron
 import app.sabr.ui.screens.Paragraph
 import app.sabr.ui.screens.SettingRow
 import app.sabr.ui.screens.keepingMarks
-import app.sabr.ui.screens.shareText
 
 /** How the Qur'an is shown, followed and heard. The page behind changes at once. */
 @Composable
@@ -196,7 +194,6 @@ fun BoxScope.AyahSheet(
     if (ayah > 0) shown[0] = ayah
     val number = shown[0]
     val quran = book.quran
-    val context = LocalContext.current
     val title = placeOf(quran, number)
     Sheet(ayah > 0, title, onClose, highest = TALL_SHEET) {
         Row(
@@ -209,9 +206,7 @@ fun BoxScope.AyahSheet(
             IconWord(Icons.Filled.PlayArrow, stringResource(R.string.listen_from_here), onListen)
             Row {
                 KeepButton(isKept, onKeep)
-                RoundButton(Icons.Filled.Share, stringResource(R.string.share), {
-                    context.shareText(quran.shareable(number, book, title))
-                })
+                ShareRound { quran.shareable(number, book, title) }
             }
         }
         Column(Modifier.padding(horizontal = Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
@@ -229,7 +224,7 @@ fun BoxScope.AyahSheet(
                 number,
             )?.let { Passage(stringResource(R.string.ayah_explanation), AnnotatedString(it.text)) }
         }
-        TalkRow(quran.shareable(number, book, title))
+        TalkRow(quran.shareable(number, book, title).text)
     }
 }
 
@@ -248,11 +243,8 @@ private fun Passage(title: String?, text: AnnotatedString) {
 }
 
 /** The ayah as it is sent to someone: whole, with its meaning, its place and whose translation it is. */
-private fun Quran.shareable(ayah: Int, book: OpenBook, title: String): String = listOfNotNull(
-    words(ayah),
-    book.translation?.get(ayah)?.text,
-    title + book.credit?.takeIf { book.translation != null }?.let { "\n$it" }.orEmpty(),
-).joinToString("\n\n")
+private fun Quran.shareable(ayah: Int, book: OpenBook, title: String): Shareable =
+    Shareable.OfAyah(words(ayah), book.translation?.get(ayah)?.text, title, book.credit)
 
 private const val SMALLEST_SAMPLE = 16
 private const val SAMPLE_STEP = 5

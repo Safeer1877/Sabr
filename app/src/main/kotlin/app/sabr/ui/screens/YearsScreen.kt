@@ -14,11 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -26,7 +22,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -42,16 +37,13 @@ import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.WindowColors
 import app.sabr.ui.design.PrimaryButton
-import app.sabr.ui.feed.rememberPicturePainter
-import app.sabr.ui.feed.sharePictures
+import app.sabr.ui.feed.LocalShare
+import app.sabr.ui.feed.Shareable
 import app.sabr.ui.today
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
 import app.sabr.ui.window.safeTop
 import app.sabr.ui.window.stageShare
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -213,22 +205,12 @@ private fun Sum(story: Story, practice: Practice, journey: Journey, stars: Int) 
 
 @Composable
 private fun ShareDays(days: Int) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val painter = rememberPicturePainter()
+    val share = LocalShare.current
     val words = pluralStringResource(R.plurals.years_picture, days)
-    var isBusy by remember { mutableStateOf(false) }
     PrimaryButton(
         stringResource(R.string.years_share),
-        {
-            isBusy = true
-            scope.launch {
-                context.sharePictures(listOf(withContext(Dispatchers.Default) { painter.paintDays(days, words) }))
-                isBusy = false
-            }
-        },
+        { share.open(Shareable.OfDays(days, words)) },
         Modifier.fillMaxWidth().padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg),
-        enabled = !isBusy,
     )
     Paragraph(stringResource(R.string.years_share_detail))
 }

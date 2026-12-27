@@ -29,61 +29,91 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.createBitmap
-import app.sabr.R
 import app.sabr.core.hadith.inParts
+import app.sabr.core.quran.ayahInParts
 import app.sabr.ui.reading.isLatin
+import app.sabr.ui.reading.quranStyle
+import app.sabr.ui.screens.keepingMarks
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
-/** What a picture says. With [arabic] the words of the original stand above their meaning. */
-class PictureWords(val words: CardWords, val arabic: String?)
+/** What a picture says, and how it looks. Without [arabic] or without [meaning] the other stands alone. */
+class PictureWords(
+    val arabic: String?,
+    val meaning: String?,
+    val source: String,
+    val credit: String = "",
+    val isQuran: Boolean = false,
+    val sign: String? = null,
+)
+
+/** Every letter the painter writes with. */
+class PictureLetters(val usual: TextStyle, val isLatin: Boolean)
 
 /**
- * Paints a hadith as a picture that can be sent to others. The hadith is always there to its last word, with
- * its source and how sound it is. One that is too long goes on in a second picture.
+ * Paints words as a picture that can be sent to others. They are always there to the last one, with their
+ * source. What is too long goes on in a second picture. Every picture has a drawing of its own: two that are
+ * painted at the same time must never share one, or the phone ends the app.
  */
 class PicturePainter(
     private val measurer: TextMeasurer,
-    private val style: TextStyle,
-    private val arabicStyle: TextStyle,
+    private val letters: PictureLetters,
     private val signs: Map<String, Path>,
-    private val isLatin: Boolean,
-    private val credit: (Int) -> String,
 ) {
     internal class Page(val arabic: TextLayoutResult?, val text: TextLayoutResult?)
 
-    fun paint(words: PictureWords, scene: LivingScene, shape: PictureShape): List<Bitmap> {
-        val pages = pagesOf(words, shape)
-        return pages.mapIndexed { index, page ->
-            val part = if (pages.size > 1) "${index + 1}/${pages.size}" else null
-            paint(page, words.words, scene, shape, part)
+    /** Stops between two steps when nobody waits for the picture any more. */
+    suspend fun paint(words: PictureWords, look: PictureLook, shape: PictureShape): List<Bitmap> =
+        withContext(oneAtATime) {
+            val pages = pagesOf(words, shape) { ensureActive() }
+            pages.mapIndexed { index, page ->
+                ensureActive()
+                paint(page, words, look, shape, if (pages.size > 1) "${index + 1}/${pages.size}" else null)
+            }
         }
-    }
 
     /** The largest letters with which everything fits on one picture, or else the smallest on several. */
-    internal fun pagesOf(words: PictureWords, shape: PictureShape): List<Page> {
+    internal fun pagesOf(words: PictureWords, shape: PictureShape, onStep: () -> Unit = {}): List<Page> {
         val room = roomIn(shape)
+        val original = { text: String, size: Int -> if (words.isQuran) ayah(text, size) else arabic(text, size) }
         SIZES.forEach { size ->
-            val page = Page(words.arabic?.let { arabic(it, size) }, text(words.words.hadith.text, size))
+            onStep()
+            // The meaning of an ayah stands back behind its own words.
+            val below = if (words.isQuran && words.arabic != null) maxOf(size * 2 / 3, SMALLEST_MEANING) else size
+            val page = Page(words.arabic?.let { original(it, size) }, words.meaning?.let { text(it, below) })
             if (page.height() <= room) return listOf(page)
         }
-        val arabic = words.arabic?.let { fit(it, room, ::arabic) }.orEmpty()
-        val texts = fit(words.words.hadith.text, room, ::text)
+        onStep()
+        val cut = if (words.isQuran) ::ayahInParts else ::inParts
+        val sizes = if (words.isQuran) QURAN_PARTS else SMALLER
+        val arabic = words.arabic?.let { fit(it, room, sizes, cut, original) }.orEmpty()
+        onStep()
+        val texts = words.meaning?.let { fit(it, room, SMALLER, ::inParts, ::text) }.orEmpty()
         return arabic.map { Page(it, null) } + texts.map { Page(null, it) }
     }
 
     /**
-     * Cuts only at the end of a sentence, into as few parts as fit. One long sentence is never cut, so for
-     * it the letters become smaller than anywhere else.
+     * Cuts only where [cut] allows it, into as few parts as fit. One long sentence is never cut, so for it
+     * the letters become smaller than anywhere else.
      */
-    private fun fit(text: String, room: Float, measure: (String, Int) -> TextLayoutResult): List<TextLayoutResult> {
-        SMALLER.forEach { size ->
+    private fun fit(
+        text: String,
+        room: Float,
+        sizes: List<Int>,
+        cut: (String, Int) -> List<String>,
+        measure: (String, Int) -> TextLayoutResult,
+    ): List<TextLayoutResult> {
+        SIZES.forEach { size -> measure(text, size).takeIf { it.size.height <= room }?.let { return listOf(it) } }
+        sizes.forEach { size ->
             var most = text.length
             while (most > SHORTEST_PART) {
-                val parts = inParts(text, most).map { measure(it, size) }
+                val parts = cut(text, most).map { measure(it, size) }
                 if (parts.all { it.size.height <= room }) return parts
                 most = most * 4 / 5
             }
         }
-        return inParts(text, SHORTEST_PART).map { measure(it, SMALLER.last()) }
+        return cut(text, SHORTEST_PART).map { measure(it, sizes.last()) }
     }
 
     internal fun Page.height(): Float =
@@ -97,10 +127,10 @@ class PicturePainter(
 
     private fun text(text: String, size: Int) = measurer.measure(
         withSpoken(text),
-        style.copy(
+        letters.usual.copy(
             color = CARD_INK,
             fontSize = size.sp,
-            lineHeight = (size * if (isLatin) LATIN_LINE else ARABIC_LINE).sp,
+            lineHeight = (size * if (letters.isLatin) LATIN_LINE else ARABIC_LINE).sp,
             textAlign = TextAlign.Center,
             textDirection = TextDirection.Content,
             shadow = SHADE,
@@ -111,7 +141,7 @@ class PicturePainter(
 
     private fun arabic(text: String, size: Int) = measurer.measure(
         withSpoken(text),
-        arabicStyle.copy(
+        letters.usual.copy(
             color = CARD_INK,
             fontSize = (size * 1.08f).sp,
             lineHeight = (size * 1.08f * ARABIC_LINE).sp,
@@ -123,21 +153,33 @@ class PicturePainter(
         density = DENSITY,
     )
 
-    private fun small(text: String, color: Color, size: Int = 12) = measurer.measure(
-        text,
-        style.copy(color = color, fontSize = size.sp, lineHeight = (size * 1.6f).sp, textAlign = TextAlign.Center),
+    /** The words of the Qur'an, in the letters and with the room between the lines they have in the reader. */
+    private fun ayah(text: String, size: Int) = measurer.measure(
+        text.keepingMarks(),
+        quranStyle(size).copy(color = CARD_INK, textAlign = TextAlign.Center, shadow = SHADE),
         constraints = WIDTH,
         density = DENSITY,
     )
 
-    private fun paint(page: Page, words: CardWords, scene: LivingScene, shape: PictureShape, part: String?): Bitmap {
+    private fun small(text: String, color: Color, size: Int = 12) = measurer.measure(
+        text,
+        letters.usual.copy(
+            color = color,
+            fontSize = size.sp,
+            lineHeight = (size * 1.6f).sp,
+            textAlign = TextAlign.Center,
+        ),
+        constraints = WIDTH,
+        density = DENSITY,
+    )
+
+    private fun paint(page: Page, words: PictureWords, look: PictureLook, shape: PictureShape, part: String?): Bitmap {
         val picture = createBitmap(shape.wide, shape.high)
         val size = Size(shape.wide.toFloat(), shape.high.toFloat())
         CanvasDrawScope().draw(DENSITY, LayoutDirection.Ltr, Canvas(picture.asImageBitmap()), size) {
-            with(scene) { draw(MOMENT) }
-            veil(scene.kind)
+            scenery(look)
             var top = topOf(shape) * UNIT + (roomIn(shape) - page.height()) / 2
-            signs[words.subject]?.let {
+            signs[words.sign]?.let {
                 drawSign(
                     it,
                     34 * UNIT,
@@ -161,14 +203,19 @@ class PicturePainter(
         return sizes.firstOrNull { it.lineCount == 1 } ?: sizes.last()
     }
 
-    /** The days with Sabr as a picture: only the number, and nothing of what was done in them. */
-    fun paintDays(days: Int, words: String): Bitmap {
-        val shape = PictureShape.STORY
+    private fun DrawScope.scenery(look: PictureLook) {
+        with(LivingScene(look.kind, look.seed)) { draw(MOMENT) }
+        veil(look.kind)
+    }
+
+    suspend fun paintDays(days: Int, words: String, look: PictureLook, shape: PictureShape): Bitmap =
+        withContext(oneAtATime) { daysPicture(days, words, look, shape) }
+
+    private fun daysPicture(days: Int, words: String, look: PictureLook, shape: PictureShape): Bitmap {
         val picture = createBitmap(shape.wide, shape.high)
         val size = Size(shape.wide.toFloat(), shape.high.toFloat())
         CanvasDrawScope().draw(DENSITY, LayoutDirection.Ltr, Canvas(picture.asImageBitmap()), size) {
-            with(LivingScene(SceneKind.NIGHT, days)) { draw(MOMENT) }
-            veil(SceneKind.NIGHT)
+            scenery(look)
             val lines = listOf(numberOf(days), small(words, CARD_INK, WORDS))
             var top = (size.height - lines.sumOf { it.size.height }) / 2
             lines.forEach {
@@ -181,11 +228,11 @@ class PicturePainter(
         return picture
     }
 
-    private fun DrawScope.foot(words: CardWords, shape: PictureShape, part: String?) {
+    private fun DrawScope.foot(words: PictureWords, shape: PictureShape, part: String?) {
         var top = size.height - (footOf(shape) - 14) * UNIT
         listOfNotNull(
             small(listOfNotNull(words.source, part).joinToString("  "), CARD_INK),
-            small(credit(words.hadith.id), CARD_INK.copy(alpha = 0.8f), 9),
+            words.credit.takeIf { it.isNotEmpty() }?.let { small(it, CARD_INK.copy(alpha = 0.8f), 9) },
             small("Sabr", CARD_LIGHT, 15),
         ).forEach {
             drawText(it, topLeft = Offset((size.width - it.size.width) / 2, top))
@@ -194,11 +241,17 @@ class PicturePainter(
     }
 
     private companion object {
+        /** Whoever taps quickly through the choices gets one picture after the other, not all of them at once. */
+        val oneAtATime = Dispatchers.Default.limitedParallelism(1)
+
         /** Pixels for one dp of a card that is as wide as a phone. */
         const val UNIT = 1080f / 380f
         val DENSITY = Density(UNIT, 1f)
         val WIDTH = Constraints.fixedWidth((328 * UNIT).toInt())
         val SIZES = listOf(30, 27, 24, 22, 20, 18, 16, 15, 14)
+
+        /** The words of the Qur'an rather go on in one more picture than become small. */
+        val QURAN_PARTS = listOf(18, 16, 14, 12)
         val SMALLER = listOf(14, 13, 12, 11, 10, 9)
         val SHADE = Shadow(Color.Black.copy(alpha = 0.45f), Offset(0f, UNIT), 9f * UNIT)
         const val BETWEEN = 22f
@@ -206,6 +259,7 @@ class PicturePainter(
         const val WORDS = 24
         const val NAME = 18
         const val SHORTEST_PART = 80
+        const val SMALLEST_MEANING = 13
 
         /** The second of its life at which a drawing is taken. */
         const val MOMENT = 6f
@@ -219,12 +273,6 @@ fun rememberPicturePainter(): PicturePainter {
     val style = MaterialTheme.typography.titleLarge
     val isLatin = isLatin()
     return remember(context, measurer, style, isLatin) {
-        PicturePainter(
-            measurer,
-            style,
-            style,
-            Signs.of(context),
-            isLatin,
-        ) { context.getString(R.string.hadith_credit, it) }
+        PicturePainter(measurer, PictureLetters(style, isLatin), Signs.of(context))
     }
 }

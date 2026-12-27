@@ -57,8 +57,9 @@ fun BoxScope.Sheet(
     highest: Float = LOOKING_ON,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    BackHandler(enabled = isOpen, onBack = onClose)
     if (isOpen) {
+        // Asked only while it is open: Back then closes what was opened last.
+        BackHandler(onBack = onClose)
         Box(
             Modifier
                 .fillMaxSize()

@@ -58,6 +58,9 @@ import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
 import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.rememberMotionEnabled
+import app.sabr.ui.feed.LocalShare
+import app.sabr.ui.feed.ShareBox
+import app.sabr.ui.feed.ShareSheet
 import app.sabr.ui.screens.AlwaysOnReminderDialog
 import app.sabr.ui.screens.HORIZON_HEIGHT
 import app.sabr.ui.screens.HorizonActions
@@ -119,7 +122,8 @@ fun SabrApp(
         isLookOpen = isLookOpen,
     )
     val isAtHorizon = screen.tab != null
-    CompositionLocalProvider(LocalContentColor provides LocalWindowColors.current.ink) {
+    val share = viewModel<ShareBox>()
+    CompositionLocalProvider(LocalContentColor provides LocalWindowColors.current.ink, LocalShare provides share) {
         SabrWindow(stage, rememberScene(stage, pager, isAtHorizon)) {
             ScreenTransitions(state, screen, onLook = {
                 viewModel.navigate(Destination.HOME)
@@ -138,6 +142,7 @@ fun SabrApp(
                 onSpin = { stage.spins++ },
                 onClose = { isLookOpen = false },
             )
+            ShareSheet(share)
         }
     }
     if (state.showAlwaysOnReminder) {

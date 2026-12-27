@@ -791,7 +791,7 @@
     </plurals>
     <string name="hadith_ask_detail">اپنے الفاظ میں تلاش کریں</string>
     <string name="feed_for_you">آپ کے لیے</string>
-    <string name="feed_comma">"، "</string>
+    <string name="feed_comma">، </string>
     <string name="feed_read_all">پوری حدیث پڑھنے کے لیے چھوئیں</string>
     <string name="feed_like">پسند کریں</string>
     <string name="feed_unlike">پسند ہٹائیں</string>
@@ -969,4 +969,8 @@
     </plurals>
 
     <string name="guard_needs_permission">صبر ابھی آپ کی ایپس کے اندر کام نہیں کر سکتا۔ ایک اجازت باقی ہے۔</string>
+
+    <string name="share_meaning">معنی کے ساتھ</string>
+    <string name="share_meaning_detail">عربی کے نیچے ترجمہ، مترجم کے نام کے ساتھ۔</string>
+    <string name="share_other_look">دوسرا انداز</string>
 </resources>

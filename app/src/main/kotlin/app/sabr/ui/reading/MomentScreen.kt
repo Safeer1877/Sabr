@@ -21,8 +21,6 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -58,9 +55,9 @@ import app.sabr.ui.design.PrimaryButton
 import app.sabr.ui.design.QuietButton
 import app.sabr.ui.design.edgeFade
 import app.sabr.ui.design.rememberFeeling
+import app.sabr.ui.feed.Shareable
 import app.sabr.ui.screens.ScreenHeader
 import app.sabr.ui.screens.keepingMarks
-import app.sabr.ui.screens.shareText
 import app.sabr.ui.window.LocalWindowStage
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
@@ -105,7 +102,7 @@ fun MomentScreen(
             CardSpace(pager, index) {
                 when (val card = cards.getOrNull(index)) {
                     is Card.Ayah -> AyahCard(place, card.number, credit, practice, actions)
-                    is Card.OfHadith -> hadiths[card.id]?.let { HadithCard(it, practice, actions) }
+                    is Card.OfHadith -> hadiths[card.id]?.let { HadithCard(it, place, practice, actions) }
                     null -> Enough(actions.onBack)
                 }
             }
@@ -149,7 +146,6 @@ private fun CardSpace(pager: PagerState, index: Int, content: @Composable Column
 
 @Composable
 private fun AyahCard(place: FindPlace, ayah: Int, credit: String?, practice: Practice, actions: MomentActions) {
-    val context = LocalContext.current
     val words = place.quran.words(ayah)
     val meaning = place.translation?.get(ayah)?.text
     val where = placeOf(place.quran, ayah)
@@ -162,22 +158,18 @@ private fun AyahCard(place: FindPlace, ayah: Int, credit: String?, practice: Pra
     Source(listOfNotNull(where, credit.takeIf { meaning != null }).joinToString("\n"))
     Row(verticalAlignment = Alignment.CenterVertically) {
         KeepButton(practice.isSaved(SavedKind.AYAH, ayah), { actions.onKeep(SavedKind.AYAH, ayah) })
-        RoundButton(Icons.Filled.Share, stringResource(R.string.share), {
-            context.shareText(
-                listOfNotNull(words, meaning, where, credit.takeIf { meaning != null }).joinToString("\n\n"),
-            )
-        })
+        ShareRound { Shareable.OfAyah(words, meaning, where, credit) }
         QuietButton(stringResource(R.string.moment_open), { actions.onOpen(ayah) })
     }
 }
 
 @Composable
-private fun HadithCard(hadith: Hadith, practice: Practice, actions: MomentActions) {
+private fun HadithCard(hadith: Hadith, place: FindPlace, practice: Practice, actions: MomentActions) {
     Said(AnnotatedString(hadith.text), MaterialTheme.typography.titleLarge.forHadith())
     Source(sourceOf(hadith))
     Row(verticalAlignment = Alignment.CenterVertically) {
         KeepButton(practice.isSaved(SavedKind.HADITH, hadith.id), { actions.onKeep(SavedKind.HADITH, hadith.id) })
-        ShareHadith(hadith)
+        ShareHadith(hadith, place)
     }
 }
 
