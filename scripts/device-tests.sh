@@ -12,7 +12,7 @@ log=$!
 # In a run of chosen tests somebody is looking for something: a debugger stands beside the emulated phone, and
 # writes down where it was if it dies.
 if [ -n "${TESTS:-}" ]; then
-  command -v gdb > /dev/null || sudo apt-get install -y -q gdb > /dev/null 2>&1
+  command -v gdb > /dev/null || (sudo apt-get update -q && sudo apt-get install -y -q gdb) > /dev/null 2>&1
   phone=$(pgrep -f qemu-system | head -1)
   sudo gdb -p "$phone" -batch \
     -ex "handle SIGUSR1 SIGUSR2 SIGPIPE SIGALRM SIGCHLD SIG32 SIG33 SIG34 SIG35 nostop noprint pass" \

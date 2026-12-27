@@ -89,7 +89,11 @@ class Walker(private val compose: Rule) {
 
     /** Lets the phone's own page for sharing come up, looks at it, and closes it. */
     fun closeChooser(name: String) {
-        TestEnvironment.waitUntil("the phone to show with whom one can share") { !compose.activity.hasWindowFocus() }
+        TestEnvironment.waitUntil("the phone to show with whom one can share") {
+            // The picture is written away from the screen, and Sabr takes it up with its next frame.
+            compose.mainClock.advanceTimeByFrame()
+            !compose.activity.hasWindowFocus()
+        }
         capture(name)
         TestEnvironment.waitUntil("the way back from sharing") {
             if (!compose.activity.hasWindowFocus()) TestEnvironment.shell("input keyevent KEYCODE_BACK")

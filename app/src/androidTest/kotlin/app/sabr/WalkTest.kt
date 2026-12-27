@@ -209,8 +209,7 @@ class WalkTest {
             val greeting = words(R.string.tab_quran)
             await(hasText(greeting))
             // A lower screen keeps them behind the button, and what needs the user comes before them.
-            val needsUser = isThere(hasText(words(R.string.home_needs_you)))
-            if (hasRoomForWords() && !needsUser) await(hasTestTag(TestTags.HOME_WORDS))
+            if (hasRoomForWords()) await(hasTestTag(TestTags.HOME_WORDS) or hasText(words(R.string.home_needs_you)))
             capture("language-${language.tag}")
             tapTag(TestTags.SETTINGS_OPEN)
             await(hasText(words(R.string.settings_title)))

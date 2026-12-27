@@ -8,6 +8,7 @@ import android.opengl.GLSurfaceView
 import android.os.Looper
 import android.util.Log
 import android.view.Choreographer
+import android.view.SurfaceHolder
 import androidx.core.graphics.get
 import app.sabr.core.window.Programs
 import app.sabr.core.window.Scene
@@ -59,6 +60,15 @@ internal class WindowView(
         painter.widthInDp = width / resources.displayMetrics.density
         // Beyond this the eye sees no difference, but the battery does.
         if (width > WIDEST) holder.setFixedSize(WIDEST, height * WIDEST / width) else holder.setSizeFromLayout()
+    }
+
+    /**
+     * Android holds back the whole page until this says that the window is painted. At the start that would leave
+     * people in front of an empty screen until the graphics chip is ready, although the same sky already lies over
+     * the window. Later nothing lies over it, so then the page does wait.
+     */
+    override fun surfaceRedrawNeededAsync(holder: SurfaceHolder, finishDrawing: Runnable) {
+        if (painter.hasDrawn) super.surfaceRedrawNeededAsync(holder, finishDrawing) else finishDrawing.run()
     }
 
     override fun onAttachedToWindow() {
@@ -124,7 +134,10 @@ private class Renderer(
     private val onFirstFrame: () -> Unit,
     private val onFailed: () -> Unit,
 ) : GLSurfaceView.Renderer {
-    private var drawnFrames = 0
+    @Volatile private var drawnFrames = 0
+
+    /** The screen was told of the first picture, and takes away what lay over it. */
+    val hasDrawn: Boolean get() = drawnFrames >= 2
 
     /** Never an empty one, or a slow phone would show an empty window until the app's own arrives. */
     @Volatile var scene = first
