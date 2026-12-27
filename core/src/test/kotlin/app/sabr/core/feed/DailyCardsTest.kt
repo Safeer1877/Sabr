@@ -54,6 +54,14 @@ class DailyCardsTest {
     }
 
     @Test
+    fun `an ayah that only finishes the sentence of others never stands alone`() {
+        val parts = listOf("25:70", "103:1", "114:4").mapNotNull(quran::ayah).map(Card::Ayah)
+        assertEquals(3, parts.size)
+        assertTrue((20_000L..20_400L).none { day -> cards(day).any { it in parts } })
+        assertTrue(DailyCards.forHome(topics, quran, hadiths, Random(1)).none { it in parts })
+    }
+
+    @Test
     fun `the words that were on Home open first, and never twice`() {
         val today = cards(20_000)
         val onHome = DailyCards.forHome(topics, quran, hadiths, Random(3)).first()

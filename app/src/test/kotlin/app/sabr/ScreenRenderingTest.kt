@@ -126,6 +126,7 @@ import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
 import app.sabr.ui.screens.AllyScreen
+import app.sabr.ui.screens.BeadsScreen
 import app.sabr.ui.screens.CalmScreen
 import app.sabr.ui.screens.CooldownActions
 import app.sabr.ui.screens.CooldownScreen
@@ -172,6 +173,7 @@ import app.sabr.ui.screens.YearsActions
 import app.sabr.ui.screens.YearsScreen
 import app.sabr.ui.screens.guardLayers
 import app.sabr.ui.today
+import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.SabrWindow
 import app.sabr.ui.window.WindowStage
 import kotlinx.coroutines.CoroutineScope
@@ -435,6 +437,18 @@ class ScreenRenderingTest(private val language: String, private val light: Light
         "heart",
         Tab.HEART,
     ) { HeartScreen(journey, practice, reflections, {}, {}, it) }
+
+    @Test
+    fun beads() = draw("beads") {
+        LocalWindowStage.current.beads.show(BeadPlace(1, 12))
+        BeadsScreen(practice.copy(beads = BeadPlace(1, 12)), reflections, {}, {}) {}
+    }
+
+    @Test
+    fun beadsRoundDone() = draw("beads-round-done") {
+        LocalWindowStage.current.beads.show(BeadPlace(0, 33))
+        BeadsScreen(practice.copy(beads = BeadPlace(0, 33)), reflections, {}, {}) {}
+    }
 
     private val books by lazy {
         BookLibrary(ApplicationProvider.getApplicationContext(), CoroutineScope(Dispatchers.Default))
@@ -830,6 +844,7 @@ class ScreenRenderingTest(private val language: String, private val light: Light
                     stage.isWelcome = name.startsWith("welcome") || name.startsWith("protect-")
                     val subject = when {
                         tab != null -> Subject.Places
+                        name.startsWith("beads") -> Subject.Places
                         stage.isWelcome || name.startsWith("setup") -> stage.greeting
                         name.startsWith("protection") -> Subject.Arches
                         else -> stage.count?.let { Subject.Number("$it") } ?: Subject.Nothing

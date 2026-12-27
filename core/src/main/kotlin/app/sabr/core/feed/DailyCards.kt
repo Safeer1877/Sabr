@@ -37,6 +37,15 @@ object DailyCards {
     private val personal = setOf("desire", "marriage", "alcohol")
     private val personalAyahs = setOf("2:187", "3:135")
 
+    /**
+     * These finish or begin a sentence that other ayahs carry. Whoever searches finds them where they belong;
+     * a card on its own shows only what is whole on its own.
+     */
+    private val partOfMore = setOf(
+        "2:156", "2:184", "3:134", "25:28", "25:70", "42:37", "43:67", "71:10", "73:4", "89:27", "90:17", "103:1",
+        "104:1", "113:5", "114:4",
+    )
+
     /** The topics that fit what someone's own notes say is hard for them. */
     fun helpful(hardest: Trigger?): List<String> = help[hardest].orEmpty()
 
@@ -54,7 +63,7 @@ object DailyCards {
      */
     fun forHome(topics: Topics, quran: Quran, hadiths: Hadiths, chance: Random): List<Card> {
         val (own, open) = topics.all.partition { it.key in personal }
-        val ayahs = (own.flatMap { it.ayahs } + personalAyahs).mapNotNull(quran::ayah).toSet()
+        val ayahs = (own.flatMap { it.ayahs } + personalAyahs + partOfMore).mapNotNull(quran::ayah).toSet()
         val sayings = own.flatMap { it.hadiths }.toSet()
         val fitting = open.flatMap { it.ayahs }.mapNotNull(quran::ayah).filter { it !in ayahs }.map(Card::Ayah) +
             open.flatMap { it.hadiths }.filter { it !in sayings && hadiths[it] != null }.map(Card::OfHadith)
@@ -72,7 +81,7 @@ object DailyCards {
     }
 
     private fun cardsOf(topic: Topic, quran: Quran, hadiths: Hadiths, chance: Random): List<Card> {
-        val ayahs = topic.ayahs.mapNotNull(quran::ayah).filter { quran.words(it).length <= LONGEST_AYAH }
+        val ayahs = (topic.ayahs - partOfMore).mapNotNull(quran::ayah).filter { quran.words(it).length <= LONGEST_AYAH }
             .shuffled(chance).map(Card::Ayah)
         val sayings = topic.hadiths.filter { id -> (hadiths[id]?.text?.length ?: Int.MAX_VALUE) <= LONGEST_HADITH }
             .shuffled(chance).map(Card::OfHadith)

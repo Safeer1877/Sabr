@@ -976,4 +976,10 @@
 
     <string name="light_hint_itself">اس پٹی کو چھوئیں تو روشنی خود چلے گی۔ دوبارہ چھوئیں تو رک جائے گی۔</string>
     <string name="light_next">اگلا لفظ روشن کریں</string>
+
+    <string name="beads_open">تسبیح</string>
+    <string name="beads_anywhere">کہیں بھی چھوئیں</string>
+    <string name="beads_change">بدلیں</string>
+    <string name="beads_next">33 بار ہو گیا۔ اب یہ پڑھیں۔</string>
+    <string name="beads_round_done">33 بار ہو گیا۔ چاہیں تو جاری رکھیں۔</string>
 </resources>

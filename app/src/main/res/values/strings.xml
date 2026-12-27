@@ -1003,4 +1003,10 @@
 
     <string name="light_hint_itself">Tap this bar, and the light goes on by itself. Tap again, and it rests.</string>
     <string name="light_next">Light the next word</string>
+
+    <string name="beads_open">Tasbih</string>
+    <string name="beads_anywhere">Tap anywhere</string>
+    <string name="beads_change">Change</string>
+    <string name="beads_next">33 said. Now comes this one.</string>
+    <string name="beads_round_done">33 said. Keep going if you like.</string>
 </resources>

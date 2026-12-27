@@ -1100,4 +1100,10 @@
 
     <string name="light_hint_itself">اضغط هذا الشريط فيمضي الضوء من نفسه، واضغطه ثانية فيتوقف.</string>
     <string name="light_next">أضئ الكلمة التالية</string>
+
+    <string name="beads_open">المسبحة</string>
+    <string name="beads_anywhere">اضغط في أي مكان</string>
+    <string name="beads_change">تغيير</string>
+    <string name="beads_next">قلت ٣٣ مرة، والآن هذا الذِّكر.</string>
+    <string name="beads_round_done">قلت ٣٣ مرة. واصل إن شئت.</string>
 </resources>

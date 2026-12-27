@@ -65,6 +65,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -125,7 +126,13 @@ private fun ButtonFace(
             .heightIn(min = BUTTON_HEIGHT.dp)
             .padding(horizontal = Spacing.lg, vertical = 12.dp),
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium, color = content, textAlign = TextAlign.Center)
+        Text(
+            text,
+            // When it needs two lines, they are about as long as each other, not one word left alone.
+            style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading),
+            color = content,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

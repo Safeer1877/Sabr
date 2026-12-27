@@ -88,8 +88,11 @@ class CompanionViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     /** Stays with [index] from now on, or goes back to the three after the prayer when it is null. */
-    fun chooseDhikr(index: Int?) =
-        practices.update { it.copy(beads = BeadPlace(index ?: 0, isOwn = index != null)) }
+    fun chooseDhikr(index: Int?) = practices.update {
+        // Whoever taps what they already have must not lose their place in the round.
+        val isSame = if (index == null) !it.beads.isOwn else it.beads.isOwn && it.beads.remembrance == index
+        if (isSame) it else it.copy(beads = BeadPlace(index ?: 0, isOwn = index != null))
+    }
 
     fun changeToday(edit: PracticeDay.() -> PracticeDay) = practices.update { it.change(today(), edit) }
 

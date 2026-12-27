@@ -5,7 +5,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
@@ -15,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -25,22 +30,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import app.sabr.R
 import app.sabr.content.ReflectionLibrary
 import app.sabr.core.journey.Journey
 import app.sabr.core.practice.BeadPlace
 import app.sabr.core.practice.Practice
-import app.sabr.core.touch.Feelings
 import app.sabr.ui.Destination
-import app.sabr.ui.LocalWindowColors
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
-import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.PrimaryButton
+import app.sabr.ui.design.SoftButton
 import app.sabr.ui.today
-import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
 import app.sabr.ui.window.stageShare
 
@@ -58,8 +59,8 @@ fun HeartScreen(
     scroll: ScrollState = rememberScrollState(),
 ) {
     val today = practice.on(today())
-    PlacePage(scroll, foot = { HelpButton { onNavigate(Destination.CALM) } }) {
-        BeadSpace(practice.beads, onBead)
+    PlacePage(scroll, foot = { Foot(onNavigate) }) {
+        BeadSpace(practice.beads, onBead) { onNavigate(Destination.BEADS) }
         BeadWords(practice, reflections) { onNavigate(Destination.DHIKR) }
         RowGroup {
             SettingRow(
@@ -98,20 +99,29 @@ fun HeartScreen(
     }
 }
 
-/** Always in reach: whoever needs it must not have to look for it. */
+/** What is reached for most, where the thumb is: the beads, and help, which nobody must have to look for. */
 @Composable
-private fun HelpButton(onClick: () -> Unit) = PrimaryButton(
-    text = stringResource(R.string.home_struggling),
-    onClick = onClick,
-    modifier = Modifier.fillMaxWidth().padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.sm),
-)
+private fun Foot(onNavigate: (Destination) -> Unit) = Row(
+    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+    modifier = Modifier.fillMaxWidth().height(
+        IntrinsicSize.Min,
+    ).padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.sm),
+) {
+    SoftButton(
+        stringResource(R.string.beads_open),
+        { onNavigate(Destination.BEADS) },
+        Modifier.fillMaxHeight().testTag(TestTags.BEADS_OPEN),
+    )
+    PrimaryButton(
+        stringResource(R.string.home_struggling),
+        { onNavigate(Destination.CALM) },
+        Modifier.weight(1f).fillMaxHeight(),
+    )
+}
 
 /** What is being said, how much of it today, and the way to the record and the other remembrances. */
 @Composable
 private fun BeadWords(practice: Practice, reflections: ReflectionLibrary, onOpen: () -> Unit) {
-    val remembrance = reflections.at(practice.beads)
-    val today = practice.on(today())
-    val soft = LocalWindowColors.current.inkSoft
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -121,29 +131,7 @@ private fun BeadWords(practice: Practice, reflections: ReflectionLibrary, onOpen
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        Text(
-            remembrance.arabic,
-            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Default),
-            textAlign = TextAlign.Center,
-        )
-        if (needsTransliteration()) {
-            Text(
-                remembrance.transliteration,
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-            )
-        }
-        val said = today.dhikr[remembrance.key] ?: 0
-        Text(
-            if (said == 0) {
-                stringResource(R.string.heart_beads)
-            } else {
-                pluralStringResource(R.plurals.dhikr_today, said, said)
-            },
-            style = MaterialTheme.typography.bodyMedium,
-            color = soft,
-            textAlign = TextAlign.Center,
-        )
+        SaidOnBeads(practice, reflections, stringResource(R.string.heart_beads))
         Text(
             stringResource(R.string.dhikr_open),
             style = MaterialTheme.typography.labelLarge,
@@ -153,45 +141,32 @@ private fun BeadWords(practice: Practice, reflections: ReflectionLibrary, onOpen
     }
 }
 
-/** The string of beads floats here. Each tap anywhere on it moves one bead along and lets it light up. */
+/** The string of beads floats here. A tap counts the first one and opens the room where one goes on with a thumb. */
 @Composable
-private fun BeadSpace(place: BeadPlace, onBead: () -> Unit) {
-    val stage = LocalWindowStage.current
-    val touch = LocalTouch.current
+private fun BeadSpace(place: BeadPlace, onBead: () -> Unit, onOpen: () -> Unit) {
     val top = placeTop()
     val count = stringResource(R.string.tasbih_count, place.count)
     val label = stringResource(R.string.tasbih_tap)
-    val now by rememberUpdatedState(place)
-    val next by rememberUpdatedState(onBead)
-    val move = {
-        val after = now.next()
-        val isLast = after.isRoundDone
-        next()
-        stage.nudges++
-        touch.play(if (isLast) Feelings.roundDone else Feelings.bead(after.count, BeadPlace.ROUND))
-        isLast
-    }
+    val move = rememberNextBead(place, onBead)
+    val open by rememberUpdatedState(onOpen)
     val isLarge = LocalDensity.current.fontScale >= LARGE_LETTERS
     StageSpace(
         above = top,
         // With large letters the beads give room, so that the words below them are in view.
         share = stageShare() - if (isLarge) LOWER else 0f,
         modifier = Modifier
-            .pointerInput(stage, top) {
+            .pointerInput(move, top) {
                 detectTapGestures { finger ->
-                    val isLast = move()
-                    stage.drop(
-                        finger.x / density,
-                        finger.y / density + top.value,
-                        if (isLast) ROUND_DROP else BEAD_DROP,
-                    )
+                    move(Offset(finger.x / density, finger.y / density + top.value))
+                    open()
                 }
             }
             .semantics {
                 contentDescription = count
                 role = Role.Button
                 onClick(label) {
-                    move()
+                    move(Offset.Unspecified)
+                    open()
                     true
                 }
             }
@@ -206,7 +181,5 @@ private fun Journey.summary(): String = when {
     else -> stringResource(R.string.diary_row_empty)
 }
 
-private const val BEAD_DROP = 0.35f
-private const val ROUND_DROP = 1.4f
 private const val LARGE_LETTERS = 1.3f
 private const val LOWER = 0.14f

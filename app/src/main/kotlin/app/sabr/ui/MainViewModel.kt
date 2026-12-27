@@ -63,6 +63,7 @@ enum class Destination {
     TAWBAH,
     ADHKAR,
     DHIKR,
+    BEADS,
     JOURNEY,
     READER,
     WAY,
@@ -392,6 +393,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Destination.MOSQUE to listOf(Destination.PRAYER, Destination.PRAYER_SETTINGS),
             Destination.REMINDERS to listOf(Destination.PRAYER, Destination.SETTINGS),
             Destination.ADHKAR to listOf(Destination.HEART, Destination.HOME),
+            Destination.BEADS to listOf(Destination.HEART),
+            Destination.DHIKR to listOf(Destination.HEART, Destination.BEADS),
             Destination.YEARS to listOf(Destination.HOME, Destination.HEART),
             Destination.MOVE to listOf(Destination.SETTINGS, Destination.YEARS),
             Destination.CITY to

@@ -145,6 +145,11 @@ android {
         )
     }
 
+    bundle {
+        // The language is chosen inside Sabr, so every phone needs all of them, not only its own.
+        language { enableSplit = false }
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true

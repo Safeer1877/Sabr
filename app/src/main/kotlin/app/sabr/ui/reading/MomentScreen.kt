@@ -154,7 +154,7 @@ private fun AyahCard(place: FindPlace, ayah: Int, credit: String?, practice: Pra
         style = quranStyle(if (words.length < SHORT) LARGE else USUAL).copy(textAlign = TextAlign.Center),
         modifier = Modifier.fillMaxWidth(),
     )
-    meaning?.let { Said(withQuietNotes(it), MaterialTheme.typography.titleMedium) }
+    meaning?.let { Said(AnnotatedString(it.withoutNotes()), MaterialTheme.typography.titleMedium) }
     Source(listOfNotNull(where, credit.takeIf { meaning != null }).joinToString("\n"))
     Row(verticalAlignment = Alignment.CenterVertically) {
         KeepButton(practice.isSaved(SavedKind.AYAH, ayah), { actions.onKeep(SavedKind.AYAH, ayah) })

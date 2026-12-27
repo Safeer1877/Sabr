@@ -207,7 +207,7 @@ private fun rememberShownDay(days: Int, isOnboarded: Boolean, appearance: Appear
 
 /** What hangs in the window on each screen. Pages that are read have only the air. */
 private fun Screen.subject(state: SabrUiState, stage: WindowStage): Subject = when (this) {
-    Screen.HOME, Screen.PRAYER, Screen.QURAN, Screen.HADITH, Screen.HEART -> Subject.Places
+    Screen.HOME, Screen.PRAYER, Screen.QURAN, Screen.HADITH, Screen.HEART, Screen.BEADS -> Subject.Places
     Screen.GUARD -> Subject.Arches
     Screen.WAY, Screen.YEARS -> stage.count?.let { Subject.Number(sculpted(it)) } ?: Subject.Nothing
     Screen.ONBOARDING, Screen.PROTECT, Screen.SETUP -> stage.greeting

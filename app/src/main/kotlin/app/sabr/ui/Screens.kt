@@ -24,6 +24,7 @@ import app.sabr.ui.screens.AdhkarScreen
 import app.sabr.ui.screens.AllowlistScreen
 import app.sabr.ui.screens.AllyGateScreen
 import app.sabr.ui.screens.AllyScreen
+import app.sabr.ui.screens.BeadsScreen
 import app.sabr.ui.screens.CalmScreen
 import app.sabr.ui.screens.CityScreen
 import app.sabr.ui.screens.CooldownActions
@@ -97,7 +98,8 @@ internal enum class Screen(val depth: Int, val isCalm: Boolean = false, val tab:
     CITY(SUBPAGE),
     TAWBAH(PAGE),
     ADHKAR(PAGE),
-    DHIKR(PAGE),
+    DHIKR(SUBPAGE),
+    BEADS(PAGE),
     JOURNEY(PAGE),
     HARDENED(INNERMOST),
     DIAGNOSTICS(SUBPAGE),
@@ -493,7 +495,21 @@ private fun HeartScreens(screen: Screen, viewModel: MainViewModel, companion: Co
         )
         Screen.DHIKR -> {
             val practice by companion.practice.collectAsStateWithLifecycle()
-            DhikrScreen(practice, companion.reflections, companion::chooseDhikr, onBack)
+            val onChoose = { index: Int? ->
+                companion.chooseDhikr(index)
+                viewModel.navigate(Destination.BEADS)
+            }
+            DhikrScreen(practice, companion.reflections, onChoose, onBack = { viewModel.leave(Destination.DHIKR) })
+        }
+        Screen.BEADS -> {
+            val practice by companion.practice.collectAsStateWithLifecycle()
+            BeadsScreen(
+                practice,
+                companion.reflections,
+                onBead = companion::nextBead,
+                onChange = { viewModel.navigate(Destination.DHIKR) },
+                onBack = { viewModel.leave(Destination.BEADS) },
+            )
         }
         else -> DiaryScreen(
             journey,
