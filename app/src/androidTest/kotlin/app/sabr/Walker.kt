@@ -2,6 +2,7 @@ package app.sabr
 
 import android.graphics.Bitmap
 import android.os.SystemClock
+import android.util.Log
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
@@ -37,6 +38,7 @@ class Walker(private val compose: Rule) {
     fun tapTag(tag: String) = tap(hasTestTag(tag))
 
     fun tap(what: SemanticsMatcher) {
+        say("tap ${what.description}")
         await(what)
         compose.onAllNodes(what).onFirst().run {
             // What does not scroll is in view already.
@@ -84,6 +86,7 @@ class Walker(private val compose: Rule) {
     }
 
     fun back() {
+        say("back")
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         settle()
     }
@@ -111,9 +114,15 @@ class Walker(private val compose: Rule) {
         ROOMY_DP * compose.activity.resources.displayMetrics.density
 
     fun capture(name: String) {
+        say("picture $name")
         SystemClock.sleep(WINDOW_SETTLES_MILLIS)
         val picture = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
         storage.openOutputFile("walk/$name.png").use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** Each step stands in the phone's log, so that a phone that stops tells where. */
+    private fun say(step: String) {
+        Log.i("Walk", step)
     }
 
     private companion object {

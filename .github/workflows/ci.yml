@@ -11,18 +11,22 @@ on:
         type: choice
         options: [both, android, ios]
         default: both
+      tests:
+        description: Only these device tests, on the phones alone (app.sabr.WalkTest or app.sabr.WalkTest#name)
+        type: string
+        default: ''
 
 permissions:
   contents: write
 
 concurrency:
-  group: ci-${{ github.ref }}-${{ inputs.only }}
+  group: ci-${{ github.ref }}-${{ inputs.only }}-${{ inputs.tests }}
   cancel-in-progress: true
 
 jobs:
   build:
     name: Build, lint and unit tests
-    if: inputs.only != 'ios'
+    if: inputs.only != 'ios' && !inputs.tests
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -129,6 +133,7 @@ jobs:
   phones:
     name: Android ${{ matrix.android }} (${{ matrix.profile }})
     needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || (inputs.tests && inputs.only != 'ios')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -177,6 +182,9 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash scripts/ci-phones.sh
+        env:
+          TESTS: ${{ inputs.tests }}
+          MINUTES: ${{ inputs.tests && '20' || '30' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -188,7 +196,7 @@ jobs:
 
   ios:
     name: iOS build, unit tests and screenshot
-    if: inputs.only != 'android'
+    if: inputs.only != 'android' && !inputs.tests
     runs-on: macos-15
     timeout-minutes: 110
     steps:
