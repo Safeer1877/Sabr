@@ -8,6 +8,7 @@ What the owner found with preview 10, what was decided, and what the walk throug
 - Choosing Post or Story a few times could crash Sabr.
 - The ayah of Home, and other texts, were shared as text only. Every ayah and hadith is now a picture, with a look chosen by chance.
 - The language is changed inside Sabr, at once, on Android and iPhone.
+- iPhone was told what to filter from two threads at once when Screen Time access was given. That could crash Sabr, and an older, weaker wish could have arrived last.
 - On a slow start Android showed an empty screen until the picture in 3D was ready.
 - The last button of the page for sharing could lie under the phone's own buttons.
 - Leaving Sabr waited until the 3D picture in progress was done. On a slow phone Android could take it for stuck and close it. It no longer waits, and pages show their number sooner.
@@ -18,6 +19,8 @@ What the owner found with preview 10, what was decided, and what the walk throug
 
 **How it is tested now**
 - Two tests use Sabr from beginning to end like a person does, on every Android version, with a picture of each step. A phone that hangs or dies during the tests now leaves a record of where it was.
+
+Android 8, 9, 11, 13, 14 and 16 ([run 52152858914](https://github.com/Safeer1877/Sabr/actions/runs/52152858914), commit 119b8c7): every test on each of them, with the reboot, always-on, Private DNS and the release build on Android 14. On Android 15 two of the 52 tests were left, because the test library waited without end for a page that had closed. The test was corrected, and the whole walk then passed on all six phones ([run 52159702059](https://github.com/Safeer1877/Sabr/actions/runs/52159702059), the same app).
 
 iPhone ([run 52134887670](https://github.com/Safeer1877/Sabr/actions/runs/52134887670), commit 5aa306c): the unit tests, the pages in English, Arabic and Urdu, on a small iPhone and an iPad, large letters, and the Release build for a real iPhone. It has not run on a real iPhone.
 
