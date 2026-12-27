@@ -13,46 +13,165 @@ class Mesh(val corners: FloatArray, val triangles: ShortArray) {
      * The same solid without an edge longer than [longest], so that a wave can run through it. Two
      * triangles that share an edge also share its new middle, so nothing tears.
      */
-    fun fine(longest: Float): Mesh {
-        val corners = corners.toMutableList()
-        val middles = HashMap<Long, Int>()
-        fun middle(a: Int, b: Int): Int? {
-            val sides = (0 until SPACE).map { corners[a * Shape.CORNER + it] - corners[b * Shape.CORNER + it] }
-            if (sides.sumOf { (it * it).toDouble() } <= longest * longest) return null
-            return middles.getOrPut(minOf(a, b).toLong() shl Int.SIZE_BITS or maxOf(a, b).toLong()) {
-                repeat(
-                    Shape.CORNER,
-                ) { corners += (corners[a * Shape.CORNER + it] + corners[b * Shape.CORNER + it]) / 2 }
-                corners.size / Shape.CORNER - 1
-            }
+    fun fine(longest: Float): Mesh = Refining(this, longest).run()
+}
+
+/**
+ * Splits the triangles of a [solid] until no edge is longer than [longest]. A phone does this while someone waits
+ * for the page, tens of thousands of times for one letter, so it works on plain numbers and makes no objects.
+ */
+private class Refining(solid: Mesh, private val longest: Float) {
+    private var corners = solid.corners.copyOf(solid.corners.size * 2)
+    private var written = solid.corners.size
+    private var waiting = IntArray(solid.triangles.size * 2) {
+        if (it < solid.triangles.size) solid.triangles[it].toInt() and Shape.UNSIGNED else 0
+    }
+    private var left = solid.triangles.size
+    private var done = ShortArray(solid.triangles.size * 2)
+    private var finished = 0
+    private val middles = Middles()
+
+    fun run(): Mesh {
+        while (left > 0) {
+            left -= Shape.TRIANGLE
+            val a = waiting[left]
+            val b = waiting[left + 1]
+            val c = waiting[left + 2]
+            split(a, b, c, middle(a, b), middle(b, c), middle(c, a))
         }
-        val waiting = ArrayDeque(triangles.map { it.toInt() and Shape.UNSIGNED }.chunked(Shape.TRIANGLE))
-        val done = ArrayList<Short>()
-        while (waiting.isNotEmpty()) {
-            val (a, b, c) = waiting.removeLast()
-            val parts = split(a, b, c, middle(a, b), middle(b, c), middle(c, a))
-            if (parts.size == 1) parts[0].mapTo(done) { it.toShort() } else waiting += parts
+        check(written / Shape.CORNER <= Shape.UNSIGNED) { "Too fine to draw" }
+        return Mesh(corners.copyOf(written), done.copyOf(finished))
+    }
+
+    /** The corner halfway between two others, or [NONE] where the edge is short enough. */
+    private fun middle(a: Int, b: Int): Int {
+        val from = a * Shape.CORNER
+        val to = b * Shape.CORNER
+        var length = 0.0
+        for (i in 0 until SPACE) {
+            val side = corners[from + i] - corners[to + i]
+            length += (side * side).toDouble()
         }
-        check(corners.size / Shape.CORNER <= Shape.UNSIGNED) { "Too fine to draw" }
-        return Mesh(corners.toFloatArray(), done.toShortArray())
+        if (length <= longest * longest) return NONE
+        val edge = minOf(a, b).toLong() shl Int.SIZE_BITS or maxOf(a, b).toLong()
+        return middles.getOrPut(edge, written / Shape.CORNER) {
+            if (written + Shape.CORNER > corners.size) corners = corners.copyOf(corners.size * 2)
+            for (i in 0 until Shape.CORNER) corners[written++] = (corners[from + i] + corners[to + i]) / 2
+        }
     }
 
     /** The parts of a triangle whose edges have the middles [ab], [bc] and [ca], where they are long. */
     @Suppress("LongParameterList") // Three corners, and the middle of each side.
-    private fun split(a: Int, b: Int, c: Int, ab: Int?, bc: Int?, ca: Int?): List<List<Int>> = when {
-        ab != null && bc != null && ca != null ->
-            listOf(listOf(a, ab, ca), listOf(ab, b, bc), listOf(ca, bc, c), listOf(ab, bc, ca))
-        ab != null && bc != null -> listOf(listOf(ab, b, bc), listOf(a, ab, bc), listOf(a, bc, c))
-        ab != null && ca != null -> listOf(listOf(a, ab, ca), listOf(ab, b, c), listOf(ab, c, ca))
-        bc != null && ca != null -> listOf(listOf(c, ca, bc), listOf(ca, a, b), listOf(ca, b, bc))
-        ab != null -> listOf(listOf(a, ab, c), listOf(ab, b, c))
-        bc != null -> listOf(listOf(a, b, bc), listOf(a, bc, c))
-        ca != null -> listOf(listOf(a, b, ca), listOf(ca, b, c))
-        else -> listOf(listOf(a, b, c))
+    private fun split(a: Int, b: Int, c: Int, ab: Int, bc: Int, ca: Int) {
+        when ((if (ab != NONE) AB else 0) or (if (bc != NONE) BC else 0) or (if (ca != NONE) CA else 0)) {
+            AB or BC or CA -> {
+                later(a, ab, ca)
+                later(ab, b, bc)
+                later(ca, bc, c)
+                later(ab, bc, ca)
+            }
+            AB or BC -> {
+                later(ab, b, bc)
+                later(a, ab, bc)
+                later(a, bc, c)
+            }
+            AB or CA -> {
+                later(a, ab, ca)
+                later(ab, b, c)
+                later(ab, c, ca)
+            }
+            BC or CA -> {
+                later(c, ca, bc)
+                later(ca, a, b)
+                later(ca, b, bc)
+            }
+            AB -> {
+                later(a, ab, c)
+                later(ab, b, c)
+            }
+            BC -> {
+                later(a, b, bc)
+                later(a, bc, c)
+            }
+            CA -> {
+                later(a, b, ca)
+                later(ca, b, c)
+            }
+            else -> finish(a, b, c)
+        }
+    }
+
+    private fun later(a: Int, b: Int, c: Int) {
+        if (left + Shape.TRIANGLE > waiting.size) waiting = waiting.copyOf(waiting.size * 2)
+        waiting[left++] = a
+        waiting[left++] = b
+        waiting[left++] = c
+    }
+
+    private fun finish(a: Int, b: Int, c: Int) {
+        if (finished + Shape.TRIANGLE > done.size) done = done.copyOf(done.size * 2)
+        done[finished++] = a.toShort()
+        done[finished++] = b.toShort()
+        done[finished++] = c.toShort()
     }
 
     private companion object {
         const val SPACE = 3
+        const val NONE = -1
+        const val AB = 1
+        const val BC = 2
+        const val CA = 4
+    }
+}
+
+/** Which corner lies in the middle of an edge. A table of plain numbers; an edge is never zero. */
+private class Middles {
+    private var edges = LongArray(FIRST_SIZE)
+    private var corners = IntArray(FIRST_SIZE)
+    private var count = 0
+
+    /** The corner that is known for [edge]. If there is none, [make] makes it, and it is [next]. */
+    inline fun getOrPut(edge: Long, next: Int, make: () -> Unit): Int {
+        val known = place(edge)
+        if (edges[known] == edge) return corners[known]
+        make()
+        put(known, edge, next)
+        return next
+    }
+
+    /** Where [edge] is, or the free place where it belongs. */
+    private fun place(edge: Long): Int {
+        var at = (edge * SPREAD ushr HIGH_BITS).toInt() and edges.size - 1
+        while (edges[at] != 0L && edges[at] != edge) at = at + 1 and edges.size - 1
+        return at
+    }
+
+    private fun put(at: Int, edge: Long, corner: Int) {
+        edges[at] = edge
+        corners[at] = corner
+        if (++count * 2 > edges.size) grow()
+    }
+
+    private fun grow() {
+        val oldEdges = edges
+        val oldCorners = corners
+        edges = LongArray(oldEdges.size * 2)
+        corners = IntArray(oldEdges.size * 2)
+        oldEdges.forEachIndexed { index, edge ->
+            if (edge == 0L) return@forEachIndexed
+            val at = place(edge)
+            edges[at] = edge
+            corners[at] = oldCorners[index]
+        }
+    }
+
+    private companion object {
+        /** A power of two, like every size after it. */
+        const val FIRST_SIZE = 4_096
+
+        /** The golden ratio in 64 bits, which scatters numbers that lie close together. */
+        const val SPREAD = -7_046_029_254_386_353_131L
+        const val HIGH_BITS = 32
     }
 }
 

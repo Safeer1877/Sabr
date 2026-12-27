@@ -8,6 +8,9 @@ import java.nio.ByteOrder
 /** The window's few wishes, in OpenGL ES 2, which every phone Sabr runs on understands. */
 internal class AndroidGraphics : Graphics {
     private var enabled = IntArray(0)
+
+    /** Where each program reads its inputs. To ask the chip makes it finish everything first, so it is asked once. */
+    private val inputPlaces = HashMap<Int, IntArray>()
     private var picture = 0
     private var pictureFrame = 0
     private var pictureWidth = 0
@@ -72,10 +75,11 @@ internal class AndroidGraphics : Graphics {
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, corners)
         val stride = inputs.values.sum() * Float.SIZE_BYTES
         var offset = 0
-        enabled = IntArray(inputs.size)
-        inputs.entries.forEachIndexed { index, (name, size) ->
-            val place = GLES20.glGetAttribLocation(program, name)
-            enabled[index] = place
+        enabled = inputPlaces.getOrPut(program) {
+            inputs.keys.map { GLES20.glGetAttribLocation(program, it) }.toIntArray()
+        }
+        inputs.values.forEachIndexed { index, size ->
+            val place = enabled[index]
             GLES20.glEnableVertexAttribArray(place)
             GLES20.glVertexAttribPointer(place, size, GLES20.GL_FLOAT, false, stride, offset)
             offset += size * Float.SIZE_BYTES
