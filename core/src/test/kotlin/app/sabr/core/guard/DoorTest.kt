@@ -10,7 +10,7 @@ class DoorTest {
     private val description = "Closes endless short videos, checks addresses and covers explicit pictures in other apps."
     private val door = Door(
         names = setOf("Sabr", "Sabr Guard"),
-        serviceDescription = description,
+        descriptions = setOf(description),
         words = Door.parseWords(File("../app/src/main/assets/guard/door.txt").readText()) + "Beenden erzwingen",
     )
 

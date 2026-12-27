@@ -76,7 +76,7 @@
     <string name="light_duha">الضحى</string>
     <string name="light_ward">ورد</string>
     <string name="light_lulu">لؤلؤ</string>
-    <string name="language_detail">اختر لغة صبر في إعدادات أندرويد.</string>
+    <string name="language_detail">يتغير صبر وحده، ويبقى الهاتف على لغته.</string>
 
     <plurals name="setup_steps_left">
         <item quantity="zero">أكمل الإعداد: بقيت %d خطوة</item>
@@ -722,7 +722,6 @@
     <string name="notification_daily_channel">تذكيرات اليوم</string>
 
     <string name="welcome_begin">ابدأ</string>
-    <string name="welcome_touch">المس الضوء في الأعلى</string>
     <string name="welcome_step">الخطوة %1$d من %2$d</string>
     <string name="welcome_wishes">ماذا ترجو؟</string>
     <string name="welcome_wishes_detail">اختر ما شئت. سيُعِدّ صبر نفسه لذلك، ويمكنك تغيير كل شيء لاحقًا.</string>
@@ -1097,4 +1096,6 @@
     <string name="share_meaning">مع التفسير</string>
     <string name="share_meaning_detail">التفسير الميسّر تحت الآية.</string>
     <string name="share_other_look">شكل آخر</string>
+
+    <string name="language_phone">مثل الهاتف</string>
 </resources>

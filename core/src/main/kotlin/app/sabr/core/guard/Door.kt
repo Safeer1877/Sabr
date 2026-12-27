@@ -7,17 +7,18 @@ package app.sabr.core.guard
  * A page counts only if it is about Sabr and also offers that. Everything else in the settings stays
  * open, and so does installing a newer Sabr.
  */
-class Door(names: Set<String>, serviceDescription: String, words: Set<String>) {
+class Door(names: Set<String>, descriptions: Set<String>, words: Set<String>) {
 
     private val names = names.mapTo(HashSet(), ::plain)
     private val words = words.mapTo(HashSet(), ::plain) - ""
 
     /** Android shows the whole description only beside Guard's switch. */
-    private val description = plain(serviceDescription).take(DESCRIPTION_LENGTH)
+    private val descriptions = descriptions.map { plain(it).take(DESCRIPTION_LENGTH) }
+        .filter { it.length == DESCRIPTION_LENGTH }
 
     fun isAt(texts: Collection<String>): Boolean {
         val page = texts.mapTo(HashSet(), ::plain)
-        val isSwitch = description.length == DESCRIPTION_LENGTH && page.any { description in it }
+        val isSwitch = page.any { text -> descriptions.any { it in text } }
         return isSwitch || page.any { it in names } && page.any { it in words }
     }
 

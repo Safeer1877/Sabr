@@ -64,7 +64,7 @@
     <string name="light_duha">چاشت</string>
     <string name="light_ward">گلاب</string>
     <string name="light_lulu">موتی</string>
-    <string name="language_detail">اینڈرائیڈ کی سیٹنگز میں صبر کی زبان چنیں۔</string>
+    <string name="language_detail">صرف صبر بدلے گا۔ فون کی اپنی زبان وہی رہے گی۔</string>
 
     <plurals name="setup_steps_left">
         <item quantity="one">سیٹ اپ مکمل کریں: %d قدم باقی</item>
@@ -650,7 +650,6 @@
     <string name="notification_daily_channel">روزانہ کی یاد دہانیاں</string>
 
     <string name="welcome_begin">شروع کریں</string>
-    <string name="welcome_touch">اوپر روشنی کو چھوئیں</string>
     <string name="welcome_step">مرحلہ %1$d از %2$d</string>
     <string name="welcome_wishes">آپ کیا چاہتے ہیں؟</string>
     <string name="welcome_wishes_detail">جتنے چاہیں منتخب کریں۔ صبر خود کو ان کے مطابق ترتیب دے گا، اور آپ بعد میں سب کچھ بدل سکتے ہیں۔</string>
@@ -973,4 +972,6 @@
     <string name="share_meaning">معنی کے ساتھ</string>
     <string name="share_meaning_detail">عربی کے نیچے ترجمہ، مترجم کے نام کے ساتھ۔</string>
     <string name="share_other_look">دوسرا انداز</string>
+
+    <string name="language_phone">فون جیسی</string>
 </resources>

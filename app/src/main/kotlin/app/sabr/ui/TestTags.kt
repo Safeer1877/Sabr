@@ -31,6 +31,7 @@ object TestTags {
     const val HADITH_SHOW = "hadith_show"
     const val FEED = "feed"
     const val SHARE = "share"
+    const val LANGUAGE = "language"
     const val SHARE_PREVIEW = "share_preview"
     const val SHARE_LOOK = "share_look"
     const val FEED_LIKE = "feed_like"

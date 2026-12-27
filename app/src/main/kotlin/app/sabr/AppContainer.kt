@@ -140,6 +140,14 @@ class AppContainer(private val context: Context) {
             .launchIn(applicationScope)
     }
 
+    /** What stands outside the app says the same as before, in the new language. */
+    fun onLanguageChanged() {
+        notifier.ensureChannel()
+        notifier.speakAgain(protection.currentProtection().settings.protectedSinceEpochMillis)
+        ProtectionTileService.requestRefresh(context)
+        SabrWidget.refresh(context)
+    }
+
     private fun singleThread(name: String): ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor {
         Thread(
             it,

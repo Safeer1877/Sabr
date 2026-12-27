@@ -39,7 +39,11 @@ class RecitationService : Service() {
     override fun onCreate() {
         super.onCreate()
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.listen_channel), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(
+                CHANNEL,
+                applicationContext.getString(R.string.listen_channel),
+                NotificationManager.IMPORTANCE_LOW,
+            ),
         )
         session = MediaSession(this, "sabr-recitation").apply {
             setCallback(Controls())
@@ -121,7 +125,9 @@ class RecitationService : Service() {
         )
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_focus)
-            .setContentTitle(metadata?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: getString(R.string.tab_quran))
+            .setContentTitle(
+                metadata?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: applicationContext.getString(R.string.tab_quran),
+            )
             .setContentText(metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST))
             .setContentIntent(open)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -143,7 +149,7 @@ class RecitationService : Service() {
 
     private fun action(icon: Int, label: Int, action: String): Notification.Action = Notification.Action.Builder(
         android.graphics.drawable.Icon.createWithResource(this, icon),
-        getString(label),
+        applicationContext.getString(label),
         PendingIntent.getForegroundService(
             this,
             action.hashCode(),

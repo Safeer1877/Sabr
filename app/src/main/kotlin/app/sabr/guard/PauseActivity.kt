@@ -19,6 +19,7 @@ import app.sabr.core.window.Light
 import app.sabr.core.window.Scene
 import app.sabr.core.window.Subject
 import app.sabr.prayer.clock
+import app.sabr.system.speakChosenLanguage
 import app.sabr.ui.Destination
 import app.sabr.ui.MainActivity
 import app.sabr.ui.SabrTheme
@@ -33,6 +34,11 @@ import java.time.Instant
 class PauseActivity : ComponentActivity() {
 
     private var seenAt = SystemClock.uptimeMillis()
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        speakChosenLanguage(newBase)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

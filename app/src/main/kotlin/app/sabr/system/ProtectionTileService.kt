@@ -42,12 +42,13 @@ class ProtectionTileService : TileService() {
         val tile = qsTile ?: return
         val settings = appContainer.protection.currentProtection().settings
         tile.state = if (settings.isOn) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-        tile.label = getString(R.string.tile_label)
+        val texts = applicationContext
+        tile.label = texts.getString(R.string.tile_label)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = if (settings.isOn) {
-                getString(R.string.tile_on_subtitle, Streak.dayNumber(settings.protectedSinceEpochMillis, System.currentTimeMillis()))
+                texts.getString(R.string.tile_on_subtitle, Streak.dayNumber(settings.protectedSinceEpochMillis, System.currentTimeMillis()))
             } else {
-                getString(R.string.tile_off_subtitle)
+                texts.getString(R.string.tile_off_subtitle)
             }
         }
         tile.updateTile()

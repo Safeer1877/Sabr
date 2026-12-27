@@ -7,13 +7,10 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -27,10 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.sabr.R
 import app.sabr.core.practice.Hope
@@ -42,9 +39,10 @@ import app.sabr.core.window.Subject
 import app.sabr.prayer.PrayerStore
 import app.sabr.prayer.clock
 import app.sabr.prayer.label
-import app.sabr.ui.LocalWindowColors
+import app.sabr.system.Language
 import app.sabr.ui.Spacing
 import app.sabr.ui.TestTags
+import app.sabr.ui.design.ChoiceLines
 import app.sabr.ui.design.rememberFeeling
 import app.sabr.ui.window.LocalWindowStage
 import app.sabr.ui.window.StageSpace
@@ -133,12 +131,14 @@ private fun Hello() {
         },
     ) { StageSpace(above = top, share = HELLO_SHARE) }
     StepHeading(R.string.home_greeting, R.string.welcome_intro)
-    Text(
-        stringResource(R.string.welcome_touch),
-        style = MaterialTheme.typography.bodyMedium,
-        color = LocalWindowColors.current.inkSoft,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg),
+    val context = LocalContext.current
+    val spoken = stringResource(R.string.content_language)
+    ChoiceLines(
+        options = Language.entries,
+        selected = Language.entries.find { it.tag == spoken },
+        label = { it.ownName },
+        onSelect = { context.changeLanguage(it) },
+        modifier = Modifier.padding(horizontal = Spacing.lg).testTag(TestTags.LANGUAGE),
     )
 }
 
@@ -234,7 +234,7 @@ private fun Hope.detail(): Int = when (this) {
     Hope.DHIKR -> R.string.wish_dhikr_detail
 }
 
-private const val HELLO_SHARE = 0.58f
+private const val HELLO_SHARE = 0.53f
 private const val DAY_SHARE = 0.54f
 private const val HOPES_HEIGHT = 530f
 private const val CITY_HEIGHT = 560f

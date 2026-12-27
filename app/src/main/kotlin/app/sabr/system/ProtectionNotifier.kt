@@ -10,6 +10,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.getSystemService
 import app.sabr.R
+import app.sabr.core.protection.Streak
 import app.sabr.ui.MainActivity
 
 class ProtectionNotifier(private val context: Context) {
@@ -46,6 +47,14 @@ class ProtectionNotifier(private val context: Context) {
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         .build()
+
+    /** Says the lasting notice again, if it is there. */
+    fun speakAgain(protectedSinceEpochMillis: Long) {
+        val manager = context.getSystemService<NotificationManager>() ?: return
+        if (manager.activeNotifications.none { it.id == STATUS_NOTIFICATION_ID }) return
+        val day = Streak.dayNumber(protectedSinceEpochMillis, System.currentTimeMillis())
+        manager.notify(STATUS_NOTIFICATION_ID, statusNotification(day))
+    }
 
     fun showRevoked() = showAlert(R.string.notification_revoked_title, R.string.notification_revoked_text)
 

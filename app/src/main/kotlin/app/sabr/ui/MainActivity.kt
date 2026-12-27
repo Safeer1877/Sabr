@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.sabr.appContainer
+import app.sabr.system.speakChosenLanguage
 import app.sabr.ui.design.LocalTouch
 import app.sabr.ui.design.Touch
 import app.sabr.ui.screens.LookChoice
@@ -28,6 +29,11 @@ class MainActivity : ComponentActivity() {
     private val appearance by lazy { AppearanceStore(this) }
     private val touch by lazy { Touch(this) }
     private var look by mutableStateOf(Look())
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        speakChosenLanguage(newBase)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

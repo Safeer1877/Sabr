@@ -5,12 +5,16 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
+import android.os.LocaleList
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.net.toUri
 import app.sabr.R
 import app.sabr.core.guard.Door
+import app.sabr.system.Language
+import app.sabr.system.Languages
+import app.sabr.system.speaking
 
 /**
  * Closes the pages of Android on which Sabr could be switched off or removed within seconds, if the user
@@ -20,17 +24,12 @@ import app.sabr.core.guard.Door
 class DoorGuard(private val service: AccessibilityService, private val main: Handler) {
 
     private val systemPages: Set<String> by lazy { service.systemPages() }
-    private val door: Door by lazy {
-        Door(
-            names = setOf(service.getString(R.string.app_name), service.getString(R.string.guard_service_label)),
-            serviceDescription = service.getString(R.string.guard_service_description),
-            words = systemPages.flatMapTo(HashSet(), service::wordsOf) + service.ownWords(),
-        )
-    }
+    private var door: Door? = null
+    private var languages: LocaleList? = null
     private var lastClosedAt = -SAME_VISIT_MILLIS
 
     fun closeIfAtDoor(root: AccessibilityNodeInfo, packageName: String): Boolean {
-        if (packageName !in systemPages || !door.isAt(ScreenReader(root, packageName).texts())) return false
+        if (packageName !in systemPages || !doorNow().isAt(ScreenReader(root, packageName).texts())) return false
         val now = SystemClock.elapsedRealtime()
         val sinceLast = now - lastClosedAt
         if (sinceLast < SETTLE_MILLIS) return true
@@ -44,6 +43,26 @@ class DoorGuard(private val service: AccessibilityService, private val main: Han
         }
         main.postDelayed({ service.startActivity(PauseActivity.doorIntent(service)) }, REASON_MILLIS)
         return true
+    }
+
+    /**
+     * The pages of Android speak the language of the phone, which can be another one than Sabr's and can
+     * change at any time. Known are all of them, so that the choice of a language never opens the door.
+     */
+    private fun doorNow(): Door {
+        val now = Languages.ofPhone(service)
+        door?.takeIf { languages == now }?.let { return it }
+        val texts = Language.entries.map { service.speaking(LocaleList.forLanguageTags(it.tag)) }
+        return Door(
+            names = texts.flatMapTo(HashSet()) {
+                listOf(it.getString(R.string.app_name), it.getString(R.string.guard_service_label))
+            },
+            descriptions = texts.mapTo(HashSet()) { it.getString(R.string.guard_service_description) },
+            words = systemPages.flatMapTo(HashSet()) { service.wordsOf(it, now) } + service.ownWords(),
+        ).also {
+            door = it
+            languages = now
+        }
     }
 
     private companion object {
@@ -68,8 +87,8 @@ private fun Context.systemPages(): Set<String> {
 
 /** What the phone itself writes there, in the language it is set to. */
 @SuppressLint("DiscouragedApi")
-private fun Context.wordsOf(systemApp: String): List<String> = runCatching {
-    val texts = packageManager.getResourcesForApplication(systemApp)
+private fun Context.wordsOf(systemApp: String, languages: LocaleList): List<String> = runCatching {
+    val texts = createPackageContext(systemApp, 0).speaking(languages).resources
     wordNames.map { texts.getIdentifier(it, "string", systemApp) }.filter { it != 0 }.map(texts::getString)
 }.getOrDefault(emptyList())
 

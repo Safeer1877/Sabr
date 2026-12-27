@@ -66,7 +66,7 @@
     <string name="light_duha">Duha</string>
     <string name="light_ward">Ward</string>
     <string name="light_lulu">Lulu</string>
-    <string name="language_detail">Choose Sabr\'s language in Android\'s settings.</string>
+    <string name="language_detail">Only Sabr changes. The phone keeps its own language.</string>
 
     <plurals name="setup_steps_left">
         <item quantity="one">Finish setup: 1 step left</item>
@@ -666,7 +666,6 @@
     <string name="notification_daily_channel">Daily reminders</string>
 
     <string name="welcome_begin">Begin</string>
-    <string name="welcome_touch">Touch the light above</string>
     <string name="welcome_step">Step %1$d of %2$d</string>
     <string name="welcome_wishes">What do you hope for?</string>
     <string name="welcome_wishes_detail">Choose as many as you like. Sabr sets itself up for them, and you can change everything later.</string>
@@ -1000,4 +999,6 @@
     <string name="share_meaning">With the meaning</string>
     <string name="share_meaning_detail">The translation below the Arabic, with the name of who translated it.</string>
     <string name="share_other_look">Another look</string>
+
+    <string name="language_phone">As on the phone</string>
 </resources>
