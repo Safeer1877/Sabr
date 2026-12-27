@@ -34,6 +34,7 @@ import java.time.Instant
 class PauseActivity : ComponentActivity() {
 
     private var seenAt = SystemClock.uptimeMillis()
+    private var mayStepBackLate = false
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
@@ -43,6 +44,7 @@ class PauseActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val pause = intent.pause()
+        mayStepBackLate = intent.getBooleanExtra(EXTRA_LATE_STEP, false)
         val prayer = (pause as? Pause.Prayer)?.name
         val until = pause?.let { clock(it.until) }.orEmpty()
         // Each prayer has its own light, and the doorway stands open in it.
@@ -57,7 +59,7 @@ class PauseActivity : ComponentActivity() {
             val stage = remember { WindowStage() }
             CompositionLocalProvider(LocalTouch provides remember { Touch(this) }) {
                 SabrTheme(light) {
-                    BackHandler { if (pause != null || !isDoorsOwnStepBack()) close() }
+                    BackHandler { if (pause != null || !isDoorsOwnStepBack()) close() else mayStepBackLate = false }
                     stage.scene = Scene(light, subject = if (prayer != null) Subject.Doorway else Subject.Moon)
                     SabrWindow(
                         stage,
@@ -96,10 +98,12 @@ class PauseActivity : ComponentActivity() {
     }
 
     /**
-     * The door steps back out of Android's page just before it opens this one. On a busy phone that step
-     * arrives late, here, and would take the reason away before anybody has read it.
+     * The door steps back out of Android's page before it opens this one. On a busy phone that step can
+     * arrive late, here, and would take the reason away before anybody has read it. If the door never saw
+     * its step arrive, the first one here counts as its own, however late. The next one always leaves.
      */
-    private fun isDoorsOwnStepBack(): Boolean = SystemClock.uptimeMillis() - seenAt < LATE_STEP_MILLIS
+    private fun isDoorsOwnStepBack(): Boolean =
+        mayStepBackLate || SystemClock.uptimeMillis() - seenAt < LATE_STEP_MILLIS
 
     private fun close() {
         goHome()
@@ -112,6 +116,7 @@ class PauseActivity : ComponentActivity() {
         private const val EXTRA_UNTIL = "until"
         private const val EXTRA_JUMUAH = "jumuah"
         private const val EXTRA_KIND = "kind"
+        private const val EXTRA_LATE_STEP = "late_step"
         private const val DAY_DONE = "day"
         private const val DOOR = "door"
         private const val LATE_STEP_MILLIS = 700L
@@ -130,9 +135,11 @@ class PauseActivity : ComponentActivity() {
         }
 
         /** Shown instead of a page of Android that the user asked Sabr to keep closed. */
-        fun doorIntent(context: Context): Intent = Intent(context, PauseActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            .putExtra(EXTRA_KIND, DOOR)
+        fun doorIntent(context: Context, mayStepBackLate: Boolean): Intent =
+            Intent(context, PauseActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                .putExtra(EXTRA_KIND, DOOR)
+                .putExtra(EXTRA_LATE_STEP, mayStepBackLate)
 
         /** Null at the door. */
         private fun Intent.pause(): Pause? {

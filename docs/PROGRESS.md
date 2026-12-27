@@ -2,10 +2,13 @@
 
 ## 1.0.0, preview 12
 
-Preview 11 with one correction, found by the complete check of the main branch on Android 13 ([run 52171689056](https://github.com/Safeer1877/Sabr/actions/runs/52171689056)).
+Preview 11 with one page corrected: the one that says why Sabr closed something. The complete checks found it on slow emulators, on Android 13 ([run 52171689056](https://github.com/Safeer1877/Sabr/actions/runs/52171689056)) and Android 15 ([run 52182221432](https://github.com/Safeer1877/Sabr/actions/runs/52182221432)). Preview 11 was never released on GitHub.
 
 **Fixed**
-- "Hold the door" and resting apps: if a page or an app stayed open after the first try, Sabr pressed Home and then opened the page that gives the reason. On a busy phone the key arrived last and covered the reason. The page was closed as asked, but nobody was told why. Both now take the same way through Android, which keeps their order.
+- "Hold the door" and resting apps: if a page or an app stayed open after the first try, Sabr pressed Home and then opened the reason. On a busy phone the key arrived last and covered it. Both now take the same way through Android, which keeps their order.
+- "Hold the door": Sabr pressed Back and opened the reason a quarter of a second later. On a busy phone the key arrived in the reason and closed it. The reason now opens when Sabr sees that the page is gone.
+
+In both cases the page was closed as asked, but nobody was told why.
 
 ## 1.0.0, preview 11 (v40)
 

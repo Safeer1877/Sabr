@@ -27,20 +27,41 @@ class DoorGuard(private val service: AccessibilityService, private val main: Han
     private var door: Door? = null
     private var languages: LocaleList? = null
     private var lastClosedAt = -SAME_VISIT_MILLIS
+    private var owesReason = false
 
     fun closeIfAtDoor(root: AccessibilityNodeInfo, packageName: String): Boolean {
-        if (packageName !in systemPages || !doorNow().isAt(ScreenReader(root, packageName).texts())) return false
+        if (packageName !in systemPages || !doorNow().isAt(ScreenReader(root, packageName).texts())) {
+            onLeft()
+            return false
+        }
         val now = SystemClock.elapsedRealtime()
         val sinceLast = now - lastClosedAt
         if (sinceLast < SETTLE_MILLIS) return true
         lastClosedAt = now
         // Stepping back answers a question with no. If the page is still there, only Home leaves it.
         val isStuck = sinceLast < SAME_VISIT_MILLIS
-        main.post {
-            if (isStuck) service.goHome() else service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+        owesReason = !isStuck
+        if (isStuck) {
+            main.post { service.goHome() }
+            giveReason(mayStepBackLate = true)
+        } else {
+            main.post { service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK) }
         }
-        main.postDelayed({ service.startActivity(PauseActivity.doorIntent(service)) }, REASON_MILLIS)
         return true
+    }
+
+    /**
+     * Another page is open. Only now has the step back arrived, and the reason can follow. Opened any
+     * sooner, the reason itself would be stepped out of on a busy phone.
+     */
+    fun onLeft() {
+        if (!owesReason) return
+        owesReason = false
+        if (SystemClock.elapsedRealtime() - lastClosedAt < SAME_VISIT_MILLIS) giveReason(mayStepBackLate = false)
+    }
+
+    private fun giveReason(mayStepBackLate: Boolean) {
+        main.postDelayed({ service.startActivity(PauseActivity.doorIntent(service, mayStepBackLate)) }, REASON_MILLIS)
     }
 
     /**

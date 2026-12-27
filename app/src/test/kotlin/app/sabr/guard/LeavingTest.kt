@@ -10,6 +10,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import app.sabr.core.guard.GuardSettings
 import app.sabr.core.guard.Pause
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,7 +23,7 @@ import java.time.Instant
 
 /**
  * A key press travels another way through Android than a screen that Sabr opens, and on a busy phone it
- * arrives later. Home would then cover the reason, and nobody would know why their page is gone.
+ * arrives later. It would then cover or close the reason, and nobody would know why their page is gone.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [34])
@@ -30,18 +31,50 @@ class LeavingTest {
 
     private val service = Robolectric.buildService(Recorder::class.java).get()
     private val main = Handler(Looper.getMainLooper())
+    private val door = DoorGuard(service, main)
 
     @Test
-    fun theDoorStepsBackOnceAndThenLeavesForHomeBeforeItGivesTheReason() {
-        val door = DoorGuard(service, main)
-
-        assertTrue(door.closeIfAtDoor(vpnQuestion(), VPN_QUESTION))
-        settle()
+    fun theDoorGivesItsReasonOnlyWhenThePageIsGone() {
+        assertTrue(door.closeIfAtDoor(page("Disconnect"), VPN_QUESTION))
+        settle(SOON)
+        assertTrue(door.closeIfAtDoor(page("Disconnect"), VPN_QUESTION))
+        settle(SOON)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_BACK), keysPressed())
+        assertEquals("Back is still on its way", emptyList<String>(), screensOpened())
+
+        assertFalse(door.closeIfAtDoor(page("Connected"), VPN_QUESTION))
+        settle(SOON)
         assertEquals(listOf(REASON), screensOpened())
 
-        assertTrue(door.closeIfAtDoor(vpnQuestion(), VPN_QUESTION))
-        settle()
+        door.onLeft()
+        settle(SOON)
+        assertEquals("Once is enough", emptyList<String>(), screensOpened())
+    }
+
+    @Test
+    fun theReasonIsGivenOnTheHomeScreenToo() {
+        door.closeIfAtDoor(page("Disconnect"), VPN_QUESTION)
+        settle(SOON)
+        door.onLeft()
+        settle(SOON)
+        assertEquals(listOf(REASON), screensOpened())
+    }
+
+    @Test
+    fun aReasonThatComesTooLateIsNotGiven() {
+        door.closeIfAtDoor(page("Disconnect"), VPN_QUESTION)
+        settle(Duration.ofMinutes(1))
+        door.onLeft()
+        settle(SOON)
+        assertEquals(emptyList<String>(), screensOpened())
+    }
+
+    @Test
+    fun aPageThatStaysIsLeftForHomeBeforeTheReason() {
+        door.closeIfAtDoor(page("Disconnect"), VPN_QUESTION)
+        settle(BETWEEN_TRIES)
+        assertTrue(door.closeIfAtDoor(page("Disconnect"), VPN_QUESTION))
+        settle(BETWEEN_TRIES)
         assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_BACK), keysPressed())
         assertEquals(listOf(HOME, REASON), screensOpened())
     }
@@ -52,22 +85,22 @@ class LeavingTest {
         val guard = GuardSettings(pausedApps = setOf(RESTING))
 
         assertTrue(rest.restIfDue(RESTING, guard))
-        settle()
+        settle(BETWEEN_TRIES)
         assertEquals(listOf(REASON), screensOpened())
 
         assertTrue(rest.restIfDue(RESTING, guard))
-        settle()
+        settle(BETWEEN_TRIES)
         assertEquals(emptyList<Int>(), keysPressed())
         assertEquals(listOf(HOME, REASON), screensOpened())
     }
 
-    private fun vpnQuestion() = AccessibilityNodeInfo().apply {
+    private fun page(button: String) = AccessibilityNodeInfo().apply {
         text = "Sabr"
-        contentDescription = "Disconnect"
+        contentDescription = button
         isVisibleToUser = true
     }
 
-    private fun settle() = shadowOf(Looper.getMainLooper()).idleFor(BETWEEN_TRIES)
+    private fun settle(time: Duration) = shadowOf(Looper.getMainLooper()).idleFor(time)
 
     private fun keysPressed(): List<Int> = shadowOf(service).globalActionsPerformed
 
@@ -93,6 +126,7 @@ class LeavingTest {
         const val RESTING = "com.example.resting"
         const val HOME = "home"
         val REASON: String = PauseActivity::class.java.name
+        val SOON: Duration = Duration.ofMillis(400)
         val BETWEEN_TRIES: Duration = Duration.ofSeconds(5)
     }
 }

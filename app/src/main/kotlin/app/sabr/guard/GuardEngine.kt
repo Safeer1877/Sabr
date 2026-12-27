@@ -92,6 +92,7 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         if (root?.window?.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) return
         if (!settings.isGuarding || root == null || packageName == null) {
             container.dayUse.onLeft()
+            door.onLeft()
             clear()
             return
         }
