@@ -5,13 +5,14 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.percentOffset
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -36,11 +37,12 @@ class Walker(private val compose: Rule) {
 
     fun tapTag(tag: String) = tap(hasTestTag(tag))
 
-    fun tap(what: SemanticsMatcher) {
+    /** Touches it in its middle, or lower: the middle of a whole ayah is one of its words, and its foot the meaning. */
+    fun tap(what: SemanticsMatcher, height: Float = 0.5f) {
         say("tap ${what.description}")
         await(what)
         scroller.bring(what)
-        compose.onAllNodes(what).onFirst().performClick()
+        compose.onAllNodes(what).onFirst().performTouchInput { click(percentOffset(0.5f, height)) }
         settle()
     }
 
@@ -82,6 +84,18 @@ class Walker(private val compose: Rule) {
     fun back() {
         say("back")
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        settle()
+    }
+
+    /** Lets the phone's own page for sharing come up, looks at it, and closes it. */
+    fun closeChooser(name: String) {
+        TestEnvironment.waitUntil("the phone to show with whom one can share") { !compose.activity.hasWindowFocus() }
+        capture(name)
+        TestEnvironment.waitUntil("the way back from sharing") {
+            if (!compose.activity.hasWindowFocus()) TestEnvironment.shell("input keyevent KEYCODE_BACK")
+            SystemClock.sleep(WINDOW_SETTLES_MILLIS)
+            compose.activity.hasWindowFocus()
+        }
         settle()
     }
 

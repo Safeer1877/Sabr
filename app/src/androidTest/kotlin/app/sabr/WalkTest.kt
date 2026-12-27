@@ -74,10 +74,7 @@ class WalkTest {
         }
         capture("$name-post")
         tap(hasText(words(R.string.share)))
-        SystemClock.sleep(CHOOSER_MILLIS)
-        capture("$name-chooser")
-        TestEnvironment.shell("input keyevent KEYCODE_BACK")
-        SystemClock.sleep(CHOOSER_MILLIS)
+        closeChooser("$name-chooser")
         // What was shared is done with: one is back where one was reading.
         await(hasTestTag(TestTags.SHARE))
         assertFalse("the page for sharing is still there", isThere(hasTestTag(TestTags.SHARE_PREVIEW)))
@@ -211,8 +208,9 @@ class WalkTest {
             home()
             val greeting = words(R.string.tab_quran)
             await(hasText(greeting))
-            // A lower screen keeps them behind the button.
-            if (hasRoomForWords()) await(hasTestTag(TestTags.HOME_WORDS))
+            // A lower screen keeps them behind the button, and what needs the user comes before them.
+            val needsUser = isThere(hasText(words(R.string.home_needs_you)))
+            if (hasRoomForWords() && !needsUser) await(hasTestTag(TestTags.HOME_WORDS))
             capture("language-${language.tag}")
             tapTag(TestTags.SETTINGS_OPEN)
             await(hasText(words(R.string.settings_title)))

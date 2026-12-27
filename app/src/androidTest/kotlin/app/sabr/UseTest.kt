@@ -69,10 +69,10 @@ class UseTest {
     fun anAyahIsOpenedKeptSharedAndHeard() = walker.run {
         open(Tab.QURAN)
         tap(R.string.quran_find)
-        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("2:255")
-        tap(hasText("2:255", substring = true) and !hasSetTextAction())
+        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("94:5")
+        tap(hasText("94:5", substring = true) and !hasSetTextAction())
         await(hasTestTag(TestTags.THUMB_RAIL))
-        tap(hasText("there is no deity except Him, the Ever-Living", substring = true))
+        tap(hasText("For indeed, with hardship", substring = true), height = MEANING)
         await(hasText(words(R.string.listen_from_here)))
         capture("use-ayah")
         val ayahs = practice.saved.count { it.kind == SavedKind.AYAH }
@@ -155,6 +155,8 @@ class UseTest {
     }
 
     private companion object {
+        /** How far down in an ayah its meaning stands. */
+        const val MEANING = 0.9f
         const val JUMUAH = 13 * 60 + 30
         const val SOUND_MILLIS = 4_000L
     }
