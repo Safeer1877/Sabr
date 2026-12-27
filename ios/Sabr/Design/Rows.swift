@@ -246,7 +246,9 @@ struct Notice<Action: View>: View {
         let colors = WindowColors(light, onGround: true)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
-                Text(text).type(.label).frame(maxWidth: .infinity, alignment: .leading)
+                // Never cut off, also where a page has little room for it: a sentence without its end helps nobody.
+                Text(text).type(.label).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 if onTap != nil { Chevron() }
             }
             action()

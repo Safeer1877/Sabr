@@ -90,7 +90,7 @@ struct AdhkarPage: View {
     /// Where the thumb is: a wide button that counts, and next to it the way past this one.
     private func foot(_ dhikr: Dhikr, _ say: @escaping () -> Void) -> some View {
         HStack(spacing: Spacing.sm) {
-            SoftButton(text: Say.text("adhkar_skip")) { next(isLast: false) }.frame(maxWidth: 112)
+            SoftButton(text: Say.text("adhkar_skip")) { next(isLast: false) }.asWideAsItsWords()
             Button(action: say) {
                 VStack(spacing: 2) {
                     Text(Say.text("tasbih_tap")).type(.label)

@@ -25,6 +25,11 @@ struct SoftButton: View {
     var body: some View { ButtonFace(text: text, fill: colors.groove, ink: colors.ink, action: action) }
 }
 
+extension SoftButton {
+    /// The smaller of two buttons side by side. A fixed width broke its one word in two with large letters.
+    func asWideAsItsWords() -> some View { fixedSize(horizontal: true, vertical: false) }
+}
+
 private struct ButtonFace: View {
     let text: String
     let fill: Color

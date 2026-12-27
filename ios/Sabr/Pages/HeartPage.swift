@@ -23,7 +23,7 @@ struct HeartPage: View {
         } foot: {
             // What is reached for most, where the thumb is: the beads, and help, which nobody must have to look for.
             HStack(spacing: Spacing.sm) {
-                SoftButton(text: Say.text("beads_open")) { router.open(.beads) }.frame(maxWidth: 124)
+                SoftButton(text: Say.text("beads_open")) { router.open(.beads) }.asWideAsItsWords()
                 PrimaryButton(text: Say.text("home_struggling")) { router.open(.calm) }
             }
             .padding(.horizontal, Spacing.lg)

@@ -20,6 +20,8 @@ if [ "$result" -eq 124 ] || [ "$result" -eq 137 ]; then
   {
     ps aux --sort=-rss | head -8 | cut -c1-180
     free -m
+    phone=$(pgrep -f qemu-system | head -1)
+    command -v gdb && timeout 120 sudo gdb -p "$phone" -batch -ex "thread apply all bt 14" 2>/dev/null | tail -900
     sudo dmesg | tail -20
     timeout 30 adb devices
     timeout 30 adb shell 'dumpsys activity processes | grep -E "app.sabr|ANR" | head -20; top -b -n 1 | head -20'
@@ -27,6 +29,12 @@ if [ "$result" -eq 124 ] || [ "$result" -eq 137 ]; then
   } 2>&1 | tee build-logs/hanging.txt
 fi
 kill "$log" 2>/dev/null || true
+# When the emulated phone itself died, its own report says where: in its graphics, or in something else.
+if [ "$status" -ne 0 ]; then
+  mkdir -p build-logs/emulator-crash
+  find /tmp/android-runner /tmp/android-* -name "*.dmp" -exec cp {} build-logs/emulator-crash/ \; 2>/dev/null || true
+  sudo dmesg | grep -iE "segfault|killed|trap|oom" | tail -20 | tee build-logs/emulator-crash/kernel.txt
+fi
 if grep "ANR in app\.sabr" build-logs/logcat-tests.txt; then
   echo "Sabr stopped responding during the tests"
   status=1
