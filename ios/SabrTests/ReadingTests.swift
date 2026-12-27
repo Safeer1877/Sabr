@@ -187,3 +187,54 @@ final class ReadingLightTests: XCTestCase {
         XCTAssertNil(lit.word(WordPlace(ayah: ayahs.upperBound + 1, read: 1)))
     }
 }
+
+final class ThumbWalkTests: XCTestCase {
+    private var walk = ThumbWalk(perWord: 30)
+
+    private func taken() -> Int {
+        var all = 0
+        while true {
+            let way = walk.take()
+            if way == 0 { return all }
+            all += way
+        }
+    }
+
+    func testTheSameWayOfTheThumbIsTheSameNumberOfWordsHoweverFinelyItIsTold() {
+        for _ in 0..<30 { walk.slide(6) }
+        XCTAssertEqual(taken(), 6)
+        for _ in 0..<6 { walk.slide(30) }
+        XCTAssertEqual(taken(), 6)
+    }
+
+    func testTurningRoundGoesBackAtOnce() {
+        walk.slide(200)
+        walk.slide(-31)
+        XCTAssertEqual(taken(), -1)
+    }
+
+    func testTheLightNeverRunsFarAheadAndStopsSoonAfterTheThumbIsLifted() {
+        walk.slide(3_000)
+        XCTAssertEqual(walk.ahead, 10)
+        walk.lift()
+        XCTAssertEqual(taken(), 5)
+    }
+
+    func testItWalksSlowlyForOneWordAndQuickerForMany() {
+        let waits = (1...10).map(ThumbWalk.millis)
+        XCTAssertEqual(waits, waits.sorted(by: >))
+        XCTAssertGreaterThan(waits[0], 200)
+        XCTAssertTrue((80...100).contains(waits[9]))
+    }
+}
+
+final class PartsOfAnAyahTests: XCTestCase {
+    func testAnAyahIsPartedOnlyWhereTheReaderMayPauseAndLosesNoWord() throws {
+        let quran = try XCTUnwrap(Books.quran), pauses: Set<Unicode.Scalar> = ["\u{06D6}", "\u{06D7}", "\u{06D8}", "\u{06DA}"]
+        for ayah in 1...Quran.ayahs {
+            let words = quran.words(ayah), parts = Quran.inParts(words, most: 200)
+            XCTAssertEqual(parts.joined(separator: " "), words, "\(ayah)")
+            for part in parts.dropLast() { XCTAssertTrue(part.unicodeScalars.last.map(pauses.contains) ?? false, "\(ayah)") }
+        }
+    }
+}

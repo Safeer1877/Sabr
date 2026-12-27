@@ -24,8 +24,8 @@ struct ReaderLook: Codable, Equatable {
     var pace = ReadingPace.middle
     /// Pages that are turned like those of a book, instead of one long page.
     var turnsPages = false
-    /// The reader has once drawn the light along a line, so nobody needs to tell them.
-    var knowsLight = false
+    /// The reader has once led the light with their thumb, so nobody needs to tell them.
+    var knowsThumb = false
 
     var points: Double { Self.sizes[min(Self.sizes.count - 1, max(0, size))] }
 
@@ -46,7 +46,7 @@ extension ReaderLook {
         guide = try kept.decodeIfPresent(Guide.self, forKey: .guide) ?? guide
         pace = try kept.decodeIfPresent(ReadingPace.self, forKey: .pace) ?? pace
         turnsPages = try kept.decodeIfPresent(Bool.self, forKey: .turnsPages) ?? turnsPages
-        knowsLight = try kept.decodeIfPresent(Bool.self, forKey: .knowsLight) ?? knowsLight
+        knowsThumb = try kept.decodeIfPresent(Bool.self, forKey: .knowsThumb) ?? knowsThumb
     }
 }
 
@@ -66,12 +66,13 @@ struct OpenBook {
     let explanation: Translation?
 }
 
-/// How the first of today's cards begins: enough to want to read on, and never cut within a sentence.
-struct WordsOfToday: Equatable {
+/// How a card begins that is short enough for Home: enough to want to read on, and never cut within a sentence.
+struct WordsOfHome: Equatable {
     fileprivate static let letters = 100
     /// More than this does not fit between the days and the button.
     fileprivate static let most = 135
 
+    let card: Card
     let text: String
     let source: String
     let isQuran: Bool
@@ -86,9 +87,11 @@ final class ReaderStore: ObservableObject {
     /// Nil until it has been read from its files.
     @Published private(set) var book: OpenBook?
     @Published private(set) var downloads: [String: Download] = [:]
-    @Published private(set) var wordsOfToday: WordsOfToday?
-    /// The day and the translation that `wordsOfToday` belong to.
+    @Published private(set) var wordsOfHome: WordsOfHome?
+    /// The language and the translation that `wordsOfHome` belong to.
     private var chosenFor: [String] = []
+    /// The language `book` was opened in.
+    private var spoken = ""
     let books: BookLibrary
     private let defaults: UserDefaults
 
@@ -101,13 +104,14 @@ final class ReaderStore: ObservableObject {
     /// Opens the books, or changes the translation when another one was chosen.
     func open() async {
         let shown = look.shown, language = Say.text("content_language")
-        if let book, book.shown == shown { return }
+        if let book, book.shown == shown, spoken == language { return }
         guard let quran = await books.quran() else { return }
         let key = shown ?? BookLibrary.usual(language)
         var meaning: Translation?
         if let key { meaning = await books.translation(key) }
         let explanation = language == "ar" ? await books.translation(BookLibrary.explanation) : nil
         guard shown == look.shown else { return }
+        spoken = language
         book = OpenBook(
             quran: quran, shown: shown, translation: shown == nil ? nil : meaning, meaning: meaning,
             meaningKey: key ?? BookLibrary.explanation,
@@ -115,29 +119,26 @@ final class ReaderStore: ObservableObject {
         )
     }
 
-    /// Finds the first of today's cards that is short enough for Home.
-    func chooseWordsOfToday(hardest: Trigger?) async {
-        let language = Say.text("content_language"), day = Day.today
-        guard let book, chosenFor != ["\(day)", book.meaningKey] else { return }
-        chosenFor = ["\(day)", book.meaningKey]
-        let cards = await books.homeCards(day, hardest: hardest, language), hadiths = await books.hadiths(language)
+    /// Finds other words for Home at every `visit`, and the same ones as long as it lasts.
+    func chooseWordsOfHome(isNew: Bool) async {
+        let language = Say.text("content_language")
+        guard let book, isNew || chosenFor != [language, book.meaningKey] else { return }
+        chosenFor = [language, book.meaningKey]
+        let cards = await books.homeCards(Int.random(in: 0..<Int.max), language), hadiths = await books.hadiths(language)
         for card in cards {
-            let next: WordsOfToday?
+            let whole: String?, source: String
             switch card {
-            case .ayah(let ayah):
-                let text = language == "ar" ? book.quran.beginning(ayah) : book.meaning?[ayah].text
-                next = text.map { WordsOfToday(text: $0, source: book.quran.place(ayah), isQuran: language == "ar") }
-            case .hadith(let id): next = hadiths[id].map { WordsOfToday(text: $0.text, source: $0.origin, isQuran: false) }
+            case .ayah(let ayah): (whole, source) = (language == "ar" ? book.quran.beginning(ayah) : book.meaning?[ayah].text, book.quran.place(ayah))
+            case .hadith(let id): (whole, source) = (hadiths[id]?.text, hadiths[id]?.origin ?? "")
             }
-            guard let next else { continue }
-            // The numbers of notes that cannot be opened here would only disturb.
-            let text = next.text.replacingOccurrences(of: #"\[\d+\]"#, with: "", options: .regularExpression)
-                .beginning(WordsOfToday.letters)
-            guard !text.isEmpty, text.unicodeScalars.count <= WordsOfToday.most else { continue }
-            wordsOfToday = WordsOfToday(text: text, source: next.source, isQuran: next.isQuran)
+            guard let text = whole?.withoutNotes.beginning(WordsOfHome.letters), !text.isEmpty,
+                  text.unicodeScalars.count <= WordsOfHome.most else { continue }
+            var isQuran = false
+            if case .ayah = card { isQuran = language == "ar" }
+            wordsOfHome = WordsOfHome(card: card, text: text, source: source, isQuran: isQuran)
             return
         }
-        wordsOfToday = nil
+        wordsOfHome = nil
     }
 
     /// Brings a translation to the phone and reads it from then on.

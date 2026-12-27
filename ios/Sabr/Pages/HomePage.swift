@@ -91,7 +91,7 @@ private struct MomentOfToday: View {
     private static let roomy: CGFloat = 780
 
     let hasRoom: Bool
-    @EnvironmentObject private var journeys: JourneyStore
+    @Environment(\.scenePhase) private var phase
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var reader: ReaderStore
     @EnvironmentObject private var router: Router
@@ -108,7 +108,7 @@ private struct MomentOfToday: View {
                 router.open(.moment)
             } label: {
                 VStack(spacing: Spacing.sm) {
-                    if let words = reader.wordsOfToday, hasRoom, room.size.height / letters >= Self.roomy {
+                    if let words = reader.wordsOfHome, hasRoom, room.size.height / letters >= Self.roomy {
                         VStack(spacing: Spacing.sm) {
                             if words.isQuran {
                                 Text(words.text.keepingMarks).scripture(24)
@@ -132,14 +132,16 @@ private struct MomentOfToday: View {
             .accessibilityHint(Say.text("moment_open_today"))
             StepButton(hadMoment: hadMoment)
         }
-        .animation(.easeOut(duration: 0.5), value: reader.wordsOfToday)
-        .task(id: reader.look.shown) { await prepare() }
-        .onChange(of: router.page) { page in if page == nil { Task { await prepare() } } }
+        .animation(.easeOut(duration: 0.5), value: reader.wordsOfHome)
+        .task(id: reader.look.shown) { await prepare(isNew: false) }
+        // Every visit is greeted with other words.
+        .onChange(of: router.page) { page in if page == nil { Task { await prepare(isNew: true) } } }
+        .onChange(of: phase) { phase in if phase == .active, router.page == nil { Task { await prepare(isNew: true) } } }
     }
 
-    private func prepare() async {
+    private func prepare(isNew: Bool) async {
         await reader.open()
-        await reader.chooseWordsOfToday(hardest: journeys.journey.usualTrigger())
+        await reader.chooseWordsOfHome(isNew: isNew)
     }
 }
 

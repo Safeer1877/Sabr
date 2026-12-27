@@ -48,7 +48,6 @@ struct PrayerDay: Equatable {
 enum Clock {
     private static let formatter: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.locale = .autoupdatingCurrent
         formatter.dateStyle = .none
         formatter.timeStyle = .short
         return formatter
@@ -61,6 +60,7 @@ enum Clock {
 
     static func text(_ date: Date) -> String {
         formatter.timeZone = .current
+        if formatter.locale != Languages.locale { formatter.locale = Languages.locale }
         return formatter.string(from: date)
     }
 }

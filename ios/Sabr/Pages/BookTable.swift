@@ -44,12 +44,22 @@ struct BookRows {
     func row(of ayah: Int) -> Int { ofAyah[ayah] ?? 0 }
 }
 
+/// Tells every frame to whoever asked. A display link holds on to it, and not to the page.
+private final class Frames: NSObject {
+    private let tell: @MainActor (CFTimeInterval) -> Void
+
+    init(_ tell: @escaping @MainActor (CFTimeInterval) -> Void) { self.tell = tell }
+
+    @MainActor @objc func next(_ link: CADisplayLink) { tell(link.timestamp) }
+}
+
 /// What is seen of the book just now, whether it is one long page or its pages are turned.
 @MainActor
 final class BookSight: ObservableObject {
     /// Where the line that is being read stands best: with room to look back, and more to look ahead.
     static let readingHeight: CGFloat = 0.3
-    private static let lowest: CGFloat = 0.66
+    /// A page that rises by itself is pulled like by a spring that does not swing.
+    private static let pull: CGFloat = 6, slowest: CGFloat = 12, longestFrame = 0.04
     private static let patience = 60
     private static let glance: UInt64 = 25_000_000
 
@@ -62,6 +72,8 @@ final class BookSight: ObservableObject {
     private var tables: [Int: Table] = [:]
     private var whole: (hasMeaning: Bool, book: BookRows)?
     private var going: Task<Void, Never>?
+    private var glide: CADisplayLink?
+    private var led = WordPlace(ayah: 1), speed: CGFloat = 0, lastFrame = 0.0
     private var looking: Task<Void, Never>?
 
     private struct Table {
@@ -116,14 +128,50 @@ final class BookSight: ObservableObject {
         return (text.convert(line, to: view).midY - view.contentOffset.y) / view.bounds.height
     }
 
-    /// Moves the page on once the light has come too low to read ahead of it.
+    /// Goes with the light, wherever it is led: the line that is read stays where the eye is, and the page rises
+    /// under it.
     func follow(_ place: WordPlace) {
-        if let height = height(of: place), (0...Self.lowest).contains(height) { return }
-        bring(place, isSmooth: true)
+        guard let height = height(of: place), (0...1).contains(height), !UIAccessibility.isReduceMotionEnabled else {
+            return bring(place, isSmooth: true)
+        }
+        led = place
+        guard glide == nil else { return }
+        going?.cancel()
+        (speed, lastFrame) = (0, 0)
+        let glide = CADisplayLink(target: Frames { [weak self] in self?.rise($0) }, selector: #selector(Frames.next))
+        glide.add(to: .main, forMode: .common)
+        self.glide = glide
+    }
+
+    /// One frame of the page that rises, as if a hand moved it along. A finger on the page stops it.
+    private func rise(_ now: CFTimeInterval) {
+        guard let height = height(of: led), let view = table(quran.page(of: led.ayah))?.view, !view.isTracking, !view.isDecelerating else {
+            return stand()
+        }
+        let seconds = CGFloat(lastFrame == 0 ? 0 : min(Self.longestFrame, now - lastFrame))
+        lastFrame = now
+        let way = (height - Self.readingHeight) * view.bounds.height
+        speed += (way * Self.pull * Self.pull - speed * Self.pull * 2) * seconds
+        if abs(way) < 1, abs(speed) < Self.slowest { return stand() }
+        let before = view.contentOffset.y, next = min(max(before + speed * seconds, Self.least(view)), Self.most(view))
+        if seconds > 0, next == before { return stand() }
+        view.contentOffset.y = next
+    }
+
+    private func stand() {
+        glide?.invalidate()
+        glide = nil
+    }
+
+    private static func least(_ view: UITableView) -> CGFloat { -view.adjustedContentInset.top }
+
+    private static func most(_ view: UITableView) -> CGFloat {
+        max(least(view), view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height)
     }
 
     /// Moves the page until the line at `place` stands where it is read best.
     func bring(_ place: WordPlace, isSmooth: Bool) {
+        stand()
         going?.cancel()
         going = Task { [weak self] in await self?.go(to: place, isSmooth: isSmooth) }
     }
@@ -148,10 +196,8 @@ final class BookSight: ObservableObject {
                 guard await wait() else { return }
             }
             guard let now = height(of: place) else { return }
-            let least = -view.adjustedContentInset.top
-            let most = max(least, view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height)
             let next = view.contentOffset.y + (now - Self.readingHeight) * view.bounds.height
-            view.setContentOffset(CGPoint(x: 0, y: min(most, max(least, next))), animated: isSmooth && !UIAccessibility.isReduceMotionEnabled)
+            view.setContentOffset(CGPoint(x: 0, y: min(Self.most(view), max(Self.least(view), next))), animated: isSmooth && !UIAccessibility.isReduceMotionEnabled)
         }
     }
 

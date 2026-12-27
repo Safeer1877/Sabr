@@ -49,6 +49,7 @@ struct RootView: View {
                 if model.isCoolingDown { CooldownPage().transition(.calm) }
                 horizon
                 LookSheet(day: Numerals.sculpted(day))
+                ShareSheet()
             } else {
                 WelcomePage(startAt: firstStep) { hopes in
                     practices.change { $0.hope(for: hopes) }
@@ -108,6 +109,8 @@ struct RootView: View {
             all.stage.beads.show(practices.practice.beads)
             comeBy()
             await model.refresh()
+            // Also when Sabr speaks another language from now on.
+            if model.isOnboarded { await all.planReminders() }
         }
     }
 
@@ -185,7 +188,8 @@ struct RootView: View {
             horizon: Float(room.size.height - room.bottom - HorizonBar.height),
             isRightToLeft: isRightToLeft,
             isAtPlaces: isAtPlaces,
-            isWelcome: !model.isOnboarded || isBeginning
+            isWelcome: !model.isOnboarded || isBeginning,
+            place: router.page == .beads && !model.isCoolingDown ? .heart : nil
         )
     }
 
@@ -194,6 +198,7 @@ struct RootView: View {
         case .qibla: return Self.needleShare
         case .guarding: return GuardPage.share(room)
         case .way, .years: return WayPage.share(room)
+        case .beads: return BeadsPage.share(room)
         default: return room.stageShare
         }
     }
@@ -219,7 +224,7 @@ struct RootView: View {
     private var subject: Subject {
         if model.isCoolingDown { return .number(countdownText(model.secondsLeft)) }
         switch router.page {
-        case nil: return .places
+        case nil, .beads: return .places
         case .calm: return .breath(since: router.breathSince)
         case .guarding: return .arches
         case .way: return .number(Numerals.sculpted(practices.practice.pages.count))
@@ -269,6 +274,8 @@ private struct Surroundings: ViewModifier {
 
     func body(content: Content) -> some View {
         content.environment(\.windowColors, colors).environment(\.windowLight, light).environment(\.room, room)
+            .environment(\.locale, Languages.locale)
+            .environment(\.layoutDirection, Languages.spoken.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }
 

@@ -17,7 +17,11 @@ struct SettingsPage: View {
             RemindersRow()
             SectionTitle(Say.text("look"))
             SettingRow(title: Say.text("look_title"), detail: Say.text("look_detail")) { router.openLook() }
-            SettingRow(title: Say.text("language_title"), detail: Say.text("language_where")) { openSabrInSettings() }
+            // One tap, and Sabr speaks another language. Each stands there by its own name.
+            SettingRow(title: Say.text("language_title"), detail: Say.text("language_detail"))
+            ChoicePills(options: [nil] + Language.allCases, selected: Languages.chosen(), label: { $0?.ownName ?? Say.text("language_phone") }) {
+                Speech.shared.choose($0)
+            }
             if Touch.isThere { feeling }
             SectionTitle(Say.text("section_about"))
             SettingRow(title: Say.text("move_title"), detail: Say.text("move_row_detail")) { router.open(.move) }

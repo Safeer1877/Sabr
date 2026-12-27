@@ -19,10 +19,10 @@ extension Hadith {
 
     /// The number is a name to look it up by, so it stands there as 3298 and not as 3,298.
     var credit: String {
-        Say.text("hadith_credit", [id]).replacingOccurrences(of: id.formatted(), with: id.formatted(.number.grouping(.never)))
+        Say.text("hadith_credit", [id]).replacingOccurrences(of: Say.number(id), with: id.formatted(.number.grouping(.never).locale(Languages.locale)))
     }
     /// Whole, as it is sent to someone.
-    var shareable: String { "\(text)\n\n\(source)\n\(grade)\n\n\(credit)" }
+    var asText: String { "\(text)\n\n\(source)\n\(grade)\n\n\(credit)" }
 }
 
 extension String {
@@ -147,14 +147,12 @@ struct KeepButton: View {
     }
 }
 
+/// Opens the picture of an ayah or a hadith, to be sent to others.
 struct ShareButton: View {
-    let text: String
+    let what: () -> Shareable
+    @EnvironmentObject private var router: Router
 
-    var body: some View {
-        ShareLink(item: text) { RoundFace(icon: "square.and.arrow.up") }
-            .buttonStyle(PressDepth())
-            .accessibilityLabel(Say.text("share"))
-    }
+    var body: some View { RoundButton(icon: "square.and.arrow.up", label: Say.text("share")) { router.share(what()) } }
 }
 
 /// An icon with its word beside it.

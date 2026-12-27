@@ -86,7 +86,7 @@ final class FeedStore: ObservableObject {
     }
 
     /// Puts it together when nobody has yet.
-    func keep(_ language: String) { if feed == nil, job == nil { open(language) } }
+    func keep(_ language: String) { if feed?.language != language, job == nil { open(language) } }
 
     func more() { if let feed { add(feed.language) } }
 

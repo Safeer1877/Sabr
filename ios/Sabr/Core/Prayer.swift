@@ -133,7 +133,7 @@ struct City: Codable, Equatable {
     let longitude: Double
     let timeZone: String
 
-    var country: String { Locale.current.localizedString(forRegionCode: countryCode) ?? countryCode }
+    var country: String { Languages.locale.localizedString(forRegionCode: countryCode) ?? countryCode }
 }
 
 struct PrayerSettings: Codable, Equatable {

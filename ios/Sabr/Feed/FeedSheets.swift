@@ -14,7 +14,7 @@ struct CardMenu: View {
             }
             SettingRow(title: Say.text("feed_share_text"), detail: Say.text("feed_share_text_detail")) {
                 isOpen = false
-                if let card, let hadith = feed.feed?.hadiths[card.id] { Pass.on([hadith.shareable]) { feed.learn(card, .shared) } }
+                if let card, let hadith = feed.feed?.hadiths[card.id] { Pass.on([hadith.asText]) { feed.learn(card, .shared) } }
             }
         }
     }

@@ -106,7 +106,8 @@ struct WelcomePage: View {
             }
             .accessibilityHidden(true)
         StepHeading("home_greeting", "welcome_intro")
-        Paragraph(Say.text("welcome_touch")).frame(maxWidth: .infinity).multilineTextAlignment(.center).accessibilityHidden(true)
+        ChoiceLines(options: Language.allCases, selected: Languages.spoken, label: \.ownName) { Speech.shared.choose($0) }
+            .padding(.horizontal, Spacing.lg)
     }
 
     @ViewBuilder private var wishes: some View {
@@ -145,7 +146,7 @@ struct WelcomePage: View {
     /// What the choice of a city is good for, seen at once.
     private var nextPrayer: String? {
         guard let next = prayers.day.next else { return nil }
-        return "\(Say.text(next.textKey))  \(next.moment.formatted(date: .omitted, time: .shortened))"
+        return "\(Say.text(next.textKey))  \(Clock.text(next.moment))"
     }
 
     @ViewBuilder private var firstDay: some View {

@@ -48,7 +48,7 @@ struct MomentPage: View {
         guard today == nil else { return }
         let language = Say.text("content_language")
         let cards = await reader.books.cards(Day.today, hardest: journeys.journey.usualTrigger(), language)
-        today = Today(cards: cards, hadiths: await reader.books.hadiths(language))
+        today = Today(cards: DailyCards.after(reader.wordsOfHome?.card, cards), hadiths: await reader.books.hadiths(language))
     }
 
     @ViewBuilder private func card(_ card: Card?, _ today: Today, _ book: OpenBook) -> some View {
@@ -96,14 +96,15 @@ private struct AyahCard: View {
 
     var body: some View {
         let quran = book.quran, words = quran.words(ayah), place = quran.place(ayah)
-        let meaning = book.meaning?[ayah].text
+        // The numbers of notes that cannot be opened here would only disturb.
+        let meaning = book.meaning?[ayah].text.withoutNotes
         let source = [place, meaning == nil ? nil : book.credit].compactMap { $0 }.joined(separator: "\n")
         AyahText(words: words, size: words.unicodeScalars.count < Self.short ? 34 : 26, alignment: .center)
-        if let meaning { Written(meaning, alignment: .center, hasNotes: true).type(.titleMedium) }
+        if let meaning { Written(meaning, alignment: .center).type(.titleMedium) }
         Text(source).type(.labelSmall).foregroundColor(colors.inkSoft)
         HStack(spacing: 0) {
             KeepButton(kind: .ayah, id: ayah)
-            ShareButton(text: [words, meaning, source].compactMap { $0 }.joined(separator: "\n\n"))
+            ShareButton { .ayah(words, meaning: meaning, place: place, credit: book.credit) }
             QuietButton(text: Say.text("moment_open")) { router.open(.reader(ayah)) }
         }
     }
@@ -118,7 +119,7 @@ private struct HadithCard: View {
         Text(hadith.origin).type(.labelSmall).foregroundColor(colors.inkSoft)
         HStack(spacing: 0) {
             KeepButton(kind: .hadith, id: hadith.id)
-            ShareButton(text: hadith.shareable)
+            ShareButton { .hadith(hadith) }
         }
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import app.sabr.R
 import app.sabr.content.Guide
@@ -92,6 +93,24 @@ class ReaderTest {
         sweep(from = 0.15f, to = 0.6f)
         pass(3_000)
         assertTrue("${light.place}", light.place in WordPlace(60, 1)..WordPlace(61, 2))
+    }
+
+    @Test
+    fun `a slow thumb loses none of its way between two words`() {
+        val long = checkNotNull(quran.ayah("2:282"))
+        val light = show(WordPlace(long))
+        val rail = compose.onNodeWithTag(TestTags.THUMB_RAIL)
+        // Time only goes on where the thumb says so.
+        compose.mainClock.autoAdvance = false
+        rail.performTouchInput { down(Offset(width * 0.9f, height / 2f)) }
+        repeat(48) {
+            rail.performTouchInput { moveBy(Offset(-5.dp.toPx(), 0f)) }
+            compose.mainClock.advanceTimeBy(40)
+        }
+        rail.performTouchInput { up() }
+        compose.mainClock.advanceTimeBy(1_000)
+        // 240 dp are seven words, less what it takes to tell a thumb that slides from one that rests.
+        assertEquals(WordPlace(long, 6), light.place)
     }
 
     @Test

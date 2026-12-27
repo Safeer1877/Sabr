@@ -228,7 +228,7 @@ struct HadithSheet: View {
                     HStack(spacing: 0) {
                         Text(hadith.origin).type(.label).foregroundColor(colors.inkSoft).frame(maxWidth: .infinity, alignment: .leading)
                         KeepButton(kind: .hadith, id: hadith.id, onKept: onKept)
-                        ShareButton(text: hadith.shareable)
+                        ShareButton { .hadith(hadith) }
                     }
                 }
                 .padding(.horizontal, Spacing.lg)

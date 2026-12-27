@@ -36,8 +36,8 @@ struct PageView: View {
             .accessibilityAction(.escape) { router.back() }
     }
 
-    /// Where the user's own language begins on the right as the Qur'an does, a finger that sets out along a
-    /// line would close the book instead.
+    /// Where the user's own language begins on the right, a thumb that sets out there to lead the light would
+    /// close the book instead.
     private var isReadFromEdge: Bool {
         if case .reader = page { return direction == .rightToLeft }
         return false
@@ -59,6 +59,7 @@ struct PageView: View {
         case .city(let forReminders): CityPage(isForReminders: forReminders)
         case .tawbah: TawbahPage()
         case .adhkar: AdhkarPage()
+        case .beads: BeadsPage()
         case .dhikr: DhikrPage()
         case .journey: DiaryPage()
         case .moment: MomentPage()

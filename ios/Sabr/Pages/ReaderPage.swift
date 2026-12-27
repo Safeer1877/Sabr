@@ -55,7 +55,11 @@ private struct Mushaf: View {
             BookView(book: book, sight: sight, recited: player.ayah, guide: guide, onPage: ask)
                 .overlay(alignment: .top) { ReaderNews(lamp: lamp) }
                 .overlay(alignment: .bottom) { if isLit { BackToLight(sight: sight, lamp: lamp) } }
-            if isLit, !reader.look.knowsLight, !player.isOpen { LightHint(lamp: lamp) }
+            // The recitation takes the light along by itself.
+            if isLit, !player.isOpen {
+                if !reader.look.knowsThumb { LightHint(lamp: lamp) }
+                ThumbRail(lamp: lamp, goesByItself: reader.look.guide == .itself) { [reader] in reader.look.pace }
+            }
             ReaderFoot(sight: sight, lamp: lamp, onPage: ask)
         }
         .overlay { ReaderLookSheet(isOpen: $isLookOpen, credit: book.shown == nil ? nil : book.credit) }
@@ -88,10 +92,10 @@ private struct Mushaf: View {
     }
 
     private var guide: PageGuide {
-        PageGuide(lamp: lamp, isLit: isLit, waitsForHold: reader.look.turnsPages) { ayah in
+        PageGuide(lamp: lamp, isLit: isLit) { ayah in
             opened = ayah
             isAyahOpen = true
-        } onRest: { sight.follow(lamp.place) }
+        }
     }
 
     private func ask(_ page: Int) {
@@ -152,14 +156,13 @@ private struct ReaderHeader: View {
     }
 }
 
-/// Below the page: the voice, the light that goes on by itself, and how much of this page was read.
+/// Below the page: the voice, and how much of this page was read.
 private struct ReaderFoot: View {
     @ObservedObject var sight: BookSight
     @ObservedObject var lamp: Lamp
     let onPage: (Int) -> Void
     @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var player: RecitationPlayer
-    @EnvironmentObject private var reader: ReaderStore
 
     var body: some View {
         let page = sight.page, share = lamp.share(page), quran = lamp.light.quran
@@ -169,11 +172,6 @@ private struct ReaderFoot: View {
                 if !player.isOpen {
                     IconWord(icon: "play.fill", text: Say.text("listen_play")) {
                         player.play(quran.page(of: lamp.place.ayah) == page ? lamp.place.ayah : quran.ayahs(ofPage: page).lowerBound)
-                    }
-                    if reader.look.guide == .itself {
-                        QuietButton(text: Say.text(lamp.isRunning ? "light_rest" : "light_go")) {
-                            lamp.isRunning ? lamp.rest() : lamp.run { [reader] in reader.look.pace }
-                        }
                     }
                 }
                 Spacer(minLength: 0)
@@ -226,11 +224,11 @@ private struct LightHint: View {
     @State private var words = 0
 
     var body: some View {
-        Paragraph(Say.text(reader.look.turnsPages ? "light_hint_hold" : "light_hint"))
+        Paragraph(Say.text(reader.look.guide == .itself ? "light_hint_itself" : "light_hint"))
             .frame(maxWidth: Spacing.widest, alignment: .leading)
             .onChange(of: lamp.place) { _ in
                 words += 1
-                if words == Self.wordsToKnow { reader.look.knowsLight = true }
+                if words == Self.wordsToKnow { reader.look.knowsThumb = true }
             }
     }
 }
@@ -394,7 +392,7 @@ private struct AyahSheet: View {
                 IconWord(icon: "play.fill", text: Say.text("listen_from_here"), action: onListen)
                 Spacer(minLength: 0)
                 KeepButton(kind: .ayah, id: ayah)
-                ShareButton(text: shareable(title))
+                ShareButton { shareable(title) }
             }
             .padding(.horizontal, 14)
             VStack(alignment: .leading, spacing: Spacing.md) {
@@ -406,7 +404,7 @@ private struct AyahSheet: View {
                 if let explanation = book.explanation?[ayah] { titled("ayah_explanation", explanation.text) }
             }
             .padding(.horizontal, Spacing.lg)
-            TalkRow(words: shareable(title)).padding(.top, Spacing.sm)
+            TalkRow(words: shareable(title).text).padding(.top, Spacing.sm)
         }
     }
 
@@ -417,11 +415,8 @@ private struct AyahSheet: View {
         }
     }
 
-    /// The ayah as it is sent to someone: whole, with its meaning, its place and whose translation it is.
-    private func shareable(_ title: String) -> String {
-        let meaning = book.translation?[ayah].text
-        return [book.quran.words(ayah), meaning, meaning == nil ? title : [title, book.credit].compactMap { $0 }.joined(separator: "\n")]
-            .compactMap { $0 }.joined(separator: "\n\n")
+    private func shareable(_ title: String) -> Shareable {
+        .ayah(book.quran.words(ayah), meaning: book.translation?[ayah].text, place: title, credit: book.credit)
     }
 }
 

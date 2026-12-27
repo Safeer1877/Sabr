@@ -23,7 +23,7 @@ enum Page: Hashable {
     case reminders, prayerSettings, mosque, qibla
     /// Whoever switched prayer reminders on without a city chooses it first, and then they are on.
     case city(forReminders: Bool)
-    case tawbah, adhkar, dhikr, journey, moment, years, move
+    case tawbah, adhkar, beads, dhikr, journey, moment, years, move
     /// At an ayah, or where the user stopped.
     case reader(Int?)
     case find, way, translations, reciters
@@ -38,6 +38,9 @@ final class Router: ObservableObject {
     @Published var tab: Tab = .home
     @Published private(set) var pages: [Page] = []
     @Published var isLookOpen = false
+    /// What is being shared, in front of whichever page is open. It stays while its sheet goes down.
+    @Published private(set) var shared: Shareable?
+    @Published var isSharing = false
     private(set) var breathSince = 0.0
 
     var page: Page? { pages.last }
@@ -48,12 +51,20 @@ final class Router: ObservableObject {
         pages.append(page)
     }
 
+    func share(_ what: Shareable) {
+        shared = what
+        isSharing = true
+    }
+
     func back() { if !pages.isEmpty { pages.removeLast() } }
 
     func go(to place: Tab) {
         pages = []
         tab = place
     }
+
+    /// From the list of what can be said to the beads, which are often where the user came from.
+    func openBeads() { pages = pages.filter { ![.dhikr, .beads].contains($0) } + [.beads] }
 
     func goHome() { go(to: .home) }
 

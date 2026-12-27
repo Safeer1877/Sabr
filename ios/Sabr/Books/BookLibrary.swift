@@ -90,10 +90,11 @@ actor BookLibrary {
         return DailyCards.of(day, hardest: hardest, topics: topics, quran: quran, hadiths: hadiths(language))
     }
 
-    /// Those of the day's cards that may stand on Home.
-    func homeCards(_ day: Int, hardest: Trigger?, _ language: String) -> [Card] {
+    /// What may stand on Home, in another order for every `visit`.
+    func homeCards(_ visit: Int, _ language: String) -> [Card] {
         guard let quran = openedQuran else { return [] }
-        return DailyCards.forHome(cards(day, hardest: hardest, language), topics: topics, quran: quran)
+        var chance = Chance(visit)
+        return DailyCards.forHome(topics: topics, quran: quran, hadiths: hadiths(language), using: &chance)
     }
 
     /// Fetches the newest version of a translation from its publisher.

@@ -55,6 +55,12 @@ struct ReadingLight {
         return place.ayah < Quran.ayahs ? WordPlace(ayah: place.ayah + 1, read: 1) : nil
     }
 
+    /// The word before this one, or nil at the beginning of the Qur'an.
+    var previous: WordPlace? {
+        if place.read > 1 { return WordPlace(ayah: place.ayah, read: place.read - 1) }
+        return place.ayah > 1 ? WordPlace(ayah: place.ayah - 1, read: quran.wordCount(place.ayah - 1)) : nil
+    }
+
     /// The recitation has said `ayah` to its end, and the reader followed it.
     mutating func heard(_ ayah: Int) {
         trail.hear(ayah)

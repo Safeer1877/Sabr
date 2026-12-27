@@ -21,10 +21,13 @@ struct HeartPage: View {
             }
             .underWater(stage)
         } foot: {
-            // Always in reach: whoever needs it must not have to look for it.
-            PrimaryButton(text: Say.text("home_struggling")) { router.open(.calm) }
-                .padding(.horizontal, Spacing.lg)
-                .padding(.bottom, Spacing.sm)
+            // What is reached for most, where the thumb is: the beads, and help, which nobody must have to look for.
+            HStack(spacing: Spacing.sm) {
+                SoftButton(text: Say.text("beads_open")) { router.open(.beads) }.frame(maxWidth: 124)
+                PrimaryButton(text: Say.text("home_struggling")) { router.open(.calm) }
+            }
+            .padding(.horizontal, Spacing.lg)
+            .padding(.bottom, Spacing.sm)
         }
     }
 
@@ -44,11 +47,12 @@ struct HeartPage: View {
     }
 }
 
-/// The string of beads floats here. Each tap anywhere on it moves one bead along and lets it light up.
+/// The string of beads floats here. A tap counts the first one and opens the room where one goes on with a thumb.
 private struct BeadSpace: View {
     private static let lower: CGFloat = 0.06, lowest: CGFloat = 0.14
 
     @EnvironmentObject private var practices: PracticeStore
+    @EnvironmentObject private var router: Router
     @EnvironmentObject private var stage: WindowStage
     @Environment(\.room) private var room
     @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
@@ -61,44 +65,31 @@ private struct BeadSpace: View {
             .onAppear { stage.heights[Tab.heart.rawValue] = Float(room.size.height * share) }
             .onChange(of: Float(room.size.height * share)) { stage.heights[Tab.heart.rawValue] = $0 }
             .onTapGesture(coordinateSpace: .global) { finger in
-                stage.drop(finger, weight: count() ? 1.4 : 0.35, in: room)
+                practices.countBead(stage, at: finger, in: room)
+                router.open(.beads)
             }
             .accessibilityElement()
             .accessibilityLabel(Say.text("tasbih_tap"))
             .accessibilityValue(Say.text("tasbih_count", [practices.practice.beads.count]))
             .accessibilityAddTraits([.isButton, .updatesFrequently])
-            .accessibilityAction { _ = count() }
-    }
-
-    /// True for the last bead of a round.
-    private func count() -> Bool {
-        practices.nextBead(.bundled)
-        stage.nudges += 1
-        let place = practices.practice.beads
-        Touch.play(place.isRoundDone ? Feelings.roundDone : Feelings.bead(place.count, of: BeadPlace.round))
-        return place.isRoundDone
+            .accessibilityAction {
+                practices.countBead(stage)
+                router.open(.beads)
+            }
     }
 }
 
 /// What is being said, how much of it today, and the way to the record and the other remembrances.
 private struct BeadWords: View {
-    @EnvironmentObject private var practices: PracticeStore
     @EnvironmentObject private var router: Router
-    @Environment(\.windowColors) private var colors
 
     var body: some View {
-        let remembrance = ReflectionLibrary.bundled.at(practices.practice.beads)
-        let said = practices.today.dhikr[remembrance.key] ?? 0
         Button {
             Touch.tap()
             router.open(.dhikr)
         } label: {
             VStack(spacing: Spacing.xs) {
-                Text(remembrance.arabic).scripture(27)
-                if needsTransliteration { Text(remembrance.transliteration).type(.titleMedium) }
-                Text(said == 0 ? Say.text("heart_beads") : Say.count("dhikr_today", said))
-                    .type(.bodyMedium)
-                    .foregroundColor(colors.inkSoft)
+                SaidOnBeads(firstWords: Say.text("heart_beads"))
                 Text(Say.text("dhikr_open")).type(.label).padding(.top, Spacing.xs)
             }
             .multilineTextAlignment(.center)
@@ -123,7 +114,7 @@ struct DhikrPage: View {
             SectionTitle(Say.text("dhikr_choose"))
             DhikrRow(
                 title: Say.text("dhikr_after_prayer"), detail: Say.text("dhikr_after_prayer_detail"), isSelected: !practice.beads.isOwn
-            ) { practices.chooseDhikr(nil) }
+            ) { choose(nil) }
             ForEach(Array(ReflectionLibrary.bundled.remembrances.enumerated()), id: \.offset) { index, remembrance in
                 let ever = practice.total(of: remembrance.key)
                 DhikrRow(
@@ -133,10 +124,16 @@ struct DhikrPage: View {
                         : Say.text("dhikr_counts", [today.dhikr[remembrance.key] ?? 0, ever]),
                     latin: needsTransliteration ? remembrance.transliteration : nil, isArabic: true,
                     isSelected: practice.beads.isOwn && practice.beads.remembrance == index
-                ) { practices.chooseDhikr(index) }
+                ) { choose(index) }
             }
             Paragraph(Say.text("dhikr_private")).padding(.top, Spacing.md)
         }
+    }
+
+    /// To the beads with it, which are often where the user came from.
+    private func choose(_ index: Int?) {
+        practices.chooseDhikr(index)
+        router.openBeads()
     }
 
     private func summary(_ today: PracticeDay) -> String {
@@ -227,98 +224,5 @@ struct TawbahPage: View {
             .padding(.horizontal, Spacing.lg)
             .padding(.vertical, Spacing.md)
         }
-    }
-}
-
-/// Morning and evening remembrances, one at a time. Tap the words to count; the next one follows by itself.
-struct AdhkarPage: View {
-    @EnvironmentObject private var practices: PracticeStore
-    @EnvironmentObject private var router: Router
-    @Environment(\.windowColors) private var colors
-    @EnvironmentObject private var prayers: PrayerStore
-    /// Nil until the user has chosen: then what fits the hour.
-    @State private var chosen: Bool?
-    @State private var began = Date()
-    @State private var index = 0
-    @State private var count = 0
-
-    var body: some View {
-        let adhkar = ReflectionLibrary.bundled.adhkar.filter { isMorning ? $0.isForMorning : $0.isForEvening }
-        ScreenColumn {
-            ScreenHeader(title: Say.text("adhkar_title")) { router.back() }
-            ChoicePills(
-                options: [true, false], selected: isMorning,
-                label: { Say.text($0 ? "adhkar_morning" : "adhkar_evening") }
-            ) {
-                chosen = $0
-                index = 0
-                count = 0
-            }
-            progress(Double(index) / Double(max(1, adhkar.count)))
-            if adhkar.indices.contains(index) {
-                let dhikr = adhkar[index]
-                words(dhikr, isLast: index == adhkar.count - 1)
-                SoftButton(text: Say.text("adhkar_skip")) { next(isLast: false) }
-                    .padding(.horizontal, Spacing.lg)
-                    .padding(.vertical, Spacing.sm)
-                Paragraph(Say.text("adhkar_source", [dhikr.source]))
-            } else {
-                Paragraph(Say.text("adhkar_complete"))
-                PrimaryButton(text: Say.text("after_off_done")) { router.back() }.padding(Spacing.lg)
-            }
-        }
-    }
-
-    private var isMorning: Bool { chosen ?? opened }
-
-    /// Morning lasts until midday, which in summer may be long after noon. It is asked once, so that the page
-    /// does not change under someone who is still reading.
-    private var opened: Bool { NextStep(prayers.day.times, now: began).isBeforeMidday }
-
-    private func progress(_ part: Double) -> some View {
-        GeometryReader { area in
-            Capsule().fill(colors.groove)
-            Capsule().fill(colors.ink).frame(width: area.size.width * part)
-        }
-        .frame(height: 5)
-        .animation(.spring(response: 0.4), value: part)
-        .padding(.horizontal, Spacing.lg)
-        .padding(.vertical, Spacing.sm)
-        .accessibilityHidden(true)
-    }
-
-    private func words(_ dhikr: Dhikr, isLast: Bool) -> some View {
-        Button {
-            if let known = ReflectionLibrary.bundled.remembrance(in: dhikr) { practices.countDhikr(known.key) }
-            if count + 1 >= dhikr.times {
-                Touch.play(Feelings.roundDone)
-                next(isLast: isLast)
-            } else {
-                Touch.play(Feelings.bead(count + 1, of: dhikr.times))
-                count += 1
-            }
-        } label: {
-            VStack(alignment: .leading, spacing: Spacing.md) {
-                Passage(arabic: dhikr.arabic)
-                if needsTransliteration {
-                    Text(dhikr.transliteration).type(.bodyMedium).foregroundColor(colors.inkSoft)
-                }
-                MeaningText(dhikr.meaning).type(.bodyLarge)
-                Text(Say.text("adhkar_count", [count, dhikr.times])).type(.titleLarge).frame(maxWidth: .infinity)
-            }
-            .multilineTextAlignment(.leading)
-            .padding(.horizontal, Spacing.lg)
-            .padding(.vertical, Spacing.md)
-        }
-        .buttonStyle(RowPress())
-        .accessibilityHint(Say.text("tasbih_tap"))
-    }
-
-    /// Only the last one that was said to its end finishes them, not a last one that was skipped.
-    private func next(isLast: Bool) {
-        index += 1
-        count = 0
-        guard isLast else { return }
-        practices.changeToday { if isMorning { $0.hadMorning = true } else { $0.hadEvening = true } }
     }
 }

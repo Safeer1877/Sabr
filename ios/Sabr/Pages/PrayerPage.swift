@@ -69,7 +69,7 @@ struct PrayerPage: View {
 
     private func hijri(_ now: Date) -> String {
         let date = HijriDate(now)
-        let plain = IntegerFormatStyle<Int>(locale: .current).grouping(.never)
+        let plain = IntegerFormatStyle<Int>(locale: Languages.locale).grouping(.never)
         return "\(date.day.formatted(plain)) \(Say.text("hijri_month_\(date.month)")) \(date.year.formatted(plain))"
     }
 

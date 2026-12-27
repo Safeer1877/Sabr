@@ -4,9 +4,9 @@ import Foundation
 /// both apps always say the same: see scripts/ios-strings.py.
 enum Say {
     static func text(_ key: String, _ arguments: [CVarArg] = []) -> String {
-        let format = Bundle.main.localizedString(forKey: key, value: nil, table: nil)
-        let text = arguments.isEmpty ? format : String(format: format, locale: .current, arguments: arguments)
-        return isRightToLeft && (!arguments.isEmpty || beginsWithName(text)) ? rightToLeft + text : text
+        let format = Languages.words.localizedString(forKey: key, value: nil, table: nil)
+        let text = arguments.isEmpty ? format : String(format: format, locale: Languages.locale, arguments: arguments)
+        return Languages.spoken.isRightToLeft && (!arguments.isEmpty || beginsWithName(text)) ? rightToLeft + text : text
     }
 
     /// A sentence that begins with a name such as iPhone would be laid out from the left.
@@ -17,9 +17,14 @@ enum Say {
     /// iPhone closes every inserted word off from the rest. A text of nothing else, such as a sura and its
     /// ayah, then no longer says by itself that it runs from the right, so this mark says it.
     private static let rightToLeft = "\u{200F}"
-    private static let isRightToLeft = ["ar", "ur"].contains(
-        Bundle.main.localizedString(forKey: "content_language", value: nil, table: nil)
-    )
+
+    static func number(_ number: Int) -> String { number.formatted(.number.locale(Languages.locale)) }
+
+    static func day(_ day: Date, _ style: Date.FormatStyle.DateStyle = .long, zone: TimeZone = .current) -> String {
+        var form = Date.FormatStyle(date: style, time: .omitted, locale: Languages.locale)
+        form.timeZone = zone
+        return day.formatted(form)
+    }
 
     /// A text that depends on how many there are. `arguments` begins with the count unless given.
     static func count(_ key: String, _ count: Int, _ arguments: [CVarArg]? = nil) -> String {

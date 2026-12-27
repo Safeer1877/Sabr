@@ -3,7 +3,7 @@ import SwiftUI
 /// The hadiths one below the other, each a card of its own. After some of them the feed rests and asks
 /// whether to go on, because it is there to be taken into the day and not to hold anyone.
 struct FeedPage: View {
-    private enum Opened { case hadith, share, more, sound, learned }
+    private enum Opened { case hadith, more, sound, learned }
 
     @EnvironmentObject private var store: FeedStore
     @EnvironmentObject private var tastes: TasteStore
@@ -29,7 +29,6 @@ struct FeedPage: View {
             }
         }
         .overlay { CardMenu(isOpen: isOpen(.more), card: card) }
-        .overlay { ShareSheet(isOpen: isOpen(.share), card: card) }
         .overlay { BedSheet(isOpen: isOpen(.sound)) }
         .overlay { LearnedSheet(isOpen: isOpen(.learned)) }
         .onAppear {
@@ -87,7 +86,10 @@ struct FeedPage: View {
                                     open(.hadith, card)
                                     store.learn(card, .opened)
                                 },
-                                onShare: { open(.share, card) }, onMore: { open(.more, card) }
+                                onShare: {
+                                    let look = PictureLook(kind: feed.scenes[index], seed: card.id)
+                                    router.share(.hadith(hadith, sign: card.subject, look: look) { store.learn(card, .shared) })
+                                }, onMore: { open(.more, card) }
                             )
                             .background { GeometryReader { place in
                                 Color.clear.preference(key: Tops.self, value: [index: place.frame(in: .named("feed")).minY])

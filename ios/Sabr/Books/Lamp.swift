@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-/// The light of one visit to the reader: it moves with the finger, by itself or with the voice, keeps the
+/// The light of one visit to the reader: it moves with the thumb, by itself or with the voice, keeps the
 /// reader's place and counts what they read.
 @MainActor
 final class Lamp: ObservableObject {
@@ -28,11 +28,18 @@ final class Lamp: ObservableObject {
     /// How much of a page was read in this round.
     func share(_ page: Int) -> Float { practices.practice.pages.contains(page) ? 1 : light.share(page) }
 
-    /// The finger takes the light along.
+    /// The reader takes the light along.
     func lead(to place: WordPlace) {
         rest()
         let step = move(to: place)
         if step != .none { Touch.play(step.feeling) }
+    }
+
+    /// One word on, or one back when the `way` is less than nothing. False at the ends of the Qur'an.
+    func step(_ way: Int) -> Bool {
+        guard let next = way > 0 ? light.next : light.previous else { return false }
+        lead(to: next)
+        return true
     }
 
     func hear(_ ayah: Int) {
@@ -65,7 +72,6 @@ final class Lamp: ObservableObject {
         let words = Array(light.quran.words(next.ayah).utf16), ends = wordEnds(light.quran.words(next.ayah))
         let word = words[(next.read > 1 ? ends[next.read - 2] : 0)..<ends[next.read - 1]]
         if move(to: next) == .page { Touch.play(Feelings.page) }
-        onMove()
         let letters = word.filter { Unicode.Scalar($0)?.properties.generalCategory.isLetter == true }.count
         return pace.seconds(letters: letters, isLast: next.read == ends.count)
     }
@@ -119,7 +125,10 @@ final class Lamp: ObservableObject {
 
     private func move(to place: WordPlace) -> Step {
         let step = light.move(to: place)
-        if step != .none { moved() }
+        if step != .none {
+            moved()
+            onMove()
+        }
         return step
     }
 

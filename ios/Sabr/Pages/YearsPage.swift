@@ -19,12 +19,12 @@ struct YearsPage: View {
             StageSpace(above: room.top + Self.header, share: WayPage.share(room)).accessibilityHidden(true)
             UnderStage(title: Say.count("years_days", story.daysCame), detail: Say.text("years_since", [since(story.since)]))
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(story.daysCame.formatted()) \(Say.count("years_days", story.daysCame)). \(Say.text("years_since", [since(story.since)]))")
+                .accessibilityLabel("\(Say.number(story.daysCame)) \(Say.count("years_days", story.daysCame)). \(Say.text("years_since", [since(story.since)]))")
             SectionTitle(Say.text("years_stations"))
             Paragraph(Say.text("years_stations_detail"))
             Stations(story: story).padding(.top, Spacing.sm)
             sum(story)
-            PrimaryButton(text: Say.text("years_share")) { share(story.daysCame) }
+            PrimaryButton(text: Say.text("years_share")) { router.share(.days(story.daysCame, Say.count("years_picture", story.daysCame))) }
                 .padding(.horizontal, Spacing.lg)
                 .padding(.top, Spacing.lg)
             Paragraph(Say.text("years_share_detail"))
@@ -34,9 +34,7 @@ struct YearsPage: View {
 
     private func since(_ day: Int) -> String {
         // Days are counted where the user is, so noon in Greenwich is always the right date.
-        var style = Date.FormatStyle(date: .long, time: .omitted)
-        style.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
-        return Date(timeIntervalSince1970: (Double(day) + 0.5) * 86_400).formatted(style)
+        Say.day(Date(timeIntervalSince1970: (Double(day) + 0.5) * 86_400), zone: TimeZone(secondsFromGMT: 0) ?? .current)
     }
 
     /// What there is nothing of yet is left out, so that a new user does not meet a row of zeros.
@@ -52,8 +50,6 @@ struct YearsPage: View {
             Paragraph(Say.text("years_sum_detail"))
         }
     }
-
-    private func share(_ days: Int) { Pass.on([Picture.days(days, Say.count("years_picture", days))], named: "sabr-days") }
 }
 
 private struct Total: View, Identifiable {
@@ -63,7 +59,7 @@ private struct Total: View, Identifiable {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.md) {
-            Text(number.formatted()).type(.headlineSmall).lineLimit(1).fixedSize().frame(minWidth: 96, alignment: .leading)
+            Text(Say.number(number)).type(.headlineSmall).lineLimit(1).fixedSize().frame(minWidth: 96, alignment: .leading)
             Text(Say.count(id, number)).type(.bodyLarge).frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, Spacing.lg)

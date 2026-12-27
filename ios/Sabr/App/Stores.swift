@@ -149,7 +149,12 @@ final class PracticeStore: ObservableObject {
     }
 
     /// Stays with `index` from now on, or goes back to the three after the prayer when it is nil.
-    func chooseDhikr(_ index: Int?) { change { $0.beads = BeadPlace(remembrance: index ?? 0, isOwn: index != nil) } }
+    /// Whoever chooses what they are saying already goes on where they were.
+    func chooseDhikr(_ index: Int?) {
+        let now = practice.beads
+        guard now.isOwn != (index != nil) || index.map({ $0 != now.remembrance }) ?? false else { return }
+        change { $0.beads = BeadPlace(remembrance: index ?? 0, isOwn: index != nil) }
+    }
 
     func toggleSaved(_ kind: Saved.Kind, _ id: Int) {
         let now = Date()

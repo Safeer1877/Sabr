@@ -109,7 +109,7 @@ private struct Today: View {
 
     private var until: String? {
         way.daysLeft.flatMap { Calendar.current.date(byAdding: .day, value: $0, to: Date()) }
-            .map { $0.formatted(Date.FormatStyle(date: .long, time: .omitted)) }
+            .map { Say.day($0) }
     }
 }
 
@@ -145,7 +145,7 @@ private struct WeekOfPages: View {
 
     private func name(_ daysAgo: Int) -> String {
         let day = Calendar.current.date(byAdding: .day, value: -daysAgo, to: Date()) ?? Date()
-        return day.formatted(.dateTime.weekday(.abbreviated))
+        return day.formatted(.dateTime.weekday(.abbreviated).locale(Languages.locale))
     }
 }
 

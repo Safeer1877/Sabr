@@ -44,7 +44,7 @@ final class PictureTests: XCTestCase {
         try await places(language, all)
         let pages: [(String, Page)] = [
             ("settings", .settings), ("prayers", .prayerSettings), ("city", .city(forReminders: false)), ("qibla", .qibla),
-            ("reminders", .reminders), ("tawbah", .tawbah), ("adhkar", .adhkar), ("dhikr", .dhikr), ("diary", .journey),
+            ("reminders", .reminders), ("tawbah", .tawbah), ("adhkar", .adhkar), ("beads", .beads), ("dhikr", .dhikr), ("diary", .journey),
             ("moment", .moment), ("reader", .reader(nil)), ("find", .find), ("way", .way), ("guard", .guarding),
             ("feed", .feed), ("ask", .ask), ("kept", .kept(.ayah)), ("mosque", .mosque), ("translations", .translations),
             ("reciters", .reciters), ("calm", .calm), ("years", .years), ("move", .move),
@@ -57,8 +57,18 @@ final class PictureTests: XCTestCase {
             try await picture("\(language)-3-\(String(format: "%02d", index))-\(page.0)", all)
         }
         try await feed(language, all)
-        let days = try XCTUnwrap(Picture.days(1_204, Say.count("years_picture", 1_204)).pngData())
-        try days.write(to: Self.folder.appending(path: "\(language)-6-share-days.png"))
+        try save(.days(1_204, Say.count("years_picture", 1_204)), .story, "\(language)-6-share-days")
+        let book = try XCTUnwrap(all.reader.book), throne = 262
+        let ayah = Shareable.ayah(
+            book.quran.words(throne), meaning: book.meaning?[throne].text, place: book.quran.place(throne), credit: book.credit,
+            look: PictureLook(kind: .night, seed: 7)
+        )
+        for shape in PictureShape.allCases { try save(ayah, shape, "\(language)-6-share-ayah-\(shape)") }
+        all.router.goHome()
+        all.router.open(.reader(throne))
+        all.router.share(ayah)
+        try await picture("\(language)-6-share-sheet", all)
+        all.router.isSharing = false
         all.reader.look.translation = ReaderLook.none
         all.router.goHome()
         all.router.open(.reader(1))
@@ -81,7 +91,7 @@ final class PictureTests: XCTestCase {
             all.router.tab = tab
             try await picture("\(language)-7-large-\(tab)", all)
         }
-        for (name, page) in [("years", Page.years), ("move", .move), ("moment", .moment)] {
+        for (name, page) in [("years", Page.years), ("move", .move), ("moment", .moment), ("beads", .beads), ("adhkar", .adhkar), ("reader", .reader(nil))] {
             all.router.goHome()
             all.router.open(page)
             try await picture("\(language)-7-large-\(name)", all)
@@ -103,15 +113,15 @@ final class PictureTests: XCTestCase {
         XCTAssertGreaterThan(cards.count, 2)
         for (index, card) in cards.prefix(2).enumerated() {
             let feed = try XCTUnwrap(all.feed.feed), hadith = try XCTUnwrap(feed.hadiths[card.id])
-            for shape in PictureShape.allCases {
-                let picture = Picture(
-                    hadith: hadith, arabic: nil, subject: card.subject, scene: LivingScene(feed.scenes[index], seed: card.id), shape: shape
-                )
-                let painted = try XCTUnwrap(picture.paint().first?.pngData())
-                try painted.write(to: Self.folder.appending(path: "\(language)-6-share-\(index)-\(shape).png"))
-            }
+            let what = Shareable.hadith(hadith, sign: card.subject, look: PictureLook(kind: feed.scenes[index], seed: card.id))
+            for shape in PictureShape.allCases { try save(what, shape, "\(language)-6-share-\(index)-\(shape)") }
         }
         all.feed.needs = []
+    }
+
+    private func save(_ what: Shareable, _ shape: PictureShape, _ name: String) throws {
+        let painted = try XCTUnwrap(what.paint(what.look, shape, isFull: true, original: nil).first?.pngData())
+        try painted.write(to: Self.folder.appending(path: "\(name).png"))
     }
 
     private func places(_ name: String, _ all: Everything) async throws {
@@ -169,7 +179,7 @@ final class PictureTests: XCTestCase {
             let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             for other in scene.windows { other.isHidden = true }
             let window = UIWindow(windowScene: scene)
-            let sabr = UIHostingController(rootView: RootView(all, welcome: step).environment(\.scenePhase, .active)), phone = UIViewController()
+            let sabr = UIHostingController(rootView: Speaking { RootView(all, welcome: step) }.environment(\.scenePhase, .active)), phone = UIViewController()
             phone.addChild(sabr)
             phone.setOverrideTraitCollection(letters.map { UITraitCollection(preferredContentSizeCategory: $0) }, forChild: sabr)
             sabr.view.frame = phone.view.bounds

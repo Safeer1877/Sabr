@@ -5,16 +5,12 @@ import UIKit
 struct PageGuide {
     let lamp: Lamp
     let isLit: Bool
-    /// Turning pages needs the same movement as the light, so there the light waits for a finger that rests.
-    let waitsForHold: Bool
     let onAyah: (Int) -> Void
-    /// The finger was lifted: the light may have come so low that the page should move on.
-    var onRest: () -> Void = {}
 }
 
 /// Ayahs that light up word by word. What is still to come waits in a softer ink, which can be read just
-/// as well. A finger drawn along a line takes the light with it; a tap brings it to a word; the sign at
-/// the end of an ayah opens its meaning.
+/// as well. No finger has to lie on the words: the light is led from below them. A tap brings it to a word;
+/// the sign at the end of an ayah opens its meaning.
 struct LitAyahs: UIViewRepresentable {
     let quran: Quran
     let ayahs: ClosedRange<Int>
@@ -50,19 +46,16 @@ struct LitAyahs: UIViewRepresentable {
 }
 
 /// Sets and draws the text itself, because only then the light can move on without anything being laid out again.
-final class LitView: UIView, UIGestureRecognizerDelegate {
-    private static let dim: Float = 0.25, kindle = 0.19
+final class LitView: UIView {
+    private static let glide = 0.17
 
-    var guide: PageGuide? { didSet { hold.isEnabled = guide?.waitsForHold == true; draws.isEnabled = !hold.isEnabled } }
+    var guide: PageGuide?
     private(set) var lit: LitText?
     private let setter = Setter()
     private let face = Face()
     private let glow = CAShapeLayer(), base = CAShapeLayer()
     private var written: [AnyHashable] = []
     private var word: Range<Int>?
-    private lazy var draws = UIPanGestureRecognizer(target: self, action: #selector(drawn))
-    private lazy var hold = UILongPressGestureRecognizer(target: self, action: #selector(drawn))
-    private var finger: Finger?
 
     init() {
         super.init(frame: .zero)
@@ -74,11 +67,6 @@ final class LitView: UIView, UIGestureRecognizerDelegate {
         base.fillColor = nil
         face.setter = setter
         addSubview(face)
-        draws.maximumNumberOfTouches = 1
-        draws.delegate = self
-        hold.minimumPressDuration = 0.3
-        addGestureRecognizer(draws)
-        addGestureRecognizer(hold)
         addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped)))
     }
 
@@ -133,7 +121,7 @@ final class LitView: UIView, UIGestureRecognizerDelegate {
         place(next, moves: moves && !isFirst)
     }
 
-    /// The glow comes up when the light reaches another word.
+    /// The glow glides from word to word, and rises on the next line rather than flying across the page.
     private func place(_ word: Range<Int>?, moves: Bool) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
@@ -145,20 +133,22 @@ final class LitView: UIView, UIGestureRecognizerDelegate {
         }
         // The line is much higher than its letters, because the signs above them need the room.
         let box = CGRect(x: area.minX, y: area.minY + area.height * 0.16, width: area.width, height: area.height * 0.72).insetBy(dx: -3, dy: -3)
-        let round = min(10, box.width / 2, box.height / 2)
+        let round = min(10, box.width / 2, box.height / 2), from = glow.presentation()?.path ?? glow.path, under = base.presentation()?.path ?? base.path
+        let isSameLine = from.map { abs($0.boundingBox.midY - box.midY) < box.height / 2 } ?? false
         glow.path = CGPath(roundedRect: box, cornerWidth: round, cornerHeight: round, transform: nil)
         let line = CGMutablePath()
         line.move(to: CGPoint(x: box.maxX - round / 2, y: box.maxY + 1))
         line.addLine(to: CGPoint(x: box.minX + round / 2, y: box.maxY + 1))
         base.path = line
         guard moves else { return }
-        for (layer, key) in [(glow, "opacity"), (base, "strokeEnd")] {
-            let rise = CABasicAnimation(keyPath: key)
-            rise.fromValue = Self.dim
-            rise.toValue = 1
-            rise.duration = Self.kindle
-            rise.timingFunction = CAMediaTimingFunction(name: .easeOut)
-            layer.add(rise, forKey: key)
+        for (layer, before) in [(glow, from), (base, under)] {
+            layer.removeAllAnimations()
+            let change = CABasicAnimation(keyPath: isSameLine ? "path" : "opacity")
+            change.fromValue = isSameLine ? before as Any : 0
+            change.toValue = isSameLine ? layer.path as Any : 1
+            change.duration = Self.glide
+            change.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            layer.add(change, forKey: "glide")
         }
     }
 
@@ -187,7 +177,7 @@ final class LitView: UIView, UIGestureRecognizerDelegate {
         place(word, moves: false)
     }
 
-    // MARK: - The finger
+    // MARK: - A tap
 
     @objc private func tapped(_ tap: UITapGestureRecognizer) {
         guard let guide, let lit else { return }
@@ -197,61 +187,6 @@ final class LitView: UIView, UIGestureRecognizerDelegate {
             guide.onAyah(place.ayah)
         } else {
             guide.lamp.lead(to: place)
-        }
-    }
-
-    @objc private func drawn(_ draw: UIGestureRecognizer) {
-        guard let guide, guide.isLit, let lit else { return }
-        let at = draw.location(in: self)
-        switch draw.state {
-        case .began:
-            let from = (draw as? UIPanGestureRecognizer).map { CGPoint(x: at.x - $0.translation(in: self).x, y: at.y - $0.translation(in: self).y) }
-            finger = Finger(setter, from: from ?? at)
-        case .changed:
-            if let place = finger?.move(to: at, lit) { guide.lamp.lead(to: place) }
-        case .ended, .cancelled, .failed:
-            finger = nil
-            guide.onRest()
-        default: break
-        }
-    }
-
-    override func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
-        guard gesture === draws else { return super.gestureRecognizerShouldBegin(gesture) }
-        guard guide?.isLit == true else { return false }
-        let way = draws.translation(in: self)
-        return abs(way.x) > abs(way.y)
-    }
-
-    /// The page only scrolls once it is clear that nobody is drawing along a line.
-    func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
-        gesture === draws && other.view is UIScrollView
-    }
-
-    /// Follows one line at a time, although no finger moves quite straight, and never runs backwards by accident.
-    private struct Finger {
-        private static let slop: CGFloat = 8, loose: CGFloat = 0.55
-
-        private let setter: Setter
-        private let from: CGPoint
-        private var line: (area: CGRect, last: Int)
-        private var furthest: WordPlace?
-
-        init(_ setter: Setter, from: CGPoint) {
-            self.setter = setter
-            self.from = from
-            line = setter.line(at: from)
-        }
-
-        mutating func move(to: CGPoint, _ lit: LitText) -> WordPlace? {
-            // A line is read from right to left. The other way nothing happens.
-            if furthest == nil, from.x - to.x < Self.slop { return nil }
-            let area = line.area, give = area.height * Self.loose
-            if to.y < area.minY - give || to.y > area.maxY + give { line = setter.line(at: to) }
-            let place = lit.at(min(line.last, setter.index(CGPoint(x: to.x, y: line.area.midY)))).place
-            if let furthest, place <= furthest { return nil }
-            furthest = place
-            return place
         }
     }
 
@@ -315,14 +250,6 @@ private final class Setter {
         var whole = CGRect.null
         manager.enumerateLineFragments(forGlyphRange: glyphs(letters)) { area, _, _, _, _ in whole = whole.union(area) }
         return whole
-    }
-
-    func line(at place: CGPoint) -> (area: CGRect, last: Int) {
-        guard storage.length > 0 else { return (.zero, 0) }
-        var range = NSRange()
-        let area = manager.lineFragmentRect(forGlyphAt: manager.glyphIndex(for: place, in: container), effectiveRange: &range)
-        let letters = manager.characterRange(forGlyphRange: range, actualGlyphRange: nil)
-        return (area, max(letters.location, letters.location + letters.length - 2))
     }
 
     func index(_ place: CGPoint) -> Int {

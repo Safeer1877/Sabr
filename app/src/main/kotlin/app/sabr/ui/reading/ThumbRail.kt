@@ -204,7 +204,9 @@ private class Rail(private val light: ReadingLight, perWord: Float) {
                 onStep(light.moveTo(next))
                 delay(wait)
             }
-            walk.stop()
+            // At an end of the Qur'an there is nowhere to go. Anywhere else the thumb may already be on its way to
+            // the next word, and that way has to count.
+            if (walk.ahead != 0) walk.stop()
             asked = 0
         }
     }

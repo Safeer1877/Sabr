@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 
 /// How the words of a hadith are written on a card, on the screen and in a picture alike.
 enum CardText {
@@ -49,13 +49,22 @@ enum CardText {
         form.baseWritingDirection = text.isRightToLeft ? .rightToLeft : .leftToRight
         form.lineSpacing = max(0, size * line(text) - said.lineHeight)
         whole.addAttribute(.paragraphStyle, value: form, range: all)
-        if hasShade {
-            let shade = NSShadow()
-            shade.shadowColor = UIColor.black.withAlphaComponent(0.45)
-            shade.shadowBlurRadius = 9
-            shade.shadowOffset = CGSize(width: 0, height: 1)
-            whole.addAttribute(.shadow, value: shade, range: all)
-        }
+        if hasShade { whole.addAttribute(.shadow, value: shade, range: all) }
         return whole
     }
+
+    /// The words of the Qur'an, in the letters and with the room between the lines they have in the reader.
+    static func write(ayah: String, size: CGFloat) -> NSAttributedString {
+        let whole = NSMutableAttributedString(attributedString: Script(size: size, ink: Color(ink), alignment: .center).write(ayah))
+        whole.addAttribute(.shadow, value: shade, range: NSRange(location: 0, length: whole.length))
+        return whole
+    }
+
+    private static let shade: NSShadow = {
+        let shade = NSShadow()
+        shade.shadowColor = UIColor.black.withAlphaComponent(0.45)
+        shade.shadowBlurRadius = 9
+        shade.shadowOffset = CGSize(width: 0, height: 1)
+        return shade
+    }()
 }

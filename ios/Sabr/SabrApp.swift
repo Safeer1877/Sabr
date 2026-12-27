@@ -28,7 +28,7 @@ private final class Home {
 private struct Door: View {
     let home: Home
 
-    var body: some View { RootView(home.everything) }
+    var body: some View { Speaking { RootView(home.everything) } }
 }
 
 /// Lets a reminder show while Sabr itself is open, and leads to what it was about.

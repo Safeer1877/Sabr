@@ -12,6 +12,8 @@ struct Outlook: Equatable {
     var isAtPlaces = false
     /// The welcome chooses what floats in the window.
     var isWelcome = false
+    /// A page that shows what floats in one of the places.
+    var place: Tab?
 }
 
 /// What the screens tell the window. A screen says how far it has scrolled or that the number should
@@ -106,7 +108,7 @@ final class WindowStage: ObservableObject {
             whole.subject = greeting
         }
         whole.place = ScenePlace(
-            page: outlook.isWelcome ? greetingPage : page, isRightToLeft: outlook.isRightToLeft,
+            page: outlook.isWelcome ? greetingPage : outlook.place.map { Float($0.rawValue) } ?? page, isRightToLeft: outlook.isRightToLeft,
             scroll: outlook.isAtPlaces ? placesScroll : pageScroll,
             stage: outlook.isAtPlaces ? placesHeight : outlook.isWelcome ? greetingHeight ?? outlook.stageHeight : outlook.stageHeight,
             top: outlook.isWelcome ? greetingTop : outlook.stageTop,

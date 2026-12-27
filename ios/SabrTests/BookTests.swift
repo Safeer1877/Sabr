@@ -231,14 +231,34 @@ final class DailyCardsTests: XCTestCase {
         let ayahs = (own.flatMap(\.ayahs) + ["2:187", "3:135"]).compactMap(quran.ayah)
         XCTAssertTrue(ayahs.contains(try XCTUnwrap(quran.ayah("17:32"))))
         let kept = Set(ayahs.map(Card.ayah) + own.flatMap(\.hadiths).map(Card.hadith))
-        for day in 20_000...20_060 {
-            for hardest in Trigger.allCases + [nil] {
-                let home = DailyCards.forHome(try cards(day, hardest), topics: Books.topics, quran: quran)
-                XCTAssertGreaterThan(home.count, 2, "day \(day)")
-                XCTAssertTrue(kept.isDisjoint(with: home), "day \(day)")
-            }
-            if let gaze = quran.ayah("24:30") { XCTAssertFalse(try cards(day).contains(.ayah(gaze)), "day \(day)") }
+        let visits = (0..<40).map { home(quran, visit: $0) }
+        for home in visits {
+            XCTAssertGreaterThan(home.count, 100)
+            XCTAssertTrue(kept.isDisjoint(with: home))
         }
+        XCTAssertGreaterThan(Set(visits.compactMap(\.first)).count, 30, "every visit has other words")
+        let gaze = try XCTUnwrap(quran.ayah("24:30"))
+        for day in 20_000...20_060 { XCTAssertFalse(try cards(day).contains(.ayah(gaze)), "day \(day)") }
+    }
+
+    private func home(_ quran: Quran, visit: Int) -> [Card] {
+        var chance = Chance(visit)
+        return DailyCards.forHome(topics: Books.topics, quran: quran, hadiths: Books.english, using: &chance)
+    }
+
+    func testAnAyahThatOnlyFinishesTheSentenceOfOthersNeverStandsAlone() throws {
+        let quran = try XCTUnwrap(Books.quran), parts = Set(["25:70", "103:1", "114:4"].compactMap(quran.ayah).map(Card.ayah))
+        XCTAssertEqual(parts.count, 3)
+        for day in 20_000...20_200 { XCTAssertTrue(parts.isDisjoint(with: try cards(day)), "day \(day)") }
+        XCTAssertTrue(parts.isDisjoint(with: home(quran, visit: 1)))
+    }
+
+    func testTheWordsThatWereOnHomeOpenFirstAndNeverTwice() throws {
+        let today = try cards(20_000), onHome = try XCTUnwrap(home(try XCTUnwrap(Books.quran), visit: 3).first)
+        XCTAssertEqual(DailyCards.after(onHome, today).first, onHome)
+        XCTAssertEqual(DailyCards.after(onHome, today).count, DailyCards.count)
+        XCTAssertEqual(Set(DailyCards.after(today[4], today)), Set(today))
+        XCTAssertEqual(DailyCards.after(nil, today), today)
     }
 
     func testWhoeverFindsItHardestAloneGetsWordsAboutItEveryDay() throws {

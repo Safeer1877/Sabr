@@ -120,6 +120,23 @@ struct Quran {
     /// The signs that allow the reader to pause: must, may as well not, may, and may as well.
     private static let pauses: Set<Unicode.Scalar> = ["\u{06D8}", "\u{06D6}", "\u{06DA}", "\u{06D7}"]
 
+    /// Parts of an ayah of at most about `most` letters each, for a picture that cannot hold it whole. An ayah is
+    /// only ever parted at a sign that allows the reader to pause, never at one that forbids it, and no word is
+    /// left out.
+    static func inParts(_ ayah: String, most: Int) -> [String] {
+        let signs = Array(ayah.unicodeScalars), pauses = signs.indices.filter { Self.pauses.contains(signs[$0]) }.map { $0 + 1 }
+        var parts: [Range<Int>] = [], from = 0
+        while signs.count - from > most {
+            let ahead = pauses.filter { $0 > from && $0 < signs.count }
+            guard let end = ahead.last(where: { $0 - from <= most }) ?? ahead.first else { break }
+            parts.append(from..<end)
+            from = end
+        }
+        return (parts + [from..<signs.count]).map {
+            String(String.UnicodeScalarView(signs[$0])).trimmingCharacters(in: .whitespaces)
+        }
+    }
+
     /// How an ayah begins, for a list. A long one ends only where the signs of the text allow a pause, so
     /// that no word is cut and no meaning is broken off. If there is no such place the whole ayah is shown.
     func beginning(_ ayah: Int) -> String {

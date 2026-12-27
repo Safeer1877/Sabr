@@ -285,7 +285,7 @@ private struct DiaryLeaf: View {
         HStack(alignment: .top, spacing: Spacing.md) {
             MoodBall(mood: entry.mood, radius: 8).frame(width: 28, height: 28)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(entry.at.formatted(date: .complete, time: .omitted) + ", " + Say.text(entry.mood.textKey))
+                Text(Say.day(entry.at, .complete) + ", " + Say.text(entry.mood.textKey))
                     .type(.label)
                     .foregroundColor(colors.inkSoft)
                     .frame(maxWidth: .infinity, alignment: .leading)
