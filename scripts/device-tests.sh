@@ -9,16 +9,6 @@ adb logcat -c || true
 bash scripts/clear-error-dialogs.sh
 adb logcat > build-logs/logcat-tests.txt 2>&1 &
 log=$!
-# In a run of chosen tests somebody is looking for something: a debugger stands beside the emulated phone, and
-# writes down where it was if it dies.
-if [ -n "${TESTS:-}" ]; then
-  command -v gdb > /dev/null || (sudo apt-get update -q && sudo apt-get install -y -q gdb) > /dev/null 2>&1
-  phone=$(pgrep -f qemu-system | head -1)
-  sudo gdb -p "$phone" -batch \
-    -ex "handle SIGUSR1 SIGUSR2 SIGPIPE SIGALRM SIGCHLD SIG32 SIG33 SIG34 SIG35 nostop noprint pass" \
-    -ex "catch syscall exit_group" -ex continue \
-    -ex "info registers" -ex "x/6i \$pc" -ex "bt 40" -ex "thread apply all bt 12" > build-logs/debugger.txt 2>&1 &
-fi
 only=()
 if [ -n "${TESTS:-}" ]; then only=("-Pandroid.testInstrumentationRunnerArguments.class=$TESTS"); fi
 timeout --kill-after=1m "${MINUTES:-30}m" ./gradlew --stacktrace :app:connectedDebugAndroidTest "${only[@]}" 2>&1 \

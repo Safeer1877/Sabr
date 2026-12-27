@@ -47,8 +47,10 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ hashFiles('gradle/libs.versions.toml', 'app/build.gradle.kts') }}
+          key: robolectric-${{ hashFiles('scripts/robolectric-files.sha512') }}
           restore-keys: robolectric-
+      - name: Fetch the Androids for the unit tests
+        run: scripts/robolectric-files.sh
       - name: Detekt (ktlint formatting rules included)
         run: |
           set -o pipefail
