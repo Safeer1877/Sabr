@@ -18,6 +18,8 @@ What the owner found with preview 10, what was decided, and what the walk throug
 **How it is tested now**
 - Two tests use Sabr from beginning to end like a person does, on every Android version, with a picture of each step. A phone that hangs or dies during the tests now leaves a record of where it was.
 
+iPhone ([run 52134887670](https://github.com/Safeer1877/Sabr/actions/runs/52134887670), commit 5aa306c): the unit tests, the pages in English, Arabic and Urdu, on a small iPhone and an iPad, large letters, and the Release build for a real iPhone. It has not run on a real iPhone.
+
 ## 1.0.0, preview 10 (v31)
 
 What was asked, decided and why: [V31.md](V31.md).

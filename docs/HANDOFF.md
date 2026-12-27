@@ -196,6 +196,8 @@ java -cp /tmp/kc/main:/tmp/kc/test:$JUNIT:$HAMCREST:/opt/tools/kotlinc/lib/kotli
 
 **Android code is compiled and tested only by GitHub Actions** (`.github/workflows/ci.yml`; about 5 min for the build job, about 25 min for the emulator job):
 - Kotlin and Java warnings are errors (`allWarningsAsErrors`). Deprecated APIs fail the build; use version checks or a narrowly scoped `@Suppress` with a reason.
+- **Two device tests use Sabr like a person does**, `WalkTest` and `UseTest`, with a picture of every step in `walk/` of each phone's results. To run only them, or any others, start the workflow by hand with `only` set to `android` and `tests` set to for example `app.sabr.WalkTest,app.sabr.UseTest#anAyahIsOpenedKeptSharedAndHeard`. A step that Compose cannot finish by itself hangs for ever, so scroll with `Scroller`, not with `performScrollTo`.
+- **The emulated phones draw with `swangle_indirect`.** With `swiftshader_indirect` the emulator itself dies now and then in Android's own gradients, and the log then simply stops in the middle of a test.
 - **You cannot read Actions logs through the API (blocked).** Every job force-pushes its logs, reports, screenshots and the unsigned release APK to the `ci/build`, `ci/emulator` and `ci/ios` branches. Read them with:
   ```
   git fetch origin +refs/heads/ci/emulator:refs/remotes/origin/ci/emulator

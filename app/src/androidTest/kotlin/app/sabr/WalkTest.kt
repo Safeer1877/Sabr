@@ -1,7 +1,9 @@
 package app.sabr
 
 import android.os.SystemClock
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher.Companion.keyIsDefined
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -33,6 +35,9 @@ class WalkTest {
 
     private val walker by lazy { Walker(compose) }
     private val practice get() = TestEnvironment.container.practice.value.value
+
+    /** The words and what opens them are one thing, as they are for TalkBack: without words it has no text. */
+    private val wordsOfHome = hasTestTag(TestTags.MOMENT_OPEN) and keyIsDefined(SemanticsProperties.Text)
 
     @Before
     fun begin() {
@@ -208,7 +213,7 @@ class WalkTest {
             val greeting = words(R.string.tab_quran)
             await(hasText(greeting))
             // A lower screen keeps them behind the button, and what needs the user comes before them.
-            if (hasRoomForWords()) await(hasTestTag(TestTags.HOME_WORDS) or hasText(words(R.string.home_needs_you)))
+            if (hasRoomForWords()) await(wordsOfHome or hasText(words(R.string.home_needs_you)))
             capture("language-${language.tag}")
             tapTag(TestTags.SETTINGS_OPEN)
             await(hasText(words(R.string.settings_title)))

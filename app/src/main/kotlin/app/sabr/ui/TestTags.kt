@@ -47,7 +47,6 @@ object TestTags {
     const val FIND_FIELD = "find_field"
     const val MOMENT = "moment"
     const val MOMENT_OPEN = "moment_open"
-    const val HOME_WORDS = "home_words"
     const val HOME_STEP = "home_step"
     const val MOVE_PASSWORD = "move_password"
 
