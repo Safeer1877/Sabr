@@ -39,11 +39,29 @@ class Walker(private val compose: Rule) {
 
     /** Touches it in its middle, or lower: the middle of a whole ayah is one of its words, and its foot the meaning. */
     fun tap(what: SemanticsMatcher, height: Float = 0.5f) {
+        press(what, height)
+        settle()
+    }
+
+    /**
+     * Touches what makes the phone build the page anew, as another language does. The library waits for the next
+     * picture of the page it knows, without an end. If that page closes meanwhile the picture never comes, so it
+     * is asked again only once the new page is there.
+     */
+    fun tapForNewPage(what: SemanticsMatcher) {
+        val before = compose.activity
+        press(what)
+        TestEnvironment.waitUntil("the page to be built anew") {
+            compose.activity.let { it !== before && it.hasWindowFocus() }
+        }
+        settle()
+    }
+
+    private fun press(what: SemanticsMatcher, height: Float = 0.5f) {
         say("tap ${what.description}")
         await(what)
         scroller.bring(what)
         compose.onAllNodes(what).onFirst().performTouchInput { click(percentOffset(0.5f, height)) }
-        settle()
     }
 
     fun scrollTo(what: SemanticsMatcher) {

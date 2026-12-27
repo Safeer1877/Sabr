@@ -207,8 +207,7 @@ class WalkTest {
         listOf(Language.ARABIC, Language.URDU, Language.ENGLISH).forEach { language ->
             home()
             tapTag(TestTags.SETTINGS_OPEN)
-            tap(hasText(language.ownName))
-            SystemClock.sleep(CHOOSER_MILLIS)
+            tapForNewPage(hasText(language.ownName))
             home()
             val greeting = words(R.string.tab_quran)
             await(hasText(greeting))
