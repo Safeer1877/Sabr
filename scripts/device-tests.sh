@@ -10,7 +10,11 @@ bash scripts/clear-error-dialogs.sh
 adb logcat > build-logs/logcat-tests.txt 2>&1 &
 log=$!
 only=()
-if [ -n "${TESTS:-}" ]; then only=("-Pandroid.testInstrumentationRunnerArguments.class=$TESTS"); fi
+if [ -n "${TESTS:-}" ]; then
+  # In a run of chosen tests somebody is looking for something, so what the main thread does is written down too.
+  only=("-Pandroid.testInstrumentationRunnerArguments.class=$TESTS"
+    "-Pandroid.testInstrumentationRunnerArguments.listener=app.sabr.MainThreadWatch")
+fi
 timeout --kill-after=1m "${MINUTES:-30}m" ./gradlew --stacktrace :app:connectedDebugAndroidTest "${only[@]}" 2>&1 \
   | tee build-logs/connected.txt
 result=${PIPESTATUS[0]}
