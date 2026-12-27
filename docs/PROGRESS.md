@@ -22,7 +22,7 @@ What the owner found with preview 10, what was decided, and what the walk throug
 
 Android 8, 9, 11, 13, 14 and 16 ([run 52152858914](https://github.com/Safeer1877/Sabr/actions/runs/52152858914), commit 119b8c7): every test on each of them, with the reboot, always-on, Private DNS and the release build on Android 14. On Android 15 two of the 52 tests were left, because the test library waited without end for a page that had closed. The test was corrected, and the whole walk then passed on all six phones ([run 52159702059](https://github.com/Safeer1877/Sabr/actions/runs/52159702059), the same app).
 
-iPhone ([run 52134887670](https://github.com/Safeer1877/Sabr/actions/runs/52134887670), commit 5aa306c): the unit tests, the pages in English, Arabic and Urdu, on a small iPhone and an iPad, large letters, and the Release build for a real iPhone. It has not run on a real iPhone.
+iPhone ([run 52162186271](https://github.com/Safeer1877/Sabr/actions/runs/52162186271), commit eed2ab4): the unit tests, the pages in English, Arabic and Urdu, on a small iPhone and an iPad, large letters, and the Release build for a real iPhone. It has not run on a real iPhone.
 
 ## 1.0.0, preview 10 (v31)
 
