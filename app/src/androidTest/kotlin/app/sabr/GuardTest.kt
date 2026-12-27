@@ -114,6 +114,7 @@ class GuardTest {
     private fun coversOnlyTheExplicitPicture() {
         strengthen { copy(shieldLevel = ShieldLevel.STANDARD, uncheckedApps = setOf(standIn)) }
         open(StandInActivity.PICTURES)
+        waitUntil("the pictures to appear") { automation.takeScreenshot().sharpEdges(Color::red) > MANY_EDGES }
         Thread.sleep(SETTLE_MILLIS)
         assertTrue("An app left alone was checked", automation.takeScreenshot().sharpEdges(Color::red) > MANY_EDGES)
 
