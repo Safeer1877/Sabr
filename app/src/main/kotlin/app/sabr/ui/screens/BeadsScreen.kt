@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -158,6 +159,8 @@ internal fun SaidOnBeads(practice: Practice, reflections: ReflectionLibrary, fir
         remembrance.arabic,
         style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Default),
         textAlign = TextAlign.Center,
+        // Left to its own width, the newest Android breaks two short words into two lines.
+        modifier = Modifier.fillMaxWidth(),
     )
     if (needsTransliteration()) {
         Text(

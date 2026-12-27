@@ -249,7 +249,11 @@ private fun LightHint(guide: Guide, light: ReadingLight, actions: ReaderActions)
         snapshotFlow { light.place }.drop(1).take(WORDS_TO_KNOW).collect {}
         actions.onLook { copy(knowsLight = true) }
     }
-    Paragraph(stringResource(if (guide == Guide.ITSELF) R.string.light_hint_itself else R.string.light_hint))
+    // On ground of its own, or it would be read as the meaning of the ayah above it.
+    Notice(
+        stringResource(if (guide == Guide.ITSELF) R.string.light_hint_itself else R.string.light_hint),
+        Modifier.padding(vertical = Spacing.sm),
+    )
 }
 
 /** The reader looks at something elsewhere in the book, and the light still waits where they stopped. */

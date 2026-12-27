@@ -1,6 +1,7 @@
 package app.sabr
 
 import android.os.SystemClock
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -13,6 +14,7 @@ import app.sabr.system.Language
 import app.sabr.ui.MainActivity
 import app.sabr.ui.TestTags
 import app.sabr.ui.screens.Tab
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -22,10 +24,12 @@ import org.junit.runner.RunWith
 import kotlin.random.Random
 
 /** Every place of Sabr, used from beginning to end as a person would, with a picture of each step. */
+@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class WalkTest {
+    /** Work comes back to the thread of the screen, as on a phone. The usual clock goes on wherever it ended. */
     @get:org.junit.Rule
-    val compose = createAndroidComposeRule<MainActivity>()
+    val compose = createAndroidComposeRule<MainActivity>(StandardTestDispatcher())
 
     private val walker by lazy { Walker(compose) }
     private val practice get() = TestEnvironment.container.practice.value.value
@@ -207,6 +211,8 @@ class WalkTest {
             home()
             val greeting = words(R.string.tab_quran)
             await(hasText(greeting))
+            // A lower screen keeps them behind the button.
+            if (hasRoomForWords()) await(hasTestTag(TestTags.HOME_WORDS))
             capture("language-${language.tag}")
             tapTag(TestTags.SETTINGS_OPEN)
             await(hasText(words(R.string.settings_title)))

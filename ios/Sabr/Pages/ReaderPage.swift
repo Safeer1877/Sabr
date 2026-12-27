@@ -224,7 +224,8 @@ private struct LightHint: View {
     @State private var words = 0
 
     var body: some View {
-        Paragraph(Say.text(reader.look.guide == .itself ? "light_hint_itself" : "light_hint"))
+        // On ground of its own, or it would be read as the meaning of the ayah above it.
+        Notice(text: Say.text(reader.look.guide == .itself ? "light_hint_itself" : "light_hint")) { EmptyView() }
             .frame(maxWidth: Spacing.widest, alignment: .leading)
             .onChange(of: lamp.place) { _ in
                 words += 1

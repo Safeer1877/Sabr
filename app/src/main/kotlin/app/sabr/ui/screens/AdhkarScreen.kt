@@ -3,6 +3,7 @@ package app.sabr.ui.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -85,12 +87,17 @@ fun AdhkarScreen(
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         )
-        // Each one begins at its top, however far the one before it was scrolled.
-        key(isMorning, index) {
-            Column(Modifier.weight(1f).edgeFade().verticalScroll(rememberScrollState())) {
-                if (dhikr == null) {
-                    Paragraph(stringResource(R.string.adhkar_complete))
-                } else {
+        if (dhikr == null) {
+            Finished(Modifier.weight(1f))
+            PrimaryButton(
+                stringResource(R.string.after_off_done),
+                onClick = onBack,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+            )
+        } else {
+            // Each one begins at its top, however far the one before it was scrolled.
+            key(isMorning, index) {
+                Column(Modifier.weight(1f).edgeFade().verticalScroll(rememberScrollState())) {
                     DhikrCard(dhikr, onCount)
                     Paragraph(
                         stringResource(R.string.adhkar_source, dhikr.source),
@@ -98,17 +105,20 @@ fun AdhkarScreen(
                     )
                 }
             }
-        }
-        if (dhikr == null) {
-            PrimaryButton(
-                stringResource(R.string.after_off_done),
-                onClick = onBack,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.sm),
-            )
-        } else {
             CountFoot(count, dhikr.times, onCount) { index += 1 }
         }
     }
+}
+
+/** A moment of rest in the middle of the page, before one goes on with the day. */
+@Composable
+private fun Finished(modifier: Modifier) = Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+    Text(
+        stringResource(R.string.adhkar_complete),
+        style = MaterialTheme.typography.headlineSmall,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl),
+    )
 }
 
 /** Where the thumb is: a wide button that counts, and next to it the way past this one. */

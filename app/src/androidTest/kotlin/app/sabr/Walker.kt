@@ -102,8 +102,13 @@ class Walker(private val compose: Rule) {
     fun settle() {
         compose.waitForIdle()
         SystemClock.sleep(STATE_ARRIVES_MILLIS)
+        // What was finished away from the screen is taken up with the next picture of it.
+        compose.mainClock.advanceTimeByFrame()
         compose.waitForIdle()
     }
+
+    fun hasRoomForWords(): Boolean = compose.activity.window.decorView.height >=
+        ROOMY_DP * compose.activity.resources.displayMetrics.density
 
     fun capture(name: String) {
         SystemClock.sleep(WINDOW_SETTLES_MILLIS)
@@ -118,5 +123,6 @@ class Walker(private val compose: Rule) {
         const val LIGHT_ARRIVES_MILLIS = 1_500L
         const val PAGES_DEEP = 6
         const val STEPS = 20
+        const val ROOMY_DP = 780
     }
 }

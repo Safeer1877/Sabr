@@ -43,13 +43,8 @@ fun QiblaScreen(city: City, qiblaDegrees: Double, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     ScreenColumn(horizontalAlignment = Alignment.CenterHorizontally) {
         ScreenHeader(stringResource(R.string.qibla_title), onBack)
-        Text(
-            stringResource(R.string.qibla_bearing, qiblaDegrees.roundToInt(), city.name),
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = Spacing.lg),
-        )
         if (heading == null) {
+            Bearing(qiblaDegrees, city)
             Paragraph(stringResource(R.string.qibla_no_compass))
             return@ScreenColumn
         }
@@ -68,9 +63,19 @@ fun QiblaScreen(city: City, qiblaDegrees: Double, onBack: () -> Unit) {
             ),
             style = MaterialTheme.typography.headlineSmall,
         )
+        // Below the arrow, which needs all the room under the header.
+        Bearing(qiblaDegrees, city)
         Paragraph(stringResource(R.string.qibla_note))
     }
 }
+
+@Composable
+private fun Bearing(degrees: Double, city: City) = Text(
+    stringResource(R.string.qibla_bearing, degrees.roundToInt(), city.name),
+    style = MaterialTheme.typography.titleMedium,
+    textAlign = TextAlign.Center,
+    modifier = Modifier.padding(horizontal = Spacing.lg),
+)
 
 /** The qibla can be found with the eyes closed: ticks that come closer together and firmer, and a knock when it is there. */
 @Composable

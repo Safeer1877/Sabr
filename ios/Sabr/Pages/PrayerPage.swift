@@ -291,14 +291,15 @@ struct QiblaPage: View {
             ScreenHeader(title: Say.text("qibla_title")) { router.back() }
             if let settings = prayers.settings {
                 let bearing = PrayerCalculator(settings: settings).qiblaDegrees
-                Text(Say.text("qibla_bearing", [Int(bearing.rounded()), settings.city.name]))
-                    .type(.titleMedium).multilineTextAlignment(.center).padding(.horizontal, Spacing.lg)
                 if PhoneMotion.hasCompass {
                     StageSpace(share: Self.share).accessibilityHidden(true)
                     Text(way.map(words) ?? " ").type(.headlineSmall)
+                    // Below the arrow, which needs all the room under the header.
+                    line(bearing, settings.city)
                     Paragraph(Say.text("qibla_note")).multilineTextAlignment(.center)
                         .onAppear { follow(bearing, settings.city) }
                 } else {
+                    line(bearing, settings.city)
                     Paragraph(Say.text("qibla_no_compass")).multilineTextAlignment(.center)
                 }
             }
@@ -317,6 +318,11 @@ struct QiblaPage: View {
             PhoneMotion.shared.compass(nil)
             stage.needle = nil
         }
+    }
+
+    private func line(_ bearing: Double, _ city: City) -> some View {
+        Text(Say.text("qibla_bearing", [Int(bearing.rounded()), city.name]))
+            .type(.titleMedium).multilineTextAlignment(.center).padding(.horizontal, Spacing.lg)
     }
 
     private func words(_ way: Way) -> String {

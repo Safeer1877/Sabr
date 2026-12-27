@@ -122,6 +122,7 @@ fun MomentOfToday(practice: Practice, words: WordsOfToday?, onOpen: () -> Unit) 
                     else -> MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content)
                 },
                 textAlign = TextAlign.Center,
+                modifier = Modifier.testTag(TestTags.HOME_WORDS),
             )
             Text(
                 words.source,

@@ -41,8 +41,10 @@ struct AdhkarPage: View {
                 .id([isMorning ? 1 : 0, index])
                 foot(dhikr, count)
             } else {
-                Paragraph(Say.text("adhkar_complete"))
-                Spacer(minLength: 0)
+                // A moment of rest in the middle of the page, before one goes on with the day.
+                Text(Say.text("adhkar_complete"))
+                    .type(.headlineSmall).multilineTextAlignment(.center).padding(.horizontal, Spacing.xl)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 PrimaryButton(text: Say.text("after_off_done")) { router.back() }.padding(.horizontal, Spacing.lg).padding(.bottom, Spacing.sm)
             }
         }
