@@ -805,8 +805,7 @@
     <string name="page_forget_ask">هذه الصفحة مضاءة. يمكنك إطفاء نورها وقراءتها من جديد.</string>
     <string name="page_forget">اقرأها من جديد</string>
     <string name="page_leave">اتركها كما هي</string>
-    <string name="light_hint">مرّر إصبعك على الكلمات من اليمين إلى اليسار، ويُحفظ موضعك. اضغط رقم الآية لمعناها.</string>
-    <string name="light_hint_hold">اضغط مطولًا على كلمة ثم مرّر إصبعك إلى اليسار، ويُحفظ موضعك. اضغط رقم الآية لمعناها.</string>
+    <string name="light_hint">مرّر إبهامك إلى اليسار على هذا الشريط، فيمضي الضوء من كلمة إلى كلمة وترتفع الصفحة من نفسها. أبقِ إبهامك ساكنًا فيمضي الضوء وحده.</string>
     <string name="light_go">ابدأ الضوء</string>
     <string name="light_rest">أوقف الضوء</string>
     <string name="light_back">العودة إلى موضعي</string>
@@ -814,11 +813,11 @@
     <string name="news_part">أُضيء الجزء %d. تقبّل الله منك.</string>
     <string name="news_round">ختمت القرآن كله. تقبّل الله منك وجعله نورًا لك.</string>
     <string name="reader_guide">الضوء الذي يرافقك</string>
-    <string name="guide_finger">إصبعي</string>
+    <string name="guide_finger">إبهامي</string>
     <string name="guide_itself">من نفسه</string>
     <string name="guide_none">بدون</string>
-    <string name="guide_finger_detail">تضيء الكلمات حين تمرّر إصبعك عليها، وآخرها هو علامتك.</string>
-    <string name="guide_itself_detail">يمضي الضوء من نفسه بسرعتك، وتتحرك الصفحة معه.</string>
+    <string name="guide_finger_detail">مرّر إبهامك على الشريط أسفل الصفحة فتضيء الكلمات واحدة بعد أخرى، وترتفع الصفحة من نفسها. وآخر كلمة هي علامتك.</string>
+    <string name="guide_itself_detail">اضغط الشريط أسفل الصفحة فيمضي الضوء بسرعتك، وترتفع الصفحة معه.</string>
     <string name="guide_none_detail">النص فقط. تُحسب الصفحة حين تصل إلى آخرها ويمضي وقت يكفي لقراءتها.</string>
     <string name="pace_slower">أبطأ</string>
     <string name="pace_faster">أسرع</string>
@@ -1098,4 +1097,7 @@
     <string name="share_other_look">شكل آخر</string>
 
     <string name="language_phone">مثل الهاتف</string>
+
+    <string name="light_hint_itself">اضغط هذا الشريط فيمضي الضوء من نفسه، واضغطه ثانية فيتوقف.</string>
+    <string name="light_next">أضئ الكلمة التالية</string>
 </resources>

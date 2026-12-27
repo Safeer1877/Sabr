@@ -70,6 +70,13 @@ class ReadingLight(val quran: Quran, start: WordPlace, isResumed: Boolean, priva
         else -> null
     }
 
+    /** The word before this one, or null at the very beginning. */
+    fun previous(): WordPlace? = when {
+        place.read > 1 -> place.copy(read = place.read - 1)
+        place.ayah > 1 -> (place.ayah - 1).let { WordPlace(it, quran.wordsIn(it)) }
+        else -> null
+    }
+
     /** The recitation has said [ayah] to its end, and the reader followed it. */
     fun heard(ayah: Int) {
         trail.hear(ayah)

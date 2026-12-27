@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 /** How the user likes to read. A matter of taste only, so nothing here is secret or protected. */
 /** What goes with the reader from word to word. */
 enum class Guide {
-    /** The light follows the finger. */
+    /** The light follows the thumb on the bar below the page. */
     FINGER,
 
     /** The light goes on by itself, as fast as the reader likes. */
@@ -29,7 +29,7 @@ data class ReaderLook(
     val pace: ReadingPace = ReadingPace.MIDDLE,
     /** Pages that are turned like those of a book, instead of one long page. */
     val turnsPages: Boolean = false,
-    /** The reader has once drawn the light along a line, so nobody needs to tell them. */
+    /** The reader has once led the light with their thumb, so nobody needs to tell them. */
     val knowsLight: Boolean = false,
 ) {
     val sizeSp: Int get() = SIZES[size.coerceIn(SIZES.indices)]
@@ -78,6 +78,6 @@ class ReaderStore(context: Context) {
         const val KEY_GUIDE = "guide"
         const val KEY_PACE = "pace"
         const val KEY_TURNS = "turns_pages"
-        const val KEY_KNOWS = "knows_light"
+        const val KEY_KNOWS = "knows_thumb"
     }
 }

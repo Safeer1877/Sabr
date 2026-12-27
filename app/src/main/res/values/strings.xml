@@ -754,8 +754,7 @@
     <string name="page_forget_ask">This page is lit. You can put its light out and read it again.</string>
     <string name="page_forget">Read it again</string>
     <string name="page_leave">Leave it as it is</string>
-    <string name="light_hint">Draw your finger along the words from right to left. Your place is kept. Tap the number of an ayah for its meaning.</string>
-    <string name="light_hint_hold">Hold a word, then draw your finger to the left. Your place is kept. Tap the number of an ayah for its meaning.</string>
+    <string name="light_hint">Slide your thumb to the left on this bar. The light goes from word to word, and the page moves up by itself. Rest your thumb, and the light goes on alone.</string>
     <string name="light_go">Start the light</string>
     <string name="light_rest">Stop the light</string>
     <string name="light_back">Back to where I was</string>
@@ -763,11 +762,11 @@
     <string name="news_part">Part %d is lit. May Allah accept it.</string>
     <string name="news_round">You have read the whole Qur\'an. May Allah accept it and make it a light for you.</string>
     <string name="reader_guide">The light that goes with you</string>
-    <string name="guide_finger">My finger</string>
+    <string name="guide_finger">My thumb</string>
     <string name="guide_itself">By itself</string>
     <string name="guide_none">None</string>
-    <string name="guide_finger_detail">Words light up as you draw your finger along them. The last one is your bookmark.</string>
-    <string name="guide_itself_detail">The light goes on by itself at your pace, and the page moves with it.</string>
+    <string name="guide_finger_detail">Slide your thumb along the bar below the page, and the words light up one by one. The page moves up by itself. The last word is your bookmark.</string>
+    <string name="guide_itself_detail">Tap the bar below the page, and the light goes on at your pace. The page moves up with it.</string>
     <string name="guide_none_detail">Only the text. A page counts once you have reached its end and had time to read it.</string>
     <string name="pace_slower">Slower</string>
     <string name="pace_faster">Faster</string>
@@ -1001,4 +1000,7 @@
     <string name="share_other_look">Another look</string>
 
     <string name="language_phone">As on the phone</string>
+
+    <string name="light_hint_itself">Tap this bar, and the light goes on by itself. Tap again, and it rests.</string>
+    <string name="light_next">Light the next word</string>
 </resources>

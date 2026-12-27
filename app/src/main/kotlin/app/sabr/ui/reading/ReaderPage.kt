@@ -25,6 +25,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +55,7 @@ import app.sabr.ui.design.edgeFade
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.math.abs
 
 /** One stretch of the open book. */
 sealed interface BookRow {
@@ -128,7 +130,35 @@ class BookView(val book: BookRows, val list: LazyListState, private val textTop:
         if (isSmooth) list.animateScrollBy(way, spring(stiffness = Spring.StiffnessVeryLow)) else list.scrollBy(way)
     }
 
+    /**
+     * Lets the page rise until the line at [place] stands [at] this height, as if a hand moved it along: never
+     * with a jerk, and without beginning anew when the light goes on meanwhile. A finger on the page stops it.
+     */
+    suspend fun glide(place: () -> WordPlace, at: Float) = list.scroll {
+        var last = withFrameNanos { it }
+        var isMoving = true
+        while (isMoving) {
+            val now = withFrameNanos { it }
+            val seconds = ((now - last) / NANOS).coerceAtMost(LONGEST_FRAME)
+            last = now
+            val viewport = list.layoutInfo.run { viewportEndOffset - viewportStartOffset }
+            val way = heightOf(place())?.let { (it - at) * viewport } ?: 0f
+            // A spring that comes to rest without swinging.
+            speed += (way * PULL * PULL - speed * PULL * 2) * seconds
+            val step = speed * seconds
+            val hasArrived = abs(way) < 1f && abs(speed) < SLOWEST
+            isMoving = !hasArrived && (step == 0f || scrollBy(step) != 0f)
+        }
+        speed = 0f
+    }
+
+    private var speed = 0f
+
     private companion object {
+        const val NANOS = 1e9f
+        const val LONGEST_FRAME = 0.04f
+        const val PULL = 6f
+        const val SLOWEST = 12f
         const val EYE = 0.4f
         const val PATIENCE_MILLIS = 1_500L
     }

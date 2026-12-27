@@ -34,10 +34,17 @@ sealed interface OpenView {
     @Composable
     fun Show(text: @Composable (BookView) -> Unit)
 
-    /** Moves the page on once the light has come too low to read ahead of it. */
-    suspend fun follow(place: WordPlace) {
-        val height = heightOf(place)
-        if (height == null || height !in 0f..LOWEST) bring(place, READING_HEIGHT, isSmooth = true)
+    /** Keeps the line that is being read at the height where it reads best, line after line. */
+    suspend fun glide(place: () -> WordPlace)
+
+    /** Goes with the light, wherever it is led. */
+    suspend fun follow(place: () -> WordPlace, isSmooth: Boolean) {
+        val height = heightOf(place())
+        when {
+            height == null || height !in 0f..1f -> bring(place(), READING_HEIGHT, isSmooth)
+            isSmooth -> glide(place)
+            height > LOWEST -> bring(place(), READING_HEIGHT, isSmooth = false)
+        }
     }
 }
 
@@ -66,6 +73,8 @@ private class LongPage(private val view: BookView) : OpenView {
     override fun heightOf(place: WordPlace) = view.heightOf(place)
 
     override suspend fun bring(place: WordPlace, at: Float, isSmooth: Boolean) = view.bring(place, at, isSmooth)
+
+    override suspend fun glide(place: () -> WordPlace) = view.glide(place, READING_HEIGHT)
 
     @Composable
     override fun Show(text: @Composable (BookView) -> Unit) = text(view)
@@ -97,6 +106,10 @@ private class TurnedPages(
         // A page that fits, or a place near its top, stays as it lies.
         val view = snapshotFlow { views[wanted] }.filterNotNull().first()
         view.bring(place, at, isSmooth)
+    }
+
+    override suspend fun glide(place: () -> WordPlace) {
+        views[page]?.glide(place, READING_HEIGHT)
     }
 
     @Composable

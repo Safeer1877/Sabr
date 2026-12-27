@@ -41,6 +41,6 @@ class DoorTest {
 
     @Test
     fun `without a description nothing is closed by mistake`() {
-        assertFalse(Door(setOf("Sabr"), "", emptySet()).isAt(listOf("Sabr", "")))
+        assertFalse(Door(setOf("Sabr"), setOf(""), emptySet()).isAt(listOf("Sabr", "")))
     }
 }

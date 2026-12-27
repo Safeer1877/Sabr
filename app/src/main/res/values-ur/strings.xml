@@ -733,8 +733,7 @@
     <string name="page_forget_ask">یہ صفحہ روشن ہے۔ آپ اس کی روشنی بجھا کر اسے دوبارہ پڑھ سکتے ہیں۔</string>
     <string name="page_forget">دوبارہ پڑھیں</string>
     <string name="page_leave">ایسے ہی رہنے دیں</string>
-    <string name="light_hint">الفاظ پر دائیں سے بائیں انگلی پھیریں۔ آپ کی جگہ محفوظ رہے گی۔ معنی کے لیے آیت کے نمبر پر دبائیں۔</string>
-    <string name="light_hint_hold">کسی لفظ کو دبائے رکھیں، پھر انگلی بائیں طرف پھیریں۔ آپ کی جگہ محفوظ رہے گی۔ معنی کے لیے آیت کے نمبر پر دبائیں۔</string>
+    <string name="light_hint">اس پٹی پر انگوٹھا بائیں طرف پھیریں۔ روشنی لفظ بہ لفظ چلے گی اور صفحہ خود اوپر آتا جائے گا۔ انگوٹھا ٹھہرا دیں تو روشنی خود چلتی رہے گی۔</string>
     <string name="light_go">روشنی چلائیں</string>
     <string name="light_rest">روشنی روکیں</string>
     <string name="light_back">اپنی جگہ پر واپس</string>
@@ -742,11 +741,11 @@
     <string name="news_part">پارہ %d روشن ہو گیا۔ اللہ قبول فرمائے۔</string>
     <string name="news_round">آپ نے پورا قرآن پڑھ لیا۔ اللہ قبول فرمائے اور اسے آپ کے لیے نور بنائے۔</string>
     <string name="reader_guide">آپ کے ساتھ چلنے والی روشنی</string>
-    <string name="guide_finger">میری انگلی</string>
+    <string name="guide_finger">میرا انگوٹھا</string>
     <string name="guide_itself">خود بخود</string>
     <string name="guide_none">کوئی نہیں</string>
-    <string name="guide_finger_detail">انگلی پھیرنے پر الفاظ روشن ہوتے ہیں۔ آخری لفظ آپ کا نشان ہے۔</string>
-    <string name="guide_itself_detail">روشنی آپ کی رفتار سے خود چلتی ہے، اور صفحہ اس کے ساتھ۔</string>
+    <string name="guide_finger_detail">صفحے کے نیچے والی پٹی پر انگوٹھا پھیریں، الفاظ ایک ایک کر کے روشن ہوں گے اور صفحہ خود اوپر آئے گا۔ آخری لفظ آپ کا نشان ہے۔</string>
+    <string name="guide_itself_detail">صفحے کے نیچے والی پٹی کو چھوئیں، روشنی آپ کی رفتار سے چلے گی اور صفحہ اس کے ساتھ اوپر آئے گا۔</string>
     <string name="guide_none_detail">صرف متن۔ صفحہ تب شمار ہوتا ہے جب آپ آخر تک پہنچیں اور پڑھنے کا وقت گزرے۔</string>
     <string name="pace_slower">آہستہ</string>
     <string name="pace_faster">تیز</string>
@@ -974,4 +973,7 @@
     <string name="share_other_look">دوسرا انداز</string>
 
     <string name="language_phone">فون جیسی</string>
+
+    <string name="light_hint_itself">اس پٹی کو چھوئیں تو روشنی خود چلے گی۔ دوبارہ چھوئیں تو رک جائے گی۔</string>
+    <string name="light_next">اگلا لفظ روشن کریں</string>
 </resources>

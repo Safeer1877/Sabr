@@ -37,6 +37,7 @@ object TestTags {
     const val FEED_LIKE = "feed_like"
     const val FEED_REST = "feed_rest"
     const val READER = "reader"
+    const val THUMB_RAIL = "thumb_rail"
     const val QURAN_WAY = "quran_way"
     const val READER_LOOK = "reader_look"
     const val PAGE_READ = "page_read"
