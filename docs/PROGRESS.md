@@ -18,6 +18,10 @@ A short video stayed open on Android 13 in three runs ([52189203924](https://git
 
 Guard was switched off at that moment, by Android. The test tool force-stops Sabr before each test, and a phone that has just started takes the guard of a stopped app away up to 14 seconds late, when the test had already switched it on again. A stand-in that is switched on after its force-stop is taken away in the same way ([run 52205524989](https://github.com/Safeer1877/Sabr/actions/runs/52205524989)). The test now waits until Android is done.
 
+**Checked**
+
+[The complete run](https://github.com/Safeer1877/Sabr/actions/runs/52219996899) passed on Android 8, 9, 11, 13, 14, 15 and 16, with the attack and reboot tests, and with a force-stop of the release build after which Sabr said that Guard is off. The guard and screenshot tests passed 18 more times next to it ([1](https://github.com/Safeer1877/Sabr/actions/runs/52219998921), [2](https://github.com/Safeer1877/Sabr/actions/runs/52220001088), [3](https://github.com/Safeer1877/Sabr/actions/runs/52220003267)).
+
 ## 1.0.0, preview 11 (v40)
 
 What the owner found with preview 10, what was decided, and what the walk through the app found: [V40.md](V40.md).
