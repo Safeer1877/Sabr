@@ -7,8 +7,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -33,6 +31,7 @@ class ScreenshotTest {
     val compose = createAndroidComposeRule<MainActivity>(StandardTestDispatcher())
 
     private val storage = TestStorage()
+    private val walker by lazy { Walker(compose) }
 
     @Test
     fun captureKeyScreens() {
@@ -46,79 +45,59 @@ class ScreenshotTest {
         capture("02-home")
         openCalm()
         capture("03-calm")
-        compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
+        walker.tap(R.string.calm_passed)
         openSettings()
         capture("04-settings")
-        Walker(compose).tapTag(TestTags.PROTECTION_OPEN)
+        walker.tapTag(TestTags.PROTECTION_OPEN)
         capture("16-protection")
-        compose.onNodeWithTag(TestTags.STRENGTH_OPEN).performScrollTo().performClick()
-        compose.onNodeWithText(string(R.string.strength_hardened)).performScrollTo().performClick()
+        walker.tapTag(TestTags.STRENGTH_OPEN)
+        walker.tap(R.string.strength_hardened)
         capture("05-hardened")
-        goHome()
+        walker.home()
         openCountdown()
         capture("06-countdown")
-        compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
-        goHome()
+        walker.tapTag(TestTags.COOLDOWN_STAY)
+        walker.home()
         compose.activityRule.scenario.onActivity { it.changeLook(Look(Light.DUHA)) }
         capture("07-home-light")
         openCalm()
         capture("08-calm-light")
-        compose.onNodeWithText(string(R.string.calm_passed)).performScrollTo().performClick()
+        walker.tap(R.string.calm_passed)
         openSettings()
         capture("09-settings-light")
-        goHome()
+        walker.home()
         openCountdown()
         capture("10-countdown-light")
-        compose.onNodeWithTag(TestTags.COOLDOWN_STAY).performScrollTo().performClick()
-        goHome()
+        walker.tapTag(TestTags.COOLDOWN_STAY)
+        walker.home()
         Tab.entries.drop(1).forEachIndexed { index, tab ->
             open(tab)
             capture("${index + 11}-${tab.name.lowercase()}-light")
         }
         openSettings()
-        Walker(compose).tapTag(TestTags.PROTECTION_OPEN)
+        walker.tapTag(TestTags.PROTECTION_OPEN)
         capture("15-guard-light")
     }
 
-    private fun string(id: Int) = TestEnvironment.context.getString(id)
+    private fun open(tab: Tab) = walker.tapTag(TestTags.tab(tab.name))
 
-    private fun open(tab: Tab) = compose.onNodeWithTag(TestTags.tab(tab.name)).performClick()
-
-    private fun openSettings() = Walker(compose).tapTag(TestTags.SETTINGS_OPEN)
+    private fun openSettings() = walker.tapTag(TestTags.SETTINGS_OPEN)
 
     private fun openCalm() {
         open(Tab.HEART)
-        compose.onNodeWithText(string(R.string.home_struggling)).performClick()
+        walker.tap(R.string.home_struggling)
     }
 
     private fun openCountdown() {
         openSettings()
-        Walker(compose).tapTag(TestTags.PROTECTION_OPEN)
+        walker.tapTag(TestTags.PROTECTION_OPEN)
         compose.onNodeWithTag(
             TestTags.PROTECTION_TURN_OFF,
         ).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
     }
 
-    /** Steps back until Home is there. */
-    private fun goHome() {
-        settle()
-        var steps = 0
-        while (compose.onAllNodesWithTag(TestTags.SETTINGS_OPEN).fetchSemanticsNodes().isEmpty()) {
-            check(steps++ < PAGES_DEEP) { "Back does not lead home" }
-            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-            settle()
-        }
-    }
-
-    /** What the app itself changes reaches the screen a moment later, and only then is there anything to wait for. */
-    private fun settle() {
-        compose.waitForIdle()
-        SystemClock.sleep(STATE_ARRIVES_MILLIS)
-        compose.waitForIdle()
-    }
-
     private fun capture(name: String) {
-        settle()
+        walker.settle()
         val bitmap = screenshot()
         storage.openOutputFile("screenshots/$name.png").use { output ->
             bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, output)
@@ -134,9 +113,7 @@ class ScreenshotTest {
     private companion object {
         const val FIRST_LIGHT_MILLIS = 6_000L
         const val HOME_ARRIVES_MILLIS = 10_000L
-        const val STATE_ARRIVES_MILLIS = 300L
         const val WINDOW_SETTLES_MILLIS = 700L
-        const val PAGES_DEEP = 4
         const val PNG_QUALITY = 100
     }
 }
