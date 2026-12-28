@@ -15,7 +15,7 @@ if [ -n "${TESTS:-}" ]; then
   only=("-Pandroid.testInstrumentationRunnerArguments.class=$TESTS"
     "-Pandroid.testInstrumentationRunnerArguments.listener=app.sabr.MainThreadWatch")
 fi
-timeout --kill-after=1m "${MINUTES:-30}m" ./gradlew --stacktrace :app:connectedDebugAndroidTest "${only[@]}" 2>&1 \
+timeout --kill-after=1m "${MINUTES:-40}m" ./gradlew --stacktrace :app:connectedDebugAndroidTest "${only[@]}" 2>&1 \
   | tee build-logs/connected.txt
 result=${PIPESTATUS[0]}
 if [ "$result" -ne 0 ]; then status=1; fi

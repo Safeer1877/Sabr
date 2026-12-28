@@ -1,5 +1,6 @@
 package app.sabr
 
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -15,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.sabr.ui.MainActivity
 import app.sabr.ui.TestTags
 import app.sabr.ui.screens.Tab
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
@@ -24,11 +26,13 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /** The everyday parts, used the way a person uses them: finding a city, coming back after a slip, the journal. */
+@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class CompanionFlowTest {
 
+    /** Work comes back to the thread of the screen, as on a phone, and not to whichever thread had news. */
     @get:Rule
-    val compose = createAndroidComposeRule<MainActivity>()
+    val compose = createAndroidComposeRule<MainActivity>(StandardTestDispatcher())
 
     @Before
     fun turnOn() {

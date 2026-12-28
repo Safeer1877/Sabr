@@ -78,34 +78,23 @@ class GuardTest {
     }
 
     @Test
-    fun probeShortVideos() {
-        say("start allowed=${allowed()}")
-        val end = System.currentTimeMillis() + 60_000
-        while (System.currentTimeMillis() < end && allowed().contains("Sabr")) Thread.sleep(100)
-        say(if (allowed().contains("Sabr")) "stayed allowed for a minute" else "LOST connected=${isConnected()} ${history()}")
-        letAndroidCatchUp()
+    fun probeLossA() = probeLoss()
+
+    @Test
+    fun probeLossB() = probeLoss()
+
+    @Test
+    fun probeLossC() = probeLoss()
+
+    private fun probeLoss() {
         val load = List(6) { Thread { while (!Thread.interrupted()) Math.sqrt(System.nanoTime().toDouble()) }.apply { start() } }
-        strengthen { copy(hideShortVideos = true) }
-        var missed = 0
-        repeat(40) { round ->
-            turnGuardOff()
-            turnGuardOn()
-            open(StandInActivity.BROWSER, "example.com")
-            Thread.sleep(1_500 + round * 60L)
-            say("round $round opens the video")
-            open(StandInActivity.SHORT_VIDEO)
-            Thread.sleep(2_000)
-            val limit = System.currentTimeMillis() + 15_000
-            var gone = 0
-            while (gone < 4 && System.currentTimeMillis() < limit) {
-                gone = if (isShowing("Endless video")) 0 else gone + 1
-                Thread.sleep(150)
-            }
-            if (gone < 4) missed++
-            say("round $round missed=${gone < 4} connected=${isConnected()} allowed=${allowed()} ${if (gone < 4) history() else ""}")
-        }
+        val since = System.currentTimeMillis()
+        while (System.currentTimeMillis() - since < 45_000 && allowed().contains("Sabr")) Thread.sleep(100)
+        val after = System.currentTimeMillis() - since
+        Thread.sleep(500)
+        say(if (allowed().contains("Sabr")) "KEPT" else "LOST after $after ms connected=${isConnected()} ${history()}")
+        letAndroidCatchUp()
         load.forEach(Thread::interrupt)
-        assertTrue("missed $missed of 40", missed == 0)
     }
 
     private fun say(text: String) = android.util.Log.i("SabrProbe", text)

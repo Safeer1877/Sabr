@@ -138,7 +138,7 @@ jobs:
     needs: build
     if: ${{ !cancelled() && (needs.build.result == 'success' || (inputs.tests && inputs.only != 'ios')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       # One Android version failing says nothing about the others.
       fail-fast: false
@@ -187,7 +187,8 @@ jobs:
           script: bash scripts/ci-phones.sh
         env:
           TESTS: ${{ inputs.tests }}
-          MINUTES: ${{ inputs.tests && '20' || '30' }}
+          # All tests take 16 minutes, and on the slowest machine seen so far 29.
+          MINUTES: ${{ inputs.tests && '20' || '40' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

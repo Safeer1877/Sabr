@@ -3,6 +3,7 @@ package app.sabr
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -18,15 +19,18 @@ import app.sabr.ui.Look
 import app.sabr.ui.MainActivity
 import app.sabr.ui.TestTags
 import app.sabr.ui.screens.Tab
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class ScreenshotTest {
 
+    /** Work comes back to the thread of the screen, as on a phone, and not to whichever thread had news. */
     @get:Rule
-    val compose = createAndroidComposeRule<MainActivity>()
+    val compose = createAndroidComposeRule<MainActivity>(StandardTestDispatcher())
 
     private val storage = TestStorage()
 
