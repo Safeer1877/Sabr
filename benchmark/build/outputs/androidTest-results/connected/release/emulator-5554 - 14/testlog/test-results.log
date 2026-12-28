@@ -1,0 +1,146 @@
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+app.sabr.benchmark.FilterBenchmark:
+INSTRUMENTATION_STATUS: test=packetParseAndReply
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FilterBenchmark_packetParseAndReply_2026-12-28-05-04-44.perfetto-trace=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-28-05-04-44.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_median=13.000089760563696
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_min=13.000067320422772
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_stddev=2.9258364137119512E-5
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_median=528.7539214146265
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_min=504.9431815631802
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_stddev=26.42328664943414
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=NOTE: Your device is running a version of ART where method tracing is known to
+affect performance measurement after trace capture, so method tracing is
+off by default.
+
+To use method tracing, either flash this device, use a different device, or
+enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+only run one test at a time.
+
+For more information, see https://issuetracker.google.com/issues/316174880
+
+WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+504   ns          13 allocs    EMULATOR_FilterBenchmark.packetParseAndReply
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=NOTE: Your device is running a version of ART where method tracing is known to
+affect performance measurement after trace capture, so method tracing is
+off by default.
+
+To use method tracing, either flash this device, use a different device, or
+enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+only run one test at a time.
+
+For more information, see https://issuetracker.google.com/issues/316174880
+
+WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+504   ns          13 allocs    [Trace](file://FilterBenchmark_packetParseAndReply_2026-12-28-05-04-44.perfetto-trace)    EMULATOR_FilterBenchmark.packetParseAndReply
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=packetParseAndReply
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=deciderMissFourLabelsIncludingParse
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-28-05-04-52.perfetto-trace=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-28-05-04-52.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_median=60.001940491591206
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_min=60.0
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_stddev=0.0010628510171527506
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_median=66133.53913324709
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_min=64797.08344113842
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_stddev=2397.812850957945
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=       64,797   ns          60 allocs    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=       64,797   ns          60 allocs    [Trace](file://FilterBenchmark_deciderMissFourLabelsIncludingParse_2026-12-28-05-04-52.perfetto-trace)    EMULATOR_FilterBenchmark.deciderMissFourLabelsIncludingParse
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=deciderMissFourLabelsIncludingParse
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=matcherMissFourLabels
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FilterBenchmark_matcherMissFourLabels_2026-12-28-05-05-00.perfetto-trace=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_matcherMissFourLabels_2026-12-28-05-05-00.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_median=11.000541418516514
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_min=11.0
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_stddev=2.9654713454570875E-4
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_median=21745.475997112437
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_min=21427.919689586717
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_stddev=764.2575845313007
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=       21,427   ns          11 allocs    EMULATOR_FilterBenchmark.matcherMissFourLabels
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=       21,427   ns          11 allocs    [Trace](file://FilterBenchmark_matcherMissFourLabels_2026-12-28-05-05-00.perfetto-trace)    EMULATOR_FilterBenchmark.matcherMissFourLabels
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=matcherMissFourLabels
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=responderBlockedQueryEndToEnd
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-28-05-05-16.perfetto-trace=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-28-05-05-16.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_median=64.98480648804025
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_min=64.98470382917564
+INSTRUMENTATION_STATUS: EMULATOR_allocation_count_stddev=1.3385078339843407E-4
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_median=14161.80063648496
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_min=13547.7805153475
+INSTRUMENTATION_STATUS: EMULATOR_time_nanos_stddev=710.7869189328042
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=       13,547   ns          64 allocs    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=       13,547   ns          64 allocs    [Trace](file://FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-28-05-05-16.perfetto-trace)    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=app.sabr.benchmark.FilterBenchmark
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=responderBlockedQueryEndToEnd
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 47.055
+
+OK (4 tests)
+
+
+INSTRUMENTATION_CODE: -1
+

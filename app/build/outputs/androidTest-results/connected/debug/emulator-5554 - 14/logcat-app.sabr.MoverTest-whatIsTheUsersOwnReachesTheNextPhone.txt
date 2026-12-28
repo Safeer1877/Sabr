@@ -1,0 +1,49 @@
+12-28 04:47:37.884 10252 10283 I TestRunner: started: whatIsTheUsersOwnReachesTheNextPhone(app.sabr.MoverTest)
+12-28 04:47:38.866   836   906 D EGL_emulation: app_time_stats: avg=1398.48ms min=1398.48ms max=1398.48ms count=1
+12-28 04:47:39.042   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:47:40.162  6608  8479 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 470 [CONTEXT service_id=218 ]
+12-28 04:47:40.163  6608  9828 V NFC     : this device does not have NFC support
+12-28 04:47:40.164  6608  9828 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-28 04:47:40.164  6608  9828 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-28 04:47:40.164  6608  9828 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-28 04:47:40.169  6608  8477 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 470 [CONTEXT service_id=218 ]
+12-28 04:47:42.161   334 10286 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-28 04:47:42.162   334 10288 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 04:47:42.162   334 10288 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x746a2cf6f0d0
+12-28 04:47:42.163   334 10288 I resolv  : doQuery: rcode=0, ancount=2, return value=130
+12-28 04:47:42.163   334 10287 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 04:47:42.164   334 10287 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7469ccf6f270
+12-28 04:47:42.164   334 10287 I resolv  : doQuery: rcode=0, ancount=2, return value=183
+12-28 04:47:42.166  6608  9828 D TrafficStats: tagSocket(-1) with statsTag=0x30000407, statsUid=-1
+12-28 04:47:42.166  6608  9828 I TrafficStats: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-28 04:47:42.166  6608  9828 D TrafficStats: tagSocket(212) with statsTag=0x30000407, statsUid=-1
+12-28 04:47:42.696  6608  8477 D TrafficStats: tagSocket(214) with statsTag=0x30000407, statsUid=-1
+12-28 04:47:42.698  6608  8477 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1033033]
+12-28 04:47:42.754  6608 10289 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1033088]
+12-28 04:47:42.755  6608 10289 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-28 04:47:42.757  6608 10289 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1033091]
+12-28 04:47:43.638 10252 10291 D ProfileInstaller: Installing profile for app.sabr
+12-28 04:47:45.047   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:47:47.751  6629  6629 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-28 04:47:47.781   836   906 D EGL_emulation: app_time_stats: avg=8914.46ms min=8914.46ms max=8914.46ms count=1
+12-28 04:47:47.782   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:47:48.051   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:47:50.781  6629  6784 V NativeCrypto: SSL shutdown failed: ssl=0x7a82e1021198: I/O error during system call, Software caused connection abort
+12-28 04:47:51.055   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:47:52.444  1695  2460 I WorkerManager: dispose()
+12-28 04:47:52.445  1695  2460 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-28 04:47:52.457   836   836 D TileServices: Couldn't find tile for ComponentInfo{app.sabr/app.sabr.system.ProtectionTileService}(0)
+12-28 04:47:54.059   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:47:57.063   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:47:57.136 10252 10283 I TestRunner: finished: whatIsTheUsersOwnReachesTheNextPhone(app.sabr.MoverTest)

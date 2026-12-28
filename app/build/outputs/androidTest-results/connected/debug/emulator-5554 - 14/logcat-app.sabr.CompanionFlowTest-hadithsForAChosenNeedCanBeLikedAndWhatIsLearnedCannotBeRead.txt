@@ -1,0 +1,405 @@
+12-28 04:43:47.868  7573  7605 I TestRunner: started: hadithsForAChosenNeedCanBeLikedAndWhatIsLearnedCannotBeRead(app.sabr.CompanionFlowTest)
+12-28 04:43:47.895  4667  4784 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_exportproperties/properties.dat': found
+12-28 04:43:47.900  4667  4784 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_exportproperties/properties.dat': found
+12-28 04:43:47.904  7573  7605 I Tracing : Tracer added: class androidx.test.platform.tracing.AndroidXTracer
+12-28 04:43:47.909  7573  7573 D EventInjectionStrategy: Creating injection strategy with input manager.
+12-28 04:43:47.910  7573  7573 W app.sabr: Accessing hidden method Landroid/hardware/input/InputManager;->getInstance()Landroid/hardware/input/InputManager; (unsupported, reflection, allowed)
+12-28 04:43:47.911  7573  7573 W app.sabr: Accessing hidden method Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z (unsupported, reflection, allowed)
+12-28 04:43:47.911  7573  7573 W app.sabr: Accessing hidden field Landroid/hardware/input/InputManager;->INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH:I (unsupported, reflection, allowed)
+12-28 04:43:47.916  7573  7573 W app.sabr: Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (unsupported, reflection, allowed)
+12-28 04:43:47.916  7573  7573 W app.sabr: Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (unsupported, reflection, allowed)
+12-28 04:43:47.917  7573  7573 W app.sabr: Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (unsupported, reflection, allowed)
+12-28 04:43:47.918  7573  7605 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@2f17c67]
+12-28 04:43:47.926  7573  7605 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-28 04:43:47.943   836   881 D SplashScreenView: Build android.window.SplashScreenView{4b2522d V.E...... ......ID 0,0-0,0}
+12-28 04:43:47.943   836   881 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-28 04:43:47.943   836   881 D SplashScreenView: Branding: view: android.view.View{c4e362 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-28 04:43:47.965  7573  7610 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 04:43:47.967  7573  7610 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 04:43:47.969  7573  7610 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 04:43:48.015  7573  7573 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@1cf3c5b in: PRE_ON_CREATE
+12-28 04:43:48.015  7573  7573 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-28 04:43:48.074   836   906 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 04:43:48.079   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-28 04:43:48.228  1099  1963 D EGL_emulation: app_time_stats: avg=931.05ms min=1.95ms max=2412.52ms count=4
+12-28 04:43:48.380  7573  7573 W app.sabr: Verification of void androidx.lifecycle.ViewModelProvider$AndroidViewModelFactory.<clinit>() took 156.804ms (114.79 bytecodes/s) (1736B approximate peak alloc)
+12-28 04:43:48.382  7573  7573 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@1cf3c5b in: CREATED
+12-28 04:43:48.382  7573  7573 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=app.sabr.ui.MainActivity@1cf3c5b
+12-28 04:43:48.383  7573  7573 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@1cf3c5b in: STARTED
+12-28 04:43:48.383  7573  7573 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=app.sabr.ui.MainActivity@1cf3c5b
+12-28 04:43:48.447  7573  7573 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@1cf3c5b in: RESUMED
+12-28 04:43:48.447  7573  7573 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=app.sabr.ui.MainActivity@1cf3c5b
+12-28 04:43:48.452  7573  7573 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-28 04:43:48.453  7573  7573 W OpenGLRenderer: Unknown dataspace 0
+12-28 04:43:48.570   519   767 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-28 04:43:48.723   519   760 D NetdWrapper: NetdWrapper interface add, iface= tun0
+12-28 04:43:48.744   519  2329 D VpnJni  : Address added on tun0: 192.0.2.1/32
+12-28 04:43:48.748   519  2329 D VpnJni  : Address added on tun0: fd53:6162:7200::1/128
+12-28 04:43:48.749   519  2329 D Vpn     : setting state=CONNECTING, reason=establish
+12-28 04:43:48.754   519  2329 D Vpn     : setting state=CONNECTING, reason=agentConnect
+12-28 04:43:48.764   519  2329 I ConnectivityService: Update score for net 111 : +IS_UNMETERED+IS_VPN
+12-28 04:43:48.765   519  2329 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{111}  handle{480147066893}  ni{VPN CONNECTING extra: } created=2026-12-28T04:43:48.764Z Score(Policies : IS_UNMETERED&IS_VPN ; KeepConnected : 0)   lp{{InterfaceName: tun0 LinkAddresses: [ 192.0.2.1/32,fd53:6162:7200::1/128 ] DnsAddresses: [ /192.0.2.2 ] Domains:  MTU: 1500 Routes: [ 192.0.2.2/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.1/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.1/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.2/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.2/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.3/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.3/32 -> 0.0.0.0 tun0 mtu 0,2606:4700:4700::1111/128 -> :: tun0 mtu 0,2606:4700:4700::1001/128 -> :: tun0 mtu 0,2606:4700:4700::1112/128 -> :: tun0 mtu 0,2606:4700:4700::1002/128 -> :: tun0 mtu 0,2606:4700:4700::1113/128 -> :: tun0 mtu 0,2606:4700:4700::1003/128 -> :: tun0 mtu 0,8.8.8.8/32 -> 0.0.0.0 tun0 mtu 0,8.8.4.4/32 -> 0.0.0.0 tun0 mtu 0,2001:4860:4860::8888/128 -> :: tun0 mtu 0,2001:4860:4860::8844/128 -> :: tun0 mtu 0,9.9.9.9/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.112/32 -> 0.0.0.0 tun0 mtu 0,9.9.9.10/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.10/32 -> 0.0.0.0 tun0 mtu 0,9.9.9.11/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.11/32 -> 0.0.0.0 tun0 mtu 0,2620:fe::fe/128 -> :: tun0 mtu 0,2620:fe::9/128 -> :: tun0 mtu 0,2620:fe::10/128 -> :: tun0 mtu 0,2620:fe::11/128 -> :: tun0 mtu 0,208.67.222.222/32 -> 0.0.0.0 tun0 mtu 0,208.67.220.220/32 -> 0.0.0.0 tun0 mtu 0,208.67.222.123/32 -> 0.0.0.0 tun0 mtu 0,208.67.220.123/32 -> 0.0.0.0 tun0 mtu 0,2620:119:35::35/128 -> :: tun0 mtu 0,2620:119:53::53/128 -> :: tun0 mtu 0,94.140.14.14/32 -> 0.0.0.0 tun0 mtu 0,94.140.15.15/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.15/32 -> 0.0.0.0 tun0 mtu 0,94.140.15.16/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.140/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.141/32 -> 0.0.0.0 tun0 mtu 0,2a10:50c0::ad1:ff/128 -> :: tun0 mtu 0,2a10:50c0::ad2:ff/128 -> :: tun0 mtu 0,45.90.28.0/24 -> 0.0.0.0 tun0 mtu 0,45.90.30.0/24 -> 0.0.0.0 tun0 mtu 0,2a07:a8c0::/32 -> :: tun0 mtu 0,2a07:a8c1::/32 -> :: tun0 mtu 0,185.228.168.0/24 -> 0.0.0.0 tun0 mtu 0,185.228.169.0/24 -> 0.0.0.0 tun0 mtu 0,76.76.2.0/24 -> 0.0.0.0 tun0 mtu 0,76.76.10.0/24 -> 0.0.0.0 tun0 mtu 0,194.242.2.0/24 -> 0.0.0.0 tun0 mtu 0,185.222.222.222/32 -> 0.0.0.0 tun0 mtu 0,45.11.45.11/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.8/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.1/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.7/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.3/32 -> 0.0.0.0 tun0 mtu 0,223.5.5.5/32 -> 0.0.0.0 tun0 mtu 0,223.6.6.6/32 -> 0.0.0.0 tun0 mtu 0,119.29.29.29/32 -> 0.0.0.0 tun0 mtu 0,1.12.12.12/32 -> 0.0.0.0 tun0 mtu 0,120.53.53.53/32 -> 0.0.0.0 tun0 mtu 0,193.110.81.0/32 -> 0.0.0.0 tun0 mtu 0,185.253.5.0/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> OwnerUid: 10192 AdminUids: [10192] UnderlyingNetworks: Null]}  factorySerialNumber=2}
+12-28 04:43:48.765   334   377 I netd    : getFwmarkForNetwork(111) -> {MarkMaskParcel{mark: 111, mask: 65535}} <0.00ms>
+12-28 04:43:48.780   519  2329 D Vpn     : setting state=CONNECTED, reason=agentConnect
+12-28 04:43:48.781   519  2329 I Vpn     : Established by app.sabr on tun0
+12-28 04:43:48.783   519   767 D ConnectivityService: [111 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-28 04:43:48.783   334   377 I netd    : networkCreate(NativeNetworkConfig{netId: 111, networkType: VIRTUAL, permission: 0, secure: true, vpnType: SERVICE, excludeLocalRoutes: false}) <0.18ms>
+12-28 04:43:48.800   334   377 I netd    : createNetworkCache(111) <0.09ms>
+12-28 04:43:48.800   334   377 I netd    : setNetworkAllowlist([NativeUidRangeConfig{netId: 100, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}, NativeUidRangeConfig{netId: 101, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}, NativeUidRangeConfig{netId: 111, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}]) <0.01ms>
+12-28 04:43:48.800   519   767 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-28 04:43:48.801   519   767 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-28 04:43:48.803   519   767 D InetDiagMessage: Destroyed live tcp sockets for uids={[0, 99999]} exemptUids={1016, 10192} in 3ms
+12-28 04:43:48.803   334   377 I netd    : networkAddUidRangesParcel(NativeUidRangeConfig{netId: 111, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}) <0.01ms>
+12-28 04:43:48.804   519   767 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-28 04:43:48.804   986  7616 D NetworkMonitor/111: checkAndRenewResourceConfig: update captive portal https urls to [https://www.google.com/generate_204]
+12-28 04:43:48.804   986  7616 D NetworkMonitor/111: checkAndRenewResourceConfig: update captive portal http urls to [http://connectivitycheck.gstatic.com/generate_204]
+12-28 04:43:48.804   986  7616 D NetworkMonitor/111: checkAndRenewResourceConfig: update captive portal fallback urls to[http://www.google.com/gen_204, http://play.googleapis.com/generate_204]
+12-28 04:43:48.804   986  7616 D NetworkMonitor: Starting on network 111 with capport HTTPS URL [https://www.google.com/generate_204] and HTTP URL [http://connectivitycheck.gstatic.com/generate_204]
+12-28 04:43:48.805   519   767 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-28 04:43:48.809   519   767 D InetDiagMessage: Destroyed live tcp sockets for uids={[0, 99999]} exemptUids={1016, 10192} in 5ms
+12-28 04:43:48.817   519   767 D ConnectivityService: [111 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-28 04:43:48.823   519   767 W DnsManager: updatePrivateDns(111, PrivateDnsConfig{true:/[]})
+12-28 04:43:48.828   519   767 D ConnectivityService: Setting DNS servers for network 111 to [/192.0.2.2]
+12-28 04:43:48.829   519   767 D DnsManager: sendDnsConfigurationForNetwork(111, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-28 04:43:48.829   334   377 I resolv  : setDoh: No suitable DoH server found
+12-28 04:43:48.829   334   377 I resolv  : resolv_set_nameservers: netid = 111, addr = 192.0.2.2
+12-28 04:43:48.829   334   377 I netd    : DnsResolverService::setResolverConfiguration(111, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.2ms)
+12-28 04:43:48.829   334   377 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 111, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.26ms>
+12-28 04:43:48.835   519   549 E IPCThreadState: Binder transaction failure: 627354/29201/-28
+12-28 04:43:48.840   519   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-28 04:43:48.844   519   767 D ConnectivityService: Adding iface tun0 to network 111
+12-28 04:43:48.845   334  7617 W resolv  : Validating DnsTlsServer 192.0.2.2 with mark 0xf006f
+12-28 04:43:48.848   334   377 I netd    : networkAddInterface(111, tun0) <2.39ms>
+12-28 04:43:48.859   334   377 I netd    : wakeupAddInterface(tun0, 480147066893:tun0, -2147483648, -2147483648) <0.39ms>
+12-28 04:43:48.893   334   377 I netd    : interfaceSetMtu(tun0, 1500) <0.17ms>
+12-28 04:43:48.894   836   906 D EGL_emulation: app_time_stats: avg=619.45ms min=102.16ms max=1956.89ms count=4
+12-28 04:43:48.898   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 192.0.2.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.12ms>
+12-28 04:43:48.898   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 1.1.1.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:43:48.899   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 1.0.0.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.899   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 1.1.1.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.900   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 1.0.0.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.900   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 1.1.1.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.900   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 1.0.0.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.901   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2606:4700:4700::1111/128, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-28 04:43:48.901   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2606:4700:4700::1001/128, ifName: tun0, nextHop: , mtu: 0}) <0.14ms>
+12-28 04:43:48.902   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2606:4700:4700::1112/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.906   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2606:4700:4700::1002/128, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-28 04:43:48.907   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2606:4700:4700::1113/128, ifName: tun0, nextHop: , mtu: 0}) <0.11ms>
+12-28 04:43:48.907   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2606:4700:4700::1003/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.907   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 8.8.8.8/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.908   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 8.8.4.4/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.908   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2001:4860:4860::8888/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.908   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2001:4860:4860::8844/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.909   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 9.9.9.9/32, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.909   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 149.112.112.112/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.909   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 9.9.9.10/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.910   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 149.112.112.10/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.910   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 9.9.9.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.911   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 149.112.112.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.911   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2620:fe::fe/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:43:48.912   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2620:fe::9/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.912   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2620:fe::10/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.912   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2620:fe::11/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:43:48.913   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 208.67.222.222/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.913   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 208.67.220.220/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.913   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 208.67.222.123/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.914   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 208.67.220.123/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.914   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2620:119:35::35/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:43:48.914   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2620:119:53::53/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.915   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 94.140.14.14/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.915   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 94.140.15.15/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.915   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 94.140.14.15/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.916   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 94.140.15.16/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.916   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 94.140.14.140/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.916   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 94.140.14.141/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.916   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2a10:50c0::ad1:ff/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.917   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2a10:50c0::ad2:ff/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.917   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 45.90.28.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.918   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 45.90.30.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.19ms>
+12-28 04:43:48.918   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2a07:a8c0::/32, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.918   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 2a07:a8c1::/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:43:48.919   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 185.228.168.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.919   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 185.228.169.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.919   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 76.76.2.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.920   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 76.76.10.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.920   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 194.242.2.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.920   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 185.222.222.222/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.920   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 45.11.45.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.921   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 77.88.8.8/32, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-28 04:43:48.921   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 77.88.8.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.921   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 77.88.8.7/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.921   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 77.88.8.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.922   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 223.5.5.5/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.922   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 223.6.6.6/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.922   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 119.29.29.29/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.922   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 1.12.12.12/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.923   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 120.53.53.53/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.923   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 193.110.81.0/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.923   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 185.253.5.0/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:43:48.926   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: 192.0.2.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:43:48.926   334   377 I netd    : networkAddRouteParcel(111, RouteInfoParcel{destination: fd53:6162:7200::1/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:43:48.926   519   767 D ConnectivityService: Setting DNS servers for network 111 to [/192.0.2.2]
+12-28 04:43:48.927   519   767 D DnsManager: sendDnsConfigurationForNetwork(111, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-28 04:43:48.927   334   377 I resolv  : setDoh: No suitable DoH server found
+12-28 04:43:48.927   334   377 I netd    : DnsResolverService::setResolverConfiguration(111, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.08ms)
+12-28 04:43:48.927   334   377 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 111, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.11ms>
+12-28 04:43:48.929   519   549 E IPCThreadState: Binder transaction failure: 627594/29201/-28
+12-28 04:43:48.929   519   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-28 04:43:48.963   334   377 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-28 04:43:48.975   334   377 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.50ms>
+12-28 04:43:48.976   334   377 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.42ms>
+12-28 04:43:48.977   334   377 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.38ms>
+12-28 04:43:48.978   334   377 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.32ms>
+12-28 04:43:48.982   519   835 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:519/1000(android) for DataUsageRequest [ requestId=46, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3179251 ] accessLevel:3
+12-28 04:43:48.982   519   758 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:519/1000(android) for DataUsageRequest [ requestId=47, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3168556 ] accessLevel:3
+12-28 04:43:48.986   986  7616 D NetworkMonitor/111: Network would not satisfy default request, resolving private DNS
+12-28 04:43:48.988   519   767 E IPCThreadState: Binder transaction failure: 627724/29201/-28
+12-28 04:43:48.988   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-28 04:43:48.989   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:48.990   519   767 E IPCThreadState: Binder transaction failure: 627725/29201/-28
+12-28 04:43:48.990   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-28 04:43:48.991   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:48.999  5067  5556 I BugleRcsEngine: [80] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[cda7f30b-1c5b]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-28 04:43:49.000  5067  5556 I BugleRcsEngine: [80] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-28 04:43:49.001  5067  5124 I BugleRcsEngine: [65] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-28 04:43:49.001  5067  5556 I BugleRcsEngine: [80] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[cda7f30b-1c5b]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-28 04:43:49.003   334   377 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-28 04:43:49.004  5067  5556 I BugleRcsEngine: [80] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-28 04:43:49.005  5067  5124 I BugleRcsEngine: [65] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-28 04:43:49.006   519   794 D NetworkTimeUpdateService: New default network 111; checking time.
+12-28 04:43:49.018   519   767 E IPCThreadState: Binder transaction failure: 627795/29201/-28
+12-28 04:43:49.018   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-28 04:43:49.019   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.029   519   767 E IPCThreadState: Binder transaction failure: 627814/29201/-28
+12-28 04:43:49.029   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10784)
+12-28 04:43:49.030   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.039  1691  2677 D TrafficStats: tagSocket(142) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.041  1691  2677 D TrafficStats: tagSocket(142) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.044   519   767 E IPCThreadState: Binder transaction failure: 627847/29201/-28
+12-28 04:43:49.045   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 10772)
+12-28 04:43:49.045   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.047  6608  7000 D TrafficStats: tagSocket(79) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.048  6608  7000 D TrafficStats: tagSocket(79) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.051  1695  2968 D TrafficStats: tagSocket(140) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.052  1695  2968 D TrafficStats: tagSocket(140) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.054  1695  3024 D TrafficStats: tagSocket(140) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.055  1695  3024 D TrafficStats: tagSocket(140) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.056   519   767 D ConnectivityService: Sending CONNECTED broadcast for type 17 [111 WIFI|VPN] isDefaultNetwork=false
+12-28 04:43:49.061   334   377 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.41ms>
+12-28 04:43:49.062   334   377 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.62ms>
+12-28 04:43:49.064   519   767 D ConnectivityService: NetReassign [96 : 100 → 111, 99 : 100 → 111, 103 : 100 → 111, 90 : 100 → 111, 71 : 100 → 111, 112 : 100 → 111, 22 : 100 → 111, 122 : 100 → 111, 87 : 100 → 111, 81 : 100 → 111, 142 : 100 → 111, 31 : 100 → 111, 33 : 100 → 111, 158 : 100 → 111, 27 : 100 → 111, 53 : 100 → 111, 140 : 100 → 111, 7 : 100 → 111, 15 : 100 → 111, 145 : 100 → 111, 67 : 100 → 111, 76 : 100 → 111, 92 : 100 → 111, 173 : 100 → 111, 46 : 100 → 111, 55 : 100 → 111, 69 : 100 → 111, 108 : 100 → 111, 83 : 100 → 111, 64 : 100 → 111, 48 : 100 → 111, 73 : 100 → 111, 117 : 100 → 111, 60 : 100 → 111, 17 : 100 → 111, 24 : 100 → 111, 120 : 100 → 111, 151 : 100 → 111, 154 : 100 → 111, 35 : 100 → 111, 40 : 100 → 111, 134 : 100 → 111, 58 : 100 → 111, 79 : 100 → 111, 110 : 100 → 111, 138 : 100 → 111, 156 : 100 → 111] [c 1] [a 74] [i 2]
+12-28 04:43:49.076   519   767 E IPCThreadState: Binder transaction failure: 628014/29201/-28
+12-28 04:43:49.076   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-28 04:43:49.077   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.077   519   767 E IPCThreadState: Binder transaction failure: 628015/29201/-28
+12-28 04:43:49.078   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-28 04:43:49.078   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.079   519   767 E IPCThreadState: Binder transaction failure: 628016/29201/-28
+12-28 04:43:49.079   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-28 04:43:49.080   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.080   519   767 E IPCThreadState: Binder transaction failure: 628017/29201/-28
+12-28 04:43:49.080   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 556)
+12-28 04:43:49.081   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.081   519   767 E IPCThreadState: Binder transaction failure: 628018/29201/-28
+12-28 04:43:49.081   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 544)
+12-28 04:43:49.081   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.086  1480  2301 D TrafficStats: tagSocket(126) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.090   519   767 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-28 04:43:49.090   519   767 I ConnectivityService: Update score for net 111 : +EVER_EVALUATED
+12-28 04:43:49.090   519   767 D ConnectivityService: [111 WIFI|VPN] validation passed
+12-28 04:43:49.090   519   767 I ConnectivityService: Update capabilities for net 111 : +VALIDATED
+12-28 04:43:49.090   519   767 I ConnectivityService: Update score for net 111 : +EVER_VALIDATED+IS_VALIDATED
+12-28 04:43:49.091   519   538 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=111, capabilities=[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> AdminUids: [10192] UnderlyingNetworks: [100]], availableNetworkCount: 3
+12-28 04:43:49.092   519   767 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+12-28 04:43:49.094  2759  2759 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-28 04:43:49.109  1691  2677 D TrafficStats: tagSocket(142) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.110  1480  2301 D TrafficStats: tagSocket(126) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.115  1695  2968 D TrafficStats: tagSocket(140) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.118  1695  3024 D TrafficStats: tagSocket(177) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.119   519   767 E IPCThreadState: Binder transaction failure: 628144/29201/-28
+12-28 04:43:49.119   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-28 04:43:49.119   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.119   519   767 E IPCThreadState: Binder transaction failure: 628145/29201/-28
+12-28 04:43:49.119   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-28 04:43:49.120   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=107, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.120   519   767 E IPCThreadState: Binder transaction failure: 628146/29201/-28
+12-28 04:43:49.120   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-28 04:43:49.120   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.120   519   767 E IPCThreadState: Binder transaction failure: 628147/29201/-28
+12-28 04:43:49.120   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 840)
+12-28 04:43:49.120   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=111, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.120   519   767 E IPCThreadState: Binder transaction failure: 628148/29201/-28
+12-28 04:43:49.120   519   767 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 828)
+12-28 04:43:49.120   519   767 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10139 RequestorUid: 10139 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-28 04:43:49.122  5067  5556 I BugleRcsEngine: [80] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[cda7f30b-1c5b]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-28 04:43:49.122  5067  5556 I BugleRcsEngine: [80] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-28 04:43:49.126  5067  5124 I BugleRcsEngine: [65] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-28 04:43:49.128  6608  7000 D TrafficStats: tagSocket(79) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.128   519   767 D ConnectivityService: Setting DNS servers for network 111 to [/192.0.2.2]
+12-28 04:43:49.128   519   767 D DnsManager: sendDnsConfigurationForNetwork(111, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-28 04:43:49.128   334   377 I resolv  : setDoh: No suitable DoH server found
+12-28 04:43:49.128   334   377 I netd    : DnsResolverService::setResolverConfiguration(111, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.1ms)
+12-28 04:43:49.128   334   377 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 111, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.15ms>
+12-28 04:43:49.130   519   549 E IPCThreadState: Binder transaction failure: 628220/29201/-28
+12-28 04:43:49.130   519   549 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 80)
+12-28 04:43:49.131   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:43:49.131   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:43:49.131   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:43:49.131   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:43:49.161  1480  2301 D TrafficStats: tagSocket(126) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:49.194   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:43:49.195   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:43:49.197   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:43:49.208   519   767 D ConnectivityService: [111 WIFI|VPN] changed underlying networks to [100]
+12-28 04:43:49.231   334   377 I netd    : tetherGetStats() -> {[]} <0.38ms>
+12-28 04:43:49.376  7573  7608 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 04:43:49.376  7573  7608 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-28 04:43:49.458   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 04:43:49.459  7573  7620 I Gralloc4: mapper 4.x is not supported
+12-28 04:43:49.526  7573  7608 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 04:43:49.565  1480  1561 I DeviceStatusMonitor: DeviceStatusMonitor.handleBroadcast():122 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+12-28 04:43:49.570  1480  1561 I DeviceStatusMonitor: DeviceStatusMonitor.notifyIfNetworkChanged():179 notifyIfNetworkChanged: newState = NON_METERED, airplaneModeOn = false, notifyAnyway = false
+12-28 04:43:50.123  7573  7573 I Choreographer: Skipped 91 frames!  The application may be doing too much work on its main thread.
+12-28 04:43:50.198  7573  7585 I OpenGLRenderer: Davey! duration=1629ms; Flags=1, FrameTimelineVsyncId=19883, IntendedVsync=238796724372, Vsync=238896724368, InputEventId=0, HandleInputStart=238906432185, AnimationStart=238906438635, PerformTraversalsStart=238906441339, DrawStart=239863671090, FrameDeadline=238813391038, FrameInterval=238900635681, FrameStartTime=16666666, SyncQueued=239910307497, SyncStart=239940575265, IssueDrawCommandsStart=239942091118, SwapBuffers=240022665536, FrameCompleted=240456127025, DequeueBufferDuration=430045414, QueueBufferDuration=212675, GpuCompleted=240451356897, SwapBuffersCompleted=240456127025, DisplayPresentTime=0, CommandSubmissionCompleted=240022665536,
+12-28 04:43:50.200   519   538 W ziparchive: Unable to open '/data/app/~~yt6ob5Fda6JXif7RG04-Qg==/app.sabr-VYIXhOjkYD5xrtdXjCEM2A==/base.dm': No such file or directory
+12-28 04:43:50.205   519   538 I ActivityTaskManager: Displayed app.sabr/.ui.MainActivity for user 0: +2s267ms
+12-28 04:43:50.344   519  2019 I ImeTracker: app.sabr:f36e4f27: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-28 04:43:50.344   519  2019 I ImeTracker: app.sabr:f36e4f27: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 04:43:50.347   519   913 W InputManager-JNI: Input channel object '5a2cb05 Splash Screen app.sabr (client)' was disposed without first being removed with the input manager!
+12-28 04:43:50.348  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-28 04:43:50.357  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-28 04:43:50.357  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sabr fieldId=0 fieldName=null extras=null}, false)
+12-28 04:43:50.357  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-28 04:43:50.361  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-28 04:43:50.393  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:43:50.396  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:43:50.429  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:43:50.430  6608  6628 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-28 04:43:50.430  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:43:50.431  6608  6628 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-28 04:43:50.432  6608  6628 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-28 04:43:50.463  6608  6628 I FontLog : Pulling font file for id = 5, cache size = 5 [CONTEXT service_id=132 ]
+12-28 04:43:50.509  6608  6628 I FontLog : Pulling font file for id = 5, cache size = 5 [CONTEXT service_id=132 ]
+12-28 04:43:50.512  1099  2204 D OneSearchSuggestProvider: Shut down the binder channel
+12-28 04:43:50.515  1099  1153 I ImeTracker: com.google.android.apps.nexuslauncher:cd42b070: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-28 04:43:50.515  1099  1153 I ImeTracker: com.google.android.apps.nexuslauncher:cd42b070: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-28 04:43:50.563  1695  2499 I PBSessionCacheImpl: Deleted sessionId[7456487269152276] from persistence.
+12-28 04:43:50.564  1099  2785 I IPCThreadState: oneway function results for code 2 on binder at 0x7a833107a230 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-28 04:43:50.585   836   836 D TileServices: Couldn't find tile for ComponentInfo{app.sabr/app.sabr.system.ProtectionTileService}(0)
+12-28 04:43:50.652  1695  2460 W SearchServiceCore: Abort, client detached.
+12-28 04:43:51.339  7573  7573 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-28 04:43:51.935  7573  7573 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-28 04:43:52.024  7573  7625 I OpenGLRenderer: Davey! duration=1355ms; Flags=0, FrameTimelineVsyncId=20267, IntendedVsync=240913390954, Vsync=241663390924, InputEventId=0, HandleInputStart=241674037285, AnimationStart=241674041401, PerformTraversalsStart=241674150122, DrawStart=241674401726, FrameDeadline=240930057620, FrameInterval=241673080977, FrameStartTime=16666666, SyncQueued=241690715744, SyncStart=241690737797, IssueDrawCommandsStart=241690849462, SwapBuffers=241779565731, FrameCompleted=242269352544, DequeueBufferDuration=371979562, QueueBufferDuration=116655304, GpuCompleted=242266018187, SwapBuffersCompleted=242269352544, DisplayPresentTime=0, CommandSubmissionCompleted=241779565731,
+12-28 04:43:52.567  7573  7608 D EGL_emulation: app_time_stats: avg=656.75ms min=12.47ms max=1441.24ms count=3
+12-28 04:43:53.423  7573  7625 I OpenGLRenderer: Davey! duration=1562ms; Flags=0, FrameTimelineVsyncId=20321, IntendedVsync=241696724256, Vsync=242263390900, InputEventId=0, HandleInputStart=242270523290, AnimationStart=242270540746, PerformTraversalsStart=242270660924, DrawStart=242270918847, FrameDeadline=242930057540, FrameInterval=242269790934, FrameStartTime=16666666, SyncQueued=242271204911, SyncStart=242385365152, IssueDrawCommandsStart=242385414104, SwapBuffers=242900675822, FrameCompleted=243373387879, DequeueBufferDuration=21842926, QueueBufferDuration=224733, GpuCompleted=243373387879, SwapBuffersCompleted=242924173162, DisplayPresentTime=0, CommandSubmissionCompleted=242900675822,
+12-28 04:43:53.709  7573  7625 I OpenGLRenderer: Davey! duration=1052ms; Flags=0, FrameTimelineVsyncId=20426, IntendedVsync=242480057558, Vsync=242546724222, InputEventId=0, HandleInputStart=242554329037, AnimationStart=242554332302, PerformTraversalsStart=242554687649, DrawStart=242554920514, FrameDeadline=243396724188, FrameInterval=242554309448, FrameStartTime=16666666, SyncQueued=242559775032, SyncStart=242924193021, IssueDrawCommandsStart=242924251858, SwapBuffers=243372273106, FrameCompleted=243896903331, DequeueBufferDuration=385447730, QueueBufferDuration=396948, GpuCompleted=243896903331, SwapBuffersCompleted=243759023948, DisplayPresentTime=72904454231359540, CommandSubmissionCompleted=243372273106,
+12-28 04:43:53.844  7573  7573 I Choreographer: Skipped 96 frames!  The application may be doing too much work on its main thread.
+12-28 04:43:54.124  7573  7608 D EGL_emulation: app_time_stats: avg=574.32ms min=449.37ms max=699.27ms count=2
+12-28 04:43:54.138  7573  7629 D ProfileInstaller: Installing profile for app.sabr
+12-28 04:43:55.181  7573  7625 I OpenGLRenderer: Davey! duration=2468ms; Flags=0, FrameTimelineVsyncId=20438, IntendedVsync=242563390888, Vsync=244163390824, InputEventId=0, HandleInputStart=244179481908, AnimationStart=244179484812, PerformTraversalsStart=244179847580, DrawStart=244180203178, FrameDeadline=243930057500, FrameInterval=244178689703, FrameStartTime=16666666, SyncQueued=244421921832, SyncStart=244421976002, IssueDrawCommandsStart=244422079756, SwapBuffers=244456759846, FrameCompleted=245032169772, DequeueBufferDuration=3314, QueueBufferDuration=364280, GpuCompleted=245032169772, SwapBuffersCompleted=244458337605, DisplayPresentTime=0, CommandSubmissionCompleted=244456759846,
+12-28 04:43:55.333  7573  7608 D EGL_emulation: app_time_stats: avg=364.84ms min=152.26ms max=577.43ms count=2
+12-28 04:43:57.104  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:43:57.104  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:43:57.238  7573  7625 I OpenGLRenderer: Davey! duration=1678ms; Flags=0, FrameTimelineVsyncId=20635, IntendedVsync=245263390780, Vsync=245663390764, InputEventId=0, HandleInputStart=245668308940, AnimationStart=245668313076, PerformTraversalsStart=245668653761, DrawStart=245668942610, FrameDeadline=246180057410, FrameInterval=245666704521, FrameStartTime=16666666, SyncQueued=245679011829, SyncStart=245679053852, IssueDrawCommandsStart=245679256833, SwapBuffers=246295197643, FrameCompleted=246942379124, DequeueBufferDuration=3064, QueueBufferDuration=353293, GpuCompleted=246942379124, SwapBuffersCompleted=246530588686, DisplayPresentTime=0, CommandSubmissionCompleted=246295197643,
+12-28 04:43:57.271  7573  7608 D EGL_emulation: app_time_stats: avg=968.76ms min=862.40ms max=1075.13ms count=2
+12-28 04:43:57.585   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:43:57.631  7573  7587 I OpenGLRenderer: Davey! duration=1520ms; Flags=0, FrameTimelineVsyncId=20692, IntendedVsync=245763390760, Vsync=245830057424, InputEventId=0, HandleInputStart=245843724297, AnimationStart=245843728784, PerformTraversalsStart=245844226892, DrawStart=245844553106, FrameDeadline=246963390712, FrameInterval=245843700832, FrameStartTime=16666666, SyncQueued=245851529640, SyncStart=246530709575, IssueDrawCommandsStart=246537938914, SwapBuffers=247579743549, FrameCompleted=247963115558, DequeueBufferDuration=4617, QueueBufferDuration=394945, GpuCompleted=247963115558, SwapBuffersCompleted=247609013447, DisplayPresentTime=72904454231491268, CommandSubmissionCompleted=247579743549,
+12-28 04:43:57.656  7573  7581 I app.sabr: Background concurrent copying GC freed 170139(10MB) AllocSpace objects, 139(27MB) LOS objects, 49% free, 15MB/30MB, paused 107us,21us total 413.818ms
+12-28 04:43:57.793   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:43:57.795   836   906 D EGL_emulation: app_time_stats: avg=2966.84ms min=81.68ms max=8608.07ms count=3
+12-28 04:43:57.876  7573  7573 I Choreographer: Skipped 141 frames!  The application may be doing too much work on its main thread.
+12-28 04:43:58.018  7573  7620 D EGL_emulation: app_time_stats: avg=1287.40ms min=2.02ms max=3081.93ms count=3
+12-28 04:43:58.294  7573  7608 D EGL_emulation: app_time_stats: avg=1021.74ms min=1021.74ms max=1021.74ms count=1
+12-28 04:43:58.324  1695  1695 E A       : disposing SearchServiceClient after timeout []
+12-28 04:43:58.785  7573  7587 I OpenGLRenderer: Davey! duration=3218ms; Flags=0, FrameTimelineVsyncId=20704, IntendedVsync=245846724090, Vsync=248196723996, InputEventId=0, HandleInputStart=248211567660, AnimationStart=248211571315, PerformTraversalsStart=248212110755, DrawStart=248212355808, FrameDeadline=247980057338, FrameInterval=248210533997, FrameStartTime=16666666, SyncQueued=248282726627, SyncStart=248283912461, IssueDrawCommandsStart=248284251754, SwapBuffers=248622376713, FrameCompleted=249066229410, DequeueBufferDuration=5278, QueueBufferDuration=432521, GpuCompleted=249066229410, SwapBuffersCompleted=248629104488, DisplayPresentTime=0, CommandSubmissionCompleted=248622376713,
+12-28 04:43:58.900  7573  7587 I OpenGLRenderer: Davey! duration=728ms; Flags=0, FrameTimelineVsyncId=20809, IntendedVsync=248330057324, Vsync=248446723986, InputEventId=0, HandleInputStart=248455346809, AnimationStart=248455350635, PerformTraversalsStart=248455521198, DrawStart=248456485237, FrameDeadline=249096723960, FrameInterval=248455140333, FrameStartTime=16666666, SyncQueued=248457106138, SyncStart=248629249343, IssueDrawCommandsStart=248629310173, SwapBuffers=249066535874, FrameCompleted=249230803122, DequeueBufferDuration=53082024, QueueBufferDuration=227166, GpuCompleted=249230803122, SwapBuffersCompleted=249120520166, DisplayPresentTime=0, CommandSubmissionCompleted=249066535874,
+12-28 04:43:59.031   836   906 D EGL_emulation: app_time_stats: avg=6624.14ms min=1.61ms max=13246.68ms count=2
+12-28 04:43:59.747   334  7632 I resolv  : GetAddrInfoHandler::run: {100 786532 111 917615 10128 0}
+12-28 04:43:59.748   334  7634 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 04:43:59.748   334  7633 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 04:43:59.754  7573  7604 D TrafficStats: tagSocket(120) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:59.763   334  7633 I resolv  : res_nsend: used send_dg 142 terrno: 0
+12-28 04:43:59.763   334  7633 I resolv  : doQuery: rcode=0, ancount=2, return value=142
+12-28 04:43:59.766  7573  7635 D TrafficStats: tagSocket(120) with statsTag=0xffffffff, statsUid=-1
+12-28 04:43:59.771   334  7634 I resolv  : res_nsend: used send_dg 183 terrno: 0
+12-28 04:43:59.771   334  7634 I resolv  : doQuery: rcode=0, ancount=2, return value=183
+12-28 04:43:59.773  6608  6727 D TrafficStats: tagSocket(-1) with statsTag=0x30000407, statsUid=-1
+12-28 04:43:59.773  6608  6727 I TrafficStats: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-28 04:43:59.773  6608  6727 D TrafficStats: tagSocket(199) with statsTag=0x30000407, statsUid=-1
+12-28 04:44:00.034   836   906 D EGL_emulation: app_time_stats: avg=2238.23ms min=2238.23ms max=2238.23ms count=1
+12-28 04:44:00.036  1564  2094 I AiAiEcho: Predicting[0]:
+12-28 04:44:00.037  1564  2094 I AiAiEcho: EchoTargets:
+12-28 04:44:00.037  1564  2094 I AiAiEcho: Filtered by AiAi flag check:
+12-28 04:44:00.038  1564  2094 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-28 04:44:00.039  1564  2094 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-28 04:44:00.046   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-28 04:44:00.303  6608  6821 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 780637]
+12-28 04:44:00.360  6608  6821 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 780694]
+12-28 04:44:00.361  6608  6821 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-28 04:44:00.362  6608  6821 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 780697]
+12-28 04:44:00.589   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:44:03.591   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:44:04.179  7573  7608 D EGL_emulation: app_time_stats: avg=2915.95ms min=438.60ms max=5393.30ms count=2
+12-28 04:44:05.127  7573  7587 I OpenGLRenderer: Davey! duration=713ms; Flags=0, FrameTimelineVsyncId=23126, IntendedVsync=254463395728, Vsync=254463395728, InputEventId=0, HandleInputStart=254463642111, AnimationStart=254463644034, PerformTraversalsStart=254463645616, DrawStart=254463881867, FrameDeadline=254846729024, FrameInterval=254463633068, FrameStartTime=16666665, SyncQueued=254465795203, SyncStart=254514927652, IssueDrawCommandsStart=254515047670, SwapBuffers=254830012025, FrameCompleted=255226427777, DequeueBufferDuration=1821992, QueueBufferDuration=295238, GpuCompleted=255226427777, SwapBuffersCompleted=254851665831, DisplayPresentTime=0, CommandSubmissionCompleted=254830012025,
+12-28 04:44:05.129  7573  7573 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-28 04:44:05.239  7573  7608 D EGL_emulation: app_time_stats: avg=274.11ms min=112.26ms max=374.83ms count=3
+12-28 04:44:05.484  7573  7587 I OpenGLRenderer: Davey! duration=758ms; Flags=0, FrameTimelineVsyncId=23133, IntendedVsync=254480062393, Vsync=254513395723, InputEventId=0, HandleInputStart=254515395926, AnimationStart=254515398189, PerformTraversalsStart=254515690152, DrawStart=254516068764, FrameDeadline=255246728984, FrameInterval=254515379141, FrameStartTime=16666665, SyncQueued=254517003610, SyncStart=254851805728, IssueDrawCommandsStart=254854179237, SwapBuffers=255225818744, FrameCompleted=255573759433, DequeueBufferDuration=235056046, QueueBufferDuration=222600, GpuCompleted=255573759433, SwapBuffersCompleted=255461573786, DisplayPresentTime=72904454231884001, CommandSubmissionCompleted=255225818744,
+12-28 04:44:05.871  7573  7587 I OpenGLRenderer: Davey! duration=798ms; Flags=0, FrameTimelineVsyncId=23141, IntendedVsync=254530062388, Vsync=254846729023, InputEventId=0, HandleInputStart=254852535931, AnimationStart=254852538044, PerformTraversalsStart=254852540197, DrawStart=254852759693, FrameDeadline=255596728949, FrameInterval=254852383295, FrameStartTime=16666665, SyncQueued=254854170004, SyncStart=255461699653, IssueDrawCommandsStart=255465080326, SwapBuffers=255572945396, FrameCompleted=255936287000, DequeueBufferDuration=245432671, QueueBufferDuration=296760, GpuCompleted=255936287000, SwapBuffersCompleted=255819353904, DisplayPresentTime=0, CommandSubmissionCompleted=255572945396,
+12-28 04:44:05.909   836   881 D SplashScreenView: Build android.window.SplashScreenView{1ac730 V.E...... ......ID 0,0-0,0}
+12-28 04:44:05.909   836   881 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-28 04:44:05.909   836   881 D SplashScreenView: Branding: view: android.view.View{3379fa9 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-28 04:44:05.958   519  2367 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/7573 clientId=android.media.AudioManager@5c8dfeapp.sabr.sound.BedPlayer$$ExternalSyntheticLambda0@b20095f
+12-28 04:44:05.959  7573  7573 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@1cf3c5b in: PAUSED
+12-28 04:44:05.964  7573  7573 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=app.sabr.ui.MainActivity@1cf3c5b
+12-28 04:44:05.992   836   906 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 04:44:05.996   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-28 04:44:06.071   335   335 D Zygote  : Forked child process 7642
+12-28 04:44:06.134  7573  7587 I OpenGLRenderer: Davey! duration=1113ms; Flags=0, FrameTimelineVsyncId=23173, IntendedVsync=254863390396, Vsync=255463390372, InputEventId=0, HandleInputStart=255463679188, AnimationStart=255463681451, PerformTraversalsStart=255464045441, DrawStart=255464249654, FrameDeadline=255963395579, FrameInterval=255463491910, FrameStartTime=16666666, SyncQueued=255466332152, SyncStart=255819475444, IssueDrawCommandsStart=255819526861, SwapBuffers=255934759285, FrameCompleted=256330282123, DequeueBufferDuration=268924623, QueueBufferDuration=232425, GpuCompleted=256330282123, SwapBuffersCompleted=256207755875, DisplayPresentTime=35201551958016, CommandSubmissionCompleted=255934759285,
+12-28 04:44:06.207  6608  6608 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-28 04:44:06.260  7642  7642 I app.sabr.test: Late-enabling -Xcheck:jni
+12-28 04:44:06.349  7642  7642 I app.sabr.test: Using CollectorTypeCC GC.
+12-28 04:44:06.360  7642  7642 W app.sabr.test: Unexpected CPU variant for x86: x86_64.
+12-28 04:44:06.360  7642  7642 W app.sabr.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 04:44:06.415   410   427 I adbd    : jdwp connection from 7642
+12-28 04:44:06.590  7573  7587 I OpenGLRenderer: Davey! duration=1017ms; Flags=0, FrameTimelineVsyncId=23212, IntendedVsync=255480057038, Vsync=255813390358, InputEventId=0, HandleInputStart=255821009078, AnimationStart=255821011432, PerformTraversalsStart=255821014046, DrawStart=255821225419, FrameDeadline=256363390336, FrameInterval=255820888019, FrameStartTime=16666666, SyncQueued=255825117780, SyncStart=256207873068, IssueDrawCommandsStart=256207986447, SwapBuffers=256468342715, FrameCompleted=256880216026, DequeueBufferDuration=3736, QueueBufferDuration=716042, GpuCompleted=256880216026, SwapBuffersCompleted=256472221626, DisplayPresentTime=72057628414509593, CommandSubmissionCompleted=256468342715,
+12-28 04:44:06.606   519   535 W system_server: Long monitor contention with owner android.anim (542) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in java.util.List com.android.server.wm.ActivityTaskManagerService.getTasks(int, boolean, boolean, int) for 466ms
+12-28 04:44:06.667  7642  7642 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10195; state: ENABLED
+12-28 04:44:06.668  7642  7642 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10195; state: ENABLED
+12-28 04:44:06.682  7642  7642 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-28 04:44:06.700  7642  7642 D nativeloader: Configuring clns-6 for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~T4N-QE0qjaeeCSmyjJFohQ==/app.sabr.test-VaDSahhwTi--dIAVo4Kq4w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.sabr.test
+12-28 04:44:06.704  7642  7642 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-28 04:44:06.708  7642  7642 D nativeloader: Configuring clns-7 for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~T4N-QE0qjaeeCSmyjJFohQ==/app.sabr.test-VaDSahhwTi--dIAVo4Kq4w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.sabr.test
+12-28 04:44:06.784  7642  7642 W ziparchive: Unable to open '/data/app/~~T4N-QE0qjaeeCSmyjJFohQ==/app.sabr.test-VaDSahhwTi--dIAVo4Kq4w==/base.dm': No such file or directory
+12-28 04:44:06.784  7642  7642 W ziparchive: Unable to open '/data/app/~~T4N-QE0qjaeeCSmyjJFohQ==/app.sabr.test-VaDSahhwTi--dIAVo4Kq4w==/base.dm': No such file or directory
+12-28 04:44:06.840  7642  7642 D nativeloader: Configuring clns-8 for other apk /data/app/~~T4N-QE0qjaeeCSmyjJFohQ==/app.sabr.test-VaDSahhwTi--dIAVo4Kq4w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~T4N-QE0qjaeeCSmyjJFohQ==/app.sabr.test-VaDSahhwTi--dIAVo4Kq4w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.sabr.test
+12-28 04:44:06.857  7642  7642 V GraphicsEnvironment: Currently set values for:
+12-28 04:44:06.857  7642  7642 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-28 04:44:06.857  7642  7642 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-28 04:44:06.858  7642  7642 V GraphicsEnvironment: ANGLE GameManagerService for app.sabr.test: false
+12-28 04:44:06.858  7642  7642 V GraphicsEnvironment: app.sabr.test is not listed in per-application setting
+12-28 04:44:06.858  7642  7642 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-28 04:44:06.880   836   906 D EGL_emulation: app_time_stats: avg=6844.87ms min=6844.87ms max=6844.87ms count=1
+12-28 04:44:06.882   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:44:06.972   836   845 I ndroid.systemui: NativeAlloc concurrent copying GC freed 284963(10MB) AllocSpace objects, 34(680KB) LOS objects, 49% free, 14MB/28MB, paused 44us,35us total 287.501ms
+12-28 04:44:07.000  7642  7660 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 04:44:07.001  7642  7660 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 04:44:07.003  7642  7660 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 04:44:07.059  7642  7642 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10195; state: DISABLED
+12-28 04:44:07.062  7642  7642 W OpenGLRenderer: Unknown dataspace 0
+12-28 04:44:07.069  7573  7573 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@456e3af
+12-28 04:44:07.138  7573  7573 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@1cf3c5b in: STOPPED
+12-28 04:44:07.139  7573  7573 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=app.sabr.ui.MainActivity@1cf3c5b
+12-28 04:44:07.145  7642  7658 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 04:44:07.146  7642  7658 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-28 04:44:07.146   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-28 04:44:07.235   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 04:44:07.235  7642  7658 I Gralloc4: mapper 4.x is not supported
+12-28 04:44:07.245  7573  7573 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@dbaeff
+12-28 04:44:07.247  7573  7573 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@1cf3c5b in: DESTROYED
+12-28 04:44:07.247  7573  7573 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-28 04:44:07.253  7642  7658 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 04:44:07.262  7573  7605 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@2f17c67]
+12-28 04:44:07.263   519  2359 W InputManager-JNI: Input channel object '56b1b0a app.sabr/app.sabr.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+12-28 04:44:07.300   519  1616 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-28 04:44:07.301  1099  2204 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=45, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@a65fa2
+12-28 04:44:07.311  7573  7605 I TestRunner: finished: hadithsForAChosenNeedCanBeLikedAndWhatIsLearnedCannotBeRead(app.sabr.CompanionFlowTest)

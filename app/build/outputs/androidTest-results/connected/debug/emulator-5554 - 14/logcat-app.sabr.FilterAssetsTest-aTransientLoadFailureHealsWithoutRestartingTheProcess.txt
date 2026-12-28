@@ -1,0 +1,62 @@
+12-28 04:45:58.597  9230  9265 I TestRunner: started: aTransientLoadFailureHealsWithoutRestartingTheProcess(app.sabr.FilterAssetsTest)
+12-28 04:45:58.628  6608  9008 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-28 04:45:58.629  6608  9008 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-28 04:45:58.630  6608  9008 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-28 04:45:58.631  6608  9008 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-28 04:45:58.631  6608  9008 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-28 04:45:58.632  6608  9008 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-28 04:45:58.633  6608  9008 I NamespaceManager: Package 1 name not found! Using module version.
+12-28 04:45:58.634  6608  9008 I NamespaceManager: Package rkpd name not found! Using module version.
+12-28 04:45:58.634  6608  9008 I NamespaceManager: Package android.companion name not found! Using module version.
+12-28 04:45:58.634  6629  9078 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-28 04:45:58.635  6629  9066 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-28 04:45:58.635  6608  9008 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-28 04:45:58.636  6629  8998 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-28 04:45:58.636  6629  9072 V Backup  : [PhenotypeConfigIO] Phenotype broadcast received for different package
+12-28 04:45:58.637  6629  9078 I SyncIntentOperation: Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }. [CONTEXT service_id=80 ]
+12-28 04:45:58.637  6608  9008 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-28 04:45:58.638  6608  9008 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-28 04:45:58.639  6608  9008 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-28 04:45:58.640  6629  9072 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-28 04:45:58.640  6608  9008 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-28 04:45:58.640  6629  8998 I MlBenchmarkInstaller: Intent: com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=340 ]
+12-28 04:45:58.641  6629  8998 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.checkin [CONTEXT service_id=340 ]
+12-28 04:45:58.641  6608  9008 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-28 04:45:58.643  6608  9010 I PTCommittedOperation: Receive new configuration for com.google.android.gms.checkin
+12-28 04:45:58.645  6629  9067 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-28 04:45:58.647  6608  9008 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-28 04:45:58.647  6608  9008 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-28 04:45:58.647  6629  8998 I LocationHistory: [IntentOperation] Handling action com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=314 ]
+12-28 04:45:58.648  6629  9084 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-28 04:45:58.648  6629  9084 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-28 04:45:58.649  6629  9084 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-28 04:45:58.650  6608  9008 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-28 04:45:58.650  6608  9008 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-28 04:45:58.650  6608  9008 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-28 04:45:58.651  6608  9008 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.checkin [CONTEXT service_id=204 ]
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.checkin
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-28 04:45:58.651  6608  9008 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+12-28 04:45:58.669   519   614 I RoleService: Granting default roles...
+12-28 04:45:58.671   837  7878 I PermissionControllerServiceImpl: Updating user sensitive for uid 10128
+12-28 04:45:58.674  1042  1042 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-28 04:45:58.675  1042  1042 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:45:58.678  1029  1029 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 04:45:58.678  1029  1029 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 04:45:58.680  1042  1368 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-28 04:45:58.685   836   836 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-28 04:45:58.687   519   625 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-28 04:45:58.698   836   905 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-28 04:45:58.703   836   905 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-28 04:45:58.704   837  9160 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-28 04:45:58.707  9230  9265 I TestRunner: finished: aTransientLoadFailureHealsWithoutRestartingTheProcess(app.sabr.FilterAssetsTest)

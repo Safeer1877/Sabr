@@ -1,0 +1,2 @@
+12-28 04:47:58.118 10341 10372 I TestRunner: started: anythingElseIsRefusedAndLeftAlone(app.sabr.MoverTest)
+12-28 04:47:58.130 10341 10372 I TestRunner: finished: anythingElseIsRefusedAndLeftAlone(app.sabr.MoverTest)

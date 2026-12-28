@@ -1,0 +1,5 @@
+12-28 04:45:56.412  9140  9181 I TestRunner: started: runningFlagDetectsUnexpectedStops(app.sabr.EventLogTest)
+12-28 04:45:56.412  6608  9137 W NetworkScheduler: Immediate task was not started com.google.android.gms/.tapandpay.gcmtask.TapAndPayGcmTaskService{u=0 tag="hce.dynamic_aid_registration.oneoff" trigger=window{start=0s,end=1s,earliest=0s,latest=0s} requirements=[NET_ANY,PREFERRED_CHARGING] attributes=[] scheduled=0s last_run=N/A exec_window_multiplier=1.0000 jid=N/A status=PENDING retries=0 client_lib=GMS_TASK_SCHEDULER-231818000}. Rescheduling immediate tasks can cause excessive battery drain.
+12-28 04:45:56.416  6629  6976 I FastPair: ServiceBindHelper: auto unpin triggered, uri = content://com.google.android.gms.nearby.fastpair/method_bind_service_for_discovery_item?is_bind=false
+12-28 04:45:56.421  6629  6976 I FastPair: ServiceBindHelper.onSliceUnpinned, unpin slice, uri = content://com.google.android.gms.nearby.fastpair/method_bind_service_for_discovery_item?is_bind=false
+12-28 04:45:56.423  9140  9181 I TestRunner: finished: runningFlagDetectsUnexpectedStops(app.sabr.EventLogTest)

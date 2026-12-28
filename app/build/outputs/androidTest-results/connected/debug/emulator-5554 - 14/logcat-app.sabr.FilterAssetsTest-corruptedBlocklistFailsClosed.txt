@@ -1,0 +1,3 @@
+12-28 04:46:00.704  9316  9353 I TestRunner: started: corruptedBlocklistFailsClosed(app.sabr.FilterAssetsTest)
+12-28 04:46:00.714  4724  4799 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-28 04:46:00.717  9316  9353 I TestRunner: finished: corruptedBlocklistFailsClosed(app.sabr.FilterAssetsTest)

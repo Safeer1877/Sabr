@@ -1,0 +1,7 @@
+12-28 04:47:36.475 10181 10213 I TestRunner: started: scoresMatchTheReference(app.sabr.ImageClassifierTest)
+12-28 04:47:36.483 10181 10213 I TensorFlowLite: Loaded native library: tensorflowlite_jni
+12-28 04:47:36.483 10181 10213 I TensorFlowLite: Didn't load native library: tensorflowlite_jni_gms_client
+12-28 04:47:36.489 10181 10213 I tflite  : Initialized TensorFlow Lite runtime.
+12-28 04:47:36.490 10181 10213 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-28 04:47:36.491 10181 10213 I tflite  : Replacing 356 out of 360 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 9 partitions for subgraph 0.
+12-28 04:47:36.926 10181 10213 I TestRunner: finished: scoresMatchTheReference(app.sabr.ImageClassifierTest)

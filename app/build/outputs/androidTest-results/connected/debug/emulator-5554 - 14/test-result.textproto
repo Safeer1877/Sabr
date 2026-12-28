@@ -1,0 +1,2933 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-28T05:04:16.321161996Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 52
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "hardcodedPlainDnsResolversAreFilteredInsteadOfBypassingSabr"
+    start_time {
+      seconds: 1798432886
+      nanos: 37000000
+    }
+    end_time {
+      seconds: 1798432896
+      nanos: 676000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-hardcodedPlainDnsResolversAreFilteredInsteadOfBypassingSabr.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "dnsOverHttpsByIpAddressIsDropped"
+    start_time {
+      seconds: 1798432909
+      nanos: 22000000
+    }
+    end_time {
+      seconds: 1798432927
+      nanos: 443000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-dnsOverHttpsByIpAddressIsDropped.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "socialAppsAreBlockedOnlyAfterChoosingStricter"
+    start_time {
+      seconds: 1798432933
+      nanos: 400000000
+    }
+    end_time {
+      seconds: 1798432941
+      nanos: 111000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-socialAppsAreBlockedOnlyAfterChoosingStricter.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "translationCacheAndArchiveProxiesAreBlocked"
+    start_time {
+      seconds: 1798432947
+      nanos: 574000000
+    }
+    end_time {
+      seconds: 1798432952
+      nanos: 905000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-translationCacheAndArchiveProxiesAreBlocked.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "dnsOverHttpsHostnamesAreBlocked"
+    start_time {
+      seconds: 1798432959
+      nanos: 291000000
+    }
+    end_time {
+      seconds: 1798432964
+      nanos: 231000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-dnsOverHttpsHostnamesAreBlocked.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "firefoxCanaryDisablesDefaultDnsOverHttps"
+    start_time {
+      seconds: 1798432971
+      nanos: 360000000
+    }
+    end_time {
+      seconds: 1798432976
+      nanos: 550000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-firefoxCanaryDisablesDefaultDnsOverHttps.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "dnsOverTlsIsDropped"
+    start_time {
+      seconds: 1798432983
+      nanos: 216000000
+    }
+    end_time {
+      seconds: 1798432995
+      nanos: 578000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-dnsOverTlsIsDropped.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BypassVectorTest"
+    test_package: "app.sabr"
+    test_method: "torAndProxyServicesAreBlocked"
+    start_time {
+      seconds: 1798432999
+      nanos: 652000000
+    }
+    end_time {
+      seconds: 1798433003
+      nanos: 920000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.BypassVectorTest-torAndProxyServicesAreBlocked.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CompanionFlowTest"
+    test_package: "app.sabr"
+    test_method: "comingBackAfterASlipIsKeptOnlyInThePrivateJournal"
+    start_time {
+      seconds: 1798433010
+      nanos: 200000000
+    }
+    end_time {
+      seconds: 1798433025
+      nanos: 980000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.CompanionFlowTest-comingBackAfterASlipIsKeptOnlyInThePrivateJournal.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CompanionFlowTest"
+    test_package: "app.sabr"
+    test_method: "hadithsForAChosenNeedCanBeLikedAndWhatIsLearnedCannotBeRead"
+    start_time {
+      seconds: 1798433028
+      nanos: 102000000
+    }
+    end_time {
+      seconds: 1798433047
+      nanos: 552000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.CompanionFlowTest-hadithsForAChosenNeedCanBeLikedAndWhatIsLearnedCannotBeRead.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CompanionFlowTest"
+    test_package: "app.sabr"
+    test_method: "aCityIsFoundByNameAndGivesPrayerTimes"
+    start_time {
+      seconds: 1798433050
+      nanos: 355000000
+    }
+    end_time {
+      seconds: 1798433066
+      nanos: 478000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.CompanionFlowTest-aCityIsFoundByNameAndGivesPrayerTimes.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CooldownFlowTest"
+    test_package: "app.sabr"
+    test_method: "leavingTheScreenResetsTheCountdown"
+    start_time {
+      seconds: 1798433070
+      nanos: 32000000
+    }
+    end_time {
+      seconds: 1798433086
+      nanos: 193000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.CooldownFlowTest-leavingTheScreenResetsTheCountdown.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CooldownFlowTest"
+    test_package: "app.sabr"
+    test_method: "stayingProtectedCancelsTheCountdown"
+    start_time {
+      seconds: 1798433088
+      nanos: 136000000
+    }
+    end_time {
+      seconds: 1798433103
+      nanos: 503000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.CooldownFlowTest-stayingProtectedCancelsTheCountdown.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CooldownFlowTest"
+    test_package: "app.sabr"
+    test_method: "theChangeCannotBeConfirmedBeforeTheCountdownEnds"
+    start_time {
+      seconds: 1798433107
+      nanos: 363000000
+    }
+    end_time {
+      seconds: 1798433127
+      nanos: 183000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.CooldownFlowTest-theChangeCannotBeConfirmedBeforeTheCountdownEnds.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CooldownFlowTest"
+    test_package: "app.sabr"
+    test_method: "rotatingThePhoneKeepsTheCountdown"
+    start_time {
+      seconds: 1798433131
+      nanos: 864000000
+    }
+    end_time {
+      seconds: 1798433150
+      nanos: 395000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.CooldownFlowTest-rotatingThePhoneKeepsTheCountdown.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "EventLogTest"
+    test_package: "app.sabr"
+    test_method: "eventsSurviveAProcessRestartAndStayBounded"
+    start_time {
+      seconds: 1798433154
+      nanos: 183000000
+    }
+    end_time {
+      seconds: 1798433154
+      nanos: 687000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.EventLogTest-eventsSurviveAProcessRestartAndStayBounded.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "EventLogTest"
+    test_package: "app.sabr"
+    test_method: "runningFlagDetectsUnexpectedStops"
+    start_time {
+      seconds: 1798433156
+      nanos: 655000000
+    }
+    end_time {
+      seconds: 1798433156
+      nanos: 656000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.EventLogTest-runningFlagDetectsUnexpectedStops.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterAssetsTest"
+    test_package: "app.sabr"
+    test_method: "aTransientLoadFailureHealsWithoutRestartingTheProcess"
+    start_time {
+      seconds: 1798433158
+      nanos: 823000000
+    }
+    end_time {
+      seconds: 1798433158
+      nanos: 950000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.FilterAssetsTest-aTransientLoadFailureHealsWithoutRestartingTheProcess.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterAssetsTest"
+    test_package: "app.sabr"
+    test_method: "corruptedBlocklistFailsClosed"
+    start_time {
+      seconds: 1798433160
+      nanos: 943000000
+    }
+    end_time {
+      seconds: 1798433160
+      nanos: 944000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.FilterAssetsTest-corruptedBlocklistFailsClosed.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterAssetsTest"
+    test_package: "app.sabr"
+    test_method: "missingBlocklistFailsClosed"
+    start_time {
+      seconds: 1798433162
+      nanos: 739000000
+    }
+    end_time {
+      seconds: 1798433162
+      nanos: 741000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.FilterAssetsTest-missingBlocklistFailsClosed.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterAssetsTest"
+    test_package: "app.sabr"
+    test_method: "realListsClassifyKnownDomains"
+    start_time {
+      seconds: 1798433163
+      nanos: 822000000
+    }
+    end_time {
+      seconds: 1798433163
+      nanos: 925000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.FilterAssetsTest-realListsClassifyKnownDomains.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterAssetsTest"
+    test_package: "app.sabr"
+    test_method: "lookupsStayFastOnDevice"
+    start_time {
+      seconds: 1798433164
+      nanos: 988000000
+    }
+    end_time {
+      seconds: 1798433176
+      nanos: 454000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.FilterAssetsTest-lookupsStayFastOnDevice.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilterAssetsTest"
+    test_package: "app.sabr"
+    test_method: "bundledBlocklistsLoadFromMemoryMap"
+    start_time {
+      seconds: 1798433177
+      nanos: 459000000
+    }
+    end_time {
+      seconds: 1798433177
+      nanos: 510000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.FilterAssetsTest-bundledBlocklistsLoadFromMemoryMap.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "GuardTest"
+    test_package: "app.sabr"
+    test_method: "followsEachSettingAsItIsTurnedOn"
+    start_time {
+      seconds: 1798433178
+      nanos: 516000000
+    }
+    end_time {
+      seconds: 1798433249
+      nanos: 525000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.GuardTest-followsEachSettingAsItIsTurnedOn.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ImageClassifierTest"
+    test_package: "app.sabr"
+    test_method: "theSecondModelMatchesTheReferenceToo"
+    start_time {
+      seconds: 1798433254
+      nanos: 697000000
+    }
+    end_time {
+      seconds: 1798433255
+      nanos: 677000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.ImageClassifierTest-theSecondModelMatchesTheReferenceToo.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ImageClassifierTest"
+    test_package: "app.sabr"
+    test_method: "scoresMatchTheReference"
+    start_time {
+      seconds: 1798433256
+      nanos: 710000000
+    }
+    end_time {
+      seconds: 1798433257
+      nanos: 163000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.ImageClassifierTest-scoresMatchTheReference.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "MoverTest"
+    test_package: "app.sabr"
+    test_method: "whatIsTheUsersOwnReachesTheNextPhone"
+    start_time {
+      seconds: 1798433258
+      nanos: 118000000
+    }
+    end_time {
+      seconds: 1798433277
+      nanos: 381000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.MoverTest-whatIsTheUsersOwnReachesTheNextPhone.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "MoverTest"
+    test_package: "app.sabr"
+    test_method: "anythingElseIsRefusedAndLeftAlone"
+    start_time {
+      seconds: 1798433278
+      nanos: 365000000
+    }
+    end_time {
+      seconds: 1798433278
+      nanos: 366000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.MoverTest-anythingElseIsRefusedAndLeftAlone.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ProtectionStoreTest"
+    test_package: "app.sabr"
+    test_method: "losingTheKeystoreKeyGivesTheStrongestSettingsNotTheDefaults"
+    start_time {
+      seconds: 1798433279
+      nanos: 321000000
+    }
+    end_time {
+      seconds: 1798433279
+      nanos: 676000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.ProtectionStoreTest-losingTheKeystoreKeyGivesTheStrongestSettingsNotTheDefaults.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ProtectionStoreTest"
+    test_package: "app.sabr"
+    test_method: "turningOnAfterKeyLossKeepsTheStrongestSettings"
+    start_time {
+      seconds: 1798433280
+      nanos: 736000000
+    }
+    end_time {
+      seconds: 1798433280
+      nanos: 938000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.ProtectionStoreTest-turningOnAfterKeyLossKeepsTheStrongestSettings.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ProtectionStoreTest"
+    test_package: "app.sabr"
+    test_method: "aSavedStateIsReadBackByAFreshStoreWithTheRealKeystore"
+    start_time {
+      seconds: 1798433281
+      nanos: 972000000
+    }
+    end_time {
+      seconds: 1798433281
+      nanos: 998000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.ProtectionStoreTest-aSavedStateIsReadBackByAFreshStoreWithTheRealKeystore.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RebootPreparationTest"
+    test_package: "app.sabr"
+    test_method: "protectionIsActiveBeforeReboot"
+    start_time {
+      seconds: 1798433283
+      nanos: 38000000
+    }
+    end_time {
+      seconds: 1798433287
+      nanos: 17000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.RebootPreparationTest-protectionIsActiveBeforeReboot.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ScreenshotTest"
+    test_package: "app.sabr"
+    test_method: "captureKeyScreens"
+    start_time {
+      seconds: 1798433293
+      nanos: 12000000
+    }
+    end_time {
+      seconds: 1798433382
+      nanos: 116000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.ScreenshotTest-captureKeyScreens.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UseTest"
+    test_package: "app.sabr"
+    test_method: "theDaysAreSharedAndTheLightIsChanged"
+    start_time {
+      seconds: 1798433385
+      nanos: 558000000
+    }
+    end_time {
+      seconds: 1798433420
+      nanos: 122000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.UseTest-theDaysAreSharedAndTheLightIsChanged.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UseTest"
+    test_package: "app.sabr"
+    test_method: "aHadithIsLikedKeptAndExplained"
+    start_time {
+      seconds: 1798433423
+      nanos: 28000000
+    }
+    end_time {
+      seconds: 1798433458
+      nanos: 17000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.UseTest-aHadithIsLikedKeptAndExplained.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UseTest"
+    test_package: "app.sabr"
+    test_method: "anAyahIsOpenedKeptSharedAndHeard"
+    start_time {
+      seconds: 1798433461
+      nanos: 356000000
+    }
+    end_time {
+      seconds: 1798433506
+      nanos: 66000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.UseTest-anAyahIsOpenedKeptSharedAndHeard.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UseTest"
+    test_package: "app.sabr"
+    test_method: "theTimesOfTheMosqueAndAReminderAreSet"
+    start_time {
+      seconds: 1798433508
+      nanos: 836000000
+    }
+    end_time {
+      seconds: 1798433539
+      nanos: 743000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.UseTest-theTimesOfTheMosqueAndAReminderAreSet.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UseTest"
+    test_package: "app.sabr"
+    test_method: "whoeverSlippedFindsTheWayBack"
+    start_time {
+      seconds: 1798433542
+      nanos: 315000000
+    }
+    end_time {
+      seconds: 1798433561
+      nanos: 951000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.UseTest-whoeverSlippedFindsTheWayBack.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "VpnFilteringTest"
+    test_package: "app.sabr"
+    test_method: "ordinaryDomainsStillResolve"
+    start_time {
+      seconds: 1798433565
+      nanos: 187000000
+    }
+    end_time {
+      seconds: 1798433569
+      nanos: 86000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.VpnFilteringTest-ordinaryDomainsStillResolve.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "VpnFilteringTest"
+    test_package: "app.sabr"
+    test_method: "vpnIsRunningWithFilterReady"
+    start_time {
+      seconds: 1798433575
+      nanos: 148000000
+    }
+    end_time {
+      seconds: 1798433578
+      nanos: 826000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.VpnFilteringTest-vpnIsRunningWithFilterReady.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "VpnFilteringTest"
+    test_package: "app.sabr"
+    test_method: "safeSearchIsEnforcedForSearchEnginesAndYouTube"
+    start_time {
+      seconds: 1798433584
+      nanos: 935000000
+    }
+    end_time {
+      seconds: 1798433593
+      nanos: 270000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.VpnFilteringTest-safeSearchIsEnforcedForSearchEnginesAndYouTube.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "VpnFilteringTest"
+    test_package: "app.sabr"
+    test_method: "adultDomainsDoNotResolve"
+    start_time {
+      seconds: 1798433596
+      nanos: 771000000
+    }
+    end_time {
+      seconds: 1798433600
+      nanos: 741000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.VpnFilteringTest-adultDomainsDoNotResolve.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "VpnFilteringTest"
+    test_package: "app.sabr"
+    test_method: "ipv6LookupsAreFilteredToo"
+    start_time {
+      seconds: 1798433607
+      nanos: 253000000
+    }
+    end_time {
+      seconds: 1798433611
+      nanos: 398000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.VpnFilteringTest-ipv6LookupsAreFilteredToo.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "everyPageOfTheSettingsOpens"
+    start_time {
+      seconds: 1798433617
+      nanos: 179000000
+    }
+    end_time {
+      seconds: 1798433674
+      nanos: 989000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-everyPageOfTheSettingsOpens.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "everyPageOfPrayerOpens"
+    start_time {
+      seconds: 1798433677
+      nanos: 801000000
+    }
+    end_time {
+      seconds: 1798433720
+      nanos: 346000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-everyPageOfPrayerOpens.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "theWordsOfHomeAreOpenedAndSharedAsAPicture"
+    start_time {
+      seconds: 1798433723
+      nanos: 486000000
+    }
+    end_time {
+      seconds: 1798433772
+      nanos: 921000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-theWordsOfHomeAreOpenedAndSharedAsAPicture.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "theQuranIsReadWithAThumb"
+    start_time {
+      seconds: 1798433775
+      nanos: 508000000
+    }
+    end_time {
+      seconds: 1798433830
+      nanos: 967000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-theQuranIsReadWithAThumb.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "beadsAreCountedWithAThumbAndTheAdhkarToTheirEnd"
+    start_time {
+      seconds: 1798433833
+      nanos: 932000000
+    }
+    end_time {
+      seconds: 1798434074
+      nanos: 42000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-beadsAreCountedWithAThumbAndTheAdhkarToTheirEnd.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "hadithsAreChosenReadAndShared"
+    start_time {
+      seconds: 1798434077
+      nanos: 427000000
+    }
+    end_time {
+      seconds: 1798434137
+      nanos: 118000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-hadithsAreChosenReadAndShared.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "anAyahIsFoundOpenedAndShared"
+    start_time {
+      seconds: 1798434139
+      nanos: 944000000
+    }
+    end_time {
+      seconds: 1798434171
+      nanos: 285000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-anAyahIsFoundOpenedAndShared.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "theLanguageChangesInsideSabrAndBack"
+    start_time {
+      seconds: 1798434174
+      nanos: 36000000
+    }
+    end_time {
+      seconds: 1798434220
+      nanos: 432000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-theLanguageChangesInsideSabrAndBack.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WalkTest"
+    test_package: "app.sabr"
+    test_method: "aHardMomentAndADayInTheDiary"
+    start_time {
+      seconds: 1798434223
+      nanos: 588000000
+    }
+    end_time {
+      seconds: 1798434247
+      nanos: 338000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-app.sabr.WalkTest-aHardMomentAndADayInTheDiary.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/Sabr/Sabr/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

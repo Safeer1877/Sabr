@@ -1,0 +1,280 @@
+12-28 05:04:30.230 15208 15222 I TestRunner: started: packetParseAndReply(app.sabr.benchmark.FilterBenchmark)
+12-28 05:04:30.232 15208 15222 I UiAutomation: Initialized for user 0 on display 0
+12-28 05:04:30.236  1564  1608 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-28 05:04:30.238  1564  2094 I AiAiEcho: Predicting[0]:
+12-28 05:04:30.238  1564  2094 I AiAiEcho: EchoTargets:
+12-28 05:04:30.238  1564  2094 I AiAiEcho: Filtered by AiAi flag check:
+12-28 05:04:30.239  1564  2094 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-28 05:04:30.240  1695  2261 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-28 05:04:30.240  1695  2261 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-28 05:04:30.241  1571  1641 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-28 05:04:30.241  1571  1641 I A       : [Memory] eligibility: StashEligibility{4}
+12-28 05:04:30.242  1564  2094 I AiAiEcho: Predicting[0]:
+12-28 05:04:30.243  1564  2094 I AiAiEcho: EchoTargets:
+12-28 05:04:30.243  1564  2094 I AiAiEcho: Filtered by AiAi flag check:
+12-28 05:04:30.243  1564  2094 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-28 05:04:30.244  1564  2094 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-28 05:04:30.245  1571  2251 I A       : Unsubscribed to apa or classic variant change.
+12-28 05:04:30.245  1564  2094 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-28 05:04:30.246 15208 15224 V UiAutomation: Init UiAutomation@fbffcfa[id=37, displayId=0, flags=0]
+12-28 05:04:30.264  1044  1044 D RTTSettingsCtr: DIALER_RTT_CONFIGURATION value =  0
+12-28 05:04:30.269   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-28 05:04:30.275 15208 15222 D Benchmark: Usable output directory: /storage/emulated/0/Android/media/app.sabr.benchmark.test
+12-28 05:04:30.277 15208 15222 W Benchmark: NOTE: Your device is running a version of ART where method tracing is known to
+12-28 05:04:30.278 15208 15222 W Benchmark: affect performance measurement after trace capture, so method tracing is
+12-28 05:04:30.278 15208 15222 W Benchmark: off by default.
+12-28 05:04:30.278 15208 15222 W Benchmark:
+12-28 05:04:30.278 15208 15222 W Benchmark: To use method tracing, either flash this device, use a different device, or
+12-28 05:04:30.278 15208 15222 W Benchmark: enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+12-28 05:04:30.278 15208 15222 W Benchmark: only run one test at a time.
+12-28 05:04:30.278 15208 15222 W Benchmark:
+12-28 05:04:30.278 15208 15222 W Benchmark: For more information, see https://issuetracker.google.com/issues/316174880
+12-28 05:04:30.278 15208 15222 D Benchmark: additionalTestOutputDir=/sdcard/Android/media/app.sabr.benchmark.test/additional_test_output
+12-28 05:04:30.278 15208 15222 D Benchmark: runOnMainDeadlineSeconds 30
+12-28 05:04:30.278 15208 15222 D Benchmark: Output Directory: /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output
+12-28 05:04:30.363  1044  1089 D EGL_emulation: app_time_stats: avg=164.65ms min=40.88ms max=782.58ms count=7
+12-28 05:04:30.385  1576  2126 W MediaProvider: Ignoring mutation of  _data from app.sabr.benchmark.test
+12-28 05:04:30.439  1576  2126 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:30.488  1576  2414 W MediaProvider: Ignoring mutation of  _data from app.sabr.benchmark.test
+12-28 05:04:30.489  1576  2414 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:30.622  6608 14624 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1480 [CONTEXT service_id=218 ]
+12-28 05:04:30.627  1576  2126 I MediaProvider: Deleted 0 0 0 0 0 0 0 items on external_primary due to app.sabr.benchmark.test
+12-28 05:04:30.636  6608 14624 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 82 uptime_millis: 82 exec_start_elapsed_seconds: 1480 [CONTEXT service_id=218 ]
+12-28 05:04:30.718  1576  2101 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10183; state: ENABLED
+12-28 05:04:30.721  1576  2101 I MediaProvider: Deleted 0 0 0 0 0 0 0 items on external_primary due to com.android.shell
+12-28 05:04:30.722 15208 15222 D Benchmark: launching Benchmark IsolationActivity
+12-28 05:04:30.742   836   881 D SplashScreenView: Build android.window.SplashScreenView{781bbb1 V.E...... ......ID 0,0-0,0}
+12-28 05:04:30.742   836   881 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-28 05:04:30.742   836   881 D SplashScreenView: Branding: view: android.view.View{5530896 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-28 05:04:30.743  1044  1044 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-28 05:04:30.746   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-28 05:04:30.828   836   906 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 05:04:30.837   519   539 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 1000; state: ENABLED
+12-28 05:04:30.837   519   539 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 1000; state: ENABLED
+12-28 05:04:30.849 15208 15208 D LifecycleMonitor: Lifecycle status change: androidx.benchmark.IsolationActivity@d882e6f in: PRE_ON_CREATE
+12-28 05:04:30.930 15208 15258 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 05:04:30.931 15208 15258 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 05:04:30.936 15208 15258 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 05:04:31.024 15208 15208 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10196; state: DISABLED
+12-28 05:04:31.025 15208 15208 D CompatibilityChangeReporter: Compat change id reported: 37756858; UID 10196; state: DISABLED
+12-28 05:04:31.247   519   539 W system_server: Long monitor contention with owner android.anim (542) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=1 in int com.android.server.wm.WindowManagerService.relayoutWindow(com.android.server.wm.Session, android.view.IWindow, android.view.WindowManager$LayoutParams, int, int, int, int, int, int, android.window.ClientWindowFrames, android.util.MergedConfiguration, android.view.SurfaceControl, android.view.InsetsState, android.view.InsetsSourceControl$Array, android.os.Bundle) for 235ms
+12-28 05:04:31.255   519   913 W system_server: Long monitor contention with owner android.anim (542) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=2 in void com.android.server.wm.ActivityClientController.overridePendingTransition(android.os.IBinder, java.lang.String, int, int, int) for 226ms
+12-28 05:04:31.258   519  2362 W system_server: Long monitor contention with owner android.anim (542) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=0 in java.util.List com.android.server.wm.ActivityTaskManagerService.getTasks(int, boolean, boolean, int) for 266ms
+12-28 05:04:31.259  1576  2101 W MediaProvider: Ignoring mutation of  _data from app.sabr.benchmark.test
+12-28 05:04:31.260  1576  2101 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:31.277   519  5573 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 05:04:31.458  6608 15014 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1481 [CONTEXT service_id=218 ]
+12-28 05:04:31.459  1576  2131 W MediaProvider: Ignoring mutation of  _data from app.sabr.benchmark.test
+12-28 05:04:31.460  1576  2131 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:31.463  6608 15014 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 11 uptime_millis: 11 exec_start_elapsed_seconds: 1481 [CONTEXT service_id=218 ]
+12-28 05:04:31.546   519   539 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-28 05:04:31.616 15208 15208 D Benchmark: Clocks not locked: online cores with min freq == min avail freq
+12-28 05:04:31.616 15208 15208 D Benchmark: cpu0 CoreDir(path=/sys/devices/system/cpu/cpu1, online=true, availableFreqs=[1, 2], setSpeedKhz=1, maxFreqKhz=2)
+12-28 05:04:31.616 15208 15208 D Benchmark: cpu1 CoreDir(path=/sys/devices/system/cpu/cpu0, online=true, availableFreqs=[1, 2], setSpeedKhz=1, maxFreqKhz=2)
+12-28 05:04:31.625 15208 15208 D LifecycleMonitor: Lifecycle status change: androidx.benchmark.IsolationActivity@d882e6f in: CREATED
+12-28 05:04:31.625 15208 15208 D LifecycleMonitor: Lifecycle status change: androidx.benchmark.IsolationActivity@d882e6f in: STARTED
+12-28 05:04:31.626 15208 15208 D LifecycleMonitor: Lifecycle status change: androidx.benchmark.IsolationActivity@d882e6f in: RESUMED
+12-28 05:04:31.630   836  3001 D KeyguardService: setOccluded(true)
+12-28 05:04:31.631   836  3001 D KeyguardViewMediator: setOccluded(true)
+12-28 05:04:31.631   836   836 D KeyguardViewMediator: handleSetOccluded(true)
+12-28 05:04:31.636 15208 15208 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10196; state: DISABLED
+12-28 05:04:31.641 15208 15208 W OpenGLRenderer: Unknown dataspace 0
+12-28 05:04:31.668   399   634 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10196 pid=0
+12-28 05:04:31.668   399   634 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10196 => denied (265 us)
+12-28 05:04:31.669   399   634 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10196 pid=0
+12-28 05:04:31.669   399   634 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10196 => denied (745 us)
+12-28 05:04:31.669   399   634 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10196 pid=0
+12-28 05:04:31.669   399   634 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10196 => denied (301 us)
+12-28 05:04:31.670   399   411 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10196 pid=15208
+12-28 05:04:31.670   399   411 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10196 => denied (1628 us)
+12-28 05:04:31.730   836   836 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-28 05:04:31.890   519   913 W system_server: Long monitor contention with owner android.anim (542) at void com.android.server.wm.WindowAnimator.lambda$new$1(long)(WindowAnimator.java:103) waiters=0 in android.os.IBinder com.android.server.wm.WindowManagerService$LocalService.getFocusedWindowTokenFromWindowStates() for 135ms
+12-28 05:04:32.015   836   906 D EGL_emulation: app_time_stats: avg=9582.03ms min=80.66ms max=19083.39ms count=2
+12-28 05:04:32.058   519  2019 I OpenGLRenderer: Davey! duration=897ms; Flags=0, FrameTimelineVsyncId=159804, IntendedVsync=1481313341338, Vsync=1481880007982, InputEventId=0, HandleInputStart=1481881266717, AnimationStart=1481881267208, PerformTraversalsStart=1481881311223, DrawStart=1481881491841, FrameDeadline=1481880007982, FrameInterval=1481880469475, FrameStartTime=16666666, SyncQueued=1481881598799, SyncStart=1481881631177, IssueDrawCommandsStart=1481882246540, SwapBuffers=1482068844377, FrameCompleted=1482211316629, DequeueBufferDuration=2814, QueueBufferDuration=134790, GpuCompleted=1482211316629, SwapBuffersCompleted=1482086339692, DisplayPresentTime=146028888064, CommandSubmissionCompleted=1482068844377,
+12-28 05:04:32.188 15208 15255 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 05:04:32.193 15208 15255 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-28 05:04:32.309   836   906 D EGL_emulation: app_time_stats: avg=12774.77ms min=85.33ms max=25464.21ms count=2
+12-28 05:04:32.461   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 05:04:32.461 15208 15255 I Gralloc4: mapper 4.x is not supported
+12-28 05:04:32.736 15208 15255 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 05:04:32.772   519  5573 D EGL_emulation: app_time_stats: avg=235.66ms min=25.01ms max=487.10ms count=5
+12-28 05:04:32.894 15208 15286 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[IsolationActivity]#0) as ready
+12-28 05:04:32.894 15208 15286 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[IsolationActivity]#1) as ready
+12-28 05:04:32.910   519  2019 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10196 pid=0
+12-28 05:04:32.910   519  2019 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10196 => denied (103 us)
+12-28 05:04:32.910   519  2019 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10196 pid=0
+12-28 05:04:32.910   519  2019 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10196 => denied (19 us)
+12-28 05:04:32.910   519  2019 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10196 pid=0
+12-28 05:04:32.910   519  2019 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10196 => denied (17 us)
+12-28 05:04:32.946   519   538 I ActivityTaskManager: Displayed app.sabr.benchmark.test/androidx.benchmark.IsolationActivity for user 0: +2s194ms
+12-28 05:04:33.077   836   880 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@64561ed
+12-28 05:04:33.080   519   896 W InputManager-JNI: Input channel object '3077c2c Splash Screen app.sabr.benchmark.test (client)' was disposed without first being removed with the input manager!
+12-28 05:04:33.122   836   836 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-28 05:04:33.207   836   906 D EGL_emulation: app_time_stats: avg=386.87ms min=1.54ms max=724.95ms count=3
+12-28 05:04:33.362 15208 15208 I Choreographer: Skipped 95 frames!  The application may be doing too much work on its main thread.
+12-28 05:04:33.575 15208 15254 I OpenGLRenderer: Davey! duration=1899ms; Flags=1, FrameTimelineVsyncId=159954, IntendedVsync=1481996674644, Vsync=1481996674644, InputEventId=0, HandleInputStart=1481996877793, AnimationStart=1481996878083, PerformTraversalsStart=1481996878283, DrawStart=1483071609704, FrameDeadline=1482013341310, FrameInterval=1481996873186, FrameStartTime=16666666, SyncQueued=1483072749534, SyncStart=1483073766237, IssueDrawCommandsStart=1483076257735, SwapBuffers=1483680247606, FrameCompleted=1483896873336, DequeueBufferDuration=3154, QueueBufferDuration=552920, GpuCompleted=1483896873336, SwapBuffersCompleted=1483684065187, DisplayPresentTime=0, CommandSubmissionCompleted=1483680247606,
+12-28 05:04:33.810 15208 15214 I .benchmark.test: Background concurrent copying GC freed 928722(38MB) AllocSpace objects, 7(140KB) LOS objects, 42% free, 32MB/56MB, paused 61us,9us total 115.901ms
+12-28 05:04:33.939 15208 15222 I UiAutomationShellCmd: Requesting permission: pm grant app.sabr.benchmark.test android.permission.WRITE_EXTERNAL_STORAGE
+12-28 05:04:33.939 15208 15222 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-28 05:04:33.950  1576  9855 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.sabr.benchmark.test. Reason: op android:read_external_storage
+12-28 05:04:33.950  1576  9855 I MediaProvider: uid=10196 packageName=app.sabr.benchmark.test deletedFilesCountBypassingDatabase=1
+12-28 05:04:33.951  1576  9855 D MediaGrants: Removed 0 media_grants for 0 user for app.sabr.benchmark.test. Reason: Mode changed: android:read_external_storage
+12-28 05:04:33.952 15208 15222 I UiAutomationShellCmd: Requesting permission: pm grant app.sabr.benchmark.test android.permission.READ_EXTERNAL_STORAGE
+12-28 05:04:33.952 15208 15222 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-28 05:04:33.961  1576  9855 D MediaGrants: Removed 0 media_grants for 0 user for app.sabr.benchmark.test. Reason: Mode changed: android:read_external_storage
+12-28 05:04:33.963 15208 15222 D Benchmark: -- Running app.sabr.benchmark.FilterBenchmark#packetParseAndReply --
+12-28 05:04:33.963 15208 15222 D PerfettoCapture: Supported ABIs: x86_64, arm64-v8a
+12-28 05:04:33.963 15208 15222 D PerfettoCapture: Recording perfetto trace
+12-28 05:04:33.970  1576  2414 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:33.970  1576  2414 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:33.973 15208 15222 I PerfettoCapture: Cleanup perfetto before starting.
+12-28 05:04:33.990  6608 14624 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:33.994  6608 14624 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 13 uptime_millis: 13 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:34.012  1576  2126 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:34.031  6608 15274 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:34.033  6608 14624 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:34.067 15208 15222 I PerfettoCapture: Starting perfetto tracing with cmd: cat /storage/emulated/0/Android/media/app.sabr.benchmark.test/trace_config.pb | perfetto --background-wait -c - -o /data/misc/perfetto-traces/trace_output.pb
+12-28 05:04:34.069  1576  2131 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:34.085  6608 15014 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:34.085 15327 15327 W perfetto: type=1400 audit(0.0:507): avc:  denied  { write } for  path="/data/local/tmp/temporaryScript46597591664163873.tmp_stderr" dev="dm-40" ino=65546 scontext=u:r:perfetto:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0
+12-28 05:04:34.091  6608 14624 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:34.103 15328 15328 I perfetto:    perfetto_cmd.cc:1053 Connected to the Perfetto traced service, starting tracing
+12-28 05:04:34.110   446   446 I perfetto: ng_service_impl.cc:1042 Configured tracing session 1, #sources:9, duration:0 ms, #buffers:2, total buffer size:36864 KB, total sessions:1, uid:0 session name: ""
+12-28 05:04:34.182   157   157 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/tracing/events/mdss/enable
+12-28 05:04:34.182   157   157 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/tracing/events/sde/enable
+12-28 05:04:34.182   157   157 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/tracing/events/mali_systrace/enable
+12-28 05:04:34.183   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/mdss/enable
+12-28 05:04:34.183   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/sde/enable
+12-28 05:04:34.183   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/mali_systrace/enable
+12-28 05:04:34.183   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/kmem/ion_alloc_buffer_start/enable
+12-28 05:04:34.184   157   157 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/tracing/events/kmem/ion_alloc_buffer_start/enable
+12-28 05:04:34.184   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/mdss/enable
+12-28 05:04:34.184   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/sde/enable
+12-28 05:04:34.184   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/mali_systrace/enable
+12-28 05:04:34.184   157   157 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/tracing/events/kmem/ion_alloc_buffer_start/enable
+12-28 05:04:34.184   445   445 I perfetto:  probes_producer.cc:141 Ftrace setup (target_buf=1)
+12-28 05:04:34.185   445   445 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-28 05:04:34.354   445   445 I perfetto:    ftrace_procfs.cc:442 enabled ftrace in /sys/kernel/tracing/
+12-28 05:04:34.414 15208 15222 I PerfettoCapture: Perfetto output - 15328
+12-28 05:04:34.414 15208 15222 I PerfettoCapture: EXITCODE=0
+12-28 05:04:34.431 15208 15222 I PerfettoCapture: Perfetto tracing started successfully with pid 15328.
+12-28 05:04:34.437  1576  2414 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to app.sabr.benchmark.test
+12-28 05:04:34.439 15208 15222 W Benchmark:
+12-28 05:04:34.439 15208 15222 W Benchmark: WARNING: Running on Emulator
+12-28 05:04:34.439 15208 15222 W Benchmark:     Benchmark is running on an emulator, which is not representative of
+12-28 05:04:34.439 15208 15222 W Benchmark:     real user devices. Use a physical device to benchmark. Emulator
+12-28 05:04:34.439 15208 15222 W Benchmark:     benchmark improvements might not carry over to a real user's
+12-28 05:04:34.439 15208 15222 W Benchmark:     experience (or even regress real device performance).
+12-28 05:04:34.439 15208 15222 W Benchmark:
+12-28 05:04:34.440 15208 15222 D Benchmark: Set 15222 (Bench thread) to priority -20. Was -8, now -20
+12-28 05:04:34.440 15208 15222 D Benchmark: Set 15213 (Jit) to priority -15. Was 9, now -15
+12-28 05:04:34.450 15208 15222 I .benchmark.test: Explicit concurrent copying GC freed 1021717(42MB) AllocSpace objects, 35(4348KB) LOS objects, 49% free, 4122KB/8245KB, paused 42us,7us total 9.913ms
+12-28 05:04:34.462  6608 15014 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:34.465  6608 15274 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 15 uptime_millis: 15 exec_start_elapsed_seconds: 1484 [CONTEXT service_id=218 ]
+12-28 05:04:36.811  1695  2460 I WorkerManager: dispose()
+12-28 05:04:36.812  1695  2460 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-28 05:04:37.287  1695  1695 E A       : disposing SearchServiceClient after timeout []
+12-28 05:04:37.808   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 05:04:39.664 14164 14257 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-28 05:04:41.755   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 05:04:41.888   519   551 I libprocessgroup: Successfully killed process cgroup uid 10155 pid 2161 in 0ms
+12-28 05:04:41.889  6608  6608 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.contextmanager.service.ContextManagerService.START pkg=com.google.android.gms }
+12-28 05:04:41.890   335   335 I Zygote  : Process 2161 exited due to signal 9 (Killed)
+12-28 05:04:42.066  6608  6608 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-28 05:04:44.618 15208 15222 D Benchmark: timeNs[ 0:10]: 521 521 537 528 523 534 527 544 555 536
+12-28 05:04:44.618 15208 15222 D Benchmark: timeNs[10:20]: 530 512 522 506 522 518 504 529 513 520
+12-28 05:04:44.618 15208 15222 D Benchmark: timeNs[20:30]: 516 517 673 616 534 530 552 523 531 523
+12-28 05:04:44.618 15208 15222 D Benchmark: timeNs[30:40]: 518 555 541 527 523 555 526 532 527 548
+12-28 05:04:44.618 15208 15222 D Benchmark: timeNs[40:50]: 540 532 526 552 528 530 526 548 534 522
+12-28 05:04:44.693 15208 15222 W .benchmark.test: Suspending all threads took: 9.685ms
+12-28 05:04:44.756   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 05:04:44.787 15208 15222 D Benchmark: allocationCount[ 0:10]: 13 13 13 13 13
+12-28 05:04:44.787 15208 15222 D Benchmark: Set 15222 (Bench thread) to priority -8. Was -20, now -8
+12-28 05:04:44.787 15208 15222 D Benchmark: Set 15213 (Jit) to priority 9. Was -15, now 9
+12-28 05:04:44.787 15208 15222 D Benchmark: Warmup: t=8.000, iter=13141258, fastAvg=640, slowAvg=550
+12-28 05:04:44.788 15208 15222 I PerfettoCapture: Stopping perfetto.
+12-28 05:04:44.790  1576  2414 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:44.807  6608 15274 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1495 [CONTEXT service_id=218 ]
+12-28 05:04:44.811  6608 15345 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 1495 [CONTEXT service_id=218 ]
+12-28 05:04:44.811 15328 15328 I perfetto:    perfetto_cmd.cc:1265 SIGINT/SIGTERM received: disabling tracing.
+12-28 05:04:44.813   445   445 I perfetto:  probes_producer.cc:454 Producer stop (id=1)
+12-28 05:04:44.825   445   445 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-28 05:04:44.839 15208 15222 D Benchmark: kill -TERM command output - Output(stdout=, stderr=)
+12-28 05:04:44.926   445   445 I perfetto:    ftrace_procfs.cc:445 disabled ftrace in /sys/kernel/tracing/
+12-28 05:04:44.935   445   445 I perfetto:  probes_producer.cc:454 Producer stop (id=2)
+12-28 05:04:44.935   445   445 I perfetto:  probes_producer.cc:454 Producer stop (id=3)
+12-28 05:04:44.935   445   445 I perfetto:  probes_producer.cc:454 Producer stop (id=4)
+12-28 05:04:44.935   445   445 I perfetto:  probes_producer.cc:454 Producer stop (id=5)
+12-28 05:04:44.956 15208 15222 D Benchmark: Waiting 100 ms for [ProcessPid(processName=perfetto, pid=15328)] to die
+12-28 05:04:44.959 15328 15328 I perfetto:    perfetto_cmd.cc:1210 Trace written into the output file
+12-28 05:04:44.963   446   446 I perfetto: ng_service_impl.cc:2553 Tracing session 1 ended, total sessions:0
+12-28 05:04:44.977 15208 15222 I PerfettoCapture: Writing to /storage/emulated/0/Android/media/app.sabr.benchmark.test/FilterBenchmark_packetParseAndReply_2026-12-28-05-04-44.perfetto-trace.
+12-28 05:04:44.979  1576  4591 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:44.996  6608 15274 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1495 [CONTEXT service_id=218 ]
+12-28 05:04:44.999  6608 15345 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 11 uptime_millis: 11 exec_start_elapsed_seconds: 1495 [CONTEXT service_id=218 ]
+12-28 05:04:45.481 15208 15222 D Benchmark: Moving /storage/emulated/0/Android/media/app.sabr.benchmark.test/FilterBenchmark_packetParseAndReply_2026-12-28-05-04-44.perfetto-trace to /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/FilterBenchmark_packetParseAndReply_2026-12-28-05-04-44.perfetto-trace
+12-28 05:04:45.484  1576  4591 W SQLiteQueryBuilder: Allowing abusive custom column: AND
+12-28 05:04:45.487 15208 15222 I Benchmark: EMULATOR_FilterBenchmark.packetParseAndReply[Metric (timeNs) results: median 528.7539214146265, min 504.9431815631802, max 673.2838004622669, standardDeviation: 26.42328664943414, Metric (allocationCount) results: median 13.000089760563696, min 13.000067320422772, max 13.000134640845545, standardDeviation: 2.9258364137119512E-5]count=44563
+12-28 05:04:45.487 15208 15222 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10196; state: DISABLED
+12-28 05:04:45.490 15208 15222 D Benchmark: writing results to /storage/emulated/0/Android/media/app.sabr.benchmark.test/app.sabr.benchmark.test-benchmarkData.json
+12-28 05:04:45.491  1576  2101 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:45.496  1576  2126 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 05:04:45.515  6608 15274 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 1495 [CONTEXT service_id=218 ]
+12-28 05:04:45.520  6608 15345 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 14 uptime_millis: 14 exec_start_elapsed_seconds: 1495 [CONTEXT service_id=218 ]
+12-28 05:04:45.547   519   535 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=1495881 mSleepTimeMs=0 mIdleTimeMs=1495872 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-28 05:04:45.570   334   377 I netd    : tetherGetStats() -> {[]} <0.38ms>
+12-28 05:04:45.600  2759  2909 W TimedProcessReaper: Memory state is: 400
+12-28 05:04:45.600  2759  2909 W TimedProcessReaper: Killing process to refresh configuration
+12-28 05:04:45.600  2759  2909 I Process : Sending signal. PID: 2759 SIG: 9
+12-28 05:04:45.611  6608  6608 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms }
+12-28 05:04:45.615 14164 14164 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-28 05:04:45.615  4724  4845 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@6aca8d0
+12-28 05:04:45.618  4724  4778 W TimedProcessReaper: Memory state is: 400
+12-28 05:04:45.619  4724  4778 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-28 05:04:45.628   519   551 I libprocessgroup: Successfully killed process cgroup uid 10129 pid 2759 in 0ms
+12-28 05:04:45.628   335   335 I Zygote  : Process 2759 exited due to signal 9 (Killed)
+12-28 05:04:45.628  4724  4778 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-28 05:04:45.629  4724  4778 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-28 05:04:45.636  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.640  4724 15399 I BugleRcsEngine: [141] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-28 05:04:45.642  4724 15399 I BugleTransport: RCS Configuration is empty. Enabled transport is Dual Reg [CONTEXT ratelimit_period="5 SECONDS" ]
+12-28 05:04:45.643  4724 15398 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_CountryCodeDetectorAction elapsedRealTime: 1495977 currentTimeMillis: 1798434285643
+12-28 05:04:45.644  4724 15399 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_CountryCodeDetectorAction elapsedRealTime: 1495978 currentTimeMillis: 1798434285644
+12-28 05:04:45.646  4724 15398 I Bugle   : CountryCodeDetector: updateMainDeviceCountry from default subscription network country. detected country: us
+12-28 05:04:45.646  4724 15398 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_RESPONSE_QUEUED_CountryCodeDetectorAction elapsedRealTime: 1495980 currentTimeMillis: 1798434285646
+12-28 05:04:45.650  3555  3871 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.651  4724  4779 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-28 05:04:45.654   519   535 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=1495987 mSleepTimeMs=0 mIdleTimeMs=1495977 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-28 05:04:45.658  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.661  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.661  3555  3871 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.664  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.667  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.669  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.670   334   377 I netd    : tetherGetStats() -> {[]} <0.25ms>
+12-28 05:04:45.671  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.675  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.678  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.679  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.687  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.688  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.689  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.690  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.692  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.694  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.697  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.698  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.700  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.701  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.704  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.705  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.706  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.708  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.710  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.712  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.714  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.716  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.718 15208 15222 D Benchmark: Moving /storage/emulated/0/Android/media/app.sabr.benchmark.test/app.sabr.benchmark.test-benchmarkData.json to /sdcard/Android/media/app.sabr.benchmark.test/additional_test_output/app.sabr.benchmark.test-benchmarkData.json
+12-28 05:04:45.719  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.719  4724  5796 D TrafficStats: tagSocket(73) with statsTag=0xffffffff, statsUid=-1
+12-28 05:04:45.723 15208 15222 I TestRunner: finished: packetParseAndReply(app.sabr.benchmark.FilterBenchmark)

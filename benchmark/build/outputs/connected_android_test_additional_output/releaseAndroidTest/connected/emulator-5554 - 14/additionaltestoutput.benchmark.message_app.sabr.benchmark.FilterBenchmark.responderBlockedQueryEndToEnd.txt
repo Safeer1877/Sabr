@@ -1,0 +1,1 @@
+       13,547   ns          64 allocs    [Trace](file://FilterBenchmark_responderBlockedQueryEndToEnd_2026-12-28-05-05-16.perfetto-trace)    EMULATOR_FilterBenchmark.responderBlockedQueryEndToEnd

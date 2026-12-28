@@ -1,0 +1,53 @@
+Deleted 0 rows
+Installed on 1 device.
+Starting: Intent { cmp=app.sabr.preview/app.sabr.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.sabr.preview/app.sabr.ui.MainActivity
+TotalTime: 2112
+WaitTime: 2143
+Complete
+Starting: Intent { act=android.settings.SETTINGS }
+Status: ok
+LaunchState: WARM
+Activity: com.android.settings/.homepage.SettingsHomepageActivity
+TotalTime: 1535
+WaitTime: 1538
+Complete
+12-28 05:15:03.705  4668  5543 I tflite  : Replacing 356 out of 360 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 9 partitions for subgraph 0.
+12-28 05:15:04.156  4668  5543 I tflite  : Replacing 399 out of 435 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 25 partitions for subgraph 0.
+Opening Chrome at 23:30, when it should rest
+Mon Dec 28 23:30:00 UTC 2026
+  bash arg: -p
+  bash arg: com.android.chrome
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.android.chrome, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.android.chrome"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.android.chrome"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=404ms (0ms mobile, 0ms wifi, 404ms not connected)
+The release build runs, starts its picture check and lets an app rest
+Force-stopping Sabr. Android switches Guard off with it, and Sabr has to say so when it is back
+  bash arg: -p
+  bash arg: app.sabr.preview
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, app.sabr.preview, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "app.sabr.preview"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="app.sabr.preview"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=13ms (0ms mobile, 0ms wifi, 13ms not connected)
+                android.title=String (Sabr Guard was switched off)

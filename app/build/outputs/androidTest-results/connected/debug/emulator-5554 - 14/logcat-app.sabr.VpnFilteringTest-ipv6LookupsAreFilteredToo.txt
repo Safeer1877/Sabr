@@ -1,0 +1,314 @@
+12-28 04:53:27.014 12425 12457 I TestRunner: started: ipv6LookupsAreFilteredToo(app.sabr.VpnFilteringTest)
+12-28 04:53:27.033 12425 12457 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-28 04:53:27.054   836   881 D SplashScreenView: Build android.window.SplashScreenView{e5a3eb1 V.E...... ......ID 0,0-0,0}
+12-28 04:53:27.054   836   881 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-28 04:53:27.054   836   881 D SplashScreenView: Branding: view: android.view.View{96ccf96 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-28 04:53:27.060  1044  1044 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-28 04:53:27.122 12425 12460 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 04:53:27.123 12425 12460 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 04:53:27.125 12425 12460 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 04:53:27.126   836   906 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 04:53:27.129   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-28 04:53:27.319 12425 12425 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@909cce5 in: PRE_ON_CREATE
+12-28 04:53:27.320 12425 12425 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-28 04:53:27.409 12425 12425 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@909cce5 in: CREATED
+12-28 04:53:27.412 12425 12425 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=app.sabr.ui.MainActivity@909cce5
+12-28 04:53:27.413 12425 12425 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@909cce5 in: STARTED
+12-28 04:53:27.416 12425 12425 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=app.sabr.ui.MainActivity@909cce5
+12-28 04:53:27.454 12425 12425 D LifecycleMonitor: Lifecycle status change: app.sabr.ui.MainActivity@909cce5 in: RESUMED
+12-28 04:53:27.455 12425 12425 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=app.sabr.ui.MainActivity@909cce5
+12-28 04:53:27.460 12425 12425 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-28 04:53:27.462 12425 12425 W OpenGLRenderer: Unknown dataspace 0
+12-28 04:53:27.573   836   906 D EGL_emulation: app_time_stats: avg=4479.27ms min=4479.27ms max=4479.27ms count=1
+12-28 04:53:27.658   836   906 D EGL_emulation: app_time_stats: avg=681.69ms min=92.79ms max=1813.29ms count=3
+12-28 04:53:27.686   519   767 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-28 04:53:27.742   519   760 D NetdWrapper: NetdWrapper interface add, iface= tun0
+12-28 04:53:27.755   519  2329 D VpnJni  : Address added on tun0: 192.0.2.1/32
+12-28 04:53:27.757   519  2329 D VpnJni  : Address added on tun0: fd53:6162:7200::1/128
+12-28 04:53:27.759   519  2329 D Vpn     : setting state=CONNECTING, reason=establish
+12-28 04:53:27.761   519  2329 D Vpn     : setting state=CONNECTING, reason=agentConnect
+12-28 04:53:27.762   519  2329 I ConnectivityService: Update score for net 129 : +IS_UNMETERED+IS_VPN
+12-28 04:53:27.763   519  2329 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{129}  handle{557456478221}  ni{VPN CONNECTING extra: } created=2026-12-28T04:53:27.763Z Score(Policies : IS_UNMETERED&IS_VPN ; KeepConnected : 0)   lp{{InterfaceName: tun0 LinkAddresses: [ 192.0.2.1/32,fd53:6162:7200::1/128 ] DnsAddresses: [ /192.0.2.2 ] Domains:  MTU: 1500 Routes: [ 192.0.2.2/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.1/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.1/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.2/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.2/32 -> 0.0.0.0 tun0 mtu 0,1.1.1.3/32 -> 0.0.0.0 tun0 mtu 0,1.0.0.3/32 -> 0.0.0.0 tun0 mtu 0,2606:4700:4700::1111/128 -> :: tun0 mtu 0,2606:4700:4700::1001/128 -> :: tun0 mtu 0,2606:4700:4700::1112/128 -> :: tun0 mtu 0,2606:4700:4700::1002/128 -> :: tun0 mtu 0,2606:4700:4700::1113/128 -> :: tun0 mtu 0,2606:4700:4700::1003/128 -> :: tun0 mtu 0,8.8.8.8/32 -> 0.0.0.0 tun0 mtu 0,8.8.4.4/32 -> 0.0.0.0 tun0 mtu 0,2001:4860:4860::8888/128 -> :: tun0 mtu 0,2001:4860:4860::8844/128 -> :: tun0 mtu 0,9.9.9.9/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.112/32 -> 0.0.0.0 tun0 mtu 0,9.9.9.10/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.10/32 -> 0.0.0.0 tun0 mtu 0,9.9.9.11/32 -> 0.0.0.0 tun0 mtu 0,149.112.112.11/32 -> 0.0.0.0 tun0 mtu 0,2620:fe::fe/128 -> :: tun0 mtu 0,2620:fe::9/128 -> :: tun0 mtu 0,2620:fe::10/128 -> :: tun0 mtu 0,2620:fe::11/128 -> :: tun0 mtu 0,208.67.222.222/32 -> 0.0.0.0 tun0 mtu 0,208.67.220.220/32 -> 0.0.0.0 tun0 mtu 0,208.67.222.123/32 -> 0.0.0.0 tun0 mtu 0,208.67.220.123/32 -> 0.0.0.0 tun0 mtu 0,2620:119:35::35/128 -> :: tun0 mtu 0,2620:119:53::53/128 -> :: tun0 mtu 0,94.140.14.14/32 -> 0.0.0.0 tun0 mtu 0,94.140.15.15/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.15/32 -> 0.0.0.0 tun0 mtu 0,94.140.15.16/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.140/32 -> 0.0.0.0 tun0 mtu 0,94.140.14.141/32 -> 0.0.0.0 tun0 mtu 0,2a10:50c0::ad1:ff/128 -> :: tun0 mtu 0,2a10:50c0::ad2:ff/128 -> :: tun0 mtu 0,45.90.28.0/24 -> 0.0.0.0 tun0 mtu 0,45.90.30.0/24 -> 0.0.0.0 tun0 mtu 0,2a07:a8c0::/32 -> :: tun0 mtu 0,2a07:a8c1::/32 -> :: tun0 mtu 0,185.228.168.0/24 -> 0.0.0.0 tun0 mtu 0,185.228.169.0/24 -> 0.0.0.0 tun0 mtu 0,76.76.2.0/24 -> 0.0.0.0 tun0 mtu 0,76.76.10.0/24 -> 0.0.0.0 tun0 mtu 0,194.242.2.0/24 -> 0.0.0.0 tun0 mtu 0,185.222.222.222/32 -> 0.0.0.0 tun0 mtu 0,45.11.45.11/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.8/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.1/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.7/32 -> 0.0.0.0 tun0 mtu 0,77.88.8.3/32 -> 0.0.0.0 tun0 mtu 0,223.5.5.5/32 -> 0.0.0.0 tun0 mtu 0,223.6.6.6/32 -> 0.0.0.0 tun0 mtu 0,119.29.29.29/32 -> 0.0.0.0 tun0 mtu 0,1.12.12.12/32 -> 0.0.0.0 tun0 mtu 0,120.53.53.53/32 -> 0.0.0.0 tun0 mtu 0,193.110.81.0/32 -> 0.0.0.0 tun0 mtu 0,185.253.5.0/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> OwnerUid: 10192 AdminUids: [10192] UnderlyingNetworks: Null]}  factorySerialNumber=2}
+12-28 04:53:27.765   334   377 I netd    : getFwmarkForNetwork(129) -> {MarkMaskParcel{mark: 129, mask: 65535}} <0.00ms>
+12-28 04:53:27.767   519  2329 D Vpn     : setting state=CONNECTED, reason=agentConnect
+12-28 04:53:27.767   519  2329 I Vpn     : Established by app.sabr on tun0
+12-28 04:53:27.775   519   767 D ConnectivityService: [129 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-28 04:53:27.776   334   377 I netd    : networkCreate(NativeNetworkConfig{netId: 129, networkType: VIRTUAL, permission: 0, secure: true, vpnType: SERVICE, excludeLocalRoutes: false}) <0.99ms>
+12-28 04:53:27.778   334   377 I netd    : createNetworkCache(129) <0.07ms>
+12-28 04:53:27.779   334   377 I netd    : setNetworkAllowlist([NativeUidRangeConfig{netId: 100, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}, NativeUidRangeConfig{netId: 101, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}, NativeUidRangeConfig{netId: 129, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}]) <0.01ms>
+12-28 04:53:27.779   519   767 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-28 04:53:27.781   519   767 D InetDiagMessage: Destroyed 1 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-28 04:53:27.781  6608 11964 V NativeCrypto: Read error: ssl=0x7a82e1028f98: I/O error during system call, Software caused connection abort
+12-28 04:53:27.782   519   767 D InetDiagMessage: Destroyed live tcp sockets for uids={[0, 99999]} exemptUids={1016, 10192} in 3ms
+12-28 04:53:27.782   334   377 I netd    : networkAddUidRangesParcel(NativeUidRangeConfig{netId: 129, uidRanges: [UidRangeParcel{start: 0, stop: 99999}], subPriority: 0}) <0.01ms>
+12-28 04:53:27.783   519   767 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-28 04:53:27.786   519   767 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-28 04:53:27.786   519   767 D InetDiagMessage: Destroyed live tcp sockets for uids={[0, 99999]} exemptUids={1016, 10192} in 4ms
+12-28 04:53:27.778   986 12467 D NetworkMonitor/129: checkAndRenewResourceConfig: update captive portal https urls to [https://www.google.com/generate_204]
+12-28 04:53:27.796   986 12467 D NetworkMonitor/129: checkAndRenewResourceConfig: update captive portal http urls to [http://connectivitycheck.gstatic.com/generate_204]
+12-28 04:53:27.797   986 12467 D NetworkMonitor/129: checkAndRenewResourceConfig: update captive portal fallback urls to[http://www.google.com/gen_204, http://play.googleapis.com/generate_204]
+12-28 04:53:27.797   986 12467 D NetworkMonitor: Starting on network 129 with capport HTTPS URL [https://www.google.com/generate_204] and HTTP URL [http://connectivitycheck.gstatic.com/generate_204]
+12-28 04:53:27.798   519   767 D ConnectivityService: [129 WIFI|VPN] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-28 04:53:27.798   519   767 W DnsManager: updatePrivateDns(129, PrivateDnsConfig{true:/[]})
+12-28 04:53:27.800  6608 10883 V NativeCrypto: SSL shutdown failed: ssl=0x7a82e1028f98: I/O error during system call, Broken pipe
+12-28 04:53:27.800   519   767 D ConnectivityService: Setting DNS servers for network 129 to [/192.0.2.2]
+12-28 04:53:27.800   519   767 D DnsManager: sendDnsConfigurationForNetwork(129, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-28 04:53:27.800  6608 10883 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-28 04:53:27.801   334   377 I resolv  : setDoh: No suitable DoH server found
+12-28 04:53:27.801   334   377 I resolv  : resolv_set_nameservers: netid = 129, addr = 192.0.2.2
+12-28 04:53:27.801   334   377 I netd    : DnsResolverService::setResolverConfiguration(129, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.3ms)
+12-28 04:53:27.801   334   377 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 129, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.33ms>
+12-28 04:53:27.806   519   767 D ConnectivityService: Adding iface tun0 to network 129
+12-28 04:53:27.807   334   377 I netd    : networkAddInterface(129, tun0) <0.94ms>
+12-28 04:53:27.808   334   377 I netd    : wakeupAddInterface(tun0, 557456478221:tun0, -2147483648, -2147483648) <0.36ms>
+12-28 04:53:27.812  6608 10883 W WakeLock: GCM_HB_ALARM counter does not exist
+12-28 04:53:27.812   334 12468 W resolv  : Validating DnsTlsServer 192.0.2.2 with mark 0xf0081
+12-28 04:53:27.825   334   377 I netd    : interfaceSetMtu(tun0, 1500) <0.25ms>
+12-28 04:53:27.826   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 192.0.2.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-28 04:53:27.826   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 1.1.1.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-28 04:53:27.827   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 1.0.0.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:53:27.827   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 1.1.1.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.827   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 1.0.0.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.828   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 1.1.1.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.828   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 1.0.0.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.03ms>
+12-28 04:53:27.828   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2606:4700:4700::1111/128, ifName: tun0, nextHop: , mtu: 0}) <0.10ms>
+12-28 04:53:27.829   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2606:4700:4700::1001/128, ifName: tun0, nextHop: , mtu: 0}) <0.11ms>
+12-28 04:53:27.830   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2606:4700:4700::1112/128, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.830   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2606:4700:4700::1002/128, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-28 04:53:27.832   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2606:4700:4700::1113/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.834   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2606:4700:4700::1003/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.836   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 8.8.8.8/32, ifName: tun0, nextHop: , mtu: 0}) <2.09ms>
+12-28 04:53:27.837   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 8.8.4.4/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.837   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2001:4860:4860::8888/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.838   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2001:4860:4860::8844/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.838  6608 10883 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 846755]
+12-28 04:53:27.838   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 9.9.9.9/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.839  6608 10883 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-28 04:53:27.839  6608 10883 W WakeLock: GCM_CONN_ALARM counter does not exist
+12-28 04:53:27.842   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 149.112.112.112/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:53:27.842   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 9.9.9.10/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.843   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 149.112.112.10/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.843   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 9.9.9.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.843   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 149.112.112.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.844   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2620:fe::fe/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.844   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2620:fe::9/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:53:27.845   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2620:fe::10/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.846   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2620:fe::11/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.849   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 208.67.222.222/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:53:27.850   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 208.67.220.220/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.850   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 208.67.222.123/32, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-28 04:53:27.850   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 208.67.220.123/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.851   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2620:119:35::35/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.851   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2620:119:53::53/128, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:53:27.853   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 94.140.14.14/32, ifName: tun0, nextHop: , mtu: 0}) <1.26ms>
+12-28 04:53:27.853   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 94.140.15.15/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.854   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 94.140.14.15/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.855   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 94.140.15.16/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.855   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 94.140.14.140/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.856   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 94.140.14.141/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.857   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2a10:50c0::ad1:ff/128, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.860   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2a10:50c0::ad2:ff/128, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-28 04:53:27.861   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 45.90.28.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.861   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 45.90.30.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.861   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2a07:a8c0::/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-28 04:53:27.862   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 2a07:a8c1::/32, ifName: tun0, nextHop: , mtu: 0}) <0.07ms>
+12-28 04:53:27.864   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 185.228.168.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.866   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 185.228.169.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.866   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 76.76.2.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.866   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 76.76.10.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.866   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 194.242.2.0/24, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.867   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 185.222.222.222/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.867   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 45.11.45.11/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.867   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 77.88.8.8/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.869   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 77.88.8.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.869   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 77.88.8.7/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.869   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 77.88.8.3/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.869   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 223.5.5.5/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.870   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 223.6.6.6/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.870   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 119.29.29.29/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-28 04:53:27.872   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 1.12.12.12/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.872   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 120.53.53.53/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.872   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 193.110.81.0/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.874   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 185.253.5.0/32, ifName: tun0, nextHop: , mtu: 0}) <0.05ms>
+12-28 04:53:27.874   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: 192.0.2.1/32, ifName: tun0, nextHop: , mtu: 0}) <0.12ms>
+12-28 04:53:27.876   334   377 I netd    : networkAddRouteParcel(129, RouteInfoParcel{destination: fd53:6162:7200::1/128, ifName: tun0, nextHop: , mtu: 0}) <0.08ms>
+12-28 04:53:27.877   519   767 D ConnectivityService: Setting DNS servers for network 129 to [/192.0.2.2]
+12-28 04:53:27.877   519   767 D DnsManager: sendDnsConfigurationForNetwork(129, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-28 04:53:27.877   334   377 I resolv  : setDoh: No suitable DoH server found
+12-28 04:53:27.877   334   377 I netd    : DnsResolverService::setResolverConfiguration(129, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.08ms)
+12-28 04:53:27.877   334   377 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 129, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.11ms>
+12-28 04:53:27.883   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:53:27.902   334   377 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-28 04:53:27.909   986 12467 D NetworkMonitor/129: Network would not satisfy default request, resolving private DNS
+12-28 04:53:27.915   334   377 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.54ms>
+12-28 04:53:27.916   334   377 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.60ms>
+12-28 04:53:27.917   334   377 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.30ms>
+12-28 04:53:27.918   334   377 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.48ms>
+12-28 04:53:27.920   519   835 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:519/1000(android) for DataUsageRequest [ requestId=100, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=2606320 ] accessLevel:3
+12-28 04:53:27.920   519   758 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:519/1000(android) for DataUsageRequest [ requestId=101, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=2594030 ] accessLevel:3
+12-28 04:53:27.928   519   794 D NetworkTimeUpdateService: New default network 129; checking time.
+12-28 04:53:27.936  5067  5556 I BugleRcsEngine: [80] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[cda7f30b-1c5b]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-28 04:53:27.936  5067  5556 I BugleRcsEngine: [80] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-28 04:53:27.937  5067  5124 I BugleRcsEngine: [65] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-28 04:53:27.937  5067  5556 I BugleRcsEngine: [80] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[cda7f30b-1c5b]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-28 04:53:27.938  5067  5556 I BugleRcsEngine: [80] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-28 04:53:27.938  5067  5124 I BugleRcsEngine: [65] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-28 04:53:27.941   519   767 D ConnectivityService: Sending CONNECTED broadcast for type 17 [129 WIFI|VPN] isDefaultNetwork=false
+12-28 04:53:27.944  1695  2968 D TrafficStats: tagSocket(141) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.946  1695  3024 D TrafficStats: tagSocket(177) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.947  1695  2968 D TrafficStats: tagSocket(141) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.948  1695  3024 D TrafficStats: tagSocket(177) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.949  6608  7000 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.954   519   767 D ConnectivityService: NetReassign [96 : 100 → 129, 99 : 100 → 129, 90 : 100 → 129, 71 : 100 → 129, 22 : 100 → 129, 122 : 100 → 129, 87 : 100 → 129, 81 : 100 → 129, 142 : 100 → 129, 31 : 100 → 129, 33 : 100 → 129, 158 : 100 → 129, 27 : 100 → 129, 53 : 100 → 129, 140 : 100 → 129, 7 : 100 → 129, 15 : 100 → 129, 76 : 100 → 129, 92 : 100 → 129, 173 : 100 → 129, 46 : 100 → 129, 55 : 100 → 129, 69 : 100 → 129, 83 : 100 → 129, 48 : 100 → 129, 73 : 100 → 129, 117 : 100 → 129, 60 : 100 → 129, 17 : 100 → 129, 24 : 100 → 129, 120 : 100 → 129, 151 : 100 → 129, 154 : 100 → 129, 35 : 100 → 129, 40 : 100 → 129, 134 : 100 → 129, 58 : 100 → 129, 138 : 100 → 129, 156 : 100 → 129] [c 0] [a 48] [i 0]
+12-28 04:53:27.956   519   767 D ConnectivityService: reportNetworkConnectivity(100, false) by 10128
+12-28 04:53:27.957   986  2517 D NetworkMonitor/100: Forcing reevaluation for UID 10128. Dns signal count: 0
+12-28 04:53:27.958  6608  7000 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.958   334   377 I netd    : tetherGetStats() -> {[]} <0.47ms>
+12-28 04:53:27.967   519   767 D ConnectivityService: NetReassign [no changes] [c 0] [a 3] [i 7]
+12-28 04:53:27.969   334   377 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.48ms>
+12-28 04:53:27.970   334   377 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.75ms>
+12-28 04:53:27.971  1480  2301 D TrafficStats: tagSocket(106) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.972   519   767 I ConnectivityService: Update score for net 129 : +EVER_EVALUATED
+12-28 04:53:27.972   519   767 D ConnectivityService: [129 WIFI|VPN] validation passed
+12-28 04:53:27.973   519   767 I ConnectivityService: Update capabilities for net 129 : +VALIDATED
+12-28 04:53:27.973   519   767 I ConnectivityService: Update score for net 129 : +EVER_VALIDATED+IS_VALIDATED
+12-28 04:53:27.974   986 12471 D TrafficStats: tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+12-28 04:53:27.976   519   767 D ConnectivityService: NetReassign [no changes] [c 2] [a 0] [i 1]
+12-28 04:53:27.977   986 12471 D TrafficStats: tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+12-28 04:53:27.978   986 12470 D TrafficStats: tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+12-28 04:53:27.979   986 12470 D TrafficStats: tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+12-28 04:53:27.982   334 12472 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-28 04:53:27.982   334 12472 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x746a2cf6b2f0
+12-28 04:53:27.983   519   538 I GnssNetworkConnectivityHandler: updateNetworkState, state=CLOSED, connected=true, network=129, capabilities=[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=Sabr focus, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> AdminUids: [10192] UnderlyingNetworks: [100]], availableNetworkCount: 3
+12-28 04:53:27.985   334 12475 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-28 04:53:27.985   334 12475 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x74699cf6d850
+12-28 04:53:27.985   334 12473 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-28 04:53:27.986   334 12474 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-28 04:53:27.986   334 12474 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x746a2cf6f0d0
+12-28 04:53:27.989   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.990   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.991  1695  3024 D TrafficStats: tagSocket(141) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.992   334 12473 I resolv  : res_nsend: used send_dg 368 terrno: 0
+12-28 04:53:27.993  1695  2968 D TrafficStats: tagSocket(165) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.994   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:27.994  5067  5556 I BugleRcsEngine: [80] brqh.handleMessage: RcsEngineImpl[DUAL_REG]:[cda7f30b-1c5b]>Handler: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference
+12-28 04:53:27.995  5067  5124 I BugleRcsEngine: [65] bqvv.c: Connected state: [1], networkType: [WIFI]
+12-28 04:53:27.996   986 12471 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 21ms OK 142.251.150.120,2001:4860:4826:7800::
+12-28 04:53:27.996 12425 12464 W app.sabr: Verification of void app.sabr.vpn.DnsTunnel.readPacket(byte[]) took 106.378ms (723.83 bytecodes/s) (3768B approximate peak alloc)
+12-28 04:53:28.000  5067  5556 I BugleRcsEngine: [80] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-28 04:53:28.002  1480  2301 D TrafficStats: tagSocket(106) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.003   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.003   334 12477 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-28 04:53:28.005   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.006   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.008  1480  2301 D TrafficStats: tagSocket(106) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.009   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.009   334 12479 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 04:53:28.009   334 12479 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x746a2cf6f0d0
+12-28 04:53:28.009   334 12479 I resolv  : doQuery: rcode=0, ancount=1, return value=92
+12-28 04:53:28.010   519   767 D ConnectivityService: Setting DNS servers for network 129 to [/192.0.2.2]
+12-28 04:53:28.011  6608  7000 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.012   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.013   519   767 D DnsManager: sendDnsConfigurationForNetwork(129, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, , [192.0.2.2])
+12-28 04:53:28.013   334 12478 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 04:53:28.014   334 12478 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x746a2cf6b2f0
+12-28 04:53:28.014   334 12478 I resolv  : doQuery: rcode=0, ancount=1, return value=104
+12-28 04:53:28.014   836   836 W ndroid.systemui: Long monitor contention with owner SysUiBg (905) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 103ms
+12-28 04:53:28.015   986 12471 D TrafficStats: tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+12-28 04:53:28.015   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.016   334   377 I resolv  : setDoh: No suitable DoH server found
+12-28 04:53:28.016   334   377 I netd    : DnsResolverService::setResolverConfiguration(129, [192.0.2.2], [], 1800, 25, 8, 64, 0, 0, "", [192.0.2.2]) -> (0) (0.06ms)
+12-28 04:53:28.016   334   377 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 129, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [192.0.2.2], domains: [], tlsName: , tlsServers: [192.0.2.2], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4]}) <0.11ms>
+12-28 04:53:28.021   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.022   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.023   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.023   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.024   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.029   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.030   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.031   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.035   986   986 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-28 04:53:28.036   986 12470 D NetworkMonitor/100: PROBE_DNS www.google.com 57ms OK 142.251.151.119,142.251.154.119,142.251.157.119,142.251.153.119,142.251.156.119,142.251.150.119,142.251.155.119,142.251.152.119,2001:4860:482c:7700::,2001:4860:4828:7700::,2001:4860:482b:7700::,2001:4860:482a:7700::,2001:4860:4829:7700::,2001:4860:482d:7700::,2001:4860:4826:7700::,2001:4860:4827:7700::
+12-28 04:53:28.038   334 12481 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-28 04:53:28.039   334 12482 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 04:53:28.039   334 12482 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x746a7cf78320
+12-28 04:53:28.039   334 12482 I resolv  : doQuery: rcode=0, ancount=8, return value=368
+12-28 04:53:28.043   334 12483 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 04:53:28.043   334 12483 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x74699cf6d850
+12-28 04:53:28.043   334 12483 I resolv  : doQuery: rcode=0, ancount=8, return value=272
+12-28 04:53:28.044   986 12470 D TrafficStats: tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+12-28 04:53:28.048   986 12471 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=52ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 28 Dec 2026 04:53:28 GMT], X-Android-Received-Millis=[1798433608048], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798433608029]}
+12-28 04:53:28.062   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:53:28.062   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:53:28.128   519   767 D ConnectivityService: [129 WIFI|VPN] changed underlying networks to [100]
+12-28 04:53:28.135   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:53:28.156   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:53:28.179   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:53:28.206   334   377 I netd    : tetherGetStats() -> {[]} <0.72ms>
+12-28 04:53:28.212   334   377 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.76ms>
+12-28 04:53:28.215   334   377 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.52ms>
+12-28 04:53:28.460  6608 10883 W ctxmgr  : [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-28 04:53:28.465  1480  1560 I DeviceStatusMonitor: DeviceStatusMonitor.handleBroadcast():122 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+12-28 04:53:28.472  1480  1560 I DeviceStatusMonitor: DeviceStatusMonitor.notifyIfNetworkChanged():179 notifyIfNetworkChanged: newState = NON_METERED, airplaneModeOn = false, notifyAnyway = false
+12-28 04:53:28.514 12425 12459 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 04:53:28.516 12425 12459 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-28 04:53:28.580   986 12470 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=544ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 28 Dec 2026 04:53:28 GMT], X-Android-Received-Millis=[1798433608579], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798433608560]}
+12-28 04:53:28.636   986 12469 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=663ms
+12-28 04:53:28.641   519   767 D ConnectivityService: [100 WIFI] validation passed
+12-28 04:53:28.705   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 04:53:28.705 12425 12484 I Gralloc4: mapper 4.x is not supported
+12-28 04:53:28.717 12425 12459 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-28 04:53:29.274   519   538 W ziparchive: Unable to open '/data/app/~~yt6ob5Fda6JXif7RG04-Qg==/app.sabr-VYIXhOjkYD5xrtdXjCEM2A==/base.dm': No such file or directory
+12-28 04:53:29.278   519   538 I ActivityTaskManager: Displayed app.sabr/.ui.MainActivity for user 0: +2s220ms
+12-28 04:53:29.281 12425 12437 I OpenGLRenderer: Davey! duration=1771ms; Flags=1, FrameTimelineVsyncId=85570, IntendedVsync=817813367878, Vsync=817913367874, InputEventId=0, HandleInputStart=817922300962, AnimationStart=817922306139, PerformTraversalsStart=817922308793, DrawStart=819056465643, FrameDeadline=817830034544, FrameInterval=817922108106, FrameStartTime=16666666, SyncQueued=819071362701, SyncStart=819072486534, IssueDrawCommandsStart=819073037641, SwapBuffers=819150381161, FrameCompleted=819586002714, DequeueBufferDuration=431901697, QueueBufferDuration=370209, GpuCompleted=819545515654, SwapBuffersCompleted=819586002714, DisplayPresentTime=0, CommandSubmissionCompleted=819150381161,
+12-28 04:53:29.287   519  1802 W InputManager-JNI: Input channel object '372bbfc Splash Screen app.sabr (client)' was disposed without first being removed with the input manager!
+12-28 04:53:29.362 12425 12425 I Choreographer: Skipped 99 frames!  The application may be doing too much work on its main thread.
+12-28 04:53:29.608   519   982 I ImeTracker: app.sabr:e013ad3e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-28 04:53:29.608   519   982 I ImeTracker: app.sabr:e013ad3e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 04:53:29.612  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-28 04:53:29.615  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-28 04:53:29.618  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sabr fieldId=0 fieldName=null extras=null}, false)
+12-28 04:53:29.619  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-28 04:53:29.619  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-28 04:53:29.706  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:53:29.706  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:53:29.711  6608  6998 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-28 04:53:29.711  6608  6998 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-28 04:53:29.719  6608  6998 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-28 04:53:29.727  6608  6998 I FontLog : Pulling font file for id = 30, cache size = 7 [CONTEXT service_id=132 ]
+12-28 04:53:29.838  6608  6998 I FontLog : Pulling font file for id = 30, cache size = 7 [CONTEXT service_id=132 ]
+12-28 04:53:30.357 12425 12425 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+12-28 04:53:30.365 12425 12457 I UiAutomation: Initialized for user 0 on display 0
+12-28 04:53:30.369 12425 12437 I OpenGLRenderer: Davey! duration=2654ms; Flags=0, FrameTimelineVsyncId=85653, IntendedVsync=818030034536, Vsync=819680034470, InputEventId=0, HandleInputStart=819714782785, AnimationStart=819714787832, PerformTraversalsStart=819772939614, DrawStart=819773750015, FrameDeadline=819563367808, FrameInterval=819696068437, FrameStartTime=16666666, SyncQueued=819794190192, SyncStart=819794232214, IssueDrawCommandsStart=819794291442, SwapBuffers=820294567798, FrameCompleted=820684225009, DequeueBufferDuration=388039273, QueueBufferDuration=577326, GpuCompleted=820683119841, SwapBuffersCompleted=820684225009, DisplayPresentTime=0, CommandSubmissionCompleted=820294567798,
+12-28 04:53:30.416  1564  2556 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-28 04:53:30.428 12425 12491 V UiAutomation: Init UiAutomation@4d3efc7[id=23, displayId=0, flags=1]
+12-28 04:53:30.433  1564  2094 I AiAiEcho: Predicting[0]:
+12-28 04:53:30.436  1564  2094 I AiAiEcho: EchoTargets:
+12-28 04:53:30.436  1564  2094 I AiAiEcho: Filtered by AiAi flag check:
+12-28 04:53:30.436  1564  2094 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-28 04:53:30.437  1564  2094 I AiAiEcho: Predicting[0]:
+12-28 04:53:30.438  1695  2261 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-28 04:53:30.443  1564  2094 I AiAiEcho: EchoTargets:
+12-28 04:53:30.443  1564  2094 I AiAiEcho: Filtered by AiAi flag check:
+12-28 04:53:30.447  1564  2094 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-28 04:53:30.453  1564  2094 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-28 04:53:30.463  1564  2094 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-28 04:53:30.519   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-28 04:53:30.519  1695  2261 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-28 04:53:30.526  1571  1632 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-28 04:53:30.528  1571  2251 I A       : Unsubscribed to apa or classic variant change.
+12-28 04:53:30.532   836   836 D TileServices: Couldn't find tile for ComponentInfo{app.sabr/app.sabr.system.ProtectionTileService}(0)
+12-28 04:53:30.534  1571  1632 I A       : [Memory] eligibility: StashEligibility{4}
+12-28 04:53:30.554   334 12499 I resolv  : GetAddrInfoHandler::run: {100 100 129 917633 10192 0}
+12-28 04:53:30.558   334 12501 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 04:53:30.558   334 12500 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 04:53:30.606   334 12501 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-28 04:53:30.606   334 12501 I resolv  : doQuery: rcode=3, ancount=0, return value=100
+12-28 04:53:30.607   334 12500 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-28 04:53:30.607   334 12500 I resolv  : doQuery: rcode=3, ancount=0, return value=100
+12-28 04:53:30.619   334 12504 I resolv  : ResNSendHandler::run: 4 / {100 100 129 917633 10192 0}
+12-28 04:53:30.625   334 12504 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-28 04:53:30.627   334 12504 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x746a2cf70630) ? IGNORING ADD
+12-28 04:53:30.965 12425 12438 I OpenGLRenderer: Davey! duration=881ms; Flags=0, FrameTimelineVsyncId=85881, IntendedVsync=819730034468, Vsync=819963367792, InputEventId=0, HandleInputStart=819974243691, AnimationStart=819974248268, PerformTraversalsStart=819998211628, DrawStart=819998495699, FrameDeadline=820713367762, FrameInterval=819974054781, FrameStartTime=16666666, SyncQueued=819998741233, SyncStart=820684297457, IssueDrawCommandsStart=820695232500, SwapBuffers=820696127467, FrameCompleted=821296964183, DequeueBufferDuration=3455, QueueBufferDuration=253266, GpuCompleted=821296964183, SwapBuffersCompleted=820707345206, DisplayPresentTime=0, CommandSubmissionCompleted=820696127467,
+12-28 04:53:31.136 12425 12459 D EGL_emulation: app_time_stats: avg=498.91ms min=23.10ms max=763.38ms count=3
+12-28 04:53:31.154 12425 12457 I TestRunner: finished: ipv6LookupsAreFilteredToo(app.sabr.VpnFilteringTest)

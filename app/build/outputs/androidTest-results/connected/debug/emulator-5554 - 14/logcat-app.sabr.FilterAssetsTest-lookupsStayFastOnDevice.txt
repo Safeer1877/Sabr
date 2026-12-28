@@ -1,0 +1,39 @@
+12-28 04:46:04.749  9538  9569 I TestRunner: started: lookupsStayFastOnDevice(app.sabr.FilterAssetsTest)
+12-28 04:46:04.968  6608  6608 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.service.START pkg=com.google.android.gms }
+12-28 04:46:05.401   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:46:05.404  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:46:05.404  1029  1295 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-28 04:46:05.733   836   906 D EGL_emulation: app_time_stats: avg=1115.43ms min=997.60ms max=1233.27ms count=2
+12-28 04:46:05.916  6629  9081 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-28 04:46:05.939  6629  9081 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-28 04:46:05.950  6629  9081 I GmsDebugLogger: [73] 1801
+12-28 04:46:05.952  6629  9081 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-28 04:46:05.952  6629  9081 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-28 04:46:05.957  6629  9081 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-28 04:46:05.957  6629  9081 I ChimeraConfigurator: Update complete: success
+12-28 04:46:05.970  6629  9081 I GmsModuleFndr: Beginning GMS chimera module scan
+12-28 04:46:05.981  6629  9081 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:231004600100000], [Cronetdynamite:231818190800], [Dynamiteloader:231818190000], [Dynamitemodulesa:231818190000], [Dynamitemodulesc:231818190000], [Googlecertificates:231818190000], [Mapsdynamite:231818190000], [Measurementdynamite:231818190000]]
+12-28 04:46:05.996  6629  9081 I ModuleSetMgr: Pending container module APKs: []
+12-28 04:46:05.996  6629  9081 I ModuleSetMgr: Pending non-container module APKs: []
+12-28 04:46:06.015  6629  9081 I ChimeraConfigurator: Checking 1 listeners. All downloaded: false
+12-28 04:46:06.016  6629  9081 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-28 04:46:06.017  6629  8998 W Vision  : Request for optional module download of ocr failed. Request again.
+12-28 04:46:06.018  6629  8998 W Vision  : Would have logged:
+12-28 04:46:06.018  6629  8998 W Vision  : # dsae@37884fe7
+12-28 04:46:06.018  6629  8998 I Vision  : Schedule retrying download ocr at 376352 with backoff 20 seconds
+12-28 04:46:07.781   836   906 D EGL_emulation: app_time_stats: avg=2048.05ms min=2048.05ms max=2048.05ms count=1
+12-28 04:46:07.781   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 04:46:08.404   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:46:09.939  6608  6608 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.proximity.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-28 04:46:10.227  6629  6629 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-28 04:46:10.551  9538  9572 D ProfileInstaller: Installing profile for app.sabr
+12-28 04:46:10.735  6629  6629 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-28 04:46:10.932  6629  6629 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-28 04:46:10.934  6629  6629 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-28 04:46:11.271  6608  6608 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.tapandpay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-28 04:46:11.408   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:46:12.995  6629  6629 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-28 04:46:13.224  6629  6629 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-28 04:46:14.412   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 04:46:16.228  9538  9569 I System.out: On-device lookup µs per round: [139.4406428, 107.30787505, 100.867535, 95.46616345000001, 85.3321558]
+12-28 04:46:16.228  9538  9569 I TestRunner: finished: lookupsStayFastOnDevice(app.sabr.FilterAssetsTest)

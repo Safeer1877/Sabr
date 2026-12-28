@@ -1,0 +1,2 @@
+12-28 04:46:02.512  9392  9425 I TestRunner: started: missingBlocklistFailsClosed(app.sabr.FilterAssetsTest)
+12-28 04:46:02.517  9392  9425 I TestRunner: finished: missingBlocklistFailsClosed(app.sabr.FilterAssetsTest)
