@@ -117,7 +117,10 @@ class GuardTest {
         turnGuardOn()
     }
 
-    private fun say(text: String) = android.util.Log.i("SabrProbe", text)
+    private fun say(text: String) {
+        android.util.Log.i("SabrProbe", text)
+    }
+
     private fun isConnected() = container.guardStatus.status.value.isConnected
     private fun allowed() = TestEnvironment.shell("settings get secure enabled_accessibility_services").trim()
     private fun history() = TestEnvironment.shell("dumpsys settings").lines()
