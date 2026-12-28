@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.window.WindowMotionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-28T04:26:38.316Z" hostname="runnervmee2he" time="0.148">
+  <properties/>
+  <testcase name="the breath is four seconds in, one held and six out" classname="app.sabr.core.window.WindowMotionTest" time="0.002"/>
+  <testcase name="breathing keeps moving, but not where the user turned animations off" classname="app.sabr.core.window.WindowMotionTest" time="0.006"/>
+  <testcase name="a change of light, day or page starts the drawing again, and it rests again" classname="app.sabr.core.window.WindowMotionTest" time="0.064"/>
+  <testcase name="every digit the app can show is in the shapes file" classname="app.sabr.core.window.WindowMotionTest" time="0.001"/>
+  <testcase name="the string of beads stays in the room that a page leaves for it" classname="app.sabr.core.window.WindowMotionTest" time="0.042"/>
+  <testcase name="digits roll only where they changed" classname="app.sabr.core.window.WindowMotionTest" time="0.001"/>
+  <testcase name="one frame is enough for any change where animations are off" classname="app.sabr.core.window.WindowMotionTest" time="0.0"/>
+  <testcase name="every subject comes to rest, so that nothing is drawn while nothing moves" classname="app.sabr.core.window.WindowMotionTest" time="0.031"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,1050 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources
+> Task :blocklist-compiler:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :blocklist-compiler:processResources NO-SOURCE
+> Task :blocklist-compiler:processTestResources NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:extractDebugSupportedLocales
+> Task :app:generateDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:generateDebugLocaleConfig
+> Task :app:processDebugMainManifest
+> Task :app:packageDebugResources
+> Task :app:processDebugManifest
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues FROM-CACHE
+> Task :app:extractProguardFiles
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+> Task :core:compileKotlin
+> Task :app:mergeExtDexDebug
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :blocklist-compiler:compileKotlin
+> Task :blocklist-compiler:compileJava NO-SOURCE
+> Task :blocklist-compiler:classes UP-TO-DATE
+> Task :blocklist-compiler:jar
+> Task :blocklist-compiler:assemble
+> Task :blocklist-compiler:compileTestKotlin
+> Task :blocklist-compiler:compileTestJava NO-SOURCE
+> Task :blocklist-compiler:testClasses UP-TO-DATE
+
+> Task :blocklist-compiler:test
+
+BlocklistCompilerTest > missing curated safety files fail the build PASSED
+
+BlocklistCompilerTest > a blocked must-never-block name fails the build and writes nothing PASSED
+
+BlocklistCompilerTest > a dropped public suffix stops blocking its namespace but its listed sites stay blocked PASSED
+
+BlocklistCompilerTest > an unknown source category fails instead of being ignored PASSED
+
+BlocklistCompilerTest > kept public suffixes block their whole namespace PASSED
+
+BlocklistCompilerTest > the public suffix list must be pinned exactly once PASSED
+
+BlocklistCompilerTest > keeping a suffix that a must-never-block name lives under fails the build PASSED
+
+BlocklistCompilerTest > an undecided public suffix fails the build and writes nothing PASSED
+
+BlocklistCompilerTest > the repository pins the public suffix list and has a must-never-block list PASSED
+
+PublicSuffixGuardTest > malformed decision lines are refused PASSED
+
+PublicSuffixGuardTest > the repository decisions file is well formed PASSED
+
+PublicSuffixGuardTest > deciding the same entry twice is refused PASSED
+
+PublicSuffixGuardTest > comments and blank lines are ignored PASSED
+
+PublicSuffixGuardTest > a decision applies only to its own category PASSED
+
+PublicSuffixGuardTest > dropped suffixes are left out and ordinary entries pass through PASSED
+
+PublicSuffixGuardTest > a public suffix without a decision fails the build and names every such entry PASSED
+
+PublicSuffixGuardTest > a decision for an unknown category is refused PASSED
+
+PublicSuffixGuardTest > a decision for a name that is not a public suffix is refused PASSED
+
+PublicSuffixGuardTest > kept suffixes stay in the list PASSED
+
+PublicSuffixListTest > wildcard rules make every direct child a public suffix PASSED
+
+PublicSuffixListTest > an empty list fails PASSED
+
+PublicSuffixListTest > every top-level domain is a public suffix even when unlisted PASSED
+
+PublicSuffixListTest > internationalised rules are compared in their ASCII form PASSED
+
+PublicSuffixListTest > registered sites under a suffix are not public suffixes PASSED
+
+PublicSuffixListTest > listed rules are public suffixes PASSED
+
+PublicSuffixListTest > an unreadable rule fails instead of being skipped PASSED
+
+PublicSuffixListTest > exception rules override wildcards PASSED
+
+> Task :blocklist-compiler:check
+> Task :blocklist-compiler:build
+> Task :core:compileTestKotlin
+
+> Task :app:compileDebugBlocklists
+adult: 962784 domains, 3426 KB
+  public suffixes left out: co.cz, cpanel.site, cutegirl.jp, dynu.net, eu.cc, in.net, mex.com, pussycat.jp, sa.com, tochigi.jp
+  public suffixes kept by decision: ec2-44-195-46-161.compute-1.amazonaws.com, ec2-52-5-207-160.compute-1.amazonaws.com, sex.hu, sex.pl, szex.hu
+bypass: 15253 domains, 54 KB
+  public suffixes kept by decision: ec2-34-194-122-51.compute-1.amazonaws.com, localtonet.com, ngrok-free.app, ngrok-free.dev, ngrok.app, ngrok.dev, ngrok.io, ngrok.pizza, ngrok.pro, torproject.net, translate.goog, tunnelmole.net
+social: 15 domains, 0 KB
+
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses
+
+> Task :core:test
+
+BlocklistPerformanceTest > a million entry list answers lookups in microseconds from a memory map PASSED
+
+GolombCodedSetPropertyTest > random byte corruption never loads a set that answers differently PASSED
+
+GolombCodedSetPropertyTest > every single bit flip is rejected or leaves every answer unchanged PASSED
+
+GolombCodedSetPropertyTest > lookups agree exactly with the reduced hash model across block boundaries PASSED
+
+GolombCodedSetTest > a truncated file is detected PASSED
+
+GolombCodedSetTest > matcher checks subdomains but not lookalikes PASSED
+
+GolombCodedSetTest > a flipped data bit is detected PASSED
+
+GolombCodedSetTest > size stays near the theoretical bound PASSED
+
+GolombCodedSetTest > single entry and block boundaries work PASSED
+
+GolombCodedSetTest > non members are almost never found PASSED
+
+GolombCodedSetTest > an empty file is detected PASSED
+
+GolombCodedSetTest > every member is found PASSED
+
+GolombCodedSetTest > a wrong magic header is detected PASSED
+
+CooldownTest > durations below the minimum are raised to seven minutes PASSED
+
+CooldownTest > runs for the full duration and then completes PASSED
+
+CooldownTest > a session shorter than the minimum is never trusted PASSED
+
+CooldownTest > a clock that goes backwards invalidates the countdown PASSED
+
+CooldownTest > one millisecond early is still running PASSED
+
+CooldownTest > wall clock changes cannot affect a monotonic countdown PASSED
+
+CooldownTest > a reboot invalidates the countdown PASSED
+
+DnsMessageTest > parses a standard query PASSED
+
+DnsMessageTest > malformed and self-referencing upstream answers are rejected PASSED
+
+DnsMessageTest > name error keeps id and question and sets response flags PASSED
+
+DnsMessageTest > server failure and empty answer carry the right codes PASSED
+
+DnsMessageTest > rejects truncated, response and compressed queries PASSED
+
+DnsMessageTest > reads compressed canonical names from upstream answers PASSED
+
+DnsMessageTest > address answer is readable and capped PASSED
+
+DnsMessageTest > blocked and empty answers carry a 60 second negative caching SOA PASSED
+
+DnsWireAdversarialTest > compression loops and pointers into the header are rejected PASSED
+
+DnsWireAdversarialTest > responses truncated at any offset never throw and never return a partial answer list PASSED
+
+DnsWireAdversarialTest > random mutation never throws from any parser entry point PASSED
+
+DnsWireAdversarialTest > a query truncated at any offset is rejected until the question is complete PASSED
+
+DnsWireAdversarialTest > labels of 64 bytes or more and names past 255 bytes are rejected PASSED
+
+DomainNameTest > rejects empty, oversized and malformed names PASSED
+
+DomainNameTest > lists self and every parent for suffix matching PASSED
+
+DomainNameTest > converts unicode names to punycode PASSED
+
+DomainNameTest > normalizes case and trailing root dot PASSED
+
+DomainNameTest > keeps existing punycode unchanged PASSED
+
+DailyCardsTest > nothing on Home tells what someone fights with, and there is always something PASSED
+
+DailyCardsTest > the same day always has the same cards, and the next day has others PASSED
+
+> Task :app:compileDebugKotlin
+
+> Task :core:test
+
+DailyCardsTest > the words that were on Home open first, and never twice PASSED
+
+DailyCardsTest > whoever finds it hardest alone gets words about it every day PASSED
+
+DailyCardsTest > without notes that ask for it, nobody's day is about desire PASSED
+
+DailyCardsTest > an ayah that only finishes the sentence of others never stands alone PASSED
+
+DailyCardsTest > every day has its seven different cards, for every kind of day PASSED
+
+HadithFeedTest > the feed brings more of what is liked, and still other things PASSED
+
+HadithFeedTest > what only has the words of a need comes once the others have run out PASSED
+
+HadithFeedTest > nobody is shown punishments or warfare without having asked PASSED
+
+HadithFeedTest > what was learned fades, and is never without end PASSED
+
+HadithFeedTest > less of something means less of it PASSED
+
+HadithFeedTest > when everything was seen the feed goes on with what there is PASSED
+
+HadithFeedTest > nothing comes twice, not in one sitting and not on the days after PASSED
+
+HadithFeedTest > every need has enough to read in every language PASSED
+
+HadithFeedTest > without leave the feed learns nothing, and it can forget everything but the hearts PASSED
+
+HadithFeedTest > everything is read back as it was written PASSED
+
+HadithFeedTest > several needs take turns, and what was chosen by hand comes first PASSED
+
+AllowlistTest > the curated unlockable list parses and contains only the archive PASSED
+
+AllowlistTest > social entries unlock a social host PASSED
+
+AllowlistTest > the archive unlocks through the curated list, other bypass hosts never do PASSED
+
+AllowlistTest > invalid, single label and duplicate entries are refused PASSED
+
+AllowlistTest > an entry unlocks only its own host and its www twin PASSED
+
+AllowlistTest > typed names are normalised to one host PASSED
+
+AllowlistTest > an allowed alias target is not treated as blocked, others still are PASSED
+
+AllowlistTest > safe search still applies to an allowed host PASSED
+
+AllowlistTest > safe search hosts and their safe targets can never be unlocked PASSED
+
+AllowlistTest > bypass hosts are refused unless curated as unlockable PASSED
+
+AllowlistTest > the list is capped PASSED
+
+DnsFilterPropertyTest > whenever an upstream answer is passed through, a strict reference parser finds no blocked alias PASSED
+
+DnsFilterPropertyTest > mixed case blocked names are blocked PASSED
+
+DnsFilterPropertyTest > any bytes in front of a blocked name are answered locally and never forwarded PASSED
+
+DnsQueryDeciderTest > bypass domains are always blocked even if not enabled PASSED
+
+DnsQueryDeciderTest > https records cannot skip the safe search rewrite PASSED
+
+DnsQueryDeciderTest > social apps are blocked only when the category is chosen PASSED
+
+DnsQueryDeciderTest > safe search covers every listed google country domain PASSED
+
+DnsQueryDeciderTest > invalid names are blocked rather than forwarded PASSED
+
+DnsQueryDeciderTest > lookalike and ordinary domains are forwarded PASSED
+
+DnsQueryDeciderTest > adult domains and their subdomains are blocked PASSED
+
+DnsQueryDeciderTest > search engines are rewritten to their safe hosts PASSED
+
+DnsQueryDeciderTest > fails closed when the filter is unavailable PASSED
+
+DnsQueryDeciderTest > fails closed when an enforced list is missing PASSED
+
+DnsResponderTest > safe search answers the original name with the safe addresses PASSED
+
+DnsResponderTest > allowed names are forwarded unchanged PASSED
+
+DnsResponderTest > answers with a mismatched id are rejected PASSED
+
+DnsResponderTest > allowed names that alias a blocked name are blocked PASSED
+
+DnsResponderTest > blocked names get name error without asking upstream PASSED
+
+DnsResponderTest > unparseable packets are dropped PASSED
+
+DnsResponderTest > upstream failure becomes server failure, never an unfiltered answer PASSED
+
+QueryGateTest > admits up to capacity and then drops new queries PASSED
+
+QueryGateTest > concurrent admits never exceed capacity and every release is counted PASSED
+
+QueryGateTest > releasing twice frees only one slot PASSED
+
+QueryGateTest > a query becomes stale after the maximum age PASSED
+
+SelfHealingFilterRulesTest > a failed load blocks everything and heals after the backoff PASSED
+
+SelfHealingFilterRulesTest > retry soon skips the remaining wait PASSED
+
+SelfHealingFilterRulesTest > backoff grows and then stays at the last delay PASSED
+
+SelfHealingFilterRulesTest > a loader that throws counts as unavailable PASSED
+
+SelfHealingFilterRulesTest > ready rules are loaded once and announced once PASSED
+
+CheckPaceTest > even the slowest phone looks again within seconds PASSED
+
+CheckPaceTest > the longer the screen is still, the less often it is checked PASSED
+
+CheckPaceTest > after a find it looks more often, unless the phone needs its strength PASSED
+
+CheckPaceTest > checking takes at most a fifth of the time, and a tenth when saving PASSED
+
+DayCounterTest > only the time in the apps counts PASSED
+
+DayCounterTest > a phone that slept in between does not count PASSED
+
+DayCounterTest > a new day begins at nothing, and setting the date back gives no more PASSED
+
+DoorTest > a newer Sabr can always be installed PASSED
+
+DoorTest > everything else in the settings stays open PASSED
+
+DoorTest > without a description nothing is closed by mistake PASSED
+
+DoorTest > the pages on which Sabr can be switched off or removed are known PASSED
+
+GuardRulesTest > address bars are read without mistaking a search for a site PASSED
+
+GuardRulesTest > the search inside a results page is read PASSED
+
+GuardRulesTest > short video pages on the web are recognised on any subdomain PASSED
+
+GuardRulesTest > someone looking for help is never turned away PASSED
+
+GuardRulesTest > short video screens are recognised and the rest of the app is not PASSED
+
+HiccupsTest > one good look starts the count again PASSED
+
+HiccupsTest > a few failed looks in a row are a hiccup, more are not PASSED
+
+PauseScheduleTest > saying the prayer is done ends that pause only PASSED
+
+PauseScheduleTest > covers matches a minute by minute comparison PASSED
+
+PauseScheduleTest > apps rest for twenty minutes from the prayer time PASSED
+
+PauseScheduleTest > sunrise is not a prayer PASSED
+
+PauseScheduleTest > the night window runs past midnight PASSED
+
+PauseScheduleTest > when the time for a day is used up the apps rest until midnight PASSED
+
+PictureFinderTest > lines of text, small icons and plain buttons are no pictures PASSED
+
+PictureFinderTest > finds each picture of a grid by the thin lines between them PASSED
+
+PictureFinderTest > a picture inside a coloured bubble is found with its own edges PASSED
+
+PictureFinderTest > a picture that fills the screen is one picture PASSED
+
+ShieldPolicyTest > the slow second model is asked only when there is a doubt PASSED
+
+ShieldPolicyTest > gore is covered in strict only PASSED
+
+ShieldPolicyTest > what is hidden already is not asked about again PASSED
+
+ShieldPolicyTest > after a find Sabr is careful for a minute, and never looser than was chosen PASSED
+
+ShieldPolicyTest > pictures are clipped to the window, biggest first, without small or repeated ones PASSED
+
+ShieldPolicyTest > what was seen takes the place of what the app named PASSED
+
+ShieldPolicyTest > strict covers everything standard covers, and off covers nothing PASSED
+
+ShieldPolicyTest > a cover stays through one harmless moment of a video, but not through two PASSED
+
+ShieldPolicyTest > an app that exposes no pictures is still checked in tiles that cover the whole window PASSED
+
+ShieldPolicyTest > a tall video is also looked at in squares that reach both ends PASSED
+
+ShieldPolicyTest > certain alone, in doubt together PASSED
+
+ShieldPolicyTest > pictures that touch are judged one by one PASSED
+
+ShieldPolicyTest > the plan never grows past its limit PASSED
+
+ShieldPolicyTest > without the second model the first one decides alone PASSED
+
+HadithsTest > a hadith is found by its words PASSED
+
+HadithsTest > questions in everyday words lead to the right topic in every language PASSED
+
+HadithsTest > the lesson belongs to the hadith that was opened PASSED
+
+HadithsTest > every hadith has its text, its source and its grade in every language PASSED
+
+HadithsTest > everything chosen for a topic exists PASSED
+
+SpokenTest > what is said stands between quotation marks of any kind PASSED
+
+SpokenTest > every hadith can be cut into parts without losing or splitting a word PASSED
+
+SpokenTest > a sentence is never stopped in the middle, however long it is PASSED
+
+GuidanceTest > what is suggested never weakens protection PASSED
+
+GuidanceTest > turning focus off again and again suggests a longer wait PASSED
+
+GuidanceTest > each pattern leads to the help that fits, and never to what is already on PASSED
+
+GuidanceTest > nothing is suggested without a real pattern PASSED
+
+GuidanceTest > someone who only needed a site is not told that something is hard for them PASSED
+
+JourneyTest > old moments fall off the end instead of growing forever PASSED
+
+JourneyTest > a journey survives storage, whatever the user writes PASSED
+
+JourneyTest > writing a page again replaces it, and removing it leaves the others PASSED
+
+JourneyTest > a memory is a page with words from exactly some time ago PASSED
+
+JourneyTest > what was hard long ago is not held against anyone PASSED
+
+JourneyTest > a pattern is only named when the user's own notes really show one PASSED
+
+JourneyTest > a journey from before the diary is still read PASSED
+
+JourneyTest > a diary survives storage, and an empty page keeps its mood PASSED
+
+JourneyTest > a damaged line loses only that moment, and a foreign file is refused PASSED
+
+MoveTest > what was on this phone is joined with what comes, and twice is the same as once PASSED
+
+MoveTest > a new phone knows the habits of the old one PASSED
+
+MoveTest > a file that was changed or is not from Sabr is refused PASSED
+
+MoveTest > years that are only kept as a sum are not counted twice PASSED
+
+MoveTest > a file from an earlier Sabr is opened PASSED
+
+MoveTest > the file of this very phone brings nothing twice PASSED
+
+MoveTest > protection only becomes stronger PASSED
+
+MoveTest > everything arrives as it left, and only with the password PASSED
+
+MoveTest > the stars go on counting, and are never fewer than before PASSED
+
+IpRouteTest > the shipped resolver route list is valid PASSED
+
+IpRouteTest > rejects host names and bad prefixes PASSED
+
+IpRouteTest > parses ipv4 and ipv6 routes PASSED
+
+UpstreamChoiceTest > captive portals and unvalidated networks use the network resolver so login pages load PASSED
+
+UpstreamChoiceTest > extra filtering returns by itself once the network is validated PASSED
+
+UpstreamChoiceTest > the network resolver is used unless extra filtering is chosen PASSED
+
+UpstreamChoiceTest > ipv6 only networks keep the carrier resolver for DNS64 PASSED
+
+UpstreamChoiceTest > without any network resolver the family resolver is the fallback PASSED
+
+UdpPacketAdversarialTest > random mutation never throws and accepted payloads stay inside the read length PASSED
+
+UdpPacketAdversarialTest > ipv4 options are skipped using the header length PASSED
+
+UdpPacketAdversarialTest > udp length must fit inside the ip packet and shorter udp lengths trim the payload PASSED
+
+UdpPacketAdversarialTest > every truncation is rejected for both ip versions PASSED
+
+UdpPacketAdversarialTest > stale bytes after the packet in the read buffer are ignored PASSED
+
+UdpPacketAdversarialTest > ipv6 extension headers and fragments are dropped, not misread PASSED
+
+UdpPacketAdversarialTest > replies are addressed back to the sender PASSED
+
+UdpPacketCodecTest > ipv6 packets round trip with mandatory udp checksum PASSED
+
+UdpPacketCodecTest > ipv4 packets round trip with valid checksums PASSED
+
+UdpPacketCodecTest > rejects non udp, fragments, truncation and unknown versions PASSED
+
+UdpPacketCodecTest > checksum matches the rfc 1071 example PASSED
+
+NextStepTest > the morning adhkar last until midday PASSED
+
+NextStepTest > Home offers what fits the hour and the day PASSED
+
+NextStepTest > no habit is stronger than a prayer that has just begun PASSED
+
+NextStepTest > what is done is not offered again PASSED
+
+NextStepTest > what someone never takes up makes room, and comes back when they want it PASSED
+
+NextStepTest > it works without a city too PASSED
+
+NextStepTest > nothing changes under the finger on the day it is offered PASSED
+
+NextStepTest > what the user hopes for in the welcome is set up, and comes first PASSED
+
+NextStepTest > habits are read back as they were written PASSED
+
+PracticeTest > saving twice takes it away again PASSED
+
+PracticeTest > visits in a row forgive one missed day in seven PASSED
+
+PracticeTest > dhikr adds up over the days, and a long rest is not counted as time PASSED
+
+PracticeTest > the beads go through the three after the prayer, or stay with the one that was chosen PASSED
+
+PracticeTest > what an older Sabr wrote is still read, and the new fields are kept PASSED
+
+PracticeTest > a remembrance is counted under a plain key PASSED
+
+PracticeTest > the week shows today last PASSED
+
+PracticeTest > reading the last page counts the round and begins a new one PASSED
+
+PracticeTest > a damaged line loses only itself, and an unknown file is not read PASSED
+
+PracticeTest > everything is read back as it was written PASSED
+
+StoryTest > someone new begins today PASSED
+
+StoryTest > a day away takes nothing back PASSED
+
+StoryTest > nothing is lost after years, although old days are no longer kept one by one PASSED
+
+CityDirectoryTest > the bundled spellings are folded the way a search is PASSED
+
+CityDirectoryTest > a point on the map becomes the city someone there would name PASSED
+
+CityDirectoryTest > every city has a real time zone and position PASSED
+
+CityDirectoryTest > the phone's time zone suggests nearby cities PASSED
+
+CityDirectoryTest > people find their city however they spell it PASSED
+
+MosqueTimesTest > jumu'ah stays next until it is prayed PASSED
+
+MosqueTimesTest > on friday the day waits for the sermon, on other days for the start of dhuhr PASSED
+
+MosqueTimesTest > a time that the season has overtaken is not shown PASSED
+
+MosqueTimesTest > apps rest while the mosque prays PASSED
+
+MosqueTimesTest > the early reminder comes before the mosque prays, the call when the time begins PASSED
+
+MosqueTimesTest > where the sun does not set, the nearest place where it does is followed PASSED
+
+MosqueTimesTest > maghrib is counted from sunset PASSED
+
+PrayerCalculatorTest > umm al qura isha follows maghrib by 90 minutes, and by 120 in ramadan PASSED
+
+PrayerCalculatorTest > the next prayer after isha is tomorrow's fajr PASSED
+
+PrayerCalculatorTest > the qibla matches well known bearings PASSED
+
+PrayerCalculatorTest > where the sun does not set there are no wrong times and no crash PASSED
+
+PrayerCalculatorTest > hijri dates follow umm al qura and can be moved a day PASSED
+
+PrayerCalculatorTest > hanafi asr is later and the mosque adjustment moves one prayer PASSED
+
+PrayerCalculatorTest > every day of the year has six ordered times on the right date PASSED
+
+PrayerWorldTest > an independent source agrees everywhere PASSED
+
+PrayerWorldTest > asr begins when the shadow has grown by one length PASSED
+
+PrayerWorldTest > the list covers the world PASSED
+
+PrayerWorldTest > official calendars agree to within two minutes PASSED
+
+PrayerWorldTest > every country has a method and every method can be reckoned with PASSED
+
+AllowlistStateTest > unverified settings start with an empty allowlist PASSED
+
+AllowlistStateTest > invalid host strings are dropped by sanitize and never written PASSED
+
+AllowlistStateTest > adding an entry waits through the countdown and removing one is instant PASSED
+
+AllowlistStateTest > states saved by 0_1_x still decode, with an empty allowlist PASSED
+
+AllowlistStateTest > the allowlist round trips through the signed store, with and without a pending change PASSED
+
+AllyLockTest > only the right code opens the lock, however it is typed PASSED
+
+AllyLockTest > the same code never stores the same hash twice, and damaged locks do not parse PASSED
+
+AllyLockTest > the long wait finishes without the ally so nobody is trapped, and then lapses PASSED
+
+AllyLockTest > the code gives the normal countdown and no code gives the long wait PASSED
+
+AllyLockTest > removing or replacing the ally is itself a weakening, and adding one is not PASSED
+
+BeginningTest > it never makes anything weaker PASSED
+
+BeginningTest > no choice changes nothing PASSED
+
+BeginningTest > whoever never turned protection on has not begun, and turning it off is no such thing PASSED
+
+BeginningTest > a choice turns on what it is about and nothing else PASSED
+
+FullyProtectedTest > unverified settings never send lookups to a resolver the user did not choose PASSED
+
+FullyProtectedTest > unverified settings are on with the longest countdown PASSED
+
+FullyProtectedTest > hardened mode is kept while sabr is device owner so its release stays reachable PASSED
+
+FullyProtectedTest > no allowed countdown is longer, and every shorter one must wait PASSED
+
+GuardStateTest > states saved up to preview 8 still decode, with the door open and no limit for a day PASSED
+
+GuardStateTest > every way of giving up a guard waits, and every way of adding one is instant PASSED
+
+GuardStateTest > an app is only left out of the picture check when the user chose it PASSED
+
+GuardStateTest > bad package names and empty night windows are dropped PASSED
+
+GuardStateTest > settings that cannot be trusted never hold the door PASSED
+
+GuardStateTest > states saved by the first 1_0_0 preview still decode, with every app checked PASSED
+
+GuardStateTest > the guard and ally survive the signed store PASSED
+
+GuardStateTest > states saved by 0_1_3 still decode, with the guard off PASSED
+
+GuardStateTest > unverified settings check for explicit content PASSED
+
+ProtectionModelTest > an unknown boot count of minus one still cannot shorten the countdown PASSED
+
+ProtectionModelTest > any single character change to a stored state is rejected or decodes to the same state PASSED
+
+ProtectionModelTest > no event sequence weakens protection before the full countdown has really elapsed PASSED
+
+ProtectionModelTest > a state from another key is never accepted even when the payload is identical PASSED
+
+ProtectionStateMachineTest > strengthening is applied instantly PASSED
+
+ProtectionStateMachineTest > every weakening waits for the countdown PASSED
+
+ProtectionStateMachineTest > leaving the screen cancels the countdown PASSED
+
+ProtectionStateMachineTest > the countdown uses the current length, not the requested one PASSED
+
+ProtectionStateMachineTest > a reboot during the countdown discards it and stays protected PASSED
+
+ProtectionStateMachineTest > streak counts the first day as day one PASSED
+
+ProtectionStateMachineTest > turning off completes only after the full countdown PASSED
+
+ProtectionStateMachineTest > a stored countdown below the minimum is sanitized PASSED
+
+ProtectionStateMachineTest > a countdown survives process death through the signed store PASSED
+
+SignedStateCodecTest > nothing stored is reported as missing PASSED
+
+SignedStateCodecTest > a state signed with another key is rejected PASSED
+
+SignedStateCodecTest > an edited payload is rejected PASSED
+
+SignedStateCodecTest > state round trips with and without a pending change PASSED
+
+SignedStateCodecTest > garbage and unsigned values are rejected PASSED
+
+StarsTest > a new count adds to the stars that are there PASSED
+
+StarsTest > every day with focus on is a star, from the first PASSED
+
+StarsTest > a clock that was set back never takes a star PASSED
+
+StarsTest > starting the count anew while focus is on keeps the stars too PASSED
+
+StarsTest > switching off and on many times in one day makes no stars PASSED
+
+StarsTest > other changes leave the stars alone PASSED
+
+StarsTest > milestones go on for as long as the days do PASSED
+
+StarsTest > turning focus off keeps every star PASSED
+
+BeginningTest > the notes of the translator stay with their sentence PASSED
+
+BeginningTest > a sentence is never broken off PASSED
+
+BeginningTest > a short text stays whole PASSED
+
+BeginningTest > it ends with the last sentence that fits PASSED
+
+BeginningTest > a comma is no place to stop PASSED
+
+QuranTest > every sura follows the one before it and none has a gap PASSED
+
+QuranTest > the list of translations has the three in the app and many more PASSED
+
+QuranTest > the pages and the thirty parts hold every ayah exactly once PASSED
+
+QuranTest > a sura is found however its name is spelled PASSED
+
+QuranTest > every sura but two begins with the name of Allah on its own line PASSED
+
+QuranTest > well known places are where they should be PASSED
+
+QuranTest > an ayah is found by its place, its words and its meaning PASSED
+
+QuranTest > an ayah and its opening together are the published text, sign for sign PASSED
+
+QuranTest > a list ends an ayah only where the reader may pause PASSED
+
+QuranTest > the translations in the app are whole PASSED
+
+QuranTest > a translation that was cut off on the way is not used PASSED
+
+QuranTest > the notes of the translator stay with their ayah PASSED
+
+QuranWayTest > the way goes on where the reader stopped, and past a part that is finished PASSED
+
+QuranWayTest > the end is reckoned from what was really read, and from the goal before that PASSED
+
+QuranWayTest > a finished part is greater news than the goal, and the whole Qur'an greater than both PASSED
+
+QuranWayTest > the goal of the day is told once, when it is reached PASSED
+
+QuranWayTest > the parts fill with the pages that were read PASSED
+
+ReadingTrailTest > a page counts once its words were gone over to the end PASSED
+
+ReadingTrailTest > the light goes about as fast as it says, and rests at the end of an ayah PASSED
+
+ReadingTrailTest > a sign belongs to the word it follows, and one at the start to the first word PASSED
+
+ReadingTrailTest > who comes back to the middle of a page has read what stands before it PASSED
+
+ReadingTrailTest > what was heard to its end counts like what was read PASSED
+
+ReadingTrailTest > a jump to the last word is not reading, but a finger that skips a word is PASSED
+
+ReadingTrailTest > going back does not take anything away, and a page can be given back PASSED
+
+ReadingTrailTest > every word of the Qur'an ends where its letters end, and no sign stands alone PASSED
+
+ThumbWalkTest > it walks slowly for one word and quicker for many PASSED
+
+ThumbWalkTest > turning round goes back at once PASSED
+
+ThumbWalkTest > the light never runs far ahead, and stops soon after the thumb is lifted PASSED
+
+ThumbWalkTest > the same way of the thumb is the same number of words, however finely it is told PASSED
+
+RemindersTest > they stay away when they are not needed PASSED
+
+RemindersTest > nothing is planned until something is chosen PASSED
+
+RemindersTest > a prayer is not called long after its time PASSED
+
+RemindersTest > what came due while the phone slept is found once PASSED
+
+RemindersTest > after three without an answer they rest until Sabr is opened PASSED
+
+RemindersTest > settings that make no sense are put right PASSED
+
+RemindersTest > daily reminders come at the user's own time and again the next day PASSED
+
+RemindersTest > every prayer wakes Sabr, and an early notice only for a chosen one PASSED
+
+SearchTest > words that differ only in spelling or ending are one PASSED
+
+SearchTest > a text that answers more of the question comes first PASSED
+
+SearchTest > a question is reduced to what it is about PASSED
+
+SearchTest > a word is found while it is still being typed PASSED
+
+SearchTest > everyday words lead to the topic PASSED
+
+FeelingsTest > the breath can be felt for as long as it takes PASSED
+
+FeelingsTest > nothing that is touched goes on longer than a moment PASSED
+
+FeelingsTest > beads grow firmer towards the end of the round PASSED
+
+FeelingsTest > every strength can be played PASSED
+
+LightTest > text can be read on the ground and on buttons in every light PASSED
+
+LightTest > text can be read on every part of the sky in every light PASSED
+
+LightTest > without a city the clock decides, and the night belongs to Isha PASSED
+
+LightTest > the light follows the last prayer that has begun PASSED
+
+WaterTest > a fine shape has no long edge and no seam that was not there before PASSED
+
+WaterTest > the window moves while there are rings, and rests once they are gone PASSED
+
+WaterTest > old drops die away and no more than the shaders can read are kept PASSED
+
+WaterTest > the shaders get place, age and weight, and zeros where there is no drop PASSED
+
+WindowMotionTest > the breath is four seconds in, one held and six out PASSED
+
+WindowMotionTest > breathing keeps moving, but not where the user turned animations off PASSED
+
+WindowMotionTest > a change of light, day or page starts the drawing again, and it rests again PASSED
+
+WindowMotionTest > every digit the app can show is in the shapes file PASSED
+
+WindowMotionTest > the string of beads stays in the room that a page leaves for it PASSED
+
+WindowMotionTest > digits roll only where they changed PASSED
+
+WindowMotionTest > one frame is enough for any change where animations are off PASSED
+
+WindowMotionTest > every subject comes to rest, so that nothing is drawn while nothing moves PASSED
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:mergeDebugAssets
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugLintReportModel
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:compressDebugAssets
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeLibDexDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libtensorflowlite_jni.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:processDebugAndroidTestManifest
+> Task :app:generateDebugAndroidTestBuildConfig
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:generateDebugAndroidTestResources
+> Task :app:lintAnalyzeDebug
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:processDebugAndroidTestResources
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:compileDebugAndroidTestKotlin
+> Task :app:javaPreCompileDebugAndroidTest FROM-CACHE
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:desugarDebugAndroidTestFileDependencies FROM-CACHE
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeDebugAndroidTestGlobalSynthetics FROM-CACHE
+> Task :app:processDebugAndroidTestJavaRes
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+> Task :app:mergeReleaseNativeLibs
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkReleaseDuplicateClasses
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libtensorflowlite_jni.so. Run with --info option to learn more.
+
+> Task :app:generateReleaseBuildConfig
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:checkReleaseAarMetadata
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:extractReleaseSupportedLocales FROM-CACHE
+> Task :app:generateReleaseLocaleConfig FROM-CACHE
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseStartupProfile
+> Task :app:compileReleaseBlocklists FROM-CACHE
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:mergeReleaseResources
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :benchmark:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :benchmark:preBuild UP-TO-DATE
+> Task :benchmark:preReleaseBuild UP-TO-DATE
+> Task :benchmark:generateReleaseResValues FROM-CACHE
+> Task :benchmark:generateReleaseResources
+> Task :benchmark:packageReleaseResources
+> Task :app:processReleaseResources
+> Task :benchmark:parseReleaseLocalResources
+> Task :benchmark:generateReleaseRFile
+> Task :benchmark:compileReleaseKotlin NO-SOURCE
+> Task :benchmark:javaPreCompileRelease FROM-CACHE
+> Task :benchmark:compileReleaseJavaWithJavac NO-SOURCE
+> Task :benchmark:bundleLibCompileToJarRelease
+> Task :benchmark:preReleaseAndroidTestBuild UP-TO-DATE
+> Task :benchmark:writeReleaseAarMetadata
+> Task :app:compressReleaseAssets
+> Task :benchmark:checkReleaseAndroidTestAarMetadata
+> Task :benchmark:generateReleaseAndroidTestResValues FROM-CACHE
+> Task :benchmark:compileReleaseLibraryResources
+> Task :benchmark:mapReleaseAndroidTestSourceSetPaths
+> Task :benchmark:generateReleaseAndroidTestResources
+> Task :benchmark:extractDeepLinksRelease FROM-CACHE
+> Task :benchmark:mergeReleaseAndroidTestResources
+> Task :benchmark:processReleaseManifest
+> Task :benchmark:javaPreCompileReleaseAndroidTest FROM-CACHE
+> Task :benchmark:processReleaseAndroidTestManifest
+> Task :benchmark:mergeReleaseAndroidTestShaders
+> Task :benchmark:compileReleaseAndroidTestShaders NO-SOURCE
+> Task :benchmark:generateReleaseAndroidTestAssets UP-TO-DATE
+> Task :benchmark:mergeReleaseShaders
+> Task :benchmark:compileReleaseShaders NO-SOURCE
+> Task :benchmark:generateReleaseAssets UP-TO-DATE
+> Task :benchmark:mergeReleaseAssets
+> Task :benchmark:mergeReleaseAndroidTestAssets
+> Task :benchmark:processReleaseAndroidTestResources
+> Task :benchmark:compressReleaseAndroidTestAssets
+> Task :benchmark:bundleLibRuntimeToDirRelease
+> Task :benchmark:checkReleaseAndroidTestDuplicateClasses
+> Task :benchmark:desugarReleaseAndroidTestFileDependencies
+> Task :benchmark:compileReleaseAndroidTestKotlin
+> Task :benchmark:compileReleaseAndroidTestJavaWithJavac NO-SOURCE
+> Task :benchmark:dexBuilderReleaseAndroidTest
+> Task :app:compileReleaseKotlin
+> Task :benchmark:bundleLibRuntimeToJarRelease
+> Task :benchmark:mergeReleaseAndroidTestGlobalSynthetics
+> Task :benchmark:processReleaseAndroidTestJavaRes
+> Task :benchmark:processReleaseJavaRes NO-SOURCE
+> Task :benchmark:mergeExtDexReleaseAndroidTest
+> Task :benchmark:mergeReleaseAndroidTestJavaResource
+> Task :benchmark:mergeReleaseJniLibFolders
+> Task :benchmark:mergeReleaseNativeLibs NO-SOURCE
+> Task :benchmark:copyReleaseJniLibsProjectOnly
+> Task :benchmark:mergeReleaseAndroidTestJniLibFolders
+> Task :benchmark:mergeReleaseAndroidTestNativeLibs
+
+> Task :benchmark:stripReleaseAndroidTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libbenchmarkNative.so. Run with --info option to learn more.
+
+> Task :benchmark:validateSigningReleaseAndroidTest
+> Task :benchmark:writeReleaseAndroidTestSigningConfigVersions
+> Task :benchmark:mergeDexReleaseAndroidTest
+> Task :benchmark:packageReleaseAndroidTest
+> Task :benchmark:createReleaseAndroidTestApkListingFileRedirect
+> Task :benchmark:assembleReleaseAndroidTest
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeReleaseJavaResource
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:lintReportDebug
+> Task :app:lintDebug
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:optimizeReleaseResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798431799860.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Sabr/Sabr/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 14m 24s
+188 actionable tasks: 171 executed, 17 from cache

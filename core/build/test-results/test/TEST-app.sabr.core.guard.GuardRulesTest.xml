@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.guard.GuardRulesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-28T04:26:19.781Z" hostname="runnervmee2he" time="0.026">
+  <properties/>
+  <testcase name="address bars are read without mistaking a search for a site" classname="app.sabr.core.guard.GuardRulesTest" time="0.012"/>
+  <testcase name="the search inside a results page is read" classname="app.sabr.core.guard.GuardRulesTest" time="0.006"/>
+  <testcase name="short video pages on the web are recognised on any subdomain" classname="app.sabr.core.guard.GuardRulesTest" time="0.004"/>
+  <testcase name="someone looking for help is never turned away" classname="app.sabr.core.guard.GuardRulesTest" time="0.002"/>
+  <testcase name="short video screens are recognised and the rest of the app is not" classname="app.sabr.core.guard.GuardRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sabr.core.hadith.HadithsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-28T04:26:19.968Z" hostname="runnervmee2he" time="0.587">
+  <properties/>
+  <testcase name="a hadith is found by its words" classname="app.sabr.core.hadith.HadithsTest" time="0.364"/>
+  <testcase name="questions in everyday words lead to the right topic in every language" classname="app.sabr.core.hadith.HadithsTest" time="0.002"/>
+  <testcase name="the lesson belongs to the hadith that was opened" classname="app.sabr.core.hadith.HadithsTest" time="0.056"/>
+  <testcase name="every hadith has its text, its source and its grade in every language" classname="app.sabr.core.hadith.HadithsTest" time="0.104"/>
+  <testcase name="everything chosen for a topic exists" classname="app.sabr.core.hadith.HadithsTest" time="0.06"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
