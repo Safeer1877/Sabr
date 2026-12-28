@@ -79,6 +79,11 @@ class GuardTest {
 
     @Test
     fun probeShortVideos() {
+        say("start allowed=${allowed()}")
+        val end = System.currentTimeMillis() + 60_000
+        while (System.currentTimeMillis() < end && allowed().contains("Sabr")) Thread.sleep(100)
+        say(if (allowed().contains("Sabr")) "stayed allowed for a minute" else "LOST connected=${isConnected()} ${history()}")
+        letAndroidCatchUp()
         val load = List(6) { Thread { while (!Thread.interrupted()) Math.sqrt(System.nanoTime().toDouble()) }.apply { start() } }
         strengthen { copy(hideShortVideos = true) }
         var missed = 0
@@ -87,17 +92,44 @@ class GuardTest {
             turnGuardOn()
             open(StandInActivity.BROWSER, "example.com")
             Thread.sleep(1_500 + round * 60L)
-            android.util.Log.i("SabrProbe", "round $round opens the video")
+            say("round $round opens the video")
             open(StandInActivity.SHORT_VIDEO)
             Thread.sleep(2_000)
-            val end = System.currentTimeMillis() + 13_000
-            while (isShowing("Endless video") && System.currentTimeMillis() < end) Thread.sleep(200)
-            val isMissed = isShowing("Endless video")
-            if (isMissed) missed++
-            android.util.Log.i("SabrProbe", "round $round missed=$isMissed ${describeScreen()}")
+            val limit = System.currentTimeMillis() + 15_000
+            var gone = 0
+            while (gone < 4 && System.currentTimeMillis() < limit) {
+                gone = if (isShowing("Endless video")) 0 else gone + 1
+                Thread.sleep(150)
+            }
+            if (gone < 4) missed++
+            say("round $round missed=${gone < 4} connected=${isConnected()} allowed=${allowed()} ${if (gone < 4) history() else ""}")
         }
         load.forEach(Thread::interrupt)
         assertTrue("missed $missed of 40", missed == 0)
+    }
+
+    private fun say(text: String) = android.util.Log.i("SabrProbe", text)
+    private fun isConnected() = container.guardStatus.status.value.isConnected
+    private fun allowed() = TestEnvironment.shell("settings get secure enabled_accessibility_services").trim()
+    private fun history() = TestEnvironment.shell("dumpsys settings").lines()
+        .filter { "enabled_accessibility_services" in it }.joinToString(" ## ") { it.trim() }.take(3_000)
+
+    private fun letAndroidCatchUp() {
+        val since = System.currentTimeMillis()
+        val marker = "$standIn/$standIn.Marker"
+        repeat(30) { attempt ->
+            TestEnvironment.shell("settings put secure enabled_accessibility_services $marker")
+            Thread.sleep(300)
+            TestEnvironment.shell("am force-stop $standIn")
+            repeat(20) {
+                if (!allowed().contains("Marker")) {
+                    say("caught up attempt=$attempt after ${System.currentTimeMillis() - since} ms ${history()}")
+                    return
+                }
+                Thread.sleep(100)
+            }
+        }
+        say("never caught up ${history()}")
     }
 
     private fun closesShortVideosAndLeavesOtherScreensAlone() {

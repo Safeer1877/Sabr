@@ -90,7 +90,7 @@ class GuardEngine(private val service: AccessibilityService, private val contain
 
     private fun checkScreen() {
         val settings = settings()
-        if (settings.isGuarding) LookAgain.after(SystemClock.uptimeMillis() - newPageAt)?.let(::schedule)
+        if (PROBE_LOOKS_AGAIN && settings.isGuarding) LookAgain.after(SystemClock.uptimeMillis() - newPageAt)?.let(::schedule)
         val root = service.rootInActiveWindow
         probe(
             "look root=${root?.packageName} win=${root?.windowId} visible=${root?.isVisibleToUser} children=${root?.childCount} " +
@@ -183,3 +183,5 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         const val AFTER_FAILURE_DELAY = 2_000L
     }
 }
+
+private const val PROBE_LOOKS_AGAIN = false
