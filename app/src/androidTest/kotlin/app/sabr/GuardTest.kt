@@ -78,23 +78,43 @@ class GuardTest {
     }
 
     @Test
-    fun probeLossA() = probeLoss()
-
-    @Test
-    fun probeLossB() = probeLoss()
-
-    @Test
-    fun probeLossC() = probeLoss()
-
-    private fun probeLoss() {
+    fun probeRounds() {
         val load = List(6) { Thread { while (!Thread.interrupted()) Math.sqrt(System.nanoTime().toDouble()) }.apply { start() } }
-        val since = System.currentTimeMillis()
-        while (System.currentTimeMillis() - since < 45_000 && allowed().contains("Sabr")) Thread.sleep(100)
-        val after = System.currentTimeMillis() - since
-        Thread.sleep(500)
-        say(if (allowed().contains("Sabr")) "KEPT" else "LOST after $after ms connected=${isConnected()} ${history()}")
-        letAndroidCatchUp()
+        strengthen { copy(hideShortVideos = true) }
+        repeat(14) { round ->
+            turnGuardOff()
+            turnGuardOn()
+            open(StandInActivity.BROWSER, "example.com")
+            watch("round $round", 2_500)
+        }
         load.forEach(Thread::interrupt)
+    }
+
+    @Test
+    fun probeChanges() {
+        val names = listOf("com.google.android.apps.maps", "com.google.android.youtube", "com.android.camera2", "com.google.android.calendar")
+        repeat(14) { round ->
+            turnGuardOff()
+            turnGuardOn()
+            open(StandInActivity.BROWSER, "example.com")
+            val name = names[round % names.size]
+            val off = TestEnvironment.shell("pm disable-user --user 0 $name").trim()
+            val on = TestEnvironment.shell("pm enable $name").trim()
+            if (round < names.size) say("change $name: $off / $on")
+            watch("change $round", 2_500)
+        }
+    }
+
+    private fun watch(what: String, millis: Long) {
+        val since = System.currentTimeMillis()
+        while (System.currentTimeMillis() - since < millis && allowed().contains("Sabr")) Thread.sleep(50)
+        val after = System.currentTimeMillis() - since
+        if (allowed().contains("Sabr")) return say("$what KEPT")
+        Thread.sleep(500)
+        say("$what LOST after $after ms connected=${isConnected()} ${history()}")
+        TestEnvironment.shell("dumpsys accessibility").lines().filter { "nabled" in it || "Bound" in it || "Bind" in it || "rash" in it }
+            .forEach { say("  state ${it.trim().take(300)}") }
+        turnGuardOn()
     }
 
     private fun say(text: String) = android.util.Log.i("SabrProbe", text)
