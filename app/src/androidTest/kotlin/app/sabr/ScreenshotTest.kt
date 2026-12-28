@@ -2,13 +2,9 @@ package app.sabr
 
 import android.graphics.Bitmap
 import android.os.SystemClock
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.services.storage.TestStorage
@@ -91,9 +87,7 @@ class ScreenshotTest {
     private fun openCountdown() {
         openSettings()
         walker.tapTag(TestTags.PROTECTION_OPEN)
-        compose.onNodeWithTag(
-            TestTags.PROTECTION_TURN_OFF,
-        ).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        walker.tapWithTalkBack(TestTags.PROTECTION_TURN_OFF)
     }
 
     private fun capture(name: String) {

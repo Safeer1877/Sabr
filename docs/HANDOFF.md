@@ -234,6 +234,7 @@ Release only commits where **every** CI job is green.
 5. **Threading changes can open boot windows.** Loading the blocklist before `establish()` let a blocked domain resolve right after reboot. The reboot test caught it. Keep that test and don't weaken it.
 6. **Never rerun a flaky security test until it goes green.** Instrument it so the next failure explains itself. (The 8.8.8.8 hard-coded DNS test failed once and now waits for Android to report the route and prints the routes on failure.)
 7. **The VPN owner's own UID is exempt from lockdown,** so lockdown effects must be probed from another UID (the shell).
+8. **Never use `performScrollTo` in a test with `StandardTestDispatcher()`.** It asks the page to move and looks again at once, the page waits for the clock, and the test hangs without an end. `Walker` and `Scroller` are the way there. `CooldownFlowTest` and `CompanionFlowTest` use `performScrollTo`, so they stay with the library's usual clock.
 
 ---
 

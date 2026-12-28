@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.percentOffset
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -40,6 +42,15 @@ class Walker(private val compose: Rule) {
     /** Touches it in its middle, or lower: the middle of a whole ayah is one of its words, and its foot the meaning. */
     fun tap(what: SemanticsMatcher, height: Float = 0.5f) {
         press(what, height)
+        settle()
+    }
+
+    /** The double tap of TalkBack, which starts what a finger has to hold for a while. */
+    fun tapWithTalkBack(tag: String) {
+        say("TalkBack taps $tag")
+        await(hasTestTag(tag))
+        scroller.bring(hasTestTag(tag))
+        compose.onNode(hasTestTag(tag)).performSemanticsAction(SemanticsActions.OnClick)
         settle()
     }
 
