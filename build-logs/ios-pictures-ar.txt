@@ -1,0 +1,45 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project ios/Sabr.xcodeproj -scheme Sabr -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO -testLanguage ar -testRegion SA "-only-testing:SabrTests/PictureTests" test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Adhan: https://github.com/batoulapps/adhan-swift @ 1.4.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-28 04:45:17.925725+0000 Sabr[37626:105079] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-28 04:45:17.926894+0000 Sabr[37626:105079] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-28 04:45:18.577414+0000 Sabr[37626:106082] [Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2026-12-28 04:45:18.605405+0000 Sabr[37626:106082] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "تعذر فتح الملف "com.apple.CoreMotion.plist" لأنه لا يوجد مثل هذا الملف." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c3d7d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+Test Suite 'Selected tests' started at ١٤٤٨-٠٧-١٩ ٠٤:٤٥:١٨.٧٤٢.
+Test Suite 'SabrTests.xctest' started at ١٤٤٨-٠٧-١٩ ٠٤:٤٥:١٨.٧٤٤.
+Test Suite 'PictureTests' started at ١٤٤٨-٠٧-١٩ ٠٤:٤٥:١٨.٧٤٤.
+Test Case '-[SabrTests.PictureTests testEveryScreen]' started.
+2026-12-28 04:45:18.751669+0000 Sabr[37626:105955] [] current generation is 0, notification state == 0, token == 138
+2026-12-28 04:45:18.797757+0000 Sabr[37626:105954] [] current generation is 0, notification state == 0, token == 138
+2026-12-28 04:45:43.444266+0000 Sabr[37626:105079] [error] building pipeline mask_color-la7ca8feba4 took 0.689722 seconds
+2026-12-28 04:48:49.195673+0000 Sabr[37626:105079] [TableView] Warning once only: UITableView was told to layout its visible cells and other contents without being in the view hierarchy (the table view or one of its superviews has not been added to a window). This may cause bugs by forcing views inside the table view to load and perform layout without accurate information (e.g. table view bounds, trait collection, layout margins, safe area insets, etc), and will also cause unnecessary performance overhead due to extra layout passes. Make a symbolic breakpoint at UITableViewAlertForLayoutOutsideViewHierarchy to catch this in the debugger and see what caused this to occur, so you can avoid this action altogether if possible, or defer it until the table view has been added to a window. Table view: <UITableView: 0x11a8cbc00; frame = (0 0; 0 0); clipsToBounds = YES; autoresize = W+H; gestureRecognizers = <NSArray: 0x600000dbe4f0>; backgroundColor = UIExtendedGrayColorSpace 0 0; layer = <CALayer: 0x600000dbf690>; contentOffset: {0, 0}; contentSize: {0, 622966}; adjustedContentInset: {16, 0, 32, 0}; dataSource: <_TtGCV4Sabr9BookTable5ShelfGV7SwiftUI19_ConditionalContentGS3_VS_P10$101a56b6c8SuraHeadGS3_VS_P10$101a56acc11WithMeaningGVS2_15ModifiedContentVS_8LitAyahsVS2_14_PaddingLayout___GS3_VS_P10$101a56af47PageEndVS_P10$101a56b446Credit____: 0x6000029c4bd0>>
+Test Case '-[SabrTests.PictureTests testEveryScreen]' passed (214.597 seconds).
+Test Suite 'PictureTests' passed at ١٤٤٨-٠٧-١٩ ٠٤:٤٨:٥٣.٣٥٣.
+	 Executed 1 test, with 0 failures (0 unexpected) in 214.597 (214.609) seconds
+Test Suite 'SabrTests.xctest' passed at ١٤٤٨-٠٧-١٩ ٠٤:٤٨:٥٣.٣٥٣.
+	 Executed 1 test, with 0 failures (0 unexpected) in 214.597 (214.610) seconds
+Test Suite 'Selected tests' passed at ١٤٤٨-٠٧-١٩ ٠٤:٤٨:٥٣.٣٥٣.
+	 Executed 1 test, with 0 failures (0 unexpected) in 214.597 (214.612) seconds
+2026-12-28 04:48:54.833 xcodebuild[36941:103340] [MT] IDETestOperationsObserverDebug: 229.333 elapsed -- Testing started completed.
+2026-12-28 04:48:54.833 xcodebuild[36941:103340] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:48:54.833 xcodebuild[36941:103340] [MT] IDETestOperationsObserverDebug: 229.333 sec, +229.333 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Sabr/Sabr/build/ios/Logs/Test/Test-Sabr-2026.12.28_04-45-05-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

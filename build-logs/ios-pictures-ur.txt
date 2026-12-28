@@ -1,0 +1,46 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project ios/Sabr.xcodeproj -scheme Sabr -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO -testLanguage ur -testRegion PK "-only-testing:SabrTests/PictureTests" test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Adhan: https://github.com/batoulapps/adhan-swift @ 1.4.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-28 04:49:11.870189+0000 Sabr[49734:134587] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-28 04:49:11.871164+0000 Sabr[49734:134587] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-28 04:49:12.398389+0000 Sabr[49734:135363] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-28 04:49:12.490548+0000 Sabr[49734:135546] [Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2026-12-28 04:49:12.510287+0000 Sabr[49734:135546] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "‏“com.apple.CoreMotion.plist” فائل کھولی نہیں جا سکی کیوں کہ وہاں ایسی کوئی فائل نہیں ہے۔" UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c3a190 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-28 04:49:13.146876+0000 Sabr[49734:135394] [] current generation is 0, notification state == 0, token == 140
+2026-12-28 04:49:13.165140+0000 Sabr[49734:135394] [] current generation is 0, notification state == 0, token == 140
+Test Suite 'Selected tests' started at 2026-12-28 04:49:13.240.
+Test Suite 'SabrTests.xctest' started at 2026-12-28 04:49:13.241.
+Test Suite 'PictureTests' started at 2026-12-28 04:49:13.242.
+Test Case '-[SabrTests.PictureTests testEveryScreen]' started.
+2026-12-28 04:49:13.995741+0000 Sabr[49734:135382] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-28 04:53:04.167220+0000 Sabr[49734:134587] [TableView] Warning once only: UITableView was told to layout its visible cells and other contents without being in the view hierarchy (the table view or one of its superviews has not been added to a window). This may cause bugs by forcing views inside the table view to load and perform layout without accurate information (e.g. table view bounds, trait collection, layout margins, safe area insets, etc), and will also cause unnecessary performance overhead due to extra layout passes. Make a symbolic breakpoint at UITableViewAlertForLayoutOutsideViewHierarchy to catch this in the debugger and see what caused this to occur, so you can avoid this action altogether if possible, or defer it until the table view has been added to a window. Table view: <UITableView: 0x120015600; frame = (0 0; 0 0); clipsToBounds = YES; autoresize = W+H; gestureRecognizers = <NSArray: 0x600000d4b720>; backgroundColor = UIExtendedGrayColorSpace 0 0; layer = <CALayer: 0x600000d4e0d0>; contentOffset: {0, 0}; contentSize: {0, 1682880}; adjustedContentInset: {16, 0, 32, 0}; dataSource: <_TtGCV4Sabr9BookTable5ShelfGV7SwiftUI19_ConditionalContentGS3_VS_P10$104382b6c8SuraHeadGS3_VS_P10$104382acc11WithMeaningGVS2_15ModifiedContentVS_8LitAyahsVS2_14_PaddingLayout___GS3_VS_P10$104382af47PageEndVS_P10$104382b446Credit____: 0x6000029dad80>>
+Test Case '-[SabrTests.PictureTests testEveryScreen]' passed (234.443 seconds).
+Test Suite 'PictureTests' passed at 2026-12-28 04:53:07.688.
+	 Executed 1 test, with 0 failures (0 unexpected) in 234.443 (234.446) seconds
+Test Suite 'SabrTests.xctest' passed at 2026-12-28 04:53:07.689.
+	 Executed 1 test, with 0 failures (0 unexpected) in 234.443 (234.447) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 04:53:07.689.
+	 Executed 1 test, with 0 failures (0 unexpected) in 234.443 (234.449) seconds
+2026-12-28 04:53:08.987 xcodebuild[49591:134009] [MT] IDETestOperationsObserverDebug: 248.225 elapsed -- Testing started completed.
+2026-12-28 04:53:08.987 xcodebuild[49591:134009] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:53:08.987 xcodebuild[49591:134009] [MT] IDETestOperationsObserverDebug: 248.225 sec, +248.225 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Sabr/Sabr/build/ios/Logs/Test/Test-Sabr-2026.12.28_04-49-00-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

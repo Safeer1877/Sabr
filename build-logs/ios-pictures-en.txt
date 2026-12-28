@@ -1,0 +1,47 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project ios/Sabr.xcodeproj -scheme Sabr -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO -testLanguage en -testRegion US "-only-testing:SabrTests/PictureTests" test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Adhan: https://github.com/batoulapps/adhan-swift @ 1.4.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-28 04:40:51.769811+0000 Sabr[23607:71114] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-28 04:40:51.770779+0000 Sabr[23607:71114] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-28 04:40:52.240176+0000 Sabr[23607:72092] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-28 04:40:52.281809+0000 Sabr[23607:72315] [Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2026-12-28 04:40:52.288279+0000 Sabr[23607:72315] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c38c90 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-28 04:40:52.749408+0000 Sabr[23607:72116] [] current generation is 0, notification state == 0, token == 140
+2026-12-28 04:40:52.756783+0000 Sabr[23607:72116] [] current generation is 0, notification state == 0, token == 140
+2026-12-28 04:40:52.884474+0000 Sabr[23607:72092] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-28 04:40:53.133.
+Test Suite 'SabrTests.xctest' started at 2026-12-28 04:40:53.133.
+Test Suite 'PictureTests' started at 2026-12-28 04:40:53.133.
+Test Case '-[SabrTests.PictureTests testEveryScreen]' started.
+2026-12-28 04:40:58.554392+0000 Sabr[23607:71114] [error] building pipeline primitive_color-fica5ca8feba4 took 0.526847 seconds
+2026-12-28 04:44:06.662871+0000 Sabr[23607:71114] [TableView] Warning once only: UITableView was told to layout its visible cells and other contents without being in the view hierarchy (the table view or one of its superviews has not been added to a window). This may cause bugs by forcing views inside the table view to load and perform layout without accurate information (e.g. table view bounds, trait collection, layout margins, safe area insets, etc), and will also cause unnecessary performance overhead due to extra layout passes. Make a symbolic breakpoint at UITableViewAlertForLayoutOutsideViewHierarchy to catch this in the debugger and see what caused this to occur, so you can avoid this action altogether if possible, or defer it until the table view has been added to a window. Table view: <UITableView: 0x105b52a00; frame = (0 0; 0 0); clipsToBounds = YES; autoresize = W+H; gestureRecognizers = <NSArray: 0x600000d2a310>; backgroundColor = UIExtendedGrayColorSpace 0 0; layer = <CALayer: 0x600000d28900>; contentOffset: {0, 0}; contentSize: {0, 1682880}; adjustedContentInset: {16, 0, 32, 0}; dataSource: <_TtGCV4Sabr9BookTable5ShelfGV7SwiftUI19_ConditionalContentGS3_VS_P10$10480ab6c8SuraHeadGS3_VS_P10$10480aacc11WithMeaningGVS2_15ModifiedContentVS_8LitAyahsVS2_14_PaddingLayout___GS3_VS_P10$10480aaf47PageEndVS_P10$10480ab446Credit____: 0x6000029e5650>>
+Test Case '-[SabrTests.PictureTests testEveryScreen]' passed (244.631 seconds).
+Test Suite 'PictureTests' passed at 2026-12-28 04:44:57.767.
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.631 (244.633) seconds
+Test Suite 'SabrTests.xctest' passed at 2026-12-28 04:44:57.768.
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.631 (244.635) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 04:44:57.768.
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.631 (244.636) seconds
+2026-12-28 04:44:59.002 xcodebuild[23208:69969] [MT] IDETestOperationsObserverDebug: 260.055 elapsed -- Testing started completed.
+2026-12-28 04:44:59.003 xcodebuild[23208:69969] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:44:59.003 xcodebuild[23208:69969] [MT] IDETestOperationsObserverDebug: 260.055 sec, +260.055 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Sabr/Sabr/build/ios/Logs/Test/Test-Sabr-2026.12.28_04-40-38-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
