@@ -78,30 +78,28 @@ class GuardTest {
     }
 
     @Test
-    fun probeRounds() {
-        val load = List(6) { Thread { while (!Thread.interrupted()) Math.sqrt(System.nanoTime().toDouble()) }.apply { start() } }
-        strengthen { copy(hideShortVideos = true) }
-        repeat(14) { round ->
-            turnGuardOff()
-            turnGuardOn()
-            open(StandInActivity.BROWSER, "example.com")
-            watch("round $round", 2_500)
-        }
-        load.forEach(Thread::interrupt)
-    }
-
-    @Test
-    fun probeChanges() {
+    fun probeLate() {
+        letAndroidCatchUp()
+        val both = "app.sabr/$SERVICE:$standIn/$standIn.Marker"
         val names = listOf("com.google.android.apps.maps", "com.google.android.youtube", "com.android.camera2", "com.google.android.calendar")
-        repeat(14) { round ->
-            turnGuardOff()
-            turnGuardOn()
-            open(StandInActivity.BROWSER, "example.com")
-            val name = names[round % names.size]
-            val off = TestEnvironment.shell("pm disable-user --user 0 $name").trim()
-            val on = TestEnvironment.shell("pm enable $name").trim()
-            if (round < names.size) say("change $name: $off / $on")
-            watch("change $round", 2_500)
+        for (busy in listOf(0, 10, 30, 0, 10, 30)) {
+            TestEnvironment.shell("settings put secure enabled_accessibility_services app.sabr/$SERVICE")
+            Thread.sleep(3_000)
+            val load = List(if (busy > 0) 6 else 0) {
+                Thread { while (!Thread.interrupted()) Math.sqrt(System.nanoTime().toDouble()) }.apply { start() }
+            }
+            repeat(busy) {
+                TestEnvironment.shell("pm disable-user --user 0 ${names[it % names.size]}")
+                TestEnvironment.shell("pm enable ${names[it % names.size]}")
+            }
+            TestEnvironment.shell("am force-stop $standIn")
+            val stopped = System.currentTimeMillis()
+            TestEnvironment.shell("settings put secure enabled_accessibility_services $both")
+            val enabled = System.currentTimeMillis() - stopped
+            while (System.currentTimeMillis() - stopped < 15_000 && allowed().contains("Marker")) Thread.sleep(20)
+            val gone = System.currentTimeMillis() - stopped
+            say("late busy=$busy switchedOnAfter=$enabled ms ${if (allowed().contains("Marker")) "STAYED" else "REMOVED after $gone ms"} now=${allowed()}")
+            load.forEach(Thread::interrupt)
         }
     }
 
