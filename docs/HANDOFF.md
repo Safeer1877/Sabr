@@ -230,7 +230,7 @@ Release only commits where **every** CI job is green.
    - `ping` exits with an error when ICMP fails even though the name resolved.
    - Under lockdown, "Do you want to ping broadcast?" means the *send* was refused after resolution succeeded.
    - Android's `nc` closes the connection before the reply arrives unless stdin stays open.
-4. **Instrumentation force-stops the app when it finishes**, and Android saves the "stopped" flag lazily. Reboot tests must open the app like a user, wait, then reboot gracefully (`svc power reboot`).
+4. **Instrumentation force-stops the app when it finishes**, and Android saves the "stopped" flag lazily. Reboot tests must open the app like a user, wait, then reboot gracefully (`svc power reboot`). It also switches Guard off, and right after a start Android does that up to 14 seconds late: `GuardTest.letAndroidCatchUp` waits for it.
 5. **Threading changes can open boot windows.** Loading the blocklist before `establish()` let a blocked domain resolve right after reboot. The reboot test caught it. Keep that test and don't weaken it.
 6. **Never rerun a flaky security test until it goes green.** Instrument it so the next failure explains itself. (The 8.8.8.8 hard-coded DNS test failed once and now waits for Android to report the route and prints the routes on failure.)
 7. **The VPN owner's own UID is exempt from lockdown,** so lockdown effects must be probed from another UID (the shell).

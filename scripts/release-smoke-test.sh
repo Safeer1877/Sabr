@@ -109,3 +109,18 @@ if grep -A8 "FATAL EXCEPTION" build-logs/logcat-release.txt | grep "$PACKAGE"; t
 fi
 find_on_screen "Rest now" > /dev/null || { echo "The rest screen did not open in the release build"; exit 1; }
 echo "The release build runs, starts its picture check and lets an app rest"
+
+echo "Force-stopping Sabr. Android switches Guard off with it, and Sabr has to say so when it is back"
+adb shell am force-stop "$PACKAGE"
+for _ in $(seq 30); do
+  adb shell settings get secure enabled_accessibility_services | grep -q "$PACKAGE/" || break
+  sleep 1
+done
+if adb shell settings get secure enabled_accessibility_services | grep "$PACKAGE/"; then
+  echo "Android did not switch Guard off after a force-stop"
+  exit 1
+fi
+adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1
+sleep 8
+adb shell dumpsys notification --noredact > build-logs/release-notices.txt
+grep "Sabr Guard was switched off" build-logs/release-notices.txt || { echo "Nobody was told that Guard is off"; exit 1; }

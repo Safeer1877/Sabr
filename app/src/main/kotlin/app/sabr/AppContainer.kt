@@ -15,6 +15,7 @@ import app.sabr.filter.FilterRulesLoader
 import app.sabr.guard.DayUseStore
 import app.sabr.guard.GuardRules
 import app.sabr.guard.GuardStatusRegistry
+import app.sabr.guard.GuardWatch
 import app.sabr.guard.PauseController
 import app.sabr.hardened.HardenedModeController
 import app.sabr.journey.JourneyStore
@@ -54,6 +55,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.util.concurrent.Executors
@@ -87,6 +89,12 @@ class AppContainer(private val context: Context) {
     @set:VisibleForTesting
     var guardRules: GuardRules = GuardRules(context.assets)
     val guardStatus = GuardStatusRegistry(context)
+    val guardWatch = GuardWatch(
+        context,
+        isNeeded = { protection.currentProtection().settings.let { it.isOn && it.guard.isAnythingOn } },
+        isAllowed = guardStatus::isAllowed,
+        say = notifier::showGuardOff,
+    )
     val prayers = PrayerStore(context)
     val reminders = ReminderStore(context)
     val reminderNotifier = ReminderNotifier(context)
@@ -123,6 +131,7 @@ class AppContainer(private val context: Context) {
         recordCrashes()
         events.record(ServiceEvent.APP_STARTED)
         notifier.ensureChannel()
+        applicationScope.launch { guardWatch.tellIfSwitchedOff() }
         protection.state
             .map { protection.currentProtection().settings }
             .distinctUntilChanged()

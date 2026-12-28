@@ -2,7 +2,7 @@
 
 ## 1.0.0, preview 12
 
-Preview 11 with three corrections in Guard. The checks found them on slow emulators, the first two on Android 13 ([run 52171689056](https://github.com/Safeer1877/Sabr/actions/runs/52171689056)) and Android 15 ([run 52182221432](https://github.com/Safeer1877/Sabr/actions/runs/52182221432)). Preview 11 was never released on GitHub.
+Preview 11 with three corrections in Guard. The checks found the first two on slow emulators, on Android 13 ([run 52171689056](https://github.com/Safeer1877/Sabr/actions/runs/52171689056)) and Android 15 ([run 52182221432](https://github.com/Safeer1877/Sabr/actions/runs/52182221432)). Preview 11 was never released on GitHub.
 
 **Fixed**
 - "Hold the door" and resting apps: if a page or an app stayed open after the first try, Sabr pressed Home and then opened the reason. On a busy phone the key arrived last and covered it. Both now take the same way through Android, which keeps their order.
@@ -10,7 +10,13 @@ Preview 11 with three corrections in Guard. The checks found them on slow emulat
 
 In both cases the page was closed as asked, but nobody was told why.
 
-- Guard looked once at every new page. A busy phone can still show the page before it at that moment, and if the new one then stood still, nothing called Guard again: a short video stayed open on Android 13 ([run 52189203924](https://github.com/Safeer1877/Sabr/actions/runs/52189203924)). Guard now looks up to four more times within nine seconds, and then rests.
+- A force-stop ends Sabr before it can speak, and Android switches Guard off with it. The web filter could then start again without a word about Guard, until somebody opened the app. Sabr now writes down that Guard was on, and says at its next start that it is gone (invariant S3). Whoever never switched it on hears nothing.
+
+**A failure that was not Sabr's**
+
+A short video stayed open on Android 13 in three runs ([52189203924](https://github.com/Safeer1877/Sabr/actions/runs/52189203924), [52191379263](https://github.com/Safeer1877/Sabr/actions/runs/52191379263), [52198140810](https://github.com/Safeer1877/Sabr/actions/runs/52198140810)). The first explanation, that Guard looks too early at a new page, was wrong, and the extra looks made for it are out again: without them all 960 short videos of [four](https://github.com/Safeer1877/Sabr/actions/runs/52199766888) [measuring](https://github.com/Safeer1877/Sabr/actions/runs/52199769182) [runs](https://github.com/Safeer1877/Sabr/actions/runs/52199771474) [on slowed-down phones](https://github.com/Safeer1877/Sabr/actions/runs/52199773741) were closed.
+
+Guard was switched off at that moment, by Android. The test tool force-stops Sabr before each test, and a phone that has just started takes the guard of a stopped app away up to 14 seconds late, when the test had already switched it on again. A stand-in that is switched on after its force-stop is taken away in the same way ([run 52205524989](https://github.com/Safeer1877/Sabr/actions/runs/52205524989)). The test now waits until Android is done.
 
 ## 1.0.0, preview 11 (v40)
 

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
+import android.os.SystemClock
 import android.provider.Settings
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
@@ -49,11 +50,33 @@ class GuardTest {
         }
         container.guardRules = StandInRules()
         container.protection.turnOn()
+        letAndroidCatchUp()
         TestEnvironment.shell(
             "settings put secure enabled_accessibility_services ${TestEnvironment.context.packageName}/$SERVICE",
         )
         TestEnvironment.shell("settings put secure accessibility_enabled 1")
         waitUntil("the guard to connect") { container.guardStatus.status.value.isConnected }
+    }
+
+    /**
+     * Before each test Sabr is force-stopped, and Android switches the guard of a stopped app off. A phone that
+     * has just started does so up to 14 seconds late, and would then take away the guard that this test has
+     * switched on by now. It works through these messages in their order, so a stand-in is force-stopped after
+     * Sabr, and once that one is gone from the list nothing is left to come.
+     */
+    private fun letAndroidCatchUp() {
+        val marker = "$standIn/$standIn.Marker"
+        var stoppedAt = 0L
+        TestEnvironment.waitUntil("Android to finish with the last force-stop", CATCH_UP_MILLIS) {
+            if (SystemClock.elapsedRealtime() - stoppedAt > CATCH_UP_AGAIN_MILLIS) {
+                TestEnvironment.shell("settings put secure enabled_accessibility_services $marker")
+                // Android has to know the stand-in before it can take it away.
+                SystemClock.sleep(SETTING_ARRIVES_MILLIS)
+                TestEnvironment.shell("am force-stop $standIn")
+                stoppedAt = SystemClock.elapsedRealtime()
+            }
+            marker !in TestEnvironment.shell("settings get secure enabled_accessibility_services")
+        }
     }
 
     @After
@@ -75,71 +98,6 @@ class GuardTest {
         coversOnlyTheExplicitPicture()
         holdsTheDoorToSabrAndToNothingElse()
         aChosenAppRestsAtNight()
-    }
-
-    @Test
-    fun probeLate() {
-        letAndroidCatchUp()
-        val both = "app.sabr/$SERVICE:$standIn/$standIn.Marker"
-        val names = listOf("com.google.android.apps.maps", "com.google.android.youtube", "com.android.camera2", "com.google.android.calendar")
-        for (busy in listOf(0, 10, 30, 0, 10, 30)) {
-            TestEnvironment.shell("settings put secure enabled_accessibility_services app.sabr/$SERVICE")
-            Thread.sleep(3_000)
-            val load = List(if (busy > 0) 6 else 0) {
-                Thread { while (!Thread.interrupted()) Math.sqrt(System.nanoTime().toDouble()) }.apply { start() }
-            }
-            repeat(busy) {
-                TestEnvironment.shell("pm disable-user --user 0 ${names[it % names.size]}")
-                TestEnvironment.shell("pm enable ${names[it % names.size]}")
-            }
-            TestEnvironment.shell("am force-stop $standIn")
-            val stopped = System.currentTimeMillis()
-            TestEnvironment.shell("settings put secure enabled_accessibility_services $both")
-            val enabled = System.currentTimeMillis() - stopped
-            while (System.currentTimeMillis() - stopped < 15_000 && allowed().contains("Marker")) Thread.sleep(20)
-            val gone = System.currentTimeMillis() - stopped
-            say("late busy=$busy switchedOnAfter=$enabled ms ${if (allowed().contains("Marker")) "STAYED" else "REMOVED after $gone ms"} now=${allowed()}")
-            load.forEach(Thread::interrupt)
-        }
-    }
-
-    private fun watch(what: String, millis: Long) {
-        val since = System.currentTimeMillis()
-        while (System.currentTimeMillis() - since < millis && allowed().contains("Sabr")) Thread.sleep(50)
-        val after = System.currentTimeMillis() - since
-        if (allowed().contains("Sabr")) return say("$what KEPT")
-        Thread.sleep(500)
-        say("$what LOST after $after ms connected=${isConnected()} ${history()}")
-        TestEnvironment.shell("dumpsys accessibility").lines().filter { "nabled" in it || "Bound" in it || "Bind" in it || "rash" in it }
-            .forEach { say("  state ${it.trim().take(300)}") }
-        turnGuardOn()
-    }
-
-    private fun say(text: String) {
-        android.util.Log.i("SabrProbe", text)
-    }
-
-    private fun isConnected() = container.guardStatus.status.value.isConnected
-    private fun allowed() = TestEnvironment.shell("settings get secure enabled_accessibility_services").trim()
-    private fun history() = TestEnvironment.shell("dumpsys settings").lines()
-        .filter { "enabled_accessibility_services" in it }.joinToString(" ## ") { it.trim() }.take(3_000)
-
-    private fun letAndroidCatchUp() {
-        val since = System.currentTimeMillis()
-        val marker = "$standIn/$standIn.Marker"
-        repeat(30) { attempt ->
-            TestEnvironment.shell("settings put secure enabled_accessibility_services $marker")
-            Thread.sleep(300)
-            TestEnvironment.shell("am force-stop $standIn")
-            repeat(20) {
-                if (!allowed().contains("Marker")) {
-                    say("caught up attempt=$attempt after ${System.currentTimeMillis() - since} ms ${history()}")
-                    return
-                }
-                Thread.sleep(100)
-            }
-        }
-        say("never caught up ${history()}")
     }
 
     private fun closesShortVideosAndLeavesOtherScreensAlone() {
@@ -327,6 +285,9 @@ class GuardTest {
         val SERVICE: String = SabrGuardService::class.java.name
         const val STAND_IN_TITLE = "Stand-in app"
         const val SETTLE_MILLIS = 3_000L
+        const val CATCH_UP_MILLIS = 60_000L
+        const val CATCH_UP_AGAIN_MILLIS = 3_000L
+        const val SETTING_ARRIVES_MILLIS = 500L
         const val STILL_MILLIS = 10_000L
         const val FEW_RUNS = 3
         const val SECONDS_PER_MINUTE = 60
