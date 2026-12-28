@@ -54,6 +54,7 @@ class GuardEngine(private val service: AccessibilityService, private val contain
     private var newPageAt = 0L
 
     fun onEvent(event: AccessibilityEvent) {
+        probe("event type=${event.eventType} pkg=${event.packageName} win=${event.windowId} guarding=${settings().isGuarding}")
         if (!settings().isGuarding) return clear()
         val isNewScreen = event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         if (isNewScreen || event.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) newPageAt = SystemClock.uptimeMillis()
@@ -91,6 +92,13 @@ class GuardEngine(private val service: AccessibilityService, private val contain
         val settings = settings()
         if (settings.isGuarding) LookAgain.after(SystemClock.uptimeMillis() - newPageAt)?.let(::schedule)
         val root = service.rootInActiveWindow
+        probe(
+            "look root=${root?.packageName} win=${root?.windowId} visible=${root?.isVisibleToUser} children=${root?.childCount} " +
+                "ids=${root?.findAccessibilityNodeInfosByViewId("app.sabr.test:id/stand_in_short_video")?.map { it.isVisibleToUser }} " +
+                "texts=${root?.let { ScreenReader(it, "").texts() }} windows=${
+                    service.windows.map { "${it.id}:${it.title}:a${it.isActive}:f${it.isFocused}:${it.root?.packageName}" }
+                }",
+        )
         if (settings.isGuarding && root == null) return onNothingSeen()
         hiccups.end()
         val packageName = root?.packageName?.toString()?.takeIf { it !in ignoredPackages }
@@ -149,6 +157,8 @@ class GuardEngine(private val service: AccessibilityService, private val contain
     private fun settings(): ProtectionSettings = container.protection.currentProtection().settings
 
     private val ProtectionSettings.isGuarding: Boolean get() = isOn && guard.isAnythingOn
+
+    private fun probe(text: String) = android.util.Log.i("SabrProbe", text).let { }
 
     private fun clear() {
         shield?.clear()

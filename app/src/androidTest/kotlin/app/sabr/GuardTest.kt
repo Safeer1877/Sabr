@@ -77,6 +77,29 @@ class GuardTest {
         aChosenAppRestsAtNight()
     }
 
+    @Test
+    fun probeShortVideos() {
+        val load = List(6) { Thread { while (!Thread.interrupted()) Math.sqrt(System.nanoTime().toDouble()) }.apply { start() } }
+        strengthen { copy(hideShortVideos = true) }
+        var missed = 0
+        repeat(40) { round ->
+            turnGuardOff()
+            turnGuardOn()
+            open(StandInActivity.BROWSER, "example.com")
+            Thread.sleep(1_500 + round * 60L)
+            android.util.Log.i("SabrProbe", "round $round opens the video")
+            open(StandInActivity.SHORT_VIDEO)
+            Thread.sleep(2_000)
+            val end = System.currentTimeMillis() + 13_000
+            while (isShowing("Endless video") && System.currentTimeMillis() < end) Thread.sleep(200)
+            val isMissed = isShowing("Endless video")
+            if (isMissed) missed++
+            android.util.Log.i("SabrProbe", "round $round missed=$isMissed ${describeScreen()}")
+        }
+        load.forEach(Thread::interrupt)
+        assertTrue("missed $missed of 40", missed == 0)
+    }
+
     private fun closesShortVideosAndLeavesOtherScreensAlone() {
         strengthen { copy(hideShortVideos = true) }
         open(StandInActivity.BROWSER, "example.com")
