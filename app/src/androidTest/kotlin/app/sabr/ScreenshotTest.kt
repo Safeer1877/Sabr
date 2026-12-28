@@ -107,7 +107,7 @@ class ScreenshotTest {
     /** The window is drawn on a surface of its own, which only a picture of the whole screen can see. */
     private fun screenshot(): Bitmap {
         SystemClock.sleep(WINDOW_SETTLES_MILLIS)
-        return InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+        return TestEnvironment.screenshot(InstrumentationRegistry.getInstrumentation().uiAutomation)
     }
 
     private companion object {

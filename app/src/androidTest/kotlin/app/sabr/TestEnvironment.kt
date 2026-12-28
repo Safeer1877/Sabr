@@ -2,6 +2,7 @@ package app.sabr
 
 import android.app.UiAutomation
 import android.content.Context
+import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.DnsResolver
 import android.net.LinkProperties
@@ -42,6 +43,16 @@ object TestEnvironment {
     fun shell(command: String): String {
         val output = automation.executeShellCommand(command)
         return ParcelFileDescriptor.AutoCloseInputStream(output).bufferedReader().use { it.readText() }
+    }
+
+    /** Android gives no picture at all when it is too busy to take one in time, so it is asked again. */
+    fun screenshot(from: UiAutomation = automation): Bitmap {
+        var picture: Bitmap? = null
+        waitUntil("Android to take a picture of the screen") {
+            picture = from.takeScreenshot()
+            picture != null
+        }
+        return checkNotNull(picture)
     }
 
     fun grantVpnConsent() {

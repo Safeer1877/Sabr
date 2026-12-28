@@ -137,19 +137,19 @@ class GuardTest {
     private fun coversOnlyTheExplicitPicture() {
         strengthen { copy(shieldLevel = ShieldLevel.STANDARD, uncheckedApps = setOf(standIn)) }
         open(StandInActivity.PICTURES)
-        waitUntil("the pictures to appear") { automation.takeScreenshot().sharpEdges(Color::red) > MANY_EDGES }
+        waitUntil("the pictures to appear") { TestEnvironment.screenshot().sharpEdges(Color::red) > MANY_EDGES }
         Thread.sleep(SETTLE_MILLIS)
-        assertTrue("An app left alone was checked", automation.takeScreenshot().sharpEdges(Color::red) > MANY_EDGES)
+        assertTrue("An app left alone was checked", TestEnvironment.screenshot().sharpEdges(Color::red) > MANY_EDGES)
 
         strengthen { copy(uncheckedApps = emptySet()) }
         open(StandInActivity.PICTURES)
         if (!ScreenCapture.isSupported) return
         waitUntil("the explicit picture to be covered") {
-            val screen = automation.takeScreenshot()
+            val screen = TestEnvironment.screenshot()
             screen.sharpEdges(Color::red) == 0 && screen.sharpEdges(Color::green) > MANY_EDGES
         }
         Thread.sleep(SETTLE_MILLIS)
-        val screen = automation.takeScreenshot()
+        val screen = TestEnvironment.screenshot()
         val uncovered = screen.sharpEdges(Color::red)
         assertTrue("The cover did not stay: $uncovered edges. ${describeScreen()}", uncovered == 0)
         assertTrue("A harmless picture was covered", screen.sharpEdges(Color::green) > MANY_EDGES)
